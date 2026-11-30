@@ -41,6 +41,11 @@ Known differences, pinned in the test so it fails once they change:
 - `load_mlb_expected_stats`, `load_mlb_expected_hr`, `load_mlb_batter_projection`: the `.rds` and `.parquet` of the
   same season disagree in values (2020 expected_stats `pa` sums to 95,377 in the `.rds`, 336,648 in the `.parquet`).
   Their fingerprints are not compared; the test checks they still differ.
+- Every `ncaa_baseball_*` `.rds` (rebuilt 2026-11-26/27) stores its string columns as serialized arrow ALTREP
+  vectors (`arrow::array_large_string_vector`), because baseballr-data writes it with
+  `saveRDS(as.data.frame(arrow::read_parquet(...)))`. Without the arrow package `readRDS()` returns those columns
+  zero-length, so the NCAA cases are skipped when arrow is not installed (as in CI) until the files are
+  republished without ALTREP.
 
 `load_ncaa_baseball_teams` is compared in its `seasons` mode, which reads the per-season `ncaa_baseball_teams`
 release; its default (`seasons = NULL`) is the legacy all-years lookup, which sdv-py has no twin for.
