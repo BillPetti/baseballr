@@ -25,11 +25,11 @@ baseballr is an R package for acquiring and analyzing baseball data from online
 sources. It wraps the MLB Stats API, ESPN (MLB and NCAA college baseball), Fox
 Sports (Bifrost), FanGraphs, Baseball Reference, Baseball Savant / Statcast, the
 NCAA baseball stats site, Spotrac, the Chadwick Bureau register, and Retrosheet,
-exporting 400 functions across multiple data-source families: `mlb_*()`,
+exporting 401 functions across multiple data-source families: `mlb_*()`,
 `espn_mlb_*()`, `espn_college_baseball_*()`, `fox_mlb_*()`, `fg_*()`, `bref_*()`,
 `statcast_*()` / `scrape_statcast_savant*()`, `ncaa_*()`, `sptrc_*()`,
 `chadwick_*()`, `retrosheet_*()`, plus `load_*()` data loaders,
-`metrics`/`woba_plus`/`fip_plus` analytics, and the `ggspraychart()`
+`metrics`/`woba_plus`/`fip_plus` analytics, the `mlb_game_story()` game summary, and the `ggspraychart()`
 visualization.
 
 ## Statcast column contract (load-bearing)
@@ -66,6 +66,18 @@ Other NCAA loaders cover ncaa_baseball_pbp (2015-2026) / _schedules
 (2012-2026). Every release read goes through `.read_release_asset()`
 (`R/utils.R`): timeout raised to at least 150 s, two retries, no retry on 404,
 and a warning naming the URL of a file that still fails.
+
+## Game story (sportsdataverse-py parity)
+
+`mlb_game_story()` (`R/mlb_game_story.R`, the adapter) maps the `mlb_pbp` /
+`mlb_schedules` release frames, `load_mlb_wpa()` and `load_mlb_re24_matrix()`
+onto the shared core in `R/game_story_core.R` (the same core as hoopR's and
+wehoop's). It is a port of sportsdataverse-py's `mlb_game_story()`:
+`tests/testthat/test-mlb_game_story.R` asserts every frame, row and column
+against that function's output on real games
+(`tests/testthat/fixtures/game_story/`, re-captured by
+`data-raw/parity_game_story_oracle.py`). Change the logic in sportsdataverse-py first, then
+re-capture the oracle; never edit the fixture by hand.
 
 Every live test leads with its source gate and `skip_on_cran()`; new tests must
 too. Offline tests (`test-*_offline.R`) replay recorded responses -- see
