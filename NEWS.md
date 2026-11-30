@@ -14,6 +14,17 @@
   by season, 2001+, from the `mlb_parks` sportsdataverse-data release. Built
   from the MLB Stats API with cited corrections for fence moves the API lags
   or misses; `venue_id` stays character.
+- `mlb_game_story()` — how the winner won it, in runs, for one or many MLB
+  games: the starting pitchers' and bullpens' runs saved (RE24 against the
+  season's run-expectancy matrix, with the extra-inning automatic runner
+  placed on 2nd) and the home-run and runners-in-scoring-position splits,
+  ranked; the plate appearance with the largest win probability added (else
+  the deciding score); runs by inning (extra innings keep their number); each
+  side's largest unanswered run; and each side's top player by WPA. It reads
+  the `mlb_pbp` and `mlb_schedules` sportsdataverse-data releases with
+  `load_mlb_wpa()` and `load_mlb_re24_matrix()`, and returns the same frames
+  as sportsdataverse-py's `mlb_game_story()`; a parity test replays that
+  function's output on real games.
 
 ## Bug fixes
 

@@ -269,6 +269,14 @@ reference:
     desc: Functions exported by baseballr to access data hosted in the baseballr data repository
     contents:
       - starts_with("load_")
+  - title: Game Story
+    subtitle: How the Winner Won It
+    desc: >
+      The released plate appearances of MLB games as six frames that explain
+      the result: the winner's edges in runs, the swing plate appearance, runs
+      by inning, unanswered runs and the top players by win probability added
+    contents:
+      - '`mlb_game_story`'
   - title: NCAA Baseball
     subtitle: NCAA Baseball Data Functions
     desc: Functions exported by baseballr to access NCAA Baseball Data
@@ -341,6 +349,7 @@ reference:
     contents:
       - starts_with("mlb_attendance") 
       - starts_with("mlb_game")
+      - -matches("^mlb_game_story$")
       - starts_with("mlb_pbp")
       - starts_with("mlb_prob")
       - starts_with("mlb_batt")
