@@ -27,7 +27,7 @@
 
 ### **Calculate FIP and related metrics for any set of data**
 
-      fips_plus(df)
+      fip_plus(df)
 
 ### **Calculate wOBA and related metrics for any set of data**
 

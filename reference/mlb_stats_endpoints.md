@@ -6,8 +6,6 @@
 - [`mlb_stats_leaders()`](https://billpetti.github.io/baseballr/reference/mlb_stats_leaders.md):
   MLB Stats Leaders.
 
-- `mlb_stats_streaks()`: MLB Stats Streaks.
-
 - [`mlb_stat_groups()`](https://billpetti.github.io/baseballr/reference/mlb_stat_groups.md):
   MLB Stat Groups.
 
@@ -21,5 +19,5 @@
 
 ### **MLB Stats**
 
-These functions retrieve MLB statistics, leaders, streaks, stat groups,
-stat types, and baseball stat metadata from the MLB Stats API.
+These functions retrieve MLB statistics, leaders, stat groups, stat
+types, and baseball stat metadata from the MLB Stats API.

@@ -168,7 +168,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_franchise(franchise_id = 13)
 #> ── ESPN MLB Franchise from ESPN.com ───────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-26 14:56:45 UTC
+#> ℹ Data updated: 2026-11-30 01:56:13 UTC
 #> # A tibble: 1 × 16
 #>   id    uid      slug  location name  nickname abbreviation display_name
 #>   <chr> <chr>    <chr> <chr>    <chr> <lgl>    <chr>        <chr>       

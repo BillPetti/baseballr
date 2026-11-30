@@ -23,7 +23,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_league_leader_types())
 #> ── MLB League Leader Types data from MLB.com ──────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-26 15:00:52 UTC
+#> ℹ Data updated: 2026-11-30 02:05:53 UTC
 #> # A tibble: 70 × 1
 #>    leader_type           
 #>    <chr>                 

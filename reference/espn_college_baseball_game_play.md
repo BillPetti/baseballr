@@ -19,7 +19,7 @@ espn_college_baseball_game_play(event_id, play_id, ...)
 - play_id:
 
   ESPN play identifier (visible in
-  [`pbp()`](https://billpetti.github.io/baseballr/reference/mlb_game_endpoints.md)
+  [`espn_college_baseball_pbp()`](https://billpetti.github.io/baseballr/reference/espn_college_baseball_pbp.md)
   output as `play_id` or extractable from `plays[].$ref`).
 
 - ...:
@@ -136,7 +136,7 @@ Saiem Gilani
 # \donttest{
   try(espn_college_baseball_game_play(event_id = "401778093", play_id = "4017780930001010001"))
 #> ── ESPN COLLEGE-BASEBALL Event Play Detail ────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-26 14:56:19 UTC
+#> ℹ Data updated: 2026-11-30 01:55:38 UTC
 #> # A tibble: 1 × 19
 #>   league        event_id play_id sequence_number type_id type_text text 
 #>   <chr>         <chr>    <chr>   <chr>           <chr>   <chr>     <chr>

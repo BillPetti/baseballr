@@ -107,7 +107,15 @@ for the minor-league and World Baseball Classic routes), FanGraphs
 Pre-computed season datasets — NCAA schedules/pbp, umpire ids, and
 eleven MLB model datasets (expected stats, Stuff+, OAA, catcher framing,
 run/win expectancy, and more) — load from the SportsDataverse data
-releases via the `load_*()` family.
+releases via the `load_*()` family. The same family loads
+season-by-season league, division and conference memberships
+([`load_mlb_groups()`](https://billpetti.github.io/baseballr/reference/load_mlb_groups.md),
+[`load_mlb_group_seasons()`](https://billpetti.github.io/baseballr/reference/load_mlb_group_seasons.md),
+[`load_mlb_group_aliases()`](https://billpetti.github.io/baseballr/reference/load_mlb_group_aliases.md),
+[`load_mlb_team_group_seasons()`](https://billpetti.github.io/baseballr/reference/load_mlb_team_group_seasons.md)
+and their `load_ncaa_baseball_*()` twins) and MLB park dimensions by
+season
+([`load_mlb_park_dimensions()`](https://billpetti.github.io/baseballr/reference/load_mlb_park_dimensions.md)).
 
 For example, if you want to see the standings for a specific MLB
 division on a given date, you can use the

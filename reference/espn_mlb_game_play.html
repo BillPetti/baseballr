@@ -150,7 +150,7 @@ clock, text, scoring/shooting flags, current home/away score, team
 
 
 <dt id="arg-play-id">play_id<a class="anchor" aria-label="anchor" href="#arg-play-id"></a></dt>
-<dd><p>ESPN play identifier (visible in <code><a href="mlb_game_endpoints.html">pbp()</a></code> output as
+<dd><p>ESPN play identifier (visible in <code><a href="espn_mlb_pbp.html">espn_mlb_pbp()</a></code> output as
 <code>play_id</code> or extractable from <code>plays[].$ref</code>).</p></dd>
 
 
@@ -285,7 +285,7 @@ clock, text, scoring/shooting flags, current home/away score, team
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="fu">espn_mlb_game_play</span><span class="op">(</span>event_id <span class="op">=</span> <span class="fl">401701044</span>, play_id <span class="op">=</span> <span class="st">"4017010440001010001"</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ESPN MLB Event Play Detail ─────────────────────── <span style="font-style: italic;">baseballr 2.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-11-26 14:56:49 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-11-30 01:56:19 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 19</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   league event_id  play_id       sequence_number type_id type_text text </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span>

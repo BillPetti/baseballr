@@ -31,7 +31,7 @@ one prefix.
 | `sptrc_` | Spotrac | [`sptrc_team_active_payroll()`](https://billpetti.github.io/baseballr/reference/sptrc_team_active_payroll.md) |
 | `chadwick_` | Chadwick Bureau register | [`chadwick_player_lu()`](https://billpetti.github.io/baseballr/reference/chadwick_player_lu.md) |
 | `retrosheet_` | Retrosheet | [`retrosheet_data()`](https://billpetti.github.io/baseballr/reference/retrosheet_data.md) |
-| `metrics_` | Derived metrics | `metrics_woba_plus()` |
+| (none; see [`?metrics`](https://billpetti.github.io/baseballr/reference/metrics.md)) | Derived metrics | [`fip_plus()`](https://billpetti.github.io/baseballr/reference/fip_plus.md), [`woba_plus()`](https://billpetti.github.io/baseballr/reference/woba_plus.md) |
 | `load_` | Cached data-repository loaders | [`load_umpire_ids()`](https://billpetti.github.io/baseballr/reference/load_umpire_ids.md) |
 
 ## Mandatory conventions

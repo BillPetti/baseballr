@@ -259,6 +259,28 @@
   documents its first season as 2013, the first one published, and
   `seasons = TRUE` now starts there instead of requesting a 2012 file
   that does not exist. It had documented 2022.
+- Help pages and the contributor instructions no longer name functions
+  that do not exist: the
+  [`?metrics`](https://billpetti.github.io/baseballr/reference/metrics.md)
+  example calls
+  [`fip_plus()`](https://billpetti.github.io/baseballr/reference/fip_plus.md)
+  (it said `fips_plus()`),
+  [`?mlb_stats_endpoints`](https://billpetti.github.io/baseballr/reference/mlb_stats_endpoints.md)
+  drops `mlb_stats_streaks()` (never exported),
+  [`espn_mlb_game_play()`](https://billpetti.github.io/baseballr/reference/espn_mlb_game_play.md)
+  and
+  [`espn_college_baseball_game_play()`](https://billpetti.github.io/baseballr/reference/espn_college_baseball_game_play.md)
+  point at
+  [`espn_mlb_pbp()`](https://billpetti.github.io/baseballr/reference/espn_mlb_pbp.md)
+  /
+  [`espn_college_baseball_pbp()`](https://billpetti.github.io/baseballr/reference/espn_college_baseball_pbp.md)
+  for play ids, and
+  [`espn_mlb_season_ranking()`](https://billpetti.github.io/baseballr/reference/espn_mlb_season_ranking.md)
+  links
+  [`espn_mlb_week_ranking()`](https://billpetti.github.io/baseballr/reference/espn_mlb_week_ranking.md)
+  for the ranked teams instead of calling it forthcoming. Source
+  comments on the internal ESPN calendar and news helpers name the MLB
+  and college baseball wrappers they back instead of `espn_mbb_*()`.
 
 ### Tests
 

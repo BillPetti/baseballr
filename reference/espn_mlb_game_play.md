@@ -21,7 +21,7 @@ espn_mlb_game_play(event_id, play_id, ...)
 - play_id:
 
   ESPN play identifier (visible in
-  [`pbp()`](https://billpetti.github.io/baseballr/reference/mlb_game_endpoints.md)
+  [`espn_mlb_pbp()`](https://billpetti.github.io/baseballr/reference/espn_mlb_pbp.md)
   output as `play_id` or extractable from `plays[].$ref`).
 
 - ...:
@@ -179,7 +179,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_game_play(event_id = 401701044, play_id = "4017010440001010001")
 #> ── ESPN MLB Event Play Detail ─────────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-26 14:56:49 UTC
+#> ℹ Data updated: 2026-11-30 01:56:19 UTC
 #> # A tibble: 1 × 19
 #>   league event_id  play_id       sequence_number type_id type_text text 
 #>   <chr>  <chr>     <chr>         <chr>           <chr>   <chr>     <chr>

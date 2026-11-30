@@ -2,8 +2,7 @@
 
 Returns the per-week snapshot index for one ranking source (e.g. AP Top
 25). Each row is one weekly snapshot; the `ref` URL resolves to the
-actual ranked teams for that (season-type x week) and will be wrapped by
-a forthcoming
+actual ranked teams for that (season-type x week); fetch them with
 [`espn_mlb_week_ranking()`](https://billpetti.github.io/baseballr/reference/espn_mlb_week_ranking.md).
 
 ## Usage
@@ -178,7 +177,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_season_ranking(ranking_id = 1, season = 2025)
 #> ── ESPN MLB Season Ranking Snapshots Index ────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-26 14:57:11 UTC
+#> ℹ Data updated: 2026-11-30 01:56:44 UTC
 #> # A tibble: 0 × 9
 #> # ℹ 9 variables: league <chr>, season <int>, ranking_id <chr>,
 #> #   name <chr>, short_name <chr>, type <chr>, season_type <int>,
