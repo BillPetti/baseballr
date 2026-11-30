@@ -17,6 +17,13 @@
 
 ## Bug fixes
 
+- `ggspraychart()` and `statline_from_statcast()` no longer raise
+  deprecation warnings. `ggspraychart()` used `aes_string()` (deprecated in
+  ggplot2 3.0.0) and, for density plots, `..level..` and `guide = FALSE`;
+  `statline_from_statcast()` used `.data$` inside `vars()` (deprecated in
+  tidyselect 1.2.0). The `.data$` column names passed to `tidyr::spread()`
+  and `dplyr::pull()` in `statline_from_statcast()`, `mlb_game_info()` and
+  `ncaa_schedule_info()` are now strings too.
 - `stats` moves from `Suggests` to `Imports` (#424, @MichaelChirico). The
   package imports from it in `NAMESPACE`, which R-devel reports as "Base
   package in Suggests/Enhances imported in NAMESPACE"; this clears that NOTE

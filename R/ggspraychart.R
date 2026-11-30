@@ -17,7 +17,7 @@
 #' @param point_size Set the size of geom_point if used.
 #' @param frame Variable to use as the frame argument if using gganimate to create animated plots. For density plots be sure your variable is a factor.
 #' @return A plot of the spraychart for the supplied dataset
-#' @importFrom ggplot2 ggplot geom_point geom_curve geom_segment coord_fixed theme stat_density2d xlim ylim scale_fill_continuous aes_string element_text scale_fill_manual aes
+#' @importFrom ggplot2 ggplot geom_point geom_curve geom_segment coord_fixed theme stat_density2d xlim ylim scale_fill_continuous element_text scale_fill_manual aes after_stat
 #' @export
 
 ggspraychart <- function(data, x_value = "hc_x",
@@ -34,8 +34,7 @@ ggspraychart <- function(data, x_value = "hc_x",
   if(density == FALSE) {
 
     if(is.null(fill_value)) {
-    plot <- ggplot(data = data, aes_string(x = x_value, y = y_value,
-                                           frame = frame)) +
+    plot <- ggplot(data = data, str_aes(x = x_value, y = y_value, frame = frame)) +
       geom_point(fill = "blue",
                  color = "grey20", alpha = point_alpha,
                  shape = 21, size = point_size, stroke = 1) +
@@ -55,8 +54,8 @@ ggspraychart <- function(data, x_value = "hc_x",
             legend.title = element_text(size = 17))
 
   } else {
-    plot <- ggplot(data = data, aes_string(x = x_value, y = y_value, frame = frame)) +
-      geom_point(aes_string(fill = fill_value),
+    plot <- ggplot(data = data, str_aes(x = x_value, y = y_value, frame = frame)) +
+      geom_point(str_aes(fill = fill_value),
                  color = "grey20", alpha = point_alpha, shape = 21,
                  size = point_size, stroke = 1) +
       xlim(0,250) +
@@ -76,14 +75,14 @@ ggspraychart <- function(data, x_value = "hc_x",
             legend.title = element_text(size = 17))
   }
   } else {
-    plot <- ggplot(data = data, aes_string(x = x_value, y = y_value, frame = frame)) +
-      stat_density2d(aes(fill = .data$..level..), contour = TRUE,
+    plot <- ggplot(data = data, str_aes(x = x_value, y = y_value, frame = frame)) +
+      stat_density2d(str_aes(fill = "after_stat(level)"), contour = TRUE,
                      geom = "polygon", alpha = .3, bins = bin_size) +
       stat_density2d(color = "grey20", alpha = .6, bins = bin_size) +
       geom_point(alpha = point_alpha,
                  size = point_size) +
       scale_fill_continuous(low = "#006BA4", high = "#C85200",
-                            guide = FALSE) +
+                            guide = "none") +
       xlim(0,250) +
       ylim(-250, 0) +
       geom_curve(x = 33, xend = 223, y = -100, yend = -100,
@@ -101,6 +100,13 @@ ggspraychart <- function(data, x_value = "hc_x",
   }
 
   return(plot)
+}
+
+# aes_string() replacement: the arguments are strings that may hold expressions
+# (the default y_value is "-hc_y"), so parse each one; NULL arguments are dropped.
+str_aes <- function(...) {
+  args <- Filter(Negate(is.null), list(...))
+  ggplot2::aes(!!!lapply(args, rlang::parse_expr))
 }
 
 #' @importFrom ggplot2 %+replace% theme_minimal element_blank element_text

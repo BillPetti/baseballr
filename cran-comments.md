@@ -57,6 +57,9 @@ renamed.
   - `load_ncaa_baseball_pbp(seasons = TRUE)` starts at 2013, the first
     season published, instead of requesting a 2012 file that does not exist.
   - `mlb_standings()` accepts a vector `league_id` as documented.
+  - `ggspraychart()` and `statline_from_statcast()` no longer raise
+    deprecation warnings from ggplot2 (`aes_string()`, `..level..`,
+    `guide = FALSE`) and tidyselect (`.data$` inside `vars()`).
   - `espn_mlb_injuries()` returns one row per injury. ESPN groups the
     league-wide response by team and the parser read each team as one
     injury, so it returned one all-`NA` row per team; its columns now match
@@ -94,11 +97,14 @@ the download-retry logic, the warning wrapper, the `statcast_search()`
 
 ## Test environments
 
-* GitHub Actions R-CMD-check on `master` at 7ee796fd. These runs predate the
-  `ncaa_team_player_stats()` (#442) and `espn_mlb_injuries()` fixes, which
-  change R code (`R/utils.R`, `R/ncaa_team_player_stats.R`,
-  `R/espn_baseball_injuries_helpers.R`), so they do not cover the release
-  commit, and they are repeated on it before submission.
+* GitHub Actions R-CMD-check on `master` at 7ee796fd. Two later changes
+  edit R code after these runs: the `ncaa_team_player_stats()` (#442) and
+  `espn_mlb_injuries()` fixes (`R/utils.R`, `R/ncaa_team_player_stats.R`,
+  `R/espn_baseball_injuries_helpers.R`), and the removal of deprecated
+  ggplot2 and tidyselect calls (`R/ggspraychart.R`,
+  `R/sch_statline_from_statcast.R`, `R/mlb_game_info.R`,
+  `R/ncaa_schedule_info.R` and one test file). So these runs do not cover the
+  release commit; they are repeated on it before submission.
   `R CMD check --as-cran --no-manual` with `_R_CHECK_CRAN_INCOMING_=false`:
   - weekly run 46071066759 (2026-11-27): macos-latest (release),
     windows-latest (release), ubuntu-latest (devel), ubuntu-latest (release).
