@@ -57,7 +57,7 @@ and the following values:
 # \donttest{
   try(mlb_sports())
 #> ── MLB Sports data from MLB.com ───────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 02:06:11 UTC
+#> ℹ Data updated: 2026-11-30 20:08:38 UTC
 #> # A tibble: 20 × 7
 #>    sport_id sport_code sport_link          sport_name sport_abbreviation
 #>       <int> <chr>      <chr>               <chr>      <chr>             

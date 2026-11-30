@@ -148,7 +148,7 @@ A `baseballr_data` tibble. The row grain depends on the dataset:
 # \donttest{
   try(load_mlb_expected_stats(2024))
 #> ── MLB expected stats data from the SportsDataverse data repo ──────────
-#> ℹ Data updated: 2026-11-30 02:05:55 UTC
+#> ℹ Data updated: 2026-11-30 20:08:23 UTC
 #> # A tibble: 1,777 × 9
 #>    batter season    pa    ab  xwoba    xba   xslg  woba    ba
 #>     <int>  <int> <int> <int>  <dbl>  <dbl>  <dbl> <dbl> <dbl>

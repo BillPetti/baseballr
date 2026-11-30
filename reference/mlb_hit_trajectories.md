@@ -24,7 +24,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_hit_trajectories())
 #> ── MLB Hit Trajectories data from MLB.com ─────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 02:05:48 UTC
+#> ℹ Data updated: 2026-11-30 20:08:16 UTC
 #> # A tibble: 7 × 2
 #>   hit_trajectory_code hit_trajectory_description
 #>   <chr>               <chr>                     

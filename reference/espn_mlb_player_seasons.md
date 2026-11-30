@@ -162,11 +162,11 @@ Saiem Gilani
 # \donttest{
   # Aaron Judge (33192): 23 career seasons
   espn_mlb_player_seasons(athlete_id = 33192)
-#> ✖ 2026-11-30 01:56:35.61849: espn_mlb_player_seasons(): Failed to retrieve ESPN mlb athlete seasons for athlete_id=33192
+#> ✖ 2026-11-30 19:59:03.109488: espn_mlb_player_seasons(): Failed to retrieve ESPN mlb athlete seasons for athlete_id=33192
 #> ✖ Args: league = "mlb", athlete_id = 33192
 #> ✖ Error: HTTP 404 Not Found from https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/athletes/33192/seasons
 #> ── ESPN MLB Athlete Seasons ───────────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 01:56:35 UTC
+#> ℹ Data updated: 2026-11-30 19:59:03 UTC
 #> # A tibble: 0 × 0
 # }
 ```

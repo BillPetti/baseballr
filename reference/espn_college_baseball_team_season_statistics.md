@@ -144,11 +144,11 @@ Saiem Gilani
 ``` r
 # \donttest{
   espn_college_baseball_team_season_statistics(team_id = 59, season = 2025)
-#> ✖ 2026-11-30 01:56:03.003068: espn_college_baseball_team_season_statistics(): Failed to retrieve ESPN college-baseball team season statistics for team_id=59, season=2025, season_type=2
+#> ✖ 2026-11-30 19:58:32.075323: espn_college_baseball_team_season_statistics(): Failed to retrieve ESPN college-baseball team season statistics for team_id=59, season=2025, season_type=2
 #> ✖ Args: league = "college-baseball", team_id = 59, season = 2025, season_type = 2L
 #> ✖ Error: HTTP 404 Not Found from https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons/2025/types/2/teams/59/statistics
 #> ── ESPN COLLEGE-BASEBALL Team Season Statistics ───── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 01:56:02 UTC
+#> ℹ Data updated: 2026-11-30 19:58:32 UTC
 #> # A tibble: 0 × 0
 # }
 ```

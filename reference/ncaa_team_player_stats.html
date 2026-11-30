@@ -168,6 +168,13 @@ batting (<code>type = "batting"</code>) columns.</p><table class="table table"><
 needs the optional <code>chromote</code> + Google Chrome browser fallback, so it is shown
 here rather than as a runnable example):</p>
 <p></p><div class="sourceCode r"><pre><code><span><span class="fu"><a href="../reference/ncaa_team_player_stats.html">ncaa_team_player_stats</a></span><span class="op">(</span>team_id <span class="op">=</span> <span class="fl">234</span>, year <span class="op">=</span> <span class="fl">2023</span>, type <span class="op">=</span> <span class="st">"batting"</span><span class="op">)</span></span></code></pre><p></p></div>
+<p>Since late 2026 <code>stats.ncaa.org</code> sends data pages to a Terms and Conditions
+page (<code>/stats_terms</code>) that a visitor must agree to before statistics are
+served. baseballr does not accept those terms on your behalf, so while the
+site serves that page this function stops with an error of class
+<code>baseballr_ncaa_terms_error</code>. It also stops with a <code>baseballr_error</code> when the
+year's season id is unknown or the team's season-team id cannot be read from
+its roster page, instead of requesting a url with a missing id.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

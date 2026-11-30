@@ -245,6 +245,23 @@ data repository
   **Load pre-computed MLB model datasets from the SportsDataverse data
   repo**
 
+## Game Story
+
+The released plate appearances of MLB games as six frames that explain
+the result: the winner’s edges in runs, the swing plate appearance, runs
+by inning, unanswered runs and the top players by win probability added
+
+### How the Winner Won It
+
+The released plate appearances of MLB games as six frames that explain
+the result: the winner’s edges in runs, the swing plate appearance, runs
+by inning, unanswered runs and the top players by win probability added
+
+- [`mlb_game_story()`](https://billpetti.github.io/baseballr/reference/mlb_game_story.md)
+  :
+
+  **How the winner won it: an MLB game story in runs**
+
 ## NCAA Baseball
 
 Functions exported by baseballr to access NCAA Baseball Data

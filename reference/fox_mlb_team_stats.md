@@ -24,7 +24,7 @@ A `baseballr_data` tibble: `team_id`, `category`, `stat`,
 ``` r
  try(fox_mlb_team_stats("1")) 
 #> ── Fox Sports MLB team_stats ──────────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 01:57:25 UTC
+#> ℹ Data updated: 2026-11-30 19:59:53 UTC
 #> # A tibble: 28 × 6
 #>    team_id category     stat              stat_abbreviation player value
 #>    <chr>   <chr>        <chr>             <chr>             <chr>  <chr>

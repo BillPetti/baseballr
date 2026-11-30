@@ -135,7 +135,7 @@ Saiem Gilani
 # \donttest{
   espn_college_baseball_team_roster(team_id = "59", season = 2025)
 #> ── ESPN COLLEGE-BASEBALL Team Roster from ESPN.com ── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 01:56:01 UTC
+#> ℹ Data updated: 2026-11-30 19:58:30 UTC
 #> # A tibble: 100 × 15
 #>    athlete_id full_name      jersey position_abbrev position_name height
 #>    <chr>      <chr>          <chr>  <chr>           <chr>         <chr> 

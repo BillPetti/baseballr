@@ -34,5 +34,8 @@ Statistics" link it points to.
 
 ## Value
 
-A length-1 character season-team id, or `NA_character_` if the roster
-page could not be read (e.g. challenged) or the link was not found.
+A length-1 character season-team id. Never `NA`: when the id cannot be
+resolved it signals an error of class `baseballr_error` naming the cause
+(`baseballr_ncaa_terms_error` for the terms page, `baseballr_http_error`
+for an HTTP error, `baseballr_ncaa_error` otherwise), so callers never
+build a url from a missing id.

@@ -1,8 +1,10 @@
 # **Get ESPN MLB Injuries**
 
-**Get ESPN MLB Injuries**
-
-**Get ESPN MLB Injuries**
+Current injury reports for every MLB team from
+`site.api.espn.com/apis/site/v2/sports/baseball/mlb/injuries`, one row
+per injury. ESPN groups the response by team; the columns match
+[`espn_mlb_team_injuries()`](https://billpetti.github.io/baseballr/reference/espn_mlb_team_injuries.md),
+plus `season`.
 
 ## Usage
 
@@ -26,26 +28,29 @@ espn_mlb_injuries(season = most_recent_mlb_season(), ...)
 
 ## Value
 
-Returns a tibble of league-wide MLB injury records. Returns an empty
-tibble (zero rows) when no injuries are reported.
+Returns a tibble of league-wide MLB injury records, one row per injury.
+Returns an empty tibble with the same columns when no injuries are
+reported.
 
 **Injuries**
 
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| team_id | character | Unique team identifier. |
-| athlete_id | character | Unique athlete identifier (ESPN). |
+| team_id | character | Unique team identifier (ESPN). |
+| athlete_id | character | Unique athlete identifier (ESPN), read from the player's links. |
 | athlete_name | character | Athlete display name (ESPN). |
-| position | character | Listed roster position (G, F, C, etc.). |
-| status | character | Status label. |
-| date | character | Date in YYYY-MM-DD format. |
-| type | character | Record type / category. |
-| side | character | Side label (e.g. 'home', 'away', or 'overUnder'). |
-| returns_at | character |  |
-| short_comment | character |  |
-| long_comment | character | Long-form play / event comment. |
-| season | integer | Season identifier (4-digit year or 'YYYY-YY' string). |
+| position | character | Position abbreviation (e.g. 'SP', 'RP', 'CF'). |
+| status | character | Injury status (e.g. 'Out', 'Day-To-Day'). |
+| date | character | Report timestamp, ISO 8601 UTC (e.g. '2026-11-06T22:51Z'). |
+| type | character | Injured body part or injury type (e.g. 'Elbow'). |
+| side | character | Side of the body ('Left', 'Right', 'Not Specified'), or NA. |
+| returns_at | character | Expected return date, YYYY-MM-DD, or NA. |
+| short_comment | character | Short injury note. |
+| long_comment | character | Long-form injury note. |
+| injury_id | character | Unique injury report identifier (ESPN). |
+| detail | character | Injury detail (e.g. 'Surgery', 'Inflammation', 'Strain'), or NA. |
+| season | integer | The `season` argument, attached as a constant (not a filter). |
 
 ## See also
 
@@ -171,22 +176,22 @@ Saiem Gilani
 # \donttest{
   espn_mlb_injuries()
 #> ── ESPN MLB Injury Information from ESPN.com ──────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 01:56:28 UTC
-#> # A tibble: 30 × 12
-#>    team_id athlete_id athlete_name position status date  type  side 
-#>    <chr>   <chr>      <chr>        <chr>    <chr>  <chr> <chr> <chr>
-#>  1 NA      NA         NA           NA       NA     NA    NA    NA   
-#>  2 NA      NA         NA           NA       NA     NA    NA    NA   
-#>  3 NA      NA         NA           NA       NA     NA    NA    NA   
-#>  4 NA      NA         NA           NA       NA     NA    NA    NA   
-#>  5 NA      NA         NA           NA       NA     NA    NA    NA   
-#>  6 NA      NA         NA           NA       NA     NA    NA    NA   
-#>  7 NA      NA         NA           NA       NA     NA    NA    NA   
-#>  8 NA      NA         NA           NA       NA     NA    NA    NA   
-#>  9 NA      NA         NA           NA       NA     NA    NA    NA   
-#> 10 NA      NA         NA           NA       NA     NA    NA    NA   
-#> # ℹ 20 more rows
-#> # ℹ 4 more variables: returns_at <chr>, short_comment <chr>,
-#> #   long_comment <chr>, season <int>
+#> ℹ Data updated: 2026-11-30 19:58:55 UTC
+#> # A tibble: 144 × 14
+#>    team_id athlete_id athlete_name     position status date  type  side 
+#>    <chr>   <chr>      <chr>            <chr>    <chr>  <chr> <chr> <chr>
+#>  1 29      4872649    Jordan Lawlar    CF       Out    2026… Elbow Right
+#>  2 29      42404      Corbin Carroll   RF       Out    2026… Elbow Right
+#>  3 29      4917796    Cristian Mena    RP       Out    2026… Shou… Right
+#>  4 11      4414154    Gunnar Hoglund   SP       Out    2026… Hip   Left 
+#>  5 11      4307467    Justin Sterner   RP       Out    2026… Knee  Right
+#>  6 11      4719300    Jacob Wilson     SS       Out    2026… Shou… Left 
+#>  7 11      4686066    Tyler Soderstrom LF       Out    2026… Hip   Left 
+#>  8 11      40926      Brent Rooker     DH       Out    2026… Knee  Left 
+#>  9 11      4872686    Max Muncy        3B       Out    2026… Knee  Left 
+#> 10 11      42542      Seth Johnson     RP       Out    2026… Knee  Left 
+#> # ℹ 134 more rows
+#> # ℹ 6 more variables: returns_at <chr>, short_comment <chr>,
+#> #   long_comment <chr>, injury_id <chr>, detail <chr>, season <int>
 # }
 ```

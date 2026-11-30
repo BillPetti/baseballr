@@ -34,7 +34,9 @@
 <url><loc>https://billpetti.github.io/baseballr/reference/daily_pitcher_bref.html</loc></url>
 <url><loc>https://billpetti.github.io/baseballr/reference/dot-capture_args.html</loc></url>
 <url><loc>https://billpetti.github.io/baseballr/reference/dot-interp_braces.html</loc></url>
+<url><loc>https://billpetti.github.io/baseballr/reference/dot-ncaa_abort_terms_wall.html</loc></url>
 <url><loc>https://billpetti.github.io/baseballr/reference/dot-ncaa_is_interstitial.html</loc></url>
+<url><loc>https://billpetti.github.io/baseballr/reference/dot-ncaa_is_terms_wall.html</loc></url>
 <url><loc>https://billpetti.github.io/baseballr/reference/dot-ncaa_resolve_season_team_id.html</loc></url>
 <url><loc>https://billpetti.github.io/baseballr/reference/dot-report_api_error.html</loc></url>
 <url><loc>https://billpetti.github.io/baseballr/reference/dot-resp_text.html</loc></url>
@@ -315,6 +317,7 @@
 <url><loc>https://billpetti.github.io/baseballr/reference/mlb_game_pace.html</loc></url>
 <url><loc>https://billpetti.github.io/baseballr/reference/mlb_game_pks.html</loc></url>
 <url><loc>https://billpetti.github.io/baseballr/reference/mlb_game_status_codes.html</loc></url>
+<url><loc>https://billpetti.github.io/baseballr/reference/mlb_game_story.html</loc></url>
 <url><loc>https://billpetti.github.io/baseballr/reference/mlb_game_timecodes.html</loc></url>
 <url><loc>https://billpetti.github.io/baseballr/reference/mlb_game_types.html</loc></url>
 <url><loc>https://billpetti.github.io/baseballr/reference/mlb_game_wp.html</loc></url>

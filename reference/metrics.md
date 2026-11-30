@@ -43,11 +43,11 @@
 
       df <- statcast_search(start_date = "2016-04-06", end_date = "2016-04-15",
                             playerid = 621043, player_type = 'batter')
-      run_expectancy_code(df, level = "plate appearances")
+      run_expectancy_code(df, level = "plate appearance")
 
 ### **Generate linear weight values for events using Baseball Savant data**
 
       df <- statcast_search(start_date = "2016-04-06", end_date = "2016-04-15",
                             playerid = 621043, player_type = 'batter')
-      df <- run_expectancy_code(df, level = "plate appearances")
+      df <- run_expectancy_code(df, level = "plate appearance")
       linear_weights_savant(df, level = "plate appearance")

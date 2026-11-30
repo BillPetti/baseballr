@@ -56,18 +56,18 @@ set varies by system and by `stats`).
 # \donttest{
   try(fg_projections(type = "steamer", stats = "bat"))
 #> ── FanGraphs steamer bat projections data from FanGraphs.com ───────────
-#> ℹ Data updated: 2026-11-30 01:57:15 UTC
+#> ℹ Data updated: 2026-11-30 19:59:41 UTC
 #> # A tibble: 4,165 × 82
 #>    team  short_name     g    ab    pa     h   x1b   x2b   x3b    hr
 #>    <chr> <chr>      <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl>
 #>  1 CHC   Cubs        145.  575.  650.  148.  82.4  27.6 5.12   33.2
 #>  2 KCR   Royals      132.  531.  599.  153.  93.3  32.8 2.48   24.0
 #>  3 TBR   Rays        147.  574.  647.  161.  89.7  27.5 1.08   42.5
-#>  4 DET   Tigers      144.  565.  662.  156. 102.   29.4 4.24   20.8
-#>  5 CIN   Reds        141.  555.  636.  150.  87.9  29.8 4.67   28.1
-#>  6 HOU   Astros      134.  501.  604.  149.  86.8  27.9 1.20   33.4
-#>  7 NYY   Yankees     124.  444.  550.  119.  63.6  19.5 0.940  35.3
-#>  8 NYM   Mets        139.  499.  626.  135.  78.2  21.4 2.18   33.6
+#>  4 DET   Tigers      144.  565.  662.  156. 102.   29.4 4.23   20.8
+#>  5 CIN   Reds        141.  555.  636.  150.  87.8  29.8 4.67   28.1
+#>  6 HOU   Astros      134.  501.  604.  149.  86.7  27.9 1.20   33.4
+#>  7 NYY   Yankees     124.  444.  550.  119.  63.5  19.5 0.940  35.3
+#>  8 NYM   Mets        139.  499.  626.  135.  78.2  21.3 2.18   33.6
 #>  9 BAL   Orioles     142.  554.  632.  143.  86.2  27.7 4.22   24.7
 #> 10 SEA   Mariners    140.  567.  628.  151.  95.6  26.5 1.21   27.4
 #> # ℹ 4,155 more rows

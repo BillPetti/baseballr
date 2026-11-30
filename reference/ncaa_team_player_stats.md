@@ -88,3 +88,12 @@ protection and needs the optional `chromote` + Google Chrome browser
 fallback, so it is shown here rather than as a runnable example):
 
     ncaa_team_player_stats(team_id = 234, year = 2023, type = "batting")
+
+Since late 2026 `stats.ncaa.org` sends data pages to a Terms and
+Conditions page (`/stats_terms`) that a visitor must agree to before
+statistics are served. baseballr does not accept those terms on your
+behalf, so while the site serves that page this function stops with an
+error of class `baseballr_ncaa_terms_error`. It also stops with a
+`baseballr_error` when the year's season id is unknown or the team's
+season-team id cannot be read from its roster page, instead of
+requesting a url with a missing id.

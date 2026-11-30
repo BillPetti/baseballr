@@ -20,9 +20,64 @@
   2001+, from the `mlb_parks` sportsdataverse-data release. Built from
   the MLB Stats API with cited corrections for fence moves the API lags
   or misses; `venue_id` stays character.
+- [`mlb_game_story()`](https://billpetti.github.io/baseballr/reference/mlb_game_story.md)
+  — how the winner won it, in runs, for one or many MLB games: the
+  starting pitchers’ and bullpens’ runs saved (RE24 against the season’s
+  run-expectancy matrix, with the extra-inning automatic runner placed
+  on 2nd) and the home-run and runners-in-scoring-position splits,
+  ranked; the plate appearance with the largest win probability added
+  (else the deciding score); runs by inning (extra innings keep their
+  number); each side’s largest unanswered run; and each side’s top
+  player by WPA. It reads the `mlb_pbp` and `mlb_schedules`
+  sportsdataverse-data releases with
+  [`load_mlb_wpa()`](https://billpetti.github.io/baseballr/reference/mlb_model_loaders.md)
+  and
+  [`load_mlb_re24_matrix()`](https://billpetti.github.io/baseballr/reference/mlb_model_loaders.md),
+  and returns the same frames as sportsdataverse-py’s
+  [`mlb_game_story()`](https://billpetti.github.io/baseballr/reference/mlb_game_story.md);
+  a parity test replays that function’s output on real games.
 
 ### Bug fixes
 
+- **Behavior change:**
+  [`run_expectancy_code()`](https://billpetti.github.io/baseballr/reference/run_expectancy_code.md)
+  now leaves `next_avg_re` missing (`NA`) when the next base-out (or
+  count-base-out) state has no row in the run-expectancy table, instead
+  of scoring it 0, so `change_re` and `re24` are `NA` for that event
+  too. An event with no next state in its half-inning still scores 0.
+  The table is built from the innings before the 9th, so a state first
+  reached in the 9th was scored as if the inning had ended. This is
+  sportsdataverse-py’s convention too: its `run_value()` returns NaN for
+  a state its matrix has no row for (its matrix is built differently, so
+  the two can call different states unseen).
+  [`linear_weights_savant()`](https://billpetti.github.io/baseballr/reference/linear_weights_savant.md)
+  leaves those events out of its means. The
+  [`run_expectancy_code()`](https://billpetti.github.io/baseballr/reference/run_expectancy_code.md)
+  and
+  [`linear_weights_savant()`](https://billpetti.github.io/baseballr/reference/linear_weights_savant.md)
+  examples now pass `level = "plate appearance"`; the plural they used
+  ran the pitch level.
+- [`ggspraychart()`](https://billpetti.github.io/baseballr/reference/ggspraychart.md)
+  and
+  [`statline_from_statcast()`](https://billpetti.github.io/baseballr/reference/statline_from_statcast.md)
+  no longer raise deprecation warnings.
+  [`ggspraychart()`](https://billpetti.github.io/baseballr/reference/ggspraychart.md)
+  used
+  [`aes_string()`](https://ggplot2.tidyverse.org/reference/aes_.html)
+  (deprecated in ggplot2 3.0.0) and, for density plots, `..level..` and
+  `guide = FALSE`;
+  [`statline_from_statcast()`](https://billpetti.github.io/baseballr/reference/statline_from_statcast.md)
+  used `.data$` inside
+  [`vars()`](https://dplyr.tidyverse.org/reference/vars.html)
+  (deprecated in tidyselect 1.2.0). The `.data$` column names passed to
+  [`tidyr::spread()`](https://tidyr.tidyverse.org/reference/spread.html)
+  and [`dplyr::pull()`](https://dplyr.tidyverse.org/reference/pull.html)
+  in
+  [`statline_from_statcast()`](https://billpetti.github.io/baseballr/reference/statline_from_statcast.md),
+  [`mlb_game_info()`](https://billpetti.github.io/baseballr/reference/mlb_game_info.md)
+  and
+  [`ncaa_schedule_info()`](https://billpetti.github.io/baseballr/reference/ncaa_schedule_info.md)
+  are now strings too.
 - `stats` moves from `Suggests` to `Imports`
   ([\#424](https://github.com/billpetti/baseballr/issues/424),
   [@MichaelChirico](https://github.com/billpetti/MichaelChirico)). The
@@ -63,6 +118,29 @@
   they were always `NA`), `date` is the report’s ISO 8601 timestamp, and
   `injury_id` and `detail` (e.g. “Surgery”, “Strain”) are new. A team
   with no injuries gives a zero-row frame with the same columns.
+- [`espn_mlb_injuries()`](https://billpetti.github.io/baseballr/reference/espn_mlb_injuries.md)
+  returns one row per injury again. ESPN groups the league-wide response
+  by team, with each team’s injuries one level down, and the parser read
+  each team as one injury, so it returned one all-`NA` row per team. It
+  now reads every team’s injuries, with the same columns as
+  [`espn_mlb_team_injuries()`](https://billpetti.github.io/baseballr/reference/espn_mlb_team_injuries.md)
+  plus `season`; `athlete_id` comes from the player’s ESPN links, since
+  the athlete object carries no id.
+- [`ncaa_team_player_stats()`](https://billpetti.github.io/baseballr/reference/ncaa_team_player_stats.md)
+  stops with an error naming the cause instead of returning nothing
+  ([\#442](https://github.com/billpetti/baseballr/issues/442)).
+  stats.ncaa.org now sends its data pages to a Terms and Conditions page
+  (`/stats_terms`) that a visitor must agree to. baseballr does not
+  accept those terms on anyone’s behalf, so every stats.ncaa.org request
+  that lands on that page raises a `baseballr_ncaa_terms_error`.
+  [`ncaa_team_player_stats()`](https://billpetti.github.io/baseballr/reference/ncaa_team_player_stats.md)
+  passes that error on; the other NCAA scrapers print it as a message,
+  as they do any request error. The season-team id lookup behind
+  [`ncaa_team_player_stats()`](https://billpetti.github.io/baseballr/reference/ncaa_team_player_stats.md)
+  no longer returns `NA` for an unknown season, an HTTP error, a
+  bot-challenge page or a roster page without a Team Statistics link: it
+  raises a `baseballr_error` naming which, so no url is built from a
+  missing id.
 - [`espn_mlb_conferences()`](https://billpetti.github.io/baseballr/reference/espn_mlb_conferences.md)
   /
   [`espn_college_baseball_conferences()`](https://billpetti.github.io/baseballr/reference/espn_college_baseball_conferences.md)

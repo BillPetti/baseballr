@@ -25,7 +25,7 @@ A `baseballr_data` tibble, one row per player: `team_id`,
 ``` r
  try(fox_mlb_team_roster("1")) 
 #> ── Fox Sports MLB roster ──────────────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 01:57:25 UTC
+#> ℹ Data updated: 2026-11-30 19:59:52 UTC
 #> # A tibble: 46 × 9
 #>    team_id position_group player         pos   age   ht     wt    school
 #>    <chr>   <chr>          <chr>          <chr> <chr> <chr>  <chr> <chr> 
