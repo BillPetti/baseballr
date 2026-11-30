@@ -15,8 +15,11 @@ column), i.e. the value the roster URL expects.}
 \item{...}{Passed through to \code{\link[=request_with_proxy]{request_with_proxy()}} (e.g. \code{proxy}).}
 }
 \value{
-A length-1 character season-team id, or \code{NA_character_} if the roster
-page could not be read (e.g. challenged) or the link was not found.
+A length-1 character season-team id. Never \code{NA}: when the id cannot
+be resolved it signals an error of class \code{baseballr_error} naming the
+cause (\code{baseballr_ncaa_terms_error} for the terms page,
+\code{baseballr_http_error} for an HTTP error, \code{baseballr_ncaa_error}
+otherwise), so callers never build a url from a missing id.
 }
 \description{
 \code{stats.ncaa.org} migrated team statistics from the franchise-centric
