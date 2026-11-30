@@ -28,8 +28,8 @@ columns appended. The appended columns are:\tabular{lll}{
    runs_to_end_inning \tab numeric \tab Runs scored from the current state to the end of the half-inning. \cr
    count_base_out_state \tab character \tab Count, outs, and base-occupancy state string (pitch-level run expectancy). \cr
    avg_re \tab numeric \tab Average run expectancy for the current base-out (or count-base-out) state; \code{NA} for an unseen state. \cr
-   next_count_base_out_state \tab character \tab Base-out (or count-base-out) state of the following event; \code{NA} when the half-inning is over. \cr
-   next_avg_re \tab numeric \tab Average run expectancy for the next state: 0 when the half-inning is over, \code{NA} for an unseen state. \cr
+   next_count_base_out_state \tab character \tab Base-out (or count-base-out) state of the following event; \code{NA} when the input has no later event in that half-inning. \cr
+   next_avg_re \tab numeric \tab Average run expectancy for the next state: 0 when there is no next state, \code{NA} for an unseen state. \cr
    change_re \tab numeric \tab Change in run expectancy between the current and next state; \code{NA} when either state is unseen. \cr
    re24 \tab numeric \tab RE24: change in run expectancy plus runs scored on the pitch; \code{NA} when either state is unseen. \cr
 }
@@ -43,8 +43,17 @@ innings before the 9th. A state is \strong{unseen} when the table has no row
 for it: a state that only occurs in the 9th inning or later, or (at the
 pitch level) a count-base-out state the sample never reaches. Its run
 expectancy is missing, not 0, so \code{change_re} and \code{re24} are \code{NA} for any
-event that starts or ends in one; sportsdataverse-py's \code{run_value()}
-returns NaN in the same case. Only the end of a half-inning scores 0.
+event that starts or ends in one. sportsdataverse-py's \code{run_value()}
+follows the same convention (NaN for a state its matrix has no row for),
+though its matrix is built differently (from released play-by-play,
+leaving out only the bottom of the 9th and later), so the two can call
+different states unseen.
+
+The next state is taken from the next row of the input in the same game,
+inning and half. When there is none, \code{next_avg_re} is 0: the end of the
+half-inning for a full game's pitches, but also a walk-off, or any event
+of a filtered input (one batter's pitches, say) that is the last one kept
+in its half-inning. Run it on every pitch of the games for RE24 values.
 }
 \description{
 These functions allow a user to generate run expectancy and related measures and variables from Baseball Savant data. Measures and variables will be added to the data frame.
@@ -52,9 +61,9 @@ These functions allow a user to generate run expectancy and related measures and
 \examples{
 \donttest{
  try({
-   df <- statcast_search(start_date = "2016-04-06", end_date = "2016-04-15", 
-                         playerid = 621043, player_type = 'batter') 
-   run_expectancy_code(df, level = "plate appearances")
+   df <- statcast_search(start_date = "2016-04-06", end_date = "2016-04-15",
+                         playerid = 621043, player_type = 'batter')
+   run_expectancy_code(df, level = "plate appearance")
  })
 }
 }
