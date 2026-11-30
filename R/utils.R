@@ -96,13 +96,14 @@ request_with_proxy <- function(url, ..., headers = .ncaa_headers(),
   # so every caller (`resp_body_string()` -> `read_html()`) is unaffected. No-op
   # for other hosts, for genuinely-served pages, and when chromote is absent.
   if (grepl("stats\\.ncaa\\.org", url)) {
-    blocked <- httr2::resp_status(resp) == 403L
-    if (!blocked) {
-      body_peek <- tryCatch(httr2::resp_body_string(resp), error = function(e) "")
-      blocked <- .ncaa_is_blocked(body_peek)
-    }
+    body_peek <- tryCatch(httr2::resp_body_string(resp), error = function(e) "")
+    # A terms-and-conditions page a person must agree to (#442): baseballr does
+    # not accept terms on anyone's behalf, so stop and name it.
+    if (.ncaa_is_terms_wall(resp$url, body_peek)) .ncaa_abort_terms_wall(url)
+    blocked <- httr2::resp_status(resp) == 403L || .ncaa_is_blocked(body_peek)
     if (blocked) {
       html <- .ncaa_chromote_fetch(url)
+      if (.ncaa_is_terms_wall(NULL, html)) .ncaa_abort_terms_wall(url)
       if (!is.null(html) && nchar(html) > 0) {
         resp <- httr2::response(
           status_code = 200L,
@@ -370,6 +371,37 @@ check_status <- function(res) {
   grepl("bm-verify|akamai_validation|request_quota_reached", body, ignore.case = TRUE)
 }
 
+#' @title **Detect the stats.ncaa.org terms-and-conditions page**
+#' @description
+#' Since late 2026 `stats.ncaa.org` redirects data pages to `/stats_terms`, a
+#' form a visitor must tick "I agree" on before statistics are served.
+#' @param final_url The response url after redirects.
+#' @param body A character scalar: the response body (HTML) as text.
+#' @keywords internal
+#' @return `TRUE` when the response is the terms page, else `FALSE`.
+.ncaa_is_terms_wall <- function(final_url, body) {
+  grepl("^https?://stats\\.ncaa\\.org/stats_terms", final_url %||% "") ||
+    grepl('action="/stats_terms"', body %||% "", fixed = TRUE)
+}
+
+#' @title **Stop on the stats.ncaa.org terms-and-conditions page**
+#' @param url The url that was requested.
+#' @param call The calling environment, for the error message.
+#' @keywords internal
+#' @return Never returns; signals an error of class
+#'   `baseballr_ncaa_terms_error` (and `baseballr_error`).
+.ncaa_abort_terms_wall <- function(url, call = rlang::caller_env()) {
+  cli::cli_abort(
+    c(
+      "stats.ncaa.org asked to accept its Terms and Conditions instead of serving {.url {url}}.",
+      "i" = "The site now sends data pages to {.url https://stats.ncaa.org/stats_terms} until a visitor ticks \"I agree\". baseballr does not accept terms on your behalf, so this page cannot be read."
+    ),
+    class = c("baseballr_ncaa_terms_error", "baseballr_error"),
+    url = url,
+    call = call
+  )
+}
+
 #' @title **Resolve a stats.ncaa.org season-team id**
 #' @description
 #' `stats.ncaa.org` migrated team statistics from the franchise-centric
@@ -384,15 +416,27 @@ check_status <- function(res) {
 #'   column), i.e. the value the roster URL expects.
 #' @param ... Passed through to [request_with_proxy()] (e.g. `proxy`).
 #' @keywords internal
-#' @return A length-1 character season-team id, or `NA_character_` if the roster
-#'   page could not be read (e.g. challenged) or the link was not found.
+#' @return A length-1 character season-team id. Never `NA`: when the id cannot
+#'   be resolved it signals an error of class `baseballr_error` naming the
+#'   cause (`baseballr_ncaa_terms_error` for the terms page,
+#'   `baseballr_http_error` for an HTTP error, `baseballr_ncaa_error`
+#'   otherwise), so callers never build a url from a missing id.
 #' @import rvest
 .ncaa_resolve_season_team_id <- function(team_id, season_id, ...) {
+  ncaa_abort <- function(msg) {
+    cli::cli_abort(msg, class = c("baseballr_ncaa_error", "baseballr_error"),
+                   call = rlang::caller_env(2))
+  }
+  if (length(season_id) != 1L || is.na(season_id)) {
+    ncaa_abort("No stats.ncaa.org season id for that year, so the season-team id for team {team_id} cannot be resolved.")
+  }
   roster_url <- paste0("https://stats.ncaa.org/team/", team_id, "/roster/", season_id)
   resp <- request_with_proxy(url = roster_url, ...)
-  if (httr2::resp_is_error(resp)) return(NA_character_)
+  if (httr2::resp_is_error(resp)) .baseballr_stop_for_http_status(resp)
   body <- httr2::resp_body_string(resp)
-  if (.ncaa_is_interstitial(body)) return(NA_character_)
+  if (.ncaa_is_interstitial(body)) {
+    ncaa_abort("stats.ncaa.org served an Akamai bot-challenge page instead of {.url {roster_url}}, so the season-team id for team {team_id} cannot be resolved.")
+  }
 
   hrefs <- body |>
     xml2::read_html() |>
@@ -400,7 +444,10 @@ check_status <- function(res) {
     rvest::html_attr("href")
   hit <- stringr::str_extract(hrefs, "teams/(\\d+)/season_to_date_stats", group = 1)
   hit <- hit[!is.na(hit)]
-  if (length(hit) == 0) NA_character_ else hit[[1]]
+  if (length(hit) == 0) {
+    ncaa_abort("{.url {roster_url}} has no Team Statistics link, so the season-team id for team {team_id} cannot be resolved.")
+  }
+  hit[[1]]
 }
 
 #' @importFrom magrittr %>%

@@ -58,6 +58,14 @@
 #' ```r
 #' ncaa_team_player_stats(team_id = 234, year = 2023, type = "batting")
 #' ```
+#'
+#' Since late 2026 `stats.ncaa.org` sends data pages to a Terms and Conditions
+#' page (`/stats_terms`) that a visitor must agree to before statistics are
+#' served. baseballr does not accept those terms on your behalf, so while the
+#' site serves that page this function stops with an error of class
+#' `baseballr_ncaa_terms_error`. It also stops with a `baseballr_error` when the
+#' year's season id is unknown or the team's season-team id cannot be read from
+#' its roster page, instead of requesting a url with a missing id.
 #' @export
 
 ncaa_team_player_stats <- function(team_id, year = most_recent_ncaa_baseball_season(), type = 'batting', ...) {
@@ -101,17 +109,9 @@ ncaa_team_player_stats <- function(team_id, year = most_recent_ncaa_baseball_sea
       # stats.ncaa.org migrated team stats from the franchise-centric
       # /team/{team_id}/stats form to a per-season resource at
       # /teams/{season_team_id}/season_to_date_stats. Resolve the season-team id
-      # (read off the still-working roster page) and request the category grid.
+      # (read off the roster page) and request the category grid. The resolver
+      # never returns NA: it errors with the cause, re-raised below.
       season_team_id <- .ncaa_resolve_season_team_id(team_id, season_id, ...)
-      if (is.na(season_team_id)) {
-        cli::cli_alert_warning(
-          paste0("{Sys.time()}: Could not resolve the stats.ncaa.org season-team ",
-                 "id for team {team_id} ({year}); the roster page was unavailable ",
-                 "or challenged. Install {{chromote}} + Google Chrome to enable ",
-                 "the browser fallback.")
-        )
-        return(df)
-      }
       url <- paste0("https://stats.ncaa.org/teams/", season_team_id,
                     "/season_to_date_stats?year_stat_category_id=", type_id)
 
@@ -208,6 +208,9 @@ ncaa_team_player_stats <- function(team_id, year = most_recent_ncaa_baseball_sea
       
     },
     error = function(e) {
+      # A named cause (terms page, HTTP error, unresolvable team id) is the
+      # caller's to see, not a parse failure to swallow.
+      if (inherits(e, "baseballr_error")) stop(e)
       cli::cli_alert_danger(
         paste0("{Sys.time()}: Could not retrieve or parse NCAA team {type} stats ",
                "for team {team_id} ({year}). The stats.ncaa.org page layout may ",

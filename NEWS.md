@@ -44,6 +44,23 @@
   were always `NA`), `date` is the report's ISO 8601 timestamp, and
   `injury_id` and `detail` (e.g. "Surgery", "Strain") are new. A team with
   no injuries gives a zero-row frame with the same columns.
+- `espn_mlb_injuries()` returns one row per injury again. ESPN groups the
+  league-wide response by team, with each team's injuries one level down,
+  and the parser read each team as one injury, so it returned one all-`NA`
+  row per team. It now reads every team's injuries, with the same columns as
+  `espn_mlb_team_injuries()` plus `season`; `athlete_id` comes from the
+  player's ESPN links, since the athlete object carries no id.
+- `ncaa_team_player_stats()` stops with an error naming the cause instead of
+  returning nothing (#442). stats.ncaa.org now sends its data pages to a
+  Terms and Conditions page (`/stats_terms`) that a visitor must agree to.
+  baseballr does not accept those terms on anyone's behalf, so every
+  stats.ncaa.org request that lands on that page raises a
+  `baseballr_ncaa_terms_error`. `ncaa_team_player_stats()` passes that error
+  on; the other NCAA scrapers print it as a message, as they do any request
+  error. The season-team id lookup behind `ncaa_team_player_stats()` no
+  longer returns `NA` for an unknown season, an HTTP error, a bot-challenge
+  page or a roster page without a Team Statistics link: it raises a
+  `baseballr_error` naming which, so no url is built from a missing id.
 - `espn_mlb_conferences()` / `espn_college_baseball_conferences()` return the
   documented empty frame instead of erroring when ESPN sends no conferences.
 - `espn_mlb_betting()` keeps the against-the-spread table for a completed

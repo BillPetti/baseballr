@@ -1,37 +1,35 @@
 # Internal helpers for ESPN baseball injury endpoints.
-# MLB uses the standard ESPN injuries JSON shape;
-# the only difference is the league slug in the URL.
 
 #' Internal helper: fetch league-wide ESPN baseball injuries
 #'
-#' Fetches the `injuries` array from
-#' `https://site.api.espn.com/apis/site/v2/sports/baseball/{league}/injuries`
-#' and returns a flat tibble. The `season` parameter is informational only
-#' (ESPN's injury endpoint does not accept a `?season=` query parameter) but is
-#' attached as a constant column on the output for downstream joins.
+#' Reads
+#' `https://site.api.espn.com/apis/site/v2/sports/baseball/{league}/injuries`,
+#' whose `injuries` array holds one entry per team, each with its own
+#' `injuries` array, and returns one row per injury. The athlete object carries
+#' no id, so `athlete_id` comes from its ESPN player links (`.../id/{id}`). The
+#' `season` parameter is informational only (the endpoint does not accept a
+#' `?season=` query parameter) but is attached as a constant column.
 #'
-#' @param league character(1). One of `"mlb"` or
-#'   `"mlb"`.
+#' @param league character(1). `"mlb"`.
 #' @param season numeric or character. The season year (e.g. `2025`). Attached
-#'   as a constant column; not sent as a query parameter.
+#'   as a constant integer column; not sent as a query parameter.
 #' @param ... Currently unused. Reserved for future argument threading.
 #'
-#' @return A `baseballr_data` tibble (or `NULL` on error). Columns depend on the
-#'   ESPN response; expected columns include `team_id`, `athlete_id`,
-#'   `athlete_name`, `position`, `status`, `date`, `type`, `side`,
-#'   `returns_at`, `short_comment`, `long_comment`. Returns an empty tibble
-#'   when ESPN's `injuries` array is empty (can be empty).
+#' @return A `baseballr_data` tibble with the columns in
+#'   `.espn_baseball_team_injury_cols` (character) plus `season` (integer);
+#'   zero rows (same columns) when no injuries are listed or the request fails.
 #'
 #' @noRd
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble bind_rows mutate
-#' @importFrom janitor clean_names
 .espn_baseball_league_injuries <- function(league, season, ...) {
   stopifnot(league %in% c("mlb"))
 
   .args <- list(league = league, season = season)
+  type_label <- paste0("ESPN ", toupper(league), " Injury Information from ESPN.com")
 
-  injuries_df <- .empty_baseballr_data(paste0("ESPN ", toupper(league), " Injury Information from ESPN.com"))
+  injuries_df <- .empty_baseballr_data(type_label, cols = .espn_baseball_team_injury_cols) |>
+    dplyr::mutate(season = integer())
 
   tryCatch(
     expr = .baseballr_with_warnings(".espn_baseball_league_injuries", {
@@ -43,53 +41,46 @@
 
       res <- .retry_request(url)
       check_status(res)
-      resp <- res %>% .resp_text()
+      raw <- jsonlite::fromJSON(.resp_text(res), simplifyVector = FALSE)
 
-      raw <- jsonlite::fromJSON(resp, simplifyVector = FALSE)
-      injuries_raw <- raw[["injuries"]]
-
-      if (is.null(injuries_raw) || length(injuries_raw) == 0L) {
-        injuries_df <- data.frame(stringsAsFactors = FALSE) %>%
-          dplyr::as_tibble() %>%
-          make_baseballr_data(
-            paste0("ESPN ", toupper(league), " Injury Information from ESPN.com"),
-            Sys.time()
-          )
-        return(invisible(injuries_df))
+      chr <- function(x) if (length(x) == 0L) NA_character_ else as.character(x[[1]])
+      # The id is in the athlete's player links, e.g. .../mlb/player/_/id/42404.
+      link_id <- function(athlete) {
+        hrefs <- unlist(lapply(athlete[["links"]] %||% list(), `[[`, "href"))
+        m <- regmatches(hrefs, regexpr("/id/[0-9]+", hrefs))
+        if (length(m) == 0L) NA_character_ else sub("/id/", "", m[[1]], fixed = TRUE)
       }
 
-      rows <- lapply(injuries_raw, function(entry) {
-        team     <- entry[["team"]] %||% list()
-        athlete  <- entry[["athlete"]] %||% list()
-        injury   <- entry[["injury"]] %||% list()
+      # Grouped by team: each entry is a team with its own injuries.
+      rows <- unlist(lapply(raw[["injuries"]] %||% list(), function(team) {
+        lapply(team[["injuries"]] %||% list(), function(inj) {
+          ath <- inj[["athlete"]] %||% list()
+          details <- inj[["details"]] %||% list()
+          data.frame(
+            team_id       = chr(team[["id"]] %||% ath[["team"]][["id"]]),
+            athlete_id    = link_id(ath),
+            athlete_name  = chr(ath[["displayName"]] %||% ath[["fullName"]]),
+            position      = chr(ath[["position"]][["abbreviation"]]),
+            status        = chr(inj[["status"]]),
+            date          = chr(inj[["date"]]),
+            type          = chr(details[["type"]]),
+            side          = chr(details[["side"]]),
+            returns_at    = chr(details[["returnDate"]]),
+            short_comment = chr(inj[["shortComment"]]),
+            long_comment  = chr(inj[["longComment"]]),
+            injury_id     = chr(inj[["id"]]),
+            detail        = chr(details[["detail"]]),
+            stringsAsFactors = FALSE
+          )
+        })
+      }), recursive = FALSE)
 
-        data.frame(
-          team_id       = team[["id"]]          %||% NA_character_,
-          athlete_id    = athlete[["id"]]        %||% NA_character_,
-          athlete_name  = athlete[["displayName"]] %||% NA_character_,
-          position      = {
-            pos <- athlete[["position"]] %||% list()
-            pos[["abbreviation"]] %||% NA_character_
-          },
-          status        = entry[["status"]]      %||% NA_character_,
-          date          = entry[["date"]]         %||% NA_character_,
-          type          = injury[["type"]]        %||% NA_character_,
-          side          = injury[["location"]]    %||% NA_character_,
-          returns_at    = entry[["returnDate"]]   %||% NA_character_,
-          short_comment = entry[["shortComment"]] %||% NA_character_,
-          long_comment  = entry[["longComment"]]  %||% NA_character_,
-          stringsAsFactors = FALSE
-        )
-      })
-
-      injuries_df <- dplyr::bind_rows(rows) %>%
-        dplyr::as_tibble() %>%
-        dplyr::mutate(season = as.integer(season)) %>%
-        janitor::clean_names() %>%
-        make_baseballr_data(
-          paste0("ESPN ", toupper(league), " Injury Information from ESPN.com"),
-          Sys.time()
-        )
+      if (length(rows) > 0L) {
+        injuries_df <- dplyr::bind_rows(rows) |>
+          dplyr::as_tibble() |>
+          dplyr::mutate(season = as.integer(season)) |>
+          make_baseballr_data(type_label, Sys.time())
+      }
     }),
     error = function(e) {
       .report_api_error(
