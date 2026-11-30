@@ -57,6 +57,9 @@ renamed.
   - `load_ncaa_baseball_pbp(seasons = TRUE)` starts at 2013, the first
     season published, instead of requesting a 2012 file that does not exist.
   - `mlb_standings()` accepts a vector `league_id` as documented.
+  - `ggspraychart()` and `statline_from_statcast()` no longer raise
+    deprecation warnings from ggplot2 (`aes_string()`, `..level..`,
+    `guide = FALSE`) and tidyselect (`.data$` inside `vars()`).
   - `espn_mlb_injuries()` returns one row per injury. ESPN groups the
     league-wide response by team and the parser read each team as one
     injury, so it returned one all-`NA` row per team; its columns now match
