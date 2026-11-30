@@ -10,29 +10,36 @@ NULL
 #'   attached as a constant column on the returned tibble for downstream joins.
 #'   Defaults to `most_recent_mlb_season()`.
 #' @param ... Currently unused; reserved for future argument threading.
-#' @return Returns a tibble of league-wide MLB injury records.
-#'   Returns an empty tibble (zero rows) when no injuries are reported.
+#' @description
+#' Current injury reports for every MLB team from
+#' `site.api.espn.com/apis/site/v2/sports/baseball/mlb/injuries`, one row per
+#' injury. ESPN groups the response by team; the columns match
+#' [espn_mlb_team_injuries()], plus `season`.
+#' @return Returns a tibble of league-wide MLB injury records, one row per
+#'   injury. Returns an empty tibble with the same columns when no injuries
+#'   are reported.
 #'
 #'    **Injuries**
 #'
-#'    |col_name      |types     |description                                           |
-#'    |:-------------|:---------|:-----------------------------------------------------|
-#'    |team_id       |character |Unique team identifier.                               |
-#'    |athlete_id    |character |Unique athlete identifier (ESPN).                     |
-#'    |athlete_name  |character |Athlete display name (ESPN).                          |
-#'    |position      |character |Listed roster position (G, F, C, etc.).               |
-#'    |status        |character |Status label.                                         |
-#'    |date          |character |Date in YYYY-MM-DD format.                            |
-#'    |type          |character |Record type / category.                               |
-#'    |side          |character |Side label (e.g. 'home', 'away', or 'overUnder').     |
-#'    |returns_at    |character |                                                      |
-#'    |short_comment |character |                                                      |
-#'    |long_comment  |character |Long-form play / event comment.                       |
-#'    |season        |integer   |Season identifier (4-digit year or 'YYYY-YY' string). |
+#'    |col_name      |types     |description                                                        |
+#'    |:-------------|:---------|:------------------------------------------------------------------|
+#'    |team_id       |character |Unique team identifier (ESPN).                                     |
+#'    |athlete_id    |character |Unique athlete identifier (ESPN), read from the player's links.    |
+#'    |athlete_name  |character |Athlete display name (ESPN).                                       |
+#'    |position      |character |Position abbreviation (e.g. 'SP', 'RP', 'CF').                     |
+#'    |status        |character |Injury status (e.g. 'Out', 'Day-To-Day').                          |
+#'    |date          |character |Report timestamp, ISO 8601 UTC (e.g. '2026-11-06T22:51Z').         |
+#'    |type          |character |Injured body part or injury type (e.g. 'Elbow').                   |
+#'    |side          |character |Side of the body ('Left', 'Right', 'Not Specified'), or NA.        |
+#'    |returns_at    |character |Expected return date, YYYY-MM-DD, or NA.                           |
+#'    |short_comment |character |Short injury note.                                                 |
+#'    |long_comment  |character |Long-form injury note.                                             |
+#'    |injury_id     |character |Unique injury report identifier (ESPN).                            |
+#'    |detail        |character |Injury detail (e.g. 'Surgery', 'Inflammation', 'Strain'), or NA.   |
+#'    |season        |integer   |The `season` argument, attached as a constant (not a filter).      |
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble bind_rows mutate
-#' @importFrom janitor clean_names
 #' @export
 #' @family ESPN MLB Functions
 #' @examples

@@ -15,29 +15,33 @@ Defaults to \code{most_recent_mlb_season()}.}
 \item{...}{Currently unused; reserved for future argument threading.}
 }
 \value{
-Returns a tibble of league-wide MLB injury records.
-Returns an empty tibble (zero rows) when no injuries are reported.
+Returns a tibble of league-wide MLB injury records, one row per
+injury. Returns an empty tibble with the same columns when no injuries
+are reported.
 
 \strong{Injuries}\tabular{lll}{
    col_name \tab types \tab description \cr
-   team_id \tab character \tab Unique team identifier. \cr
-   athlete_id \tab character \tab Unique athlete identifier (ESPN). \cr
+   team_id \tab character \tab Unique team identifier (ESPN). \cr
+   athlete_id \tab character \tab Unique athlete identifier (ESPN), read from the player's links. \cr
    athlete_name \tab character \tab Athlete display name (ESPN). \cr
-   position \tab character \tab Listed roster position (G, F, C, etc.). \cr
-   status \tab character \tab Status label. \cr
-   date \tab character \tab Date in YYYY-MM-DD format. \cr
-   type \tab character \tab Record type / category. \cr
-   side \tab character \tab Side label (e.g. 'home', 'away', or 'overUnder'). \cr
-   returns_at \tab character \tab  \cr
-   short_comment \tab character \tab  \cr
-   long_comment \tab character \tab Long-form play / event comment. \cr
-   season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
+   position \tab character \tab Position abbreviation (e.g. 'SP', 'RP', 'CF'). \cr
+   status \tab character \tab Injury status (e.g. 'Out', 'Day-To-Day'). \cr
+   date \tab character \tab Report timestamp, ISO 8601 UTC (e.g. '2026-11-06T22:51Z'). \cr
+   type \tab character \tab Injured body part or injury type (e.g. 'Elbow'). \cr
+   side \tab character \tab Side of the body ('Left', 'Right', 'Not Specified'), or NA. \cr
+   returns_at \tab character \tab Expected return date, YYYY-MM-DD, or NA. \cr
+   short_comment \tab character \tab Short injury note. \cr
+   long_comment \tab character \tab Long-form injury note. \cr
+   injury_id \tab character \tab Unique injury report identifier (ESPN). \cr
+   detail \tab character \tab Injury detail (e.g. 'Surgery', 'Inflammation', 'Strain'), or NA. \cr
+   season \tab integer \tab The \code{season} argument, attached as a constant (not a filter). \cr
 }
 }
 \description{
-\strong{Get ESPN MLB Injuries}
-
-\strong{Get ESPN MLB Injuries}
+Current injury reports for every MLB team from
+\code{site.api.espn.com/apis/site/v2/sports/baseball/mlb/injuries}, one row per
+injury. ESPN groups the response by team; the columns match
+\code{\link[=espn_mlb_team_injuries]{espn_mlb_team_injuries()}}, plus \code{season}.
 }
 \examples{
 \donttest{
