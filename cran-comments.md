@@ -34,7 +34,7 @@ renamed.
     that a visitor must agree to. The package does not accept those terms on
     the user's behalf: a request that lands there raises a
     `baseballr_ncaa_terms_error`, which `ncaa_team_player_stats()` passes on
-    (it returned an empty frame after requesting a url with an `NA` team id,
+    (it returned an empty frame with a warning that blamed bot protection,
     #442) and the other NCAA scrapers print as a message.
 
 * **Bug fixes.**
@@ -62,8 +62,8 @@ renamed.
     injury, so it returned one all-`NA` row per team; its columns now match
     `espn_mlb_team_injuries()`, plus `season`.
   - `ncaa_team_player_stats()` raises an error naming the cause when it
-    cannot resolve a team's season id, instead of building a url with an
-    `NA` id (#442).
+    cannot resolve a team's season-team id, instead of returning an empty
+    frame (#442).
   - ESPN game-team roster, team leaders and conferences parsers updated for
     ESPN's current responses; `edge_code()` accepts Statcast columns.
   - Release-dataset loaders and `chadwick_player_lu()` raise the download
