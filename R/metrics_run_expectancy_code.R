@@ -21,23 +21,40 @@
 #'  |cum_runs_in_inning              |numeric   |Cumulative runs scored in the half-inning up to the pitch. |
 #'  |runs_to_end_inning              |numeric   |Runs scored from the current state to the end of the half-inning. |
 #'  |count_base_out_state            |character |Count, outs, and base-occupancy state string (pitch-level run expectancy). |
-#'  |avg_re                          |numeric   |Average run expectancy for the current base-out (or count-base-out) state. |
-#'  |next_count_base_out_state       |character |Base-out (or count-base-out) state of the following event. |
-#'  |next_avg_re                     |numeric   |Average run expectancy for the next state (0 at the end of an inning). |
-#'  |change_re                       |numeric   |Change in run expectancy between the current and next state. |
-#'  |re24                            |numeric   |RE24: change in run expectancy plus runs scored on the pitch. |
+#'  |avg_re                          |numeric   |Average run expectancy for the current base-out (or count-base-out) state; `NA` for an unseen state. |
+#'  |next_count_base_out_state       |character |Base-out (or count-base-out) state of the following event; `NA` when the input has no later event in that half-inning. |
+#'  |next_avg_re                     |numeric   |Average run expectancy for the next state: 0 when there is no next state, `NA` for an unseen state. |
+#'  |change_re                       |numeric   |Change in run expectancy between the current and next state; `NA` when either state is unseen. |
+#'  |re24                            |numeric   |RE24: change in run expectancy plus runs scored on the pitch; `NA` when either state is unseen. |
 #'
 #'  At the plate-appearance level the analogous state columns are named
 #'  `base_out_state` and `next_base_out_state`.
+#'
+#'  The run-expectancy table is built from the input itself, from the
+#'  innings before the 9th. A state is **unseen** when the table has no row
+#'  for it: a state that only occurs in the 9th inning or later, or (at the
+#'  pitch level) a count-base-out state the sample never reaches. Its run
+#'  expectancy is missing, not 0, so `change_re` and `re24` are `NA` for any
+#'  event that starts or ends in one. sportsdataverse-py's `run_value()`
+#'  follows the same convention (NaN for a state its matrix has no row for),
+#'  though its matrix is built differently (from released play-by-play,
+#'  leaving out only the bottom of the 9th and later), so the two can call
+#'  different states unseen.
+#'
+#'  The next state is taken from the next row of the input in the same game,
+#'  inning and half. When there is none, `next_avg_re` is 0: the end of the
+#'  half-inning for a full game's pitches, but also a walk-off, or any event
+#'  of a filtered input (one batter's pitches, say) that is the last one kept
+#'  in its half-inning. Run it on every pitch of the games for RE24 values.
 #'
 #' @importFrom stringr str_count
 #' @importFrom rlang .data
 #' @export
 #' @examples \donttest{
 #'  try({
-#'    df <- statcast_search(start_date = "2016-04-06", end_date = "2016-04-15", 
-#'                          playerid = 621043, player_type = 'batter') 
-#'    run_expectancy_code(df, level = "plate appearances")
+#'    df <- statcast_search(start_date = "2016-04-06", end_date = "2016-04-15",
+#'                          playerid = 621043, player_type = 'batter')
+#'    run_expectancy_code(df, level = "plate appearance")
 #'  })
 #' }
 
@@ -99,7 +116,9 @@ run_expectancy_code <- function(df, level = "plate appearance"){
         "next_avg_re" = "avg_re.y", 
         "avg_re" = "avg_re.x") |>
       dplyr::mutate(
-        next_avg_re = ifelse(is.na(.data$next_avg_re), 0, .data$next_avg_re),
+        # No next state (the half-inning is over): 0. A next state with no
+        # row in the table is unseen: it stays NA, as in sportsdataverse-py.
+        next_avg_re = ifelse(is.na(.data$next_base_out_state), 0, .data$next_avg_re),
         change_re = .data$next_avg_re - .data$avg_re,
         re24 = .data$change_re + .data$runs_scored_on_pitch) |>
       dplyr::arrange(.data$game_pk, .data$inning, .data$inning_topbot)
@@ -135,7 +154,9 @@ run_expectancy_code <- function(df, level = "plate appearance"){
         "next_avg_re" = "avg_re.y", 
         "avg_re" = "avg_re.x") |>
       dplyr::mutate(
-        next_avg_re = ifelse(is.na(.data$next_avg_re),
+        # No next state (the half-inning is over): 0. A next state with no
+        # row in the table is unseen: it stays NA, as in sportsdataverse-py.
+        next_avg_re = ifelse(is.na(.data$next_count_base_out_state),
                              0, .data$next_avg_re),
         change_re = .data$next_avg_re - .data$avg_re,
         runs_scored_on_pitch = ifelse(is.na(.data$runs_scored_on_pitch), 0, .data$runs_scored_on_pitch),

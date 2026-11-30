@@ -18,6 +18,42 @@ test_that("run_expectancy_code() adds run-expectancy columns", {
   expect_gt(nrow(pitch), 0)
 })
 
+test_that("run_expectancy_code() scores an unseen next state NA, not 0", {
+  skip_on_cran()
+  # The table comes from innings 1-8 of the game itself, so a state first
+  # reached in the 9th has no row: in this game, three plate appearances of
+  # the top of the 9th end in one.
+  pa <- run_expectancy_code(statcast_game(), level = "plate appearance")
+  seen <- unique(pa$base_out_state[pa$inning < 9])
+  over <- is.na(pa$next_base_out_state)
+  unseen <- !over & !pa$next_base_out_state %in% seen
+  expect_equal(sum(unseen), 3)
+  expect_true(all(pa$inning[unseen] == 9))
+  expect_true(all(is.na(pa$next_avg_re[unseen])))
+  expect_true(all(is.na(pa$change_re[unseen])))
+  expect_true(all(is.na(pa$re24[unseen])))
+  # the end of a half-inning is still 0, and every other next state is scored
+  expect_true(any(over))
+  expect_true(all(pa$next_avg_re[over] == 0))
+  expect_false(anyNA(pa$next_avg_re[!over & !unseen]))
+  ok <- !unseen & !is.na(pa$avg_re)
+  expect_equal(pa$re24[ok], pa$next_avg_re[ok] - pa$avg_re[ok] + pa$runs_scored_on_pitch[ok])
+
+  pitch <- run_expectancy_code(statcast_game(), level = "pitch")
+  seen <- unique(pitch$count_base_out_state[pitch$inning < 9])
+  over <- is.na(pitch$next_count_base_out_state)
+  unseen <- !over & !pitch$next_count_base_out_state %in% seen
+  expect_gt(sum(unseen), 0)
+  expect_true(all(is.na(pitch$next_avg_re[unseen])))
+  expect_true(all(is.na(pitch$re24[unseen])))
+  expect_true(all(pitch$next_avg_re[over] == 0))
+  expect_false(anyNA(pitch$next_avg_re[!over & !unseen]))
+
+  # the linear weights skip the NA events instead of returning NA
+  lw <- linear_weights_savant(pa, level = "plate appearance")
+  expect_false(anyNA(lw$linear_weights_above_average))
+})
+
 test_that("run_expectancy_table() returns a base-out state table", {
   skip_on_cran()
   df <- run_expectancy_code(statcast_game(), level = "plate appearance")
