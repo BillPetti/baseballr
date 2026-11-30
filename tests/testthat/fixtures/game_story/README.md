@@ -20,4 +20,4 @@ one wpa row without a `game_id`); `no_wpa` (`wpa` null); `tie` (744795's finals 
 `pbp_twice` (716356's pbp and schedule rows passed twice). The test also checks that `re24` without the 2023
 matrix, or without the `1__` / 0 outs state, aborts (sportsdataverse-py raises on both; the generator checks it).
 
-Captured 2026-11-29 from sportsdataverse-py e036a4f8109 (the generator prints the commit and the date).
+Captured 2026-11-30 from sportsdataverse-py 1d406cafb81 (the generator prints the commit and the date).
