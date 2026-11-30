@@ -109,7 +109,12 @@ Bureau register (`chadwick_*()`), and Retrosheet (`retrosheet_data()`).
 Pre-computed season datasets — NCAA schedules/pbp, umpire ids, and
 eleven MLB model datasets (expected stats, Stuff+, OAA, catcher framing,
 run/win expectancy, and more) — load from the SportsDataverse data
-releases via the `load_*()` family.
+releases via the `load_*()` family. The same family loads
+season-by-season league, division and conference memberships
+(`load_mlb_groups()`, `load_mlb_group_seasons()`,
+`load_mlb_group_aliases()`, `load_mlb_team_group_seasons()` and their
+`load_ncaa_baseball_*()` twins) and MLB park dimensions by season
+(`load_mlb_park_dimensions()`).
 
 For example, if you want to see the standings for a specific MLB
 division on a given date, you can use the `bref_standings_on_date()`
