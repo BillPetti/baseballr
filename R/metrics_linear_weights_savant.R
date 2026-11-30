@@ -13,7 +13,11 @@
 #'   |events                       |character |Event type (e.g. home_run, triple, double, single, walk, hit_by_pitch, outs). |
 #'   |linear_weights_above_average |numeric   |Average change in run expectancy (RE24) for the event, i.e. linear weight above average. |
 #'   |linear_weights_above_outs    |numeric   |Linear weight expressed above the value of an out (above-average value plus the absolute out value). |
-#'   
+#'
+#'   The means skip events whose `re24` is `NA`: those that start or end in a
+#'   base-out state the run-expectancy table has no row for (see
+#'   [run_expectancy_code()]).
+#'
 #' @export 
 #' @examples \donttest{
 #'  try({

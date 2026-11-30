@@ -27,16 +27,24 @@ columns appended. The appended columns are:\tabular{lll}{
    cum_runs_in_inning \tab numeric \tab Cumulative runs scored in the half-inning up to the pitch. \cr
    runs_to_end_inning \tab numeric \tab Runs scored from the current state to the end of the half-inning. \cr
    count_base_out_state \tab character \tab Count, outs, and base-occupancy state string (pitch-level run expectancy). \cr
-   avg_re \tab numeric \tab Average run expectancy for the current base-out (or count-base-out) state. \cr
-   next_count_base_out_state \tab character \tab Base-out (or count-base-out) state of the following event. \cr
-   next_avg_re \tab numeric \tab Average run expectancy for the next state (0 at the end of an inning). \cr
-   change_re \tab numeric \tab Change in run expectancy between the current and next state. \cr
-   re24 \tab numeric \tab RE24: change in run expectancy plus runs scored on the pitch. \cr
+   avg_re \tab numeric \tab Average run expectancy for the current base-out (or count-base-out) state; \code{NA} for an unseen state. \cr
+   next_count_base_out_state \tab character \tab Base-out (or count-base-out) state of the following event; \code{NA} when the half-inning is over. \cr
+   next_avg_re \tab numeric \tab Average run expectancy for the next state: 0 when the half-inning is over, \code{NA} for an unseen state. \cr
+   change_re \tab numeric \tab Change in run expectancy between the current and next state; \code{NA} when either state is unseen. \cr
+   re24 \tab numeric \tab RE24: change in run expectancy plus runs scored on the pitch; \code{NA} when either state is unseen. \cr
 }
 
 
 At the plate-appearance level the analogous state columns are named
 \code{base_out_state} and \code{next_base_out_state}.
+
+The run-expectancy table is built from the input itself, from the
+innings before the 9th. A state is \strong{unseen} when the table has no row
+for it: a state that only occurs in the 9th inning or later, or (at the
+pitch level) a count-base-out state the sample never reaches. Its run
+expectancy is missing, not 0, so \code{change_re} and \code{re24} are \code{NA} for any
+event that starts or ends in one; sportsdataverse-py's \code{run_value()}
+returns NaN in the same case. Only the end of a half-inning scores 0.
 }
 \description{
 These functions allow a user to generate run expectancy and related measures and variables from Baseball Savant data. Measures and variables will be added to the data frame.

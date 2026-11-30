@@ -28,6 +28,14 @@
 
 ## Bug fixes
 
+- **Behavior change:** `run_expectancy_code()` now leaves `next_avg_re`
+  missing (`NA`) when the next base-out (or count-base-out) state has no row
+  in the run-expectancy table, instead of scoring it 0, so `change_re` and
+  `re24` are `NA` for that event too. Only the end of a half-inning still
+  scores 0. The table is built from the innings before the 9th, so a state
+  first reached in the 9th was scored as if the inning had ended. This
+  matches sportsdataverse-py, whose `run_value()` returns NaN for an unseen
+  state. `linear_weights_savant()` leaves those events out of its means.
 - `ggspraychart()` and `statline_from_statcast()` no longer raise
   deprecation warnings. `ggspraychart()` used `aes_string()` (deprecated in
   ggplot2 3.0.0) and, for density plots, `..level..` and `guide = FALSE`;

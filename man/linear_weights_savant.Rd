@@ -20,6 +20,11 @@ Returns a tibble with the following columns:\tabular{lll}{
    linear_weights_above_average \tab numeric \tab Average change in run expectancy (RE24) for the event, i.e. linear weight above average. \cr
    linear_weights_above_outs \tab numeric \tab Linear weight expressed above the value of an out (above-average value plus the absolute out value). \cr
 }
+
+
+The means skip events whose \code{re24} is \code{NA}: those that start or end in a
+base-out state the run-expectancy table has no row for (see
+\code{\link[=run_expectancy_code]{run_expectancy_code()}}).
 }
 \description{
 This function allows a user to generate linear weight values for events using Baseball Savant data. Output includes both linear weights above average and linear weights above outs for home runs, triples, doubles, singles, walks, hit by pitches, and outs.
