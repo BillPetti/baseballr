@@ -98,13 +98,13 @@ they are shown in each function's `Details` rather than run. Tests that contact
 remote services, and the offline tests that replay recorded responses, skip on
 CRAN. The tests that run on CRAN use mocked reads and no network: they check
 the download-retry logic, the warning wrapper, the `statcast_search()`
-`end_date` fallback and `chadwick_path()`; the `mlb_game_story()` tests also
-run there, offline, on a bundled fixture.
+`end_date` fallback and `chadwick_path()`.
 
 ## Test environments
 
 * R-hub v2 run 46390232424 (2026-11-30) on bc9d5ba4, which differs from the
-  submitted commit only in this file: linux, macos and windows, all
+  submitted commit only in this file and in the `skip_on_cran()` added to
+  the `mlb_game_story()` tests: linux, macos and windows, all
   R-devel, all `Status: OK`. Tests on each: 0 failures, 0 warnings, 323
   skips, 461 passes.
 * GitHub Actions R-CMD-check, `R CMD check --as-cran --no-manual` with
