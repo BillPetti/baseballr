@@ -209,9 +209,29 @@ csv_from_url <- function(...){
 rds_from_url <- function(url) {
   load <- .read_release_asset(url, .read_rds_url)
   if (inherits(load, "try-error")) return(data.table::data.table())
+  if (!.release_frame_ok(load, url)) return(data.table::data.table())
 
   data.table::setDT(load)
   return(load)
+}
+
+# A release .rds whose columns don't all match its row count can't be used.
+# It happens when the file holds arrow ALTREP vectors (written by
+# arrow::read_parquet() then saveRDS()) and arrow isn't installed: readRDS()
+# returns those columns zero-length. Warn, naming the fix, and report FALSE so
+# the caller drops the file as it does a failed download (#457).
+.release_frame_ok <- function(x, url) {
+  if (!is.data.frame(x)) return(TRUE)
+  n <- .row_names_info(x, type = 2L)
+  bad <- names(x)[lengths(unclass(x)) != n]
+  if (length(bad) == 0) return(TRUE)
+  cli::cli_warn(c(
+    "Could not read {.url {url}}: {length(bad)} column{?s} ({.field {bad}}) {?does/do} not have the file's {n} row{?s}.",
+    "i" = "The file stores arrow vectors: install the {.pkg arrow} package, or the release needs republishing.",
+    "i" = "See {.url https://github.com/BillPetti/baseballr/issues/457}.",
+    "!" = "The result is incomplete: it is missing this file."
+  ), class = "baseballr_warning")
+  FALSE
 }
 
 # Read one release asset with `read(url)`, retrying a failed read.
@@ -255,7 +275,20 @@ rds_from_url <- function(url) {
 .read_rds_url <- function(url) {
   con <- url(url)
   on.exit(close(con))
-  readRDS(con)
+  .read_rds_quietly(con)
+}
+
+# readRDS() without its one-per-column "cannot unserialize ALTVEC object"
+# warnings: .release_frame_ok() reports that case once, with the fix.
+.read_rds_quietly <- function(file) {
+  withCallingHandlers(
+    readRDS(file),
+    warning = function(w) {
+      if (grepl("cannot unserialize ALTVEC object", conditionMessage(w), fixed = TRUE)) {
+        invokeRestart("muffleWarning")
+      }
+    }
+  )
 }
 
 
