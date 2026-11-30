@@ -13,13 +13,43 @@ renamed.
   conference memberships), and `load_mlb_park_dimensions()` (MLB park
   dimensions by season). All read public GitHub release assets.
 
+* **Behavior changes users may notice.**
+  - Warnings raised while a wrapper parses are now passed on as a
+    `baseballr_warning` that names the function, and the function still
+    returns its data. 29 wrappers used to drop these warnings with no
+    message, so users now see warnings they did not see before. They can be
+    quieted with `suppressWarnings(classes = "baseballr_warning")`.
+  - An HTTP error seen by the MLB Stats API or FanGraphs request helpers, or
+    by the status check the ESPN and NCAA wrappers use, now raises a
+    `baseballr_http_error` naming the status, host and path. Before, the MLB
+    Stats API and FanGraphs helpers parsed the error body as if it were data.
+  - `espn_mlb_team_injuries()` now reads ESPN's core API, because the site
+    route answers an empty object or HTTP 500 for every team. Its columns
+    change: `date` is now an ISO 8601 timestamp, `injury_id` and `detail` are
+    new, and `type`, `side` and `returns_at` now hold data (they were always
+    `NA`).
+  - `chadwick_player_lu()` raises an error when no register file downloads
+    (it returned an empty frame).
+
 * **Bug fixes.**
   - Wrappers that handled warnings with `tryCatch(warning = )` returned an
     empty result whenever a harmless warning was raised while parsing. The 124
     affected calls (ESPN wrappers, `bref_daily_batter()`, `fg_projections()`)
     now report the warning and keep the result.
+  - 108 error handlers now include the underlying error instead of only
+    "Invalid arguments provided".
+  - `ncaa_pbp()`, `ncaa_roster()` and `ncaa_schedule_info()` return `NULL`
+    with a message when the request fails, instead of erroring with "object
+    not found".
+  - `statcast_search()` and its variants keep a one-row result (such as a
+    single-pitch query) instead of warning "No valid data found", and the
+    `end_date` fallback to today now works.
   - `statcast_search_minors()` returned MLB pitches instead of minor-league
     pitches; it now sends `minors=true`.
+  - `espn_mlb_betting()` keeps the against-the-spread table for a completed
+    game instead of erroring on ESPN's empty `pickcenter`.
+  - `load_ncaa_baseball_pbp(seasons = TRUE)` starts at 2013, the first
+    season published, instead of requesting a 2012 file that does not exist.
   - `mlb_standings()` accepts a vector `league_id` as documented.
   - ESPN game-team roster, team leaders and conferences parsers updated for
     ESPN's current responses; `edge_code()` accepts Statcast columns.
@@ -28,6 +58,12 @@ renamed.
     still fails is named in a warning.
   - `tail()` works on returned tibbles: their class vector no longer lists
     `data.table`.
+
+* **Documentation.** Examples on 45 ESPN help pages use ids ESPN still
+  serves. 47 ESPN help pages and `mlb_player_game_stats_current()` gain an
+  "Endpoint status" section, because their route answers an error or nothing
+  for every id tried. The ESPN functions still return the documented empty
+  frame; `mlb_player_game_stats_current()` returns `NULL`.
 
 * **Dependencies.** `httr2 (>= 1.1.0)` (was `>= 1.0.0`; `url_modify_query()`
   first appeared in 1.1.0). `Rcpp` and `RcppParallel` are dropped from
@@ -39,32 +75,44 @@ Examples that contact remote services are wrapped in `\donttest{}` and fail
 gracefully. The NCAA examples need an optional headless-browser fallback, so
 they are shown in each function's `Details` rather than run. Tests that contact
 remote services, and the offline tests that replay recorded responses, skip on
-CRAN; the only tests that run on CRAN check the download-retry logic against
-mocked reads and use no network.
+CRAN. The tests that run on CRAN use mocked reads and no network: they check
+the download-retry logic, the warning wrapper, the `statcast_search()`
+`end_date` fallback and `chadwick_path()`.
 
 ## Test environments
 
-* local: Windows 10 x64 (build 19045), x86_64-w64-mingw32, R 4.6.0
-  (2026-04-24 ucrt): `R CMD build` then `R CMD check --as-cran` on the tarball
-* win-builder: R-devel and R-release, not yet run. win-builder.r-project.org
-  was unreachable on 2026-11-24 (16:00-16:38 UTC and again at 18:00 UTC); run
-  `devtools::check_win_devel()` and `devtools::check_win_release()` and record
-  the results here before submitting.
-* R-hub v2: linux, windows, macos (R-devel), 2026-11-24: all OK at 3670e625;
-  re-run after the final code change (d9f89dea) pending
-* GitHub Actions R-CMD-check: macos-latest (release), windows-latest
-  (release), ubuntu-latest (devel, release, oldrel-1), on the release pull
-  request
+* GitHub Actions R-CMD-check on `master` at 7ee796fd, the last commit that
+  changes the package code (later commits change only `README.md` and
+  build-ignored files). `R CMD check --as-cran --no-manual` with
+  `_R_CHECK_CRAN_INCOMING_=false`:
+  - weekly run 46071066759 (2026-11-27): macos-latest (release),
+    windows-latest (release), ubuntu-latest (devel), ubuntu-latest (release).
+    All OK.
+  - push run 45901741419 (2026-11-26): macos-latest (release),
+    ubuntu-latest (release). All OK.
+* R-hub v2: linux, macos, windows (R-devel). The latest run is 45457550429
+  (2026-11-24, all three jobs passed) at d9f89dea; an earlier run,
+  45432360969 (all three jobs passed), was at 3670e625. Both commits are on
+  the `release/baseballr-2.1.0-prep` branch and neither is an ancestor of
+  `master`, because #443 was squash-merged as 9bc91e1b. d9f89dea only changed `cran-comments.md`; its tree matches
+  9bc91e1b except for that file. 7ee796fd is 7 commits past 9bc91e1b (#444
+  to #449 and a CI matrix change), which change code and roxygen in 174 files
+  under `R/`, so these R-hub results do not cover 7ee796fd.
+* local: an earlier `R CMD check --as-cran` (R 4.6.0, Windows 10 x64) ran on
+  the prep branch before #444 and does not cover 7ee796fd.
+* win-builder: not used (unreachable since 2026-11-24).
+
+Local `R CMD check --as-cran` (R 4.6.0) and R-hub will be re-run on the final
+commit at submission.
 
 ## R CMD check results
 
-Local `R CMD check --as-cran` (including `--run-donttest` examples and the
-PDF/HTML manuals):
+GitHub Actions on 7ee796fd, all six jobs above:
 
 0 errors | 0 warnings | 0 notes
 
 ## revdepcheck results
 
 There are no reverse dependencies on CRAN
-(`tools::package_dependencies("baseballr", reverse = TRUE, which = "all")`,
-2026-11-24).
+(`tools::package_dependencies("baseballr", reverse = TRUE, which = "most")`,
+2026-11-29).
