@@ -19,9 +19,10 @@ renamed.
     returns its data. 29 wrappers used to drop these warnings with no
     message, so users now see warnings they did not see before. They can be
     quieted with `suppressWarnings(classes = "baseballr_warning")`.
-  - An HTTP error from the MLB Stats API, FanGraphs, ESPN or NCAA request
-    helpers now raises a `baseballr_http_error` naming the status, host and
-    path. Before, the error body was parsed as if it were data.
+  - An HTTP error seen by the MLB Stats API or FanGraphs request helpers, or
+    by the status check the ESPN and NCAA wrappers use, now raises a
+    `baseballr_http_error` naming the status, host and path. Before, the MLB
+    Stats API and FanGraphs helpers parsed the error body as if it were data.
   - `espn_mlb_team_injuries()` now reads ESPN's core API, because the site
     route answers an empty object or HTTP 500 for every team. Its columns
     change: `date` is now an ISO 8601 timestamp, `injury_id` and `detail` are
@@ -91,9 +92,9 @@ the download-retry logic, the warning wrapper, the `statcast_search()`
     ubuntu-latest (release). All OK.
 * R-hub v2: linux, macos, windows (R-devel). The latest run is 45457550429
   (2026-11-24, all three jobs passed) at d9f89dea; an earlier run,
-  45432360969 (all three jobs passed), was at 3670e625. Both commits are on the `release/baseballr-2.1.0-prep` branch
-  and neither is an ancestor of `master`, because #443 was squash-merged as
-  9bc91e1b. d9f89dea only changed `cran-comments.md`; its tree matches
+  45432360969 (all three jobs passed), was at 3670e625. Both commits are on
+  the `release/baseballr-2.1.0-prep` branch and neither is an ancestor of
+  `master`, because #443 was squash-merged as 9bc91e1b. d9f89dea only changed `cran-comments.md`; its tree matches
   9bc91e1b except for that file. 7ee796fd is 7 commits past 9bc91e1b (#444
   to #449 and a CI matrix change), which change code and roxygen in 174 files
   under `R/`, so these R-hub results do not cover 7ee796fd.
