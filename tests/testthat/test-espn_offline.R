@@ -408,11 +408,36 @@ test_that("espn_mlb_team_box(game_id = '401569780') parses a recorded response",
   expect_recorded_data(x)
 })
 
-test_that("espn_mlb_injuries(season = 2024) parses a recorded response", {
+# The league-wide response groups injuries by team: `injuries` holds one entry
+# per team, each with its own `injuries` array. The recorded payload keeps five
+# teams (23 injuries).
+test_that("espn_mlb_injuries(season = 2024) returns one row per injury from a recorded response", {
   skip_on_cran()
   local_http_fixtures()
   x <- suppressMessages(espn_mlb_injuries(season = 2024))
-  expect_recorded_data(x)
+
+  expect_s3_class(x, "baseballr_data")
+  expect_identical(colnames(x), c(
+    "team_id", "athlete_id", "athlete_name", "position", "status", "date",
+    "type", "side", "returns_at", "short_comment", "long_comment",
+    "injury_id", "detail", "season"
+  ))
+  expect_equal(nrow(x), 23L)
+  expect_false(anyNA(x$team_id))
+  expect_false(anyNA(x$athlete_id))
+  expect_false(anyNA(x$athlete_name))
+  expect_false(anyNA(x$injury_id))
+  expect_identical(unique(x$team_id), c("29", "11", "15", "1", "2"))
+  expect_identical(x$athlete_id[[1]], "42404")
+  expect_identical(x$athlete_name[[1]], "Corbin Carroll")
+  expect_identical(x$position[[1]], "RF")
+  expect_identical(x$status[[1]], "Out")
+  expect_identical(x$type[[1]], "Elbow")
+  expect_identical(x$side[[1]], "Right")
+  expect_identical(x$detail[[1]], "Surgery")
+  expect_identical(x$returns_at[[1]], "2027-03-01")
+  expect_identical(x$injury_id[[1]], "-228783")
+  expect_identical(x$season, rep(2024L, 23L))
 })
 
 test_that("espn_mlb_leaders(season = 2024, season_type = 2) parses a recorded response", {

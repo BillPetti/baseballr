@@ -72,4 +72,12 @@ here rather than as a runnable example):
 
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{ncaa_team_player_stats(team_id = 234, year = 2023, type = "batting")
 }\if{html}{\out{</div>}}
+
+Since late 2026 \code{stats.ncaa.org} sends data pages to a Terms and Conditions
+page (\verb{/stats_terms}) that a visitor must agree to before statistics are
+served. baseballr does not accept those terms on your behalf, so while the
+site serves that page this function stops with an error of class
+\code{baseballr_ncaa_terms_error}. It also stops with a \code{baseballr_error} when the
+year's season id is unknown or the team's season-team id cannot be read from
+its roster page, instead of requesting a url with a missing id.
 }

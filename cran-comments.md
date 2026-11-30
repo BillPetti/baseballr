@@ -30,6 +30,12 @@ renamed.
     `NA`).
   - `chadwick_player_lu()` raises an error when no register file downloads
     (it returned an empty frame).
+  - stats.ncaa.org now sends its data pages to a Terms and Conditions page
+    that a visitor must agree to. The package does not accept those terms on
+    the user's behalf: a request that lands there raises a
+    `baseballr_ncaa_terms_error`, which `ncaa_team_player_stats()` passes on
+    (it returned an empty frame with a warning that blamed bot protection,
+    #442) and the other NCAA scrapers print as a message.
 
 * **Bug fixes.**
   - Wrappers that handled warnings with `tryCatch(warning = )` returned an
@@ -51,6 +57,13 @@ renamed.
   - `load_ncaa_baseball_pbp(seasons = TRUE)` starts at 2013, the first
     season published, instead of requesting a 2012 file that does not exist.
   - `mlb_standings()` accepts a vector `league_id` as documented.
+  - `espn_mlb_injuries()` returns one row per injury. ESPN groups the
+    league-wide response by team and the parser read each team as one
+    injury, so it returned one all-`NA` row per team; its columns now match
+    `espn_mlb_team_injuries()`, plus `season`.
+  - `ncaa_team_player_stats()` raises an error naming the cause when it
+    cannot resolve a team's season-team id, instead of returning an empty
+    frame (#442).
   - ESPN game-team roster, team leaders and conferences parsers updated for
     ESPN's current responses; `edge_code()` accepts Statcast columns.
   - Release-dataset loaders and `chadwick_player_lu()` raise the download
@@ -81,10 +94,12 @@ the download-retry logic, the warning wrapper, the `statcast_search()`
 
 ## Test environments
 
-* GitHub Actions R-CMD-check on `master` at 7ee796fd, the last commit that
-  changes the package code (later commits change only `README.md` and
-  build-ignored files). `R CMD check --as-cran --no-manual` with
-  `_R_CHECK_CRAN_INCOMING_=false`:
+* GitHub Actions R-CMD-check on `master` at 7ee796fd. These runs predate the
+  `ncaa_team_player_stats()` (#442) and `espn_mlb_injuries()` fixes, which
+  change R code (`R/utils.R`, `R/ncaa_team_player_stats.R`,
+  `R/espn_baseball_injuries_helpers.R`), so they do not cover the release
+  commit, and they are repeated on it before submission.
+  `R CMD check --as-cran --no-manual` with `_R_CHECK_CRAN_INCOMING_=false`:
   - weekly run 46071066759 (2026-11-27): macos-latest (release),
     windows-latest (release), ubuntu-latest (devel), ubuntu-latest (release).
     All OK.

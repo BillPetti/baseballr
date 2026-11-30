@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>NCAA Statistics</title>
+</head>
+<body>
+<div class="card p-1">
+  <div class="card-body application stats_terms p-0">
+    <h3 class="card-title p-0"></h3>
+    <div class="container-fluid p-0">
+      <div class="row align-items-center justify-content-center p-0">
+        <div class="col-sm-12 p-0">
+        <div class="stats-access-page">
+  <div class="stats-access-card">
+    <div class="stats-access-icon">
+      <span>&#10003;</span>
+    </div>
+      <h1>
+        Continue to NCAA Statistics?
+      </h1>
+      <p class="stats-access-intro">
+        You're about to view detailed NCAA statistics.
+        Before continuing, please confirm that you agree
+        to the Terms and Conditions governing access to
+        and use of this site.
+      </p>
+    <form action="/stats_terms" accept-charset="UTF-8" method="post"><input name="utf8" type="hidden" value="&#x2713;" /><input type="hidden" name="authenticity_token" value="REDACTED" />
+      <input type="hidden" name="nonce" id="nonce" value="REDACTED" />
+      <div class="stats-terms-option">
+        <label class="stats-checkbox-wrapper">
+          <input type="checkbox" name="terms_accepted" id="terms_accepted" value="REDACTED" class="stats-terms-checkbox" />
+          <span class="stats-custom-checkbox"></span>
+          <span class="stats-terms-text">
+            I agree to the
+            <a
+              href="https://www.ncaa.org/terms-of-service/"
+              target="_blank"
+              class="skipMask"
+              rel="noopener noreferrer">
+              Terms and Conditions
+            </a>
+            governing access to and use of NCAA statistics.
+          </span>
+        </label>
+      </div>
+      <button
+        type="submit"
+        class="stats-access-button"
+        id="stats-access-button"
+        disabled>
+        Continue to Statistics
+        <span class="stats-access-arrow">
+          &rarr;
+        </span>
+      </button>
+</form>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
