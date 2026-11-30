@@ -40,9 +40,9 @@ renamed.
   - `ncaa_pbp()`, `ncaa_roster()` and `ncaa_schedule_info()` return `NULL`
     with a message when the request fails, instead of erroring with "object
     not found".
-  - `statcast_search()` and its variants return a one-row result instead of
-    warning "No valid data found", and the `end_date` fallback to today now
-    works.
+  - `statcast_search()` and its variants keep a one-row result (such as a
+    single-pitch query) instead of warning "No valid data found", and the
+    `end_date` fallback to today now works.
   - `statcast_search_minors()` returned MLB pitches instead of minor-league
     pitches; it now sends `minors=true`.
   - `espn_mlb_betting()` keeps the against-the-spread table for a completed
@@ -59,9 +59,10 @@ renamed.
     `data.table`.
 
 * **Documentation.** Examples on 45 ESPN help pages use ids ESPN still
-  serves. 48 help pages gain an "Endpoint status" section for routes ESPN no
-  longer serves for any id; those functions still return the documented
-  empty frame.
+  serves. 47 ESPN help pages and `mlb_player_game_stats_current()` gain an
+  "Endpoint status" section, because their route answers an error or nothing
+  for every id tried. The ESPN functions still return the documented empty
+  frame; `mlb_player_game_stats_current()` returns `NULL`.
 
 * **Dependencies.** `httr2 (>= 1.1.0)` (was `>= 1.0.0`; `url_modify_query()`
   first appeared in 1.1.0). `Rcpp` and `RcppParallel` are dropped from
@@ -73,28 +74,31 @@ Examples that contact remote services are wrapped in `\donttest{}` and fail
 gracefully. The NCAA examples need an optional headless-browser fallback, so
 they are shown in each function's `Details` rather than run. Tests that contact
 remote services, and the offline tests that replay recorded responses, skip on
-CRAN; the only tests that run on CRAN check the download-retry logic against
-mocked reads and use no network.
+CRAN. The tests that run on CRAN use mocked reads and no network: they check
+the download-retry logic, the warning wrapper, the `statcast_search()`
+`end_date` fallback and `chadwick_path()`.
 
 ## Test environments
 
-* GitHub Actions R-CMD-check on `master` at 7ee796fd (the current head),
-  `R CMD check --as-cran --no-manual`:
+* GitHub Actions R-CMD-check on `master` at 7ee796fd, the last commit that
+  changes the package code (later commits change only `README.md` and
+  build-ignored files). `R CMD check --as-cran --no-manual` with
+  `_R_CHECK_CRAN_INCOMING_=false`:
   - weekly run 46071066759 (2026-11-27): macos-latest (release),
     windows-latest (release), ubuntu-latest (devel), ubuntu-latest (release).
     All OK.
   - push run 45901741419 (2026-11-26): macos-latest (release),
     ubuntu-latest (release). All OK.
 * R-hub v2: linux, macos, windows (R-devel). The latest run is 45457550429
-  (2026-11-24, all OK) at d9f89dea; an earlier run, 45432360969 (all OK), was
-  at 3670e625. Both commits are on the `release/baseballr-2.1.0-prep` branch
+  (2026-11-24, all three jobs passed) at d9f89dea; an earlier run,
+  45432360969 (all three jobs passed), was at 3670e625. Both commits are on the `release/baseballr-2.1.0-prep` branch
   and neither is an ancestor of `master`, because #443 was squash-merged as
   9bc91e1b. d9f89dea only changed `cran-comments.md`; its tree matches
-  9bc91e1b except for that file. Head is 7 commits past 9bc91e1b (#444 to
-  #449 and a CI matrix change), which change code and roxygen in 174 files
-  under `R/`, so these R-hub results do not cover head.
+  9bc91e1b except for that file. 7ee796fd is 7 commits past 9bc91e1b (#444
+  to #449 and a CI matrix change), which change code and roxygen in 174 files
+  under `R/`, so these R-hub results do not cover 7ee796fd.
 * local: an earlier `R CMD check --as-cran` (R 4.6.0, Windows 10 x64) ran on
-  the prep branch before #444 and does not cover head.
+  the prep branch before #444 and does not cover 7ee796fd.
 * win-builder: not used (unreachable since 2026-11-24).
 
 Local `R CMD check --as-cran` (R 4.6.0) and R-hub will be re-run on the final
