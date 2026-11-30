@@ -34,6 +34,11 @@
     seasons, it reads the per-season `ncaa_baseball_teams` release
     (`team_id`, `team_name`, `division`, `season`, with `team_id` character).
     The default `seasons = NULL` returns the all-years team lookup as before.
+  - Known issue (#457): the NCAA `.rds` release files (rebuilt 2026-11-26/27)
+    store their columns as arrow vectors, so until they are republished every
+    NCAA release loader (`load_ncaa_baseball_pbp()`, `_schedule()`, the new
+    box-score loaders and `load_ncaa_baseball_teams(seasons = )`) needs the
+    arrow package installed to read them.
 
   Each documents its columns, and a parity test checks every release loader
   the two packages share (these, the model tables, the group and park tables
