@@ -43,7 +43,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_team_coaches(team_id = 137, season = 2021))
 #> ── MLB Team Coaches data from MLB.com ─────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 20:08:43 UTC
+#> ℹ Data updated: 2026-11-30 23:16:57 UTC
 #> # A tibble: 17 × 8
 #>    jersey_number job             job_id title person_id person_full_name
 #>    <chr>         <chr>           <chr>  <chr>     <int> <chr>           

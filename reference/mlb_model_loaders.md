@@ -20,6 +20,12 @@ mirroring sportsdataverse-py's `load_mlb_*` loader surface:
   game-state references (run-expectancy matrix, win-expectancy table,
   and per-play win probability added).
 
+[`load_mlb_leverage_index()`](https://billpetti.github.io/baseballr/reference/load_mlb_leverage_index.md)
+and
+[`load_mlb_oaa_direction()`](https://billpetti.github.io/baseballr/reference/load_mlb_oaa_direction.md)
+load two more tables from these tags and document their columns on their
+own pages.
+
 Coverage starts in 2015 (2016 for `load_mlb_batter_projection()`) and
 runs through the most recent season.
 
@@ -148,7 +154,7 @@ A `baseballr_data` tibble. The row grain depends on the dataset:
 # \donttest{
   try(load_mlb_expected_stats(2024))
 #> ── MLB expected stats data from the SportsDataverse data repo ──────────
-#> ℹ Data updated: 2026-11-30 20:08:23 UTC
+#> ℹ Data updated: 2026-11-30 23:16:37 UTC
 #> # A tibble: 1,777 × 9
 #>    batter season    pa    ab  xwoba    xba   xslg  woba    ba
 #>     <int>  <int> <int> <int>  <dbl>  <dbl>  <dbl> <dbl> <dbl>

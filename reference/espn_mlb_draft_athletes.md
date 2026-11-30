@@ -175,7 +175,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_draft_athletes(season = 2024)
 #> ── ESPN MLB Draft Athletes ────────────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 19:58:40 UTC
+#> ℹ Data updated: 2026-11-30 23:06:52 UTC
 #> # A tibble: 0 × 4
 #> # ℹ 4 variables: league <chr>, season <int>, athlete_id <chr>,
 #> #   ref <chr>

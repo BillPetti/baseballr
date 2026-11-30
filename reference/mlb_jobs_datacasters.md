@@ -39,7 +39,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_jobs_datacasters(sport_id=1))
 #> ── MLB Jobs Datacasters data from MLB.com ─────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 20:08:20 UTC
+#> ℹ Data updated: 2026-11-30 23:16:35 UTC
 #> # A tibble: 215 × 8
 #>    jersey_number job      job_code title    person_id person_full_name  
 #>    <chr>         <chr>    <chr>    <chr>        <int> <chr>             

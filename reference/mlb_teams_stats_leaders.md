@@ -102,7 +102,7 @@ Returns a tibble with the following columns
 # \donttest{
  try(mlb_teams_stats_leaders(leader_categories='homeRuns',sport_id=1, season = 2021))
 #> ── MLB Teams Stats Leaders data from MLB.com ──────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 20:08:47 UTC
+#> ℹ Data updated: 2026-11-30 23:17:00 UTC
 #> # A tibble: 90 × 11
 #>    leader_category  rank value season team_id team_name        team_link
 #>    <chr>           <int> <chr> <chr>    <int> <chr>            <chr>    

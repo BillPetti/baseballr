@@ -154,7 +154,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_franchises()
 #> ── ESPN MLB Franchises Index ──────────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 19:58:42 UTC
+#> ℹ Data updated: 2026-11-30 23:06:54 UTC
 #> # A tibble: 30 × 3
 #>    franchise_id ref                                               league
 #>    <chr>        <chr>                                             <chr> 

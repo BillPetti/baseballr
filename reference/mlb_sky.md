@@ -24,7 +24,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_sky())
 #> ── MLB Sky (Weather) Codes data from MLB.com ──────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 20:08:38 UTC
+#> ℹ Data updated: 2026-11-30 23:16:52 UTC
 #> # A tibble: 10 × 2
 #>    sky_code      sky_description
 #>    <chr>         <chr>          

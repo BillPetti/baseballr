@@ -164,17 +164,68 @@ data repository
   **Load MLB groups (leagues and divisions) from the SportsDataverse
   data repo**
 
+- [`load_mlb_leverage_index()`](https://billpetti.github.io/baseballr/reference/load_mlb_leverage_index.md)
+  :
+
+  **Load the MLB leverage index table from the SportsDataverse data
+  repo**
+
+- [`load_mlb_oaa_direction()`](https://billpetti.github.io/baseballr/reference/load_mlb_oaa_direction.md)
+  :
+
+  **Load MLB outs above average by direction from the SportsDataverse
+  data repo**
+
 - [`load_mlb_park_dimensions()`](https://billpetti.github.io/baseballr/reference/load_mlb_park_dimensions.md)
   :
 
   **Load MLB park dimensions by season from the SportsDataverse data
   repo**
 
+- [`load_mlb_pbp()`](https://billpetti.github.io/baseballr/reference/load_mlb_pbp.md)
+  :
+
+  **Load MLB play-by-play (one row per plate appearance) from the
+  SportsDataverse data repo**
+
+- [`load_mlb_pitches()`](https://billpetti.github.io/baseballr/reference/load_mlb_pitches.md)
+  :
+
+  **Load MLB pitches (one row per pitch) from the SportsDataverse data
+  repo**
+
+- [`load_mlb_runners()`](https://billpetti.github.io/baseballr/reference/load_mlb_runners.md)
+  :
+
+  **Load MLB runner movements from the SportsDataverse data repo**
+
+- [`load_mlb_schedule()`](https://billpetti.github.io/baseballr/reference/load_mlb_schedule.md)
+  :
+
+  **Load the MLB schedule from the SportsDataverse data repo**
+
+- [`load_mlb_statcast()`](https://billpetti.github.io/baseballr/reference/load_mlb_statcast.md)
+  :
+
+  **Load a season of Statcast pitches from the SportsDataverse data
+  repo**
+
+- [`load_mlb_team_aliases()`](https://billpetti.github.io/baseballr/reference/load_mlb_team_aliases.md)
+  :
+
+  **Load MLB team aliases from the SportsDataverse data repo**
+
 - [`load_mlb_team_group_seasons()`](https://billpetti.github.io/baseballr/reference/load_mlb_team_group_seasons.md)
   :
 
   **Load MLB team league and division memberships by season from the
   SportsDataverse data repo**
+
+- [`load_ncaa_baseball_games()`](https://billpetti.github.io/baseballr/reference/load_ncaa_baseball_games.md)
+  :
+
+  **Load NCAA baseball games (one row per game) from the SportsDataverse
+  data repo**
 
 - [`load_ncaa_baseball_group_aliases()`](https://billpetti.github.io/baseballr/reference/load_ncaa_baseball_group_aliases.md)
   :
@@ -194,11 +245,28 @@ data repository
   **Load NCAA baseball groups (divisions and conferences) from the
   SportsDataverse data repo**
 
+- [`load_ncaa_baseball_linescore()`](https://billpetti.github.io/baseballr/reference/load_ncaa_baseball_linescore.md)
+  :
+
+  **Load NCAA baseball line scores (runs by inning) from the
+  SportsDataverse data repo**
+
 - [`load_ncaa_baseball_pbp()`](https://billpetti.github.io/baseballr/reference/load_ncaa_baseball_pbp.md)
   :
 
   **Load cleaned NCAA baseball play-by-play data from the baseballr data
   repo**
+
+- [`load_ncaa_baseball_player_stats()`](https://billpetti.github.io/baseballr/reference/load_ncaa_baseball_player_stats.md)
+  :
+
+  **Load NCAA baseball player box scores from the SportsDataverse data
+  repo**
+
+- [`load_ncaa_baseball_rosters()`](https://billpetti.github.io/baseballr/reference/load_ncaa_baseball_rosters.md)
+  :
+
+  **Load NCAA baseball rosters from the SportsDataverse data repo**
 
 - [`load_ncaa_baseball_schedule()`](https://billpetti.github.io/baseballr/reference/load_ncaa_baseball_schedule.md)
   :
@@ -211,11 +279,23 @@ data repository
   **Load cleaned NCAA men's college baseball season IDs from the
   baseballr data repo**
 
+- [`load_ncaa_baseball_situational_stats()`](https://billpetti.github.io/baseballr/reference/load_ncaa_baseball_situational_stats.md)
+  :
+
+  **Load NCAA baseball situational stats from the SportsDataverse data
+  repo**
+
 - [`load_ncaa_baseball_team_group_seasons()`](https://billpetti.github.io/baseballr/reference/load_ncaa_baseball_team_group_seasons.md)
   :
 
   **Load NCAA baseball team division and conference memberships by
   season from the SportsDataverse data repo**
+
+- [`load_ncaa_baseball_team_stats()`](https://billpetti.github.io/baseballr/reference/load_ncaa_baseball_team_stats.md)
+  :
+
+  **Load NCAA baseball team box scores from the SportsDataverse data
+  repo**
 
 - [`load_ncaa_baseball_teams()`](https://billpetti.github.io/baseballr/reference/load_ncaa_baseball_teams.md)
   :

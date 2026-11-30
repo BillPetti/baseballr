@@ -14,6 +14,8 @@ game-state references (run-expectancy matrix, win-expectancy table, and
 per-play win probability added).
 
 
+load_mlb_leverage_index() and load_mlb_oaa_direction() load two more
+tables from these tags and document their columns on their own pages.
 Coverage starts in 2015 (2016 for load_mlb_batter_projection()) and runs
 through the most recent season."><meta property="og:description" content="Season-level loaders for the modeled MLB datasets published on
 the sportsdataverse-data releases,
@@ -30,6 +32,8 @@ game-state references (run-expectancy matrix, win-expectancy table, and
 per-play win probability added).
 
 
+load_mlb_leverage_index() and load_mlb_oaa_direction() load two more
+tables from these tags and document their columns on their own pages.
 Coverage starts in 2015 (2016 for load_mlb_batter_projection()) and runs
 through the most recent season."><meta property="og:image" content="https://raw.githubusercontent.com/BillPetti/baseballR/master/logo.png"><meta name="twitter:card" content="summary"><meta name="twitter:creator" content="@BillPetti"><meta name="twitter:site" content="@BillPetti"><!-- Privacy-friendly analytics by Plausible --><script async src="https://plausible.io/js/pa-Ew15aGRkVafJaVnVdAL7i.js"></script><script>
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
@@ -168,7 +172,9 @@ expected stats, expected home runs, and blended batter projections).</p></li>
 <li><p><code>load_mlb_re24_matrix()</code> / <code>load_mlb_we_table()</code> / <code>load_mlb_wpa()</code> –
 game-state references (run-expectancy matrix, win-expectancy table, and
 per-play win probability added).</p></li>
-</ul><p>Coverage starts in 2015 (2016 for <code>load_mlb_batter_projection()</code>) and runs
+</ul><p><code><a href="load_mlb_leverage_index.html">load_mlb_leverage_index()</a></code> and <code><a href="load_mlb_oaa_direction.html">load_mlb_oaa_direction()</a></code> load two more
+tables from these tags and document their columns on their own pages.</p>
+<p>Coverage starts in 2015 (2016 for <code>load_mlb_batter_projection()</code>) and runs
 through the most recent season.</p>
     </div>
 
@@ -293,7 +299,7 @@ target season.</p></li>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">load_mlb_expected_stats</span><span class="op">(</span><span class="fl">2024</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── MLB expected stats data from the SportsDataverse data repo ──────────</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-11-30 20:08:23 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-11-30 23:16:37 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1,777 × 9</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    batter season    pa    ab  xwoba    xba   xslg  woba    ba</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
