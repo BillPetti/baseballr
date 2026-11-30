@@ -135,6 +135,9 @@ game-state references (run-expectancy matrix, win-expectancy table, and
 per-play win probability added).
 }
 
+\code{\link[=load_mlb_leverage_index]{load_mlb_leverage_index()}} and \code{\link[=load_mlb_oaa_direction]{load_mlb_oaa_direction()}} load two more
+tables from these tags and document their columns on their own pages.
+
 Coverage starts in 2015 (2016 for \code{load_mlb_batter_projection()}) and runs
 through the most recent season.
 }

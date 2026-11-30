@@ -28,6 +28,13 @@
     subdivision_id = "character", conference_id = "character",
     division_id = "character", source = "character",
     sources_agree = "logical", notes = "character"
+  ),
+  # mlb_team_aliases.csv (mlb_groups tag); team_id stays character ("1" not 1)
+  team_aliases = c(
+    league = "character", team_id = "character", team_id_source = "character",
+    source = "character", source_id = "character", id_kind = "character",
+    name_kind = "character", value = "character", valid_from = "integer",
+    valid_to = "integer", match_method = "character", evidence = "character"
   )
 )
 
@@ -187,6 +194,51 @@ load_mlb_group_aliases <- function(..., dbConnection = NULL, tablename = NULL) {
   on.exit(options(old), add = TRUE)
   .groups_release_loader("mlb", "group_aliases",
     "MLB group aliases from the SportsDataverse data repo",
+    dbConnection = dbConnection, tablename = tablename, ...)
+}
+
+#' @title
+#' **Load MLB team aliases from the SportsDataverse data repo**
+#' @rdname load_mlb_team_aliases
+#' @description Every id and name another source (CBS, Fox, MLB, Yahoo) uses
+#'   for an MLB team, keyed on the ESPN team id, with the seasons the source
+#'   shows it on that team. One season-less file in the `mlb_groups` release
+#'   tag on the
+#'   [sportsdataverse-data releases](https://github.com/sportsdataverse/sportsdataverse-data/releases),
+#'   published by [sdv-reference-data](https://github.com/sportsdataverse/sdv-reference-data).
+#'
+#'   A source id means something only within its source (Fox 25 is not
+#'   ESPN 25), so filter on `source` before joining on `source_id`. `team_id`
+#'   is character, like the other group tables; cast it before joining to an
+#'   integer ESPN team id.
+#' @inheritParams load_mlb_groups
+#' @return A `baseballr_data` tibble:
+#'
+#'    |col_name       |types     |description |
+#'    |:--------------|:---------|:-----------|
+#'    |league         |character |League key (`mlb`). |
+#'    |team_id        |character |ESPN team id the alias points to, as a string; the same id as `team_id` in [load_mlb_team_group_seasons()]. |
+#'    |team_id_source |character |Source of `team_id` (`espn`). |
+#'    |source         |character |Provider that uses this id or name (`cbs`, `fox`, `mlb`, `yahoo`). |
+#'    |source_id      |character |The source's own id for the team; `NA` for a name-only row. |
+#'    |id_kind        |character |`team` when `source_id` is the source's id for this sport's team, `school` when it is one id for every sport of a school. |
+#'    |name_kind      |character |Kind of label in `value`: `name` or `abbreviation`; `NA` when the row carries only an id. |
+#'    |value          |character |The name or abbreviation. |
+#'    |valid_from     |integer   |First season the source shows it on that team (inclusive); `NA` for an undated curated map. |
+#'    |valid_to       |integer   |Last season the source shows it on that team (inclusive); `NA` for an undated curated map. |
+#'    |match_method   |character |How the row was tied to the ESPN team (e.g. `deterministic`, `crosswalk`, `curated`, `exact_name`). |
+#'    |evidence       |character |The release asset or sdv-reference-data file the row came from. |
+#'
+#' @export
+#' @examples
+#' \donttest{
+#'   try(load_mlb_team_aliases())
+#' }
+load_mlb_team_aliases <- function(..., dbConnection = NULL, tablename = NULL) {
+  old <- options(list(stringsAsFactors = FALSE, scipen = 999))
+  on.exit(options(old), add = TRUE)
+  .groups_release_loader("mlb", "team_aliases",
+    "MLB team aliases from the SportsDataverse data repo",
     dbConnection = dbConnection, tablename = tablename, ...)
 }
 
