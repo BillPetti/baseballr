@@ -97,7 +97,10 @@ the download-retry logic, the warning wrapper, the `statcast_search()`
 * GitHub Actions R-CMD-check on `master` at 7ee796fd. These runs predate the
   `ncaa_team_player_stats()` (#442) and `espn_mlb_injuries()` fixes, which
   change R code (`R/utils.R`, `R/ncaa_team_player_stats.R`,
-  `R/espn_baseball_injuries_helpers.R`), so they do not cover the release
+  `R/espn_baseball_injuries_helpers.R`), and the later fix that removes
+  deprecated ggplot2 and tidyselect calls, which changes R code
+  (`R/ggspraychart.R`, `R/sch_statline_from_statcast.R`, `R/mlb_game_info.R`,
+  `R/ncaa_schedule_info.R`) and a test. So they do not cover the release
   commit, and they are repeated on it before submission.
   `R CMD check --as-cran --no-manual` with `_R_CHECK_CRAN_INCOMING_=false`:
   - weekly run 46071066759 (2026-11-27): macos-latest (release),
