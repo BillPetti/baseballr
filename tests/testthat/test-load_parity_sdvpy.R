@@ -29,12 +29,6 @@ r_type <- function(x) if (is.list(x)) "list" else typeof(x)
 # carry them (sportsdataverse-data release mlb_hitting_models).
 known_r_only <- list(load_mlb_expected_stats = c("woba", "ba"))
 
-# Same name, different dataset: baseballr's load_ncaa_baseball_teams() takes
-# no season and reads the legacy all-years lookup
-# (baseballr-data/ncaa/teams_info/ncaa_team_lookup.rds), not the per-season
-# ncaa_baseball_teams release sdv-py reads. Not compared until that changes.
-not_same_asset <- "load_ncaa_baseball_teams"
-
 test_that("the parity fixture covers the shared loaders with a type map for every dtype", {
   skip_on_cran()
   fx <- parity_fixture()
@@ -84,7 +78,7 @@ test_that("the csv contracts baseballr reads with match sportsdataverse-py's col
   }
 })
 
-for (e in Filter(function(e) !e$r %in% not_same_asset, parity_fixture()$loaders)) local({
+for (e in parity_fixture()$loaders) local({
   e <- e
   label <- if (is.null(e$season)) e$r else paste0(e$r, "(", e$season, ")")
   test_that(paste("live parity with sportsdataverse-py:", label), {

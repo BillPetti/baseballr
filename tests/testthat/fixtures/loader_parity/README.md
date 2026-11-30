@@ -32,9 +32,9 @@ Known differences, pinned in the test so it fails once they change:
 
 - `load_mlb_expected_stats`: the 2015-2025 `.parquet` files were rewritten on 2026-10-11 without `woba` and `ba`,
   but the `.rds` and `.csv` (2026-09-03) still carry them, so baseballr returns two more columns.
-- `load_ncaa_baseball_teams` is recorded but not compared: baseballr's loader of that name takes no season and reads
-  the legacy all-years lookup (`baseballr-data/ncaa/teams_info/ncaa_team_lookup.rds`), not the per-season
-  `ncaa_baseball_teams` release.
+
+`load_ncaa_baseball_teams` is compared in its `seasons` mode, which reads the per-season `ncaa_baseball_teams`
+release; its default (`seasons = NULL`) is the legacy all-years lookup, which sdv-py has no twin for.
 
 `load_mlb_oaa_direction` has no sportsdataverse-py twin yet, so it is not in the fixture.
 

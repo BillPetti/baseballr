@@ -4,25 +4,66 @@
 \alias{load_ncaa_baseball_teams}
 \title{\strong{Load cleaned NCAA men's college baseball teams from the baseballr data repo}}
 \usage{
-load_ncaa_baseball_teams(..., dbConnection = NULL, tablename = NULL)
+load_ncaa_baseball_teams(
+  seasons = NULL,
+  ...,
+  dbConnection = NULL,
+  tablename = NULL
+)
 }
 \arguments{
+\item{seasons}{\code{NULL} for the all-years lookup, or a vector of 4-digit
+seasons (or \code{TRUE} for every published season) to read the per-season
+release. (Min: 2011)}
+
 \item{...}{Additional arguments passed to an underlying function that writes
 the season data into a database.}
 
-\item{dbConnection}{A \code{DBIConnection} object, as returned by}
+\item{dbConnection}{A \code{DBIConnection} object, as returned by
+\code{\link[DBI:dbConnect]{DBI::dbConnect()}}}
 
 \item{tablename}{The name of the data table within the database}
 }
 \value{
-Returns a tibble
+A \code{baseballr_data} tibble. With \code{seasons = NULL}:\tabular{lll}{
+   col_name \tab types \tab description \cr
+   team_id \tab numeric \tab stats.ncaa.org team (school) id. \cr
+   team_name \tab character \tab Team name. \cr
+   team_url \tab character \tab stats.ncaa.org team page path for the season. \cr
+   conference_id \tab numeric \tab stats.ncaa.org conference id. \cr
+   conference \tab character \tab Conference name. \cr
+   division \tab numeric \tab NCAA division (1, 2 or 3). \cr
+   year \tab numeric \tab Season. \cr
+   season_id \tab numeric \tab stats.ncaa.org season id. \cr
+   season_team_id \tab numeric \tab stats.ncaa.org team id for that season. \cr
+}
+
+
+With \code{seasons} given:\tabular{lll}{
+   col_name \tab types \tab description \cr
+   team_id \tab character \tab stats.ncaa.org team id for that season (the lookup's \code{season_team_id}), as a string. \cr
+   team_name \tab character \tab Team name. \cr
+   division \tab integer \tab NCAA division (1, 2 or 3). \cr
+   season \tab integer \tab Season. \cr
+}
 }
 \description{
-helper that loads multiple seasons of teams from the data repo either into memory
-or writes it into a db using some forwarded arguments in the dots
+Loads NCAA baseball teams, either into memory or into a
+database through the forwarded arguments. It has two modes:
+\itemize{
+\item \code{seasons = NULL} (the default): the all-years team lookup from the
+baseballr-data repository (\code{ncaa/teams_info/ncaa_team_lookup.rds}), one
+row per team per year with its stats.ncaa.org season ids, conference and
+division. This is what the loader always returned.
+\item \code{seasons} given: one row per team per season from the per-season
+\code{ncaa_baseball_teams} release on the
+\href{https://github.com/sportsdataverse/sportsdataverse-data/releases}{sportsdataverse-data releases},
+the same files sportsdataverse-py's \code{load_ncaa_baseball_teams()} reads.
+}
 }
 \examples{
 \donttest{
   try(load_ncaa_baseball_teams())
+  try(load_ncaa_baseball_teams(seasons = 2024))
 }
 }

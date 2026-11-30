@@ -23,8 +23,22 @@ release_loaders <- list(
   list("load_ncaa_baseball_player_stats", "ncaa_baseball_player_stats", "ncaa_baseball_player_stats", 2012, most_recent_ncaa_baseball_season()),
   list("load_ncaa_baseball_rosters", "ncaa_baseball_rosters", "ncaa_baseball_rosters", 2011, most_recent_ncaa_baseball_season()),
   list("load_ncaa_baseball_situational_stats", "ncaa_baseball_situational_stats", "ncaa_baseball_situational_stats", 2012, most_recent_ncaa_baseball_season()),
-  list("load_ncaa_baseball_team_stats", "ncaa_baseball_team_stats", "ncaa_baseball_team_stats", 2012, most_recent_ncaa_baseball_season())
+  list("load_ncaa_baseball_team_stats", "ncaa_baseball_team_stats", "ncaa_baseball_team_stats", 2012, most_recent_ncaa_baseball_season()),
+  list("load_ncaa_baseball_teams", "ncaa_baseball_teams", "ncaa_baseball_teams", 2011, most_recent_ncaa_baseball_season())
 )
+
+test_that("load_ncaa_baseball_teams() keeps the all-years lookup when seasons is NULL", {
+  skip_on_cran()
+  seen <- character()
+  local_mocked_bindings(rds_from_url = function(url) {
+    seen <<- c(seen, url)
+    data.table::data.table()
+  })
+  x <- load_ncaa_baseball_teams()
+  expect_s3_class(x, "baseballr_data")
+  expect_equal(seen, paste0("https://raw.githubusercontent.com/sportsdataverse/baseballr-data/",
+                            "main/ncaa/teams_info/ncaa_team_lookup.rds"))
+})
 
 test_that("release loaders read {tag}/{stem}_{season}.rds and validate seasons", {
   skip_on_cran()

@@ -30,6 +30,10 @@
     `load_ncaa_baseball_player_stats()`, `load_ncaa_baseball_situational_stats()`,
     `load_ncaa_baseball_team_stats()` (2012+) and `load_ncaa_baseball_rosters()`
     (2011+): NCAA baseball box scores, line scores and rosters by season.
+  - `load_ncaa_baseball_teams()` gains a `seasons` argument (2011+): given
+    seasons, it reads the per-season `ncaa_baseball_teams` release
+    (`team_id`, `team_name`, `division`, `season`, with `team_id` character).
+    The default `seasons = NULL` returns the all-years team lookup as before.
 
   Each documents its columns, and a parity test checks every release loader
   the two packages share (these, the model tables, the group and park tables
