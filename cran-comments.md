@@ -13,6 +13,11 @@ renamed.
   conference memberships), and `load_mlb_park_dimensions()` (MLB park
   dimensions by season). All read public GitHub release assets.
 
+* **New function.** `mlb_game_story()`: how the winner won an MLB game, in
+  runs (starters' and bullpens' runs saved, the decisive plate appearance,
+  runs by inning, largest unanswered runs and top players by WPA), from the
+  public play-by-play and schedule release assets.
+
 * **Behavior changes users may notice.**
   - Warnings raised while a wrapper parses are now passed on as a
     `baseballr_warning` that names the function, and the function still
@@ -85,7 +90,7 @@ renamed.
   first appeared in 1.1.0). `Rcpp` and `RcppParallel` are dropped from
   `Imports` (the package has no compiled code and used neither). The unused
   `furrr`, `ggrepel`, `RSQLite`, `stringi` and `usethis` are dropped from
-  `Suggests`.
+  `Suggests`; `bit64` is added to it (for `mlb_game_story()`).
 
 Examples that contact remote services are wrapped in `\donttest{}` and fail
 gracefully. The NCAA examples need an optional headless-browser fallback, so
@@ -93,42 +98,34 @@ they are shown in each function's `Details` rather than run. Tests that contact
 remote services, and the offline tests that replay recorded responses, skip on
 CRAN. The tests that run on CRAN use mocked reads and no network: they check
 the download-retry logic, the warning wrapper, the `statcast_search()`
-`end_date` fallback and `chadwick_path()`.
+`end_date` fallback and `chadwick_path()`; the `mlb_game_story()` tests also
+run there, offline, on a bundled fixture.
 
 ## Test environments
 
-* GitHub Actions R-CMD-check on `master` at 7ee796fd. Two later changes
-  edit R code after these runs: the `ncaa_team_player_stats()` (#442) and
-  `espn_mlb_injuries()` fixes (`R/utils.R`, `R/ncaa_team_player_stats.R`,
-  `R/espn_baseball_injuries_helpers.R`), and the removal of deprecated
-  ggplot2 and tidyselect calls (`R/ggspraychart.R`,
-  `R/sch_statline_from_statcast.R`, `R/mlb_game_info.R`,
-  `R/ncaa_schedule_info.R` and one test file). So these runs do not cover the
-  release commit; they are repeated on it before submission.
-  `R CMD check --as-cran --no-manual` with `_R_CHECK_CRAN_INCOMING_=false`:
-  - weekly run 46071066759 (2026-11-27): macos-latest (release),
-    windows-latest (release), ubuntu-latest (devel), ubuntu-latest (release).
-    All OK.
-  - push run 45901741419 (2026-11-26): macos-latest (release),
-    ubuntu-latest (release). All OK.
-* R-hub v2: linux, macos, windows (R-devel). The latest run is 45457550429
-  (2026-11-24, all three jobs passed) at d9f89dea; an earlier run,
-  45432360969 (all three jobs passed), was at 3670e625. Both commits are on
-  the `release/baseballr-2.1.0-prep` branch and neither is an ancestor of
-  `master`, because #443 was squash-merged as 9bc91e1b. d9f89dea only changed `cran-comments.md`; its tree matches
-  9bc91e1b except for that file. 7ee796fd is 7 commits past 9bc91e1b (#444
-  to #449 and a CI matrix change), which change code and roxygen in 174 files
-  under `R/`, so these R-hub results do not cover 7ee796fd.
+* R-hub v2 run 46390232424 (2026-11-30) on bc9d5ba4, which differs from the
+  submitted commit only in this file: linux, macos and windows, all
+  R-devel, all `Status: OK`. Tests on each: 0 failures, 0 warnings, 323
+  skips, 461 passes.
+* GitHub Actions R-CMD-check, `R CMD check --as-cran --no-manual` with
+  `_R_CHECK_CRAN_INCOMING_=false`:
+  - push run 46377692811 (2026-11-30) on bc9d5ba4: macos-latest (release),
+    ubuntu-latest (release). Both OK.
+  - weekly run 46071066759 (2026-11-27) on 7ee796fd: macos-latest
+    (release), windows-latest (release), ubuntu-latest (devel),
+    ubuntu-latest (release). All OK. Later commits change R code (#442,
+    #451, #452, #453), so this run does not cover the release commit; the
+    R-hub run above does.
 * local: an earlier `R CMD check --as-cran` (R 4.6.0, Windows 10 x64) ran on
-  the prep branch before #444 and does not cover 7ee796fd.
+  the prep branch before #444 and does not cover the release commit.
 * win-builder: not used (unreachable since 2026-11-24).
 
-Local `R CMD check --as-cran` (R 4.6.0) and R-hub will be re-run on the final
-commit at submission.
+Local `R CMD check --as-cran` (R 4.6.0) will be re-run on the final commit at
+submission.
 
 ## R CMD check results
 
-GitHub Actions on 7ee796fd, all six jobs above:
+R-hub on bc9d5ba4 (all three jobs above):
 
 0 errors | 0 warnings | 0 notes
 
