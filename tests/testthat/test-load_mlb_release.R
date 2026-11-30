@@ -50,13 +50,22 @@ test_that("release loaders read {tag}/{stem}_{season}.rds and validate seasons",
 
 test_that("release loaders write to a database instead of returning", {
   skip_on_cran()
-  skip_if_not_installed("RSQLite")
-  con <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
-  on.exit(DBI::dbDisconnect(con), add = TRUE)
+  skip_if_not_installed("DBI")
   rows <- readRDS(test_path("fixtures", "statcast_one_game.rds"))
   local_mocked_bindings(rds_from_url = function(url) data.table::as.data.table(rows))
-  expect_null(load_mlb_statcast(2024, dbConnection = con, tablename = "statcast"))
-  expect_equal(DBI::dbGetQuery(con, "select count(*) as n from statcast")$n, nrow(rows))
+  written <- NULL
+  local_mocked_bindings(
+    dbWriteTable = function(conn, name, value, ...) {
+      written <<- list(conn = conn, name = name, value = value, dots = list(...))
+      TRUE
+    },
+    .package = "DBI"
+  )
+  expect_null(load_mlb_statcast(2024, dbConnection = "con", tablename = "statcast"))
+  expect_equal(written$name, "statcast")
+  expect_equal(nrow(written$value), nrow(rows))
+  expect_type(written$value$on_1b, "integer")
+  expect_true(isTRUE(written$dots$append))
 })
 
 test_that("load_mlb_statcast() returns the runner ids as integers", {
