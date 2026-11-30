@@ -30,10 +30,12 @@ r_type <- function(x) if (is.list(x)) "list" else typeof(x)
 known_r_only <- list(load_mlb_expected_stats = c("woba", "ba"))
 # The same rewrite changed the values: the hitting-model .rds and .parquet of
 # a season disagree (2020 expected_stats `pa` sums to 95,377 in the .rds and
-# 336,648 in the .parquet). Their values are not compared; the test instead
-# checks they still differ, so it fails once the release is rebuilt.
-known_value_divergence <- c(
-  "load_mlb_expected_stats", "load_mlb_expected_hr", "load_mlb_batter_projection"
+# 336,648 in the .parquet). The test pins exactly which columns differ, so it
+# fails once the release is rebuilt or another column drifts.
+known_value_divergence <- list(
+  load_mlb_expected_stats = c("pa", "ab", "xwoba", "xba", "xslg"),
+  load_mlb_expected_hr = "xhr_park_adj",
+  load_mlb_batter_projection = c("proj_pa", "proj_xwoba")
 )
 
 test_that("the parity fixture covers the shared loaders with a type map for every dtype", {
@@ -149,11 +151,9 @@ for (e in parity_fixture()$loaders) local({
     same <- vapply(py_names, function(col) {
       isTRUE(all.equal(fingerprint(x[[col]]), e$values[[col]], tolerance = 1e-9))
     }, logical(1))
-    if (e$r %in% known_value_divergence) {
-      expect_false(all(same), info = label)
-      return(invisible())
-    }
-    expect_equal(names(same)[!same], character(), info = label)
+    diverging <- known_value_divergence[[e$r]] %||% character()
+    expect_setequal(names(same)[!same], diverging)
+    same[diverging] <- TRUE
     for (col in names(same)[!same]) {
       expect_equal(fingerprint(x[[col]]), e$values[[col]], tolerance = 1e-9,
                    info = paste(label, col))

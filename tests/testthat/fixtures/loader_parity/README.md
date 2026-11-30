@@ -40,7 +40,8 @@ Known differences, pinned in the test so it fails once they change:
   but the `.rds` and `.csv` (2026-09-03) still carry them, so baseballr returns two more columns.
 - `load_mlb_expected_stats`, `load_mlb_expected_hr`, `load_mlb_batter_projection`: the `.rds` and `.parquet` of the
   same season disagree in values (2020 expected_stats `pa` sums to 95,377 in the `.rds`, 336,648 in the `.parquet`).
-  Their fingerprints are not compared; the test checks they still differ.
+  The test pins exactly which columns differ (expected_stats `pa`, `ab`, `xwoba`, `xba`, `xslg`; expected_hr
+  `xhr_park_adj`; batter_projection `proj_pa`, `proj_xwoba`).
 - Every `ncaa_baseball_*` `.rds` (rebuilt 2026-11-26/27) stores its string columns as serialized arrow ALTREP
   vectors (`arrow::array_large_string_vector`), because baseballr-data writes it with
   `saveRDS(as.data.frame(arrow::read_parquet(...)))`. Without the arrow package `readRDS()` returns those columns

@@ -47,6 +47,7 @@
   order, matching types, and (for a past season) the same row count and per-column
   null counts and sums. It found that the `mlb_hitting_models` `.rds` files
   disagree with the `.parquet` in values (under investigation upstream).
+  The NCAA cases run only where arrow is installed until #457 is fixed.
 - `mlb_game_story()` — how the winner won it, in runs, for one or many MLB
   games: the starting pitchers' and bullpens' runs saved (RE24 against the
   season's run-expectancy matrix, with the extra-inning automatic runner
