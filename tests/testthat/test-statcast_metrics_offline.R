@@ -68,5 +68,7 @@ test_that("ggspraychart() builds a ggplot from batted balls", {
   filled <- ggspraychart(df, fill_value = "events", fill_palette = pal, fill_legend_title = "Event")
   expect_s3_class(ggplot2::ggplot_build(filled), "ggplot_built")
   dens <- ggspraychart(df, density = TRUE)
+  expect_s3_class(dens, "ggplot")
+  skip_if_not_installed("MASS")   # ggplot2 needs it to compute the 2D density
   expect_s3_class(ggplot2::ggplot_build(dens), "ggplot_built")
 })
