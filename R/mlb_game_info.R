@@ -76,7 +76,7 @@ mlb_game_info <- function(game_pk) {
       if (has_box_info) {
         lookup_table <- box_info |>
           as.data.frame() |>
-          tidyr::spread(.data$label, .data$value)
+          tidyr::spread("label", "value")
       } else {
         lookup_table <- data.frame(`First pitch` = NA_character_, T = NA_character_,
                                    check.names = FALSE)

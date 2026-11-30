@@ -199,7 +199,7 @@ ncaa_schedule_info <- function(team_id = NULL, year = NULL, pbp_links = FALSE, .
               as.data.frame() %>%
               dplyr::rename(pbp_url_slug = ".") %>%
               dplyr::mutate(game_pbp_url = paste0("https://stats.ncaa.org", .data$pbp_url_slug)) %>%
-              dplyr::pull(.data$game_pbp_url) 
+              dplyr::pull("game_pbp_url") 
             
             payload_df <- data.frame(
               game_pbp_url = payload,

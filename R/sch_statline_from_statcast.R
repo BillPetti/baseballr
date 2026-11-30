@@ -40,7 +40,7 @@ statline_from_statcast <- function(df, base = "pa") {
       dplyr::count() |>
       dplyr::ungroup() |>
       dplyr::mutate(hit_type = ifelse(is.na(.data$hit_type), "Outs", .data$hit_type)) |>
-      tidyr::spread(key = .data$hit_type, value = .data$n)
+      tidyr::spread(key = "hit_type", value = "n")
 
     batted_balls <- batted_balls |>
       dplyr::mutate(
@@ -107,7 +107,7 @@ statline_from_statcast <- function(df, base = "pa") {
       dplyr::count() |>
       dplyr::ungroup() |>
       dplyr::mutate(hit_type = ifelse(is.na(.data$hit_type), "Outs", .data$hit_type)) |>
-      tidyr::spread(key = .data$hit_type, value = .data$n)
+      tidyr::spread(key = "hit_type", value = "n")
 
     batted_balls <- batted_balls |>
       dplyr::mutate(
@@ -188,8 +188,8 @@ statline_from_statcast <- function(df, base = "pa") {
     statline <- woba_pas(statline, guts_table)
 
     statline <- statline |>
-      dplyr::mutate_at(vars(.data$ba:.data$woba), round, 3) |>
-      dplyr::mutate_at(vars(.data$ba:.data$woba), function(x){ifelse(!is.finite(x), 0, x)})
+      dplyr::mutate_at(vars("ba":"woba"), round, 3) |>
+      dplyr::mutate_at(vars("ba":"woba"), function(x){ifelse(!is.finite(x), 0, x)})
 
     return(statline)
 
