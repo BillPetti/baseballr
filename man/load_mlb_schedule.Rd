@@ -54,6 +54,6 @@ season to the \code{mlb_schedules} release tag on the
 }
 \examples{
 \donttest{
-  try(load_mlb_schedule(2024))
+  try(load_mlb_schedule(2020))
 }
 }

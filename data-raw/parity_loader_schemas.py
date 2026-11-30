@@ -1,15 +1,18 @@
 """Re-capture baseballr's release-loader parity fixture from sdv-py.
 
 For every release loader baseballr shares with sdv-py, this calls the sdv-py loader for one pinned season (or the
-season-less file) and records what it returned: the row count and each column's name and polars dtype, in order.
-sdv-py reads the ``.parquet`` asset of a release; baseballr reads the ``.rds`` (or the ``.csv`` for the
-sdv-reference-data tables) of the same release and season, so the fixture pins what the two files must agree on.
-``test-load_parity_sdvpy.R`` loads the same season with the baseballr loader and checks the column names and order,
-each column's R type against the dtype here, and the row count.
+season-less file) and records what it returned: the row count, each column's name and polars dtype in order, and a
+per-column value fingerprint (``nulls``, the null count; ``sum``, the sum of a numeric or boolean column;
+``n_unique``, the distinct non-null values of a string column). sdv-py reads the ``.parquet`` asset of a release;
+baseballr reads the ``.rds`` (or the ``.csv`` for the sdv-reference-data tables) of the same release and season, so
+the fixture pins what the two files must agree on. ``test-load_parity_sdvpy.R`` loads the same season with the
+baseballr loader and checks the column names and order, each column's R type against the dtype here, the row count
+and the fingerprints.
 
 Writes ``tests/testthat/fixtures/loader_parity/sdvpy_loader_schemas.json``: ``{"sdvpy_commit", "recorded_at",
-"loaders": [{"r", "py", "season", "n_rows", "columns": [[name, dtype], ...]}]}``. ``season`` is ``null`` for a
-season-less file. Nothing is synthetic: every entry is the output of the sdv-py loader on the live release.
+"loaders": [{"r", "py", "season", "n_rows", "columns": [[name, dtype], ...], "values": {name: {...}}}]}``.
+``season`` is ``null`` for a season-less file. Nothing is synthetic: every entry is the output of the sdv-py loader
+on the live release.
 
 Run: ``export SDV_PY_ROOT=<sdv-py checkout>; "$SDV_PY_ROOT/.venv/Scripts/python.exe" data-raw/parity_loader_schemas.py``
 (``SDV_PY_COMMIT`` overrides the commit recorded, for a ``git archive`` export that is not a checkout).
@@ -24,6 +27,7 @@ import sys
 
 SDV_PY = os.environ["SDV_PY_ROOT"]
 sys.path.insert(0, SDV_PY)
+import polars as pl  # noqa: E402
 import sportsdataverse.mlb as mlb  # noqa: E402
 
 OUT = (
@@ -102,6 +106,18 @@ def _commit() -> str:
     ).stdout.strip()
 
 
+def _fingerprint(s) -> dict:
+    """Null count, plus the sum of a numeric/boolean column or the distinct count of a string column."""
+    out = {"nulls": s.null_count()}
+    if s.dtype.is_numeric():
+        out["sum"] = float(s.cast(pl.Float64).sum())
+    elif s.dtype == pl.Boolean:
+        out["sum"] = int(s.cast(pl.Int64).sum())
+    elif s.dtype == pl.String:
+        out["n_unique"] = s.drop_nulls().n_unique()
+    return out
+
+
 def main() -> None:
     entries = []
     for r_name, py_name, season in LOADERS:
@@ -118,6 +134,9 @@ def main() -> None:
                 "season": season,
                 "n_rows": df.height,
                 "columns": [[name, str(dtype)] for name, dtype in df.schema.items()],
+                "values": {
+                    name: _fingerprint(df.get_column(name)) for name in df.columns
+                },
             }
         )
         print(f"{py_name}({season}): {df.height} rows x {df.width} columns")

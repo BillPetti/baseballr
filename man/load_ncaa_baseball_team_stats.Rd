@@ -53,6 +53,6 @@ game totals.
 }
 \examples{
 \donttest{
-  try(load_ncaa_baseball_team_stats(2024))
+  try(load_ncaa_baseball_team_stats(2020))
 }
 }

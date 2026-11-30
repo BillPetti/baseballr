@@ -2,8 +2,14 @@
 
 `sdvpy_loader_schemas.json` is the oracle for `test-load_parity_sdvpy.R`. It holds sportsdataverse-py's output for
 every release loader the two packages share, called on the live sportsdataverse-data releases for one pinned
-season (or the season-less file): the row count and each column's name and polars dtype, in order. Nothing in it
-is synthetic.
+season (or the season-less file): the row count, each column's name and polars dtype in order, and a per-column
+value fingerprint (null count; the sum of a numeric or boolean column; the distinct non-null values of a string
+column). Nothing in it is synthetic.
+
+The live test checks columns, order and types for every table. For a past season it also checks the row count and
+every fingerprint (to 1e-9). The sdv-reference-data tables (groups, team aliases, park dimensions) are republished
+in place as they are curated, so for those only the columns and types are pinned. In CI the live checks run on
+Linux only (they download about 100 MB).
 
 It was written by `data-raw/parity_loader_schemas.py`:
 
@@ -32,6 +38,9 @@ Known differences, pinned in the test so it fails once they change:
 
 - `load_mlb_expected_stats`: the 2015-2025 `.parquet` files were rewritten on 2026-10-11 without `woba` and `ba`,
   but the `.rds` and `.csv` (2026-09-03) still carry them, so baseballr returns two more columns.
+- `load_mlb_expected_stats`, `load_mlb_expected_hr`, `load_mlb_batter_projection`: the `.rds` and `.parquet` of the
+  same season disagree in values (2020 expected_stats `pa` sums to 95,377 in the `.rds`, 336,648 in the `.parquet`).
+  Their fingerprints are not compared; the test checks they still differ.
 
 `load_ncaa_baseball_teams` is compared in its `seasons` mode, which reads the per-season `ncaa_baseball_teams`
 release; its default (`seasons = NULL`) is the legacy all-years lookup, which sdv-py has no twin for.

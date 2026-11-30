@@ -69,6 +69,6 @@ release tag on the
 }
 \examples{
 \donttest{
-  try(load_ncaa_baseball_situational_stats(2024))
+  try(load_ncaa_baseball_situational_stats(2020))
 }
 }

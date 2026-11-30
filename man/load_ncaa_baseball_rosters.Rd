@@ -49,6 +49,6 @@ stats.ncaa.org team rosters, published per season to the
 }
 \examples{
 \donttest{
-  try(load_ncaa_baseball_rosters(2024))
+  try(load_ncaa_baseball_rosters(2020))
 }
 }

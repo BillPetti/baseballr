@@ -46,6 +46,6 @@ and to \code{\link[=load_ncaa_baseball_pbp]{load_ncaa_baseball_pbp()}}.
 }
 \examples{
 \donttest{
-  try(load_ncaa_baseball_games(2024))
+  try(load_ncaa_baseball_games(2020))
 }
 }

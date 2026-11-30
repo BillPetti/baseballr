@@ -14,8 +14,8 @@
   by season, 2001+, from the `mlb_parks` sportsdataverse-data release. Built
   from the MLB Stats API with cited corrections for fence moves the API lags
   or misses; `venue_id` stays character.
-- Release loaders that sportsdataverse-py already had, reading the `.rds`
-  of the same sportsdataverse-data releases it reads as `.parquet`:
+- Release loaders, all but `load_mlb_oaa_direction()` already in sportsdataverse-py,
+  reading the `.rds` of the same sportsdataverse-data releases it reads as `.parquet`:
   - `load_mlb_pbp()`, `load_mlb_pitches()`, `load_mlb_runners()`,
     `load_mlb_schedule()` (1988+) and `load_mlb_statcast()` (2015+): MLB
     plate appearances, pitches, runner movements, schedules and Statcast
@@ -39,7 +39,9 @@
   the two packages share (these, the model tables, the group and park tables
   and the NCAA play-by-play and schedule loaders) against
   sportsdataverse-py's output for a pinned season: same columns in the same
-  order, matching types and the same row count.
+  order, matching types, and (for a past season) the same row count and per-column
+  null counts and sums. It found that the `mlb_hitting_models` `.rds` files
+  disagree with the `.parquet` in values (under investigation upstream).
 - `mlb_game_story()` — how the winner won it, in runs, for one or many MLB
   games: the starting pitchers' and bullpens' runs saved (RE24 against the
   season's run-expectancy matrix, with the extra-inning automatic runner

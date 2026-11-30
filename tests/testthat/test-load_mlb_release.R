@@ -57,8 +57,8 @@ test_that("release loaders read {tag}/{stem}_{season}.rds and validate seasons",
     fn(seasons = TRUE)
     expect_equal(seen, release_url(l[[2]], l[[3]], l[[4]]:l[[5]]), info = l[[1]])
 
-    expect_error(fn(seasons = l[[4]] - 1), info = l[[1]])
-    expect_error(fn(seasons = l[[5]] + 1), info = l[[1]])
+    expect_error(fn(seasons = l[[4]] - 1), "seasons >= min_season", info = l[[1]])
+    expect_error(fn(seasons = l[[5]] + 1), "seasons <= max_season", info = l[[1]])
   }
 })
 

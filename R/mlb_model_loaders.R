@@ -207,7 +207,7 @@ load_mlb_wpa <- function(seasons = most_recent_mlb_season(), ...,
 #'   release tag on the
 #'   [sportsdataverse-data releases](https://github.com/sportsdataverse/sportsdataverse-data/releases).
 #'   Each plate appearance's swing is the win-expectancy change it causes, with
-#'   win expectancy read from one table pooled over the 2015 on regular seasons
+#'   win expectancy read from one table pooled over every regular season since 2015
 #'   and averaged over the season's own plate appearances; a state's leverage
 #'   index is its mean swing over the season's mean swing. Extra half-innings
 #'   open with the automatic runner on 2nd. Regular season only.

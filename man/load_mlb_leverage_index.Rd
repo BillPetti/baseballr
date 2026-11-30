@@ -42,7 +42,7 @@ score difference), published per season from 2020 to the \code{mlb_game_state}
 release tag on the
 \href{https://github.com/sportsdataverse/sportsdataverse-data/releases}{sportsdataverse-data releases}.
 Each plate appearance's swing is the win-expectancy change it causes, with
-win expectancy read from one table pooled over the 2015 on regular seasons
+win expectancy read from one table pooled over every regular season since 2015
 and averaged over the season's own plate appearances; a state's leverage
 index is its mean swing over the season's mean swing. Extra half-innings
 open with the automatic runner on 2nd. Regular season only.

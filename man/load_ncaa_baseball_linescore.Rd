@@ -50,6 +50,6 @@ the \code{ncaa_baseball_linescore} release tag on the
 }
 \examples{
 \donttest{
-  try(load_ncaa_baseball_linescore(2024))
+  try(load_ncaa_baseball_linescore(2020))
 }
 }

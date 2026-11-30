@@ -51,6 +51,6 @@ per season to the \code{mlb_runners} release tag on the
 }
 \examples{
 \donttest{
-  try(load_mlb_runners(2024))
+  try(load_mlb_runners(2020))
 }
 }

@@ -45,7 +45,7 @@
 #' @export
 #' @examples
 #' \donttest{
-#'   try(load_mlb_pbp(2024))
+#'   try(load_mlb_pbp(2020))
 #' }
 load_mlb_pbp <- function(seasons = most_recent_mlb_season(), ...,
                          dbConnection = NULL, tablename = NULL) {
@@ -98,7 +98,7 @@ load_mlb_pbp <- function(seasons = most_recent_mlb_season(), ...,
 #' @export
 #' @examples
 #' \donttest{
-#'   try(load_mlb_pitches(2024))
+#'   try(load_mlb_pitches(2020))
 #' }
 load_mlb_pitches <- function(seasons = most_recent_mlb_season(), ...,
                              dbConnection = NULL, tablename = NULL) {
@@ -142,7 +142,7 @@ load_mlb_pitches <- function(seasons = most_recent_mlb_season(), ...,
 #' @export
 #' @examples
 #' \donttest{
-#'   try(load_mlb_runners(2024))
+#'   try(load_mlb_runners(2020))
 #' }
 load_mlb_runners <- function(seasons = most_recent_mlb_season(), ...,
                              dbConnection = NULL, tablename = NULL) {
@@ -189,7 +189,7 @@ load_mlb_runners <- function(seasons = most_recent_mlb_season(), ...,
 #' @export
 #' @examples
 #' \donttest{
-#'   try(load_mlb_schedule(2024))
+#'   try(load_mlb_schedule(2020))
 #' }
 load_mlb_schedule <- function(seasons = most_recent_mlb_season(), ...,
                               dbConnection = NULL, tablename = NULL) {

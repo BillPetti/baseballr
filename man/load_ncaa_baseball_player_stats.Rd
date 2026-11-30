@@ -95,6 +95,6 @@ A stat that does not apply to the row's section is \code{NA}.
 }
 \examples{
 \donttest{
-  try(load_ncaa_baseball_player_stats(2024))
+  try(load_ncaa_baseball_player_stats(2020))
 }
 }

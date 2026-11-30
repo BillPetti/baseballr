@@ -28,6 +28,13 @@ r_type <- function(x) if (is.list(x)) "list" else typeof(x)
 # without `woba` and `ba`; the .rds (and .csv) still date from 2026-09-03 and
 # carry them (sportsdataverse-data release mlb_hitting_models).
 known_r_only <- list(load_mlb_expected_stats = c("woba", "ba"))
+# The same rewrite changed the values: the hitting-model .rds and .parquet of
+# a season disagree (2020 expected_stats `pa` sums to 95,377 in the .rds and
+# 336,648 in the .parquet). Their values are not compared; the test instead
+# checks they still differ, so it fails once the release is rebuilt.
+known_value_divergence <- c(
+  "load_mlb_expected_stats", "load_mlb_expected_hr", "load_mlb_batter_projection"
+)
 
 test_that("the parity fixture covers the shared loaders with a type map for every dtype", {
   skip_on_cran()
@@ -78,12 +85,40 @@ test_that("the csv contracts baseballr reads with match sportsdataverse-py's col
   }
 })
 
+# The sdv-reference-data tables (read from csv) are republished in place as
+# they are curated, so only their columns and types are pinned; every other
+# table is a past season, pinned to its row count and value fingerprints.
+reference_tables <- c(
+  "load_mlb_groups", "load_mlb_group_seasons", "load_mlb_group_aliases",
+  "load_mlb_team_group_seasons", "load_mlb_team_aliases",
+  "load_ncaa_baseball_groups", "load_ncaa_baseball_group_seasons",
+  "load_ncaa_baseball_group_aliases", "load_ncaa_baseball_team_group_seasons",
+  "load_mlb_park_dimensions"
+)
+
+# The same fingerprint data-raw/parity_loader_schemas.py records from sdv-py.
+fingerprint <- function(x) {
+  out <- list(nulls = sum(is.na(x)))
+  if (is.numeric(x)) out$sum <- sum(as.double(x), na.rm = TRUE)
+  if (is.logical(x)) out$sum <- sum(x, na.rm = TRUE)
+  if (is.character(x)) out$n_unique <- length(unique(x[!is.na(x)]))
+  out
+}
+
+# The live checks download about 100 MB; in CI they run on Linux only.
+skip_live_parity_off_linux_ci <- function() {
+  if (nzchar(Sys.getenv("CI")) && Sys.info()[["sysname"]] != "Linux") {
+    skip("Live loader parity runs on Linux only in CI")
+  }
+}
+
 for (e in parity_fixture()$loaders) local({
   e <- e
   label <- if (is.null(e$season)) e$r else paste0(e$r, "(", e$season, ")")
   test_that(paste("live parity with sportsdataverse-py:", label), {
     skip_on_cran()
     skip_load_test()
+    skip_live_parity_off_linux_ci()
     skip_if_offline("github.com")
     fn <- getExportedValue("baseballr", e$r)
     x <- if (is.null(e$season)) fn() else fn(seasons = e$season)
@@ -94,10 +129,27 @@ for (e in parity_fixture()$loaders) local({
     extra <- known_r_only[[e$r]] %||% character()
 
     expect_s3_class(x, "baseballr_data")
-    expect_equal(nrow(x), e$n_rows, info = label)
     expect_equal(setdiff(colnames(x), extra), py_names, info = label)
     expect_equal(intersect(extra, colnames(x)), extra, info = label)
     r_types <- vapply(as.list(x)[py_names], r_type, "")
     expect_equal(r_types, py_types, info = label)
+
+    if (e$r %in% reference_tables) {
+      expect_gt(nrow(x), 0)
+      return(invisible())
+    }
+    expect_equal(nrow(x), e$n_rows, info = label)
+    same <- vapply(py_names, function(col) {
+      isTRUE(all.equal(fingerprint(x[[col]]), e$values[[col]], tolerance = 1e-9))
+    }, logical(1))
+    if (e$r %in% known_value_divergence) {
+      expect_false(all(same), info = label)
+      return(invisible())
+    }
+    expect_equal(names(same)[!same], character(), info = label)
+    for (col in names(same)[!same]) {
+      expect_equal(fingerprint(x[[col]]), e$values[[col]], tolerance = 1e-9,
+                   info = paste(label, col))
+    }
   })
 })

@@ -60,6 +60,6 @@ season to the \code{mlb_pitches} release tag on the
 }
 \examples{
 \donttest{
-  try(load_mlb_pitches(2024))
+  try(load_mlb_pitches(2020))
 }
 }

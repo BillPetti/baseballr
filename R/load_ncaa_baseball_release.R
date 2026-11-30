@@ -37,7 +37,7 @@
 #' @export
 #' @examples
 #' \donttest{
-#'   try(load_ncaa_baseball_games(2024))
+#'   try(load_ncaa_baseball_games(2020))
 #' }
 load_ncaa_baseball_games <- function(seasons = most_recent_ncaa_baseball_season(), ...,
                                      dbConnection = NULL, tablename = NULL) {
@@ -81,7 +81,7 @@ load_ncaa_baseball_games <- function(seasons = most_recent_ncaa_baseball_season(
 #' @export
 #' @examples
 #' \donttest{
-#'   try(load_ncaa_baseball_linescore(2024))
+#'   try(load_ncaa_baseball_linescore(2020))
 #' }
 load_ncaa_baseball_linescore <- function(seasons = most_recent_ncaa_baseball_season(), ...,
                                          dbConnection = NULL, tablename = NULL) {
@@ -170,7 +170,7 @@ load_ncaa_baseball_linescore <- function(seasons = most_recent_ncaa_baseball_sea
 #' @export
 #' @examples
 #' \donttest{
-#'   try(load_ncaa_baseball_player_stats(2024))
+#'   try(load_ncaa_baseball_player_stats(2020))
 #' }
 load_ncaa_baseball_player_stats <- function(seasons = most_recent_ncaa_baseball_season(), ...,
                                             dbConnection = NULL, tablename = NULL) {
@@ -213,7 +213,7 @@ load_ncaa_baseball_player_stats <- function(seasons = most_recent_ncaa_baseball_
 #' @export
 #' @examples
 #' \donttest{
-#'   try(load_ncaa_baseball_rosters(2024))
+#'   try(load_ncaa_baseball_rosters(2020))
 #' }
 load_ncaa_baseball_rosters <- function(seasons = most_recent_ncaa_baseball_season(), ...,
                                        dbConnection = NULL, tablename = NULL) {
@@ -276,7 +276,7 @@ load_ncaa_baseball_rosters <- function(seasons = most_recent_ncaa_baseball_seaso
 #' @export
 #' @examples
 #' \donttest{
-#'   try(load_ncaa_baseball_situational_stats(2024))
+#'   try(load_ncaa_baseball_situational_stats(2020))
 #' }
 load_ncaa_baseball_situational_stats <- function(seasons = most_recent_ncaa_baseball_season(), ...,
                                                  dbConnection = NULL, tablename = NULL) {
@@ -323,7 +323,7 @@ load_ncaa_baseball_situational_stats <- function(seasons = most_recent_ncaa_base
 #' @export
 #' @examples
 #' \donttest{
-#'   try(load_ncaa_baseball_team_stats(2024))
+#'   try(load_ncaa_baseball_team_stats(2020))
 #' }
 load_ncaa_baseball_team_stats <- function(seasons = most_recent_ncaa_baseball_season(), ...,
                                           dbConnection = NULL, tablename = NULL) {

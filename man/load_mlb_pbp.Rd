@@ -55,6 +55,6 @@ release tag on the
 }
 \examples{
 \donttest{
-  try(load_mlb_pbp(2024))
+  try(load_mlb_pbp(2020))
 }
 }
