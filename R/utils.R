@@ -103,6 +103,7 @@ request_with_proxy <- function(url, ..., headers = .ncaa_headers(),
     blocked <- httr2::resp_status(resp) == 403L || .ncaa_is_blocked(body_peek)
     if (blocked) {
       html <- .ncaa_chromote_fetch(url)
+      if (.ncaa_is_terms_wall(NULL, html)) .ncaa_abort_terms_wall(url)
       if (!is.null(html) && nchar(html) > 0) {
         resp <- httr2::response(
           status_code = 200L,
