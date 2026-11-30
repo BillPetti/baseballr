@@ -156,7 +156,7 @@
 #'    |player_id   |integer   |MLB player id. |
 #'    |player_name |character |Always `NA`: the releases carry ids only. |
 #'    |metric      |character |Always `wpa`. |
-#'    |value       |double    |The player's WPA for his side, as batter and pitcher. |
+#'    |value       |double    |The player's WPA for his side, as batter and pitcher (0 for every player of a game without WPA, where the most plate appearances decide). |
 #'
 #' @seealso [load_mlb_wpa()] and [load_mlb_re24_matrix()] for two of the
 #'   inputs.
@@ -190,7 +190,7 @@ mlb_game_story <- function(pbp, schedule, wpa, re24) {
   keyed <- .gs_drop_na_ids(inputs[c("pbp", "schedule", "wpa")])
   games <- .mlb_gs_games(keyed$schedule, keyed$pbp)
   if (!nrow(games)) return(.gs_empty())
-  st <- .mlb_gs_states(keyed$pbp, inputs$re24, games)
+  st <- .mlb_gs_states(keyed$pbp, inputs$re24, games, call = rlang::current_env())
   w <- keyed$wpa
   # the release keys a PA's effect to the next index: move it back to the PA that made it
   wk <- paste(.gs_int(w$game_id), .gs_int(w$at_bat_index) - 1L)
@@ -262,7 +262,7 @@ mlb_game_story <- function(pbp, schedule, wpa, re24) {
 #' runs it scored, its batting and fielding team, the side's starter and its RE24
 #' @keywords internal
 #' @noRd
-.mlb_gs_states <- function(pbp, re24, games) {
+.mlb_gs_states <- function(pbp, re24, games, call = rlang::caller_env()) {
   # a game collected twice repeats every PA key: count it once
   p <- pbp[!duplicated(paste(.gs_int(pbp$game_pk), .gs_int(pbp$at_bat_index))), , drop = FALSE]
   x <- data.frame(
@@ -324,14 +324,17 @@ mlb_game_story <- function(pbp, schedule, wpa, re24) {
   )
   missing <- sort(setdiff(unique(x$season[!is.na(x$season)]), re$season))
   if (length(missing)) {
+    seasons <- as.character(missing)
     cli::cli_abort(
-      "{.arg re24} has no run expectancy for season{?s} {missing}: pass {.fn load_mlb_re24_matrix} for {?it/them}."
+      "{.arg re24} has no run expectancy for season{?s} {seasons}: pass {.fn load_mlb_re24_matrix} for {?it/them}.",
+      call = call
     )
   }
   if (anyNA(x$re)) {
     # a state the matrix lacks would count as 0 in the staff sums
     cli::cli_abort(
-      "{.arg re24} has no run expectancy for some plate appearances' base-out states: pass a full {.fn load_mlb_re24_matrix}."
+      "{.arg re24} has no run expectancy for some plate appearances' base-out states: pass a full {.fn load_mlb_re24_matrix}.",
+      call = call
     )
   }
   # the state after a PA is the next PA's; after the half's last PA it is worth 0

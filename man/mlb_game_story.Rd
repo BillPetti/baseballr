@@ -121,7 +121,7 @@ or for a plate appearance's base-out state.
    player_id \tab integer \tab MLB player id. \cr
    player_name \tab character \tab Always \code{NA}: the releases carry ids only. \cr
    metric \tab character \tab Always \code{wpa}. \cr
-   value \tab double \tab The player's WPA for his side, as batter and pitcher. \cr
+   value \tab double \tab The player's WPA for his side, as batter and pitcher (0 for every player of a game without WPA, where the most plate appearances decide). \cr
 }
 }
 \description{
@@ -177,7 +177,7 @@ try({
   sched <- read_release("mlb_schedules/mlb_schedule_2023.rds")
   sched <- sched[sched$detailed_state == "Final" & sched$game_pk == 716356, ]
   story <- mlb_game_story(pbp, sched, load_mlb_wpa(2023), load_mlb_re24_matrix(2023))
-  story$edges
+  print(story$edges)
   story$moment[, c("period", "clock", "text", "wpa")]
 })
 }

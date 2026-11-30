@@ -121,8 +121,15 @@ test_that("a matrix without a game's season or one of its states aborts", {
   w <- gs_case(i$wpa, "as_released")
   expect_error(
     mlb_game_story(pbp, sched, w, i$re24[i$re24$season != 2023, ]),
-    "no run expectancy for season.*2023"
+    "no run expectancy for season 2023:",
+    class = "rlang_error"
   )
+  err <- expect_error(
+    mlb_game_story(pbp, sched, w, i$re24[0, ]),
+    "no run expectancy for seasons 2023 and 2024:"
+  )
+  expect_match(conditionMessage(err), "for them")
+  expect_identical(rlang::call_name(err$call), "mlb_game_story")
   gap <- i$re24[!(i$re24$base_state == "1__" & i$re24$outs == 0), ]
   expect_error(mlb_game_story(pbp, sched, w, gap), "base-out states")
 })
