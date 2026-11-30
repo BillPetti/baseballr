@@ -14,6 +14,40 @@
   by season, 2001+, from the `mlb_parks` sportsdataverse-data release. Built
   from the MLB Stats API with cited corrections for fence moves the API lags
   or misses; `venue_id` stays character.
+- Release loaders, all but `load_mlb_oaa_direction()` already in sportsdataverse-py,
+  reading the `.rds` of the same sportsdataverse-data releases it reads as `.parquet`:
+  - `load_mlb_pbp()`, `load_mlb_pitches()`, `load_mlb_runners()`,
+    `load_mlb_schedule()` (1988+) and `load_mlb_statcast()` (2015+): MLB
+    plate appearances, pitches, runner movements, schedules and Statcast
+    pitches by season. `load_mlb_statcast()` returns the runner ids `on_1b`,
+    `on_2b` and `on_3b` as integers (the release stores doubles).
+  - `load_mlb_team_aliases()`: every CBS, Fox, MLB and Yahoo id and name for
+    each MLB team, keyed on the ESPN team id (`team_id` stays character).
+  - `load_mlb_leverage_index()` (2020+) and `load_mlb_oaa_direction()` (2026,
+    the only season published): the leverage index by win-expectancy state
+    bucket, and outs above average split into `in` / `back` / `lateral`.
+  - `load_ncaa_baseball_games()`, `load_ncaa_baseball_linescore()`,
+    `load_ncaa_baseball_player_stats()`, `load_ncaa_baseball_situational_stats()`,
+    `load_ncaa_baseball_team_stats()` (2012+) and `load_ncaa_baseball_rosters()`
+    (2011+): NCAA baseball box scores, line scores and rosters by season.
+  - `load_ncaa_baseball_teams()` gains a `seasons` argument (2011+): given
+    seasons, it reads the per-season `ncaa_baseball_teams` release
+    (`team_id`, `team_name`, `division`, `season`, with `team_id` character).
+    The default `seasons = NULL` returns the all-years team lookup as before.
+  - Known issue (#457): the NCAA `.rds` release files (rebuilt 2026-11-26/27)
+    store their columns as arrow vectors, so until they are republished every
+    NCAA release loader (`load_ncaa_baseball_pbp()`, `_schedule()`, the new
+    box-score loaders and `load_ncaa_baseball_teams(seasons = )`) needs the
+    arrow package installed to read them.
+
+  Each documents its columns, and a parity test checks every release loader
+  the two packages share (these, the model tables, the group and park tables
+  and the NCAA play-by-play and schedule loaders) against
+  sportsdataverse-py's output for a pinned season: same columns in the same
+  order, matching types, and (for a past season) the same row count and per-column
+  null counts and sums. It found that the `mlb_hitting_models` `.rds` files
+  disagree with the `.parquet` in values (under investigation upstream).
+  The NCAA cases run only where arrow is installed until #457 is fixed.
 - `mlb_game_story()` — how the winner won it, in runs, for one or many MLB
   games: the starting pitchers' and bullpens' runs saved (RE24 against the
   season's run-expectancy matrix, with the extra-inning automatic runner

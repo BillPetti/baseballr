@@ -6,22 +6,27 @@
 
 # Internal worker: validates seasons, builds release URLs for
 # {stem}_{season}.rds under the given tag, downloads (optional progressr),
-# optionally writes into a DB, and tags the result baseballr_data.
+# applies `transform` (if any) to the combined frame, optionally writes into a
+# DB, and tags the result baseballr_data. Also serves the per-season MLB
+# play-by-play and NCAA release loaders (R/load_mlb_release.R,
+# R/load_ncaa_baseball_release.R), which pass their own `max_season`.
 #' @keywords internal
 #' @noRd
 .mlb_model_release_loader <- function(seasons, release_tag, file_prefix,
                                       min_season, description,
-                                      dbConnection = NULL, tablename = NULL) {
+                                      dbConnection = NULL, tablename = NULL,
+                                      max_season = most_recent_mlb_season(),
+                                      transform = NULL) {
   old <- options(list(stringsAsFactors = FALSE, scipen = 999))
   on.exit(options(old), add = TRUE)
 
   in_db <- !is.null(dbConnection) && !is.null(tablename)
 
-  if (isTRUE(seasons)) seasons <- min_season:most_recent_mlb_season()
+  if (isTRUE(seasons)) seasons <- min_season:max_season
 
   stopifnot(is.numeric(seasons),
             all(seasons >= min_season),
-            all(seasons <= most_recent_mlb_season()))
+            all(seasons <= max_season))
 
   urls <- paste0(
     "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/",
@@ -38,6 +43,7 @@
     res
   })
   out <- data.table::rbindlist(out, use.names = TRUE, fill = TRUE)
+  if (!is.null(transform)) out <- transform(out)
   if (in_db) {
     DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE)
     return(invisible(NULL))
@@ -63,6 +69,9 @@
 #' * `load_mlb_re24_matrix()` / `load_mlb_we_table()` / `load_mlb_wpa()` --
 #'   game-state references (run-expectancy matrix, win-expectancy table, and
 #'   per-play win probability added).
+#'
+#' [load_mlb_leverage_index()] and [load_mlb_oaa_direction()] load two more
+#' tables from these tags and document their columns on their own pages.
 #'
 #' Coverage starts in 2015 (2016 for `load_mlb_batter_projection()`) and runs
 #' through the most recent season.
@@ -186,5 +195,84 @@ load_mlb_wpa <- function(seasons = most_recent_mlb_season(), ...,
                          dbConnection = NULL, tablename = NULL) {
   .mlb_model_release_loader(seasons, "mlb_game_state", "mlb_wpa", 2015,
     "MLB win probability added data from the SportsDataverse data repo",
+    dbConnection = dbConnection, tablename = tablename)
+}
+
+#' @title
+#' **Load the MLB leverage index table from the SportsDataverse data repo**
+#' @rdname load_mlb_leverage_index
+#' @description Leverage index by game state: one row per
+#'   [load_mlb_we_table()] state bucket (inning, half, base state, outs and
+#'   score difference), published per season from 2020 to the `mlb_game_state`
+#'   release tag on the
+#'   [sportsdataverse-data releases](https://github.com/sportsdataverse/sportsdataverse-data/releases).
+#'   Each plate appearance's swing is the win-expectancy change it causes, with
+#'   win expectancy read from one table pooled over every regular season since 2015
+#'   and averaged over the season's own plate appearances; a state's leverage
+#'   index is its mean swing over the season's mean swing. Extra half-innings
+#'   open with the automatic runner on 2nd. Regular season only.
+#' @inheritParams mlb_model_loaders
+#' @param seasons A vector of 4-digit seasons, or `TRUE` for every published
+#'   season. (Min: 2020)
+#' @return A `baseballr_data` tibble:
+#'
+#'    |col_name          |types     |description |
+#'    |:-----------------|:---------|:-----------|
+#'    |inning_capped     |integer   |Inning number with the ninth and every extra inning collapsed into 9, the same buckets as load_mlb_we_table. |
+#'    |half              |character |Half-inning, top (away team batting) or bottom (home team batting). |
+#'    |base_state        |character |Three-character pre-play base occupancy where each slot carries its base number when occupied and an underscore when empty, so ___ is bases empty and _2_ is a runner on second only. |
+#'    |outs_start        |integer   |Outs already recorded when the plate appearance began (0-2). |
+#'    |score_diff_bucket |integer   |Home score minus away score before the play, clipped to the range -6 through +6. |
+#'    |leverage_index    |numeric   |Expected absolute change in home win expectancy that a plate appearance starting in this state causes (WE read from one table pooled over the 2015-2026 regular seasons; the game's result after its last PA), divided by the season's plate-appearance-weighted average of that quantity, so 1.0 is an average situation and 2.0 twice as pivotal. |
+#'    |n                 |integer   |Plate appearances in the season that started in this state bucket. |
+#'    |thin              |logical   |True when n is below 50, a small-sample flag; larger buckets also vary noticeably from one season to the next. |
+#'    |season            |integer   |MLB season (calendar year). |
+#'
+#' @export
+#' @examples
+#' \donttest{
+#'   try(load_mlb_leverage_index(2024))
+#' }
+load_mlb_leverage_index <- function(seasons = most_recent_mlb_season(), ...,
+                                    dbConnection = NULL, tablename = NULL) {
+  .mlb_model_release_loader(seasons, "mlb_game_state", "mlb_leverage_index", 2020,
+    "MLB leverage index table from the SportsDataverse data repo",
+    dbConnection = dbConnection, tablename = tablename)
+}
+
+#' @title
+#' **Load MLB outs above average by direction from the SportsDataverse data repo**
+#' @rdname load_mlb_oaa_direction
+#' @description [load_mlb_oaa()] split by the direction the fielder moved to
+#'   the ball: one row per (fielder, position, direction, season), with
+#'   direction `in`, `back` or `lateral`. The split re-groups the same scored
+#'   balls in play (it is not a re-fit), so a fielder-position's three rows sum
+#'   to its [load_mlb_oaa()] value and opportunities. Published to the
+#'   `mlb_fielding_models` release tag on the
+#'   [sportsdataverse-data releases](https://github.com/sportsdataverse/sportsdataverse-data/releases);
+#'   only the 2026 season is published so far.
+#' @inheritParams mlb_model_loaders
+#' @param seasons A vector of 4-digit seasons, or `TRUE` for every published
+#'   season. (Min: 2026)
+#' @return A `baseballr_data` tibble:
+#'
+#'    |col_name      |types     |description |
+#'    |:-------------|:---------|:-----------|
+#'    |fielder_id    |character |MLBAM player id of the fielder, as a string (as in [load_mlb_oaa()]). |
+#'    |position      |integer   |Fielding position number (2 = catcher ... 9 = right field). |
+#'    |direction     |character |Direction the fielder moved to the ball: `in`, `back` or `lateral`. |
+#'    |opportunities |integer   |Scored balls in play in that direction. |
+#'    |oaa           |numeric   |Outs above average on those balls in play. |
+#'    |season        |integer   |Season. |
+#'
+#' @export
+#' @examples
+#' \donttest{
+#'   try(load_mlb_oaa_direction(2026))
+#' }
+load_mlb_oaa_direction <- function(seasons = most_recent_mlb_season(), ...,
+                                   dbConnection = NULL, tablename = NULL) {
+  .mlb_model_release_loader(seasons, "mlb_fielding_models", "mlb_oaa_direction", 2026,
+    "MLB outs above average by direction from the SportsDataverse data repo",
     dbConnection = dbConnection, tablename = tablename)
 }

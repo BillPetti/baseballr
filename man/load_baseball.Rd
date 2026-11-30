@@ -13,6 +13,18 @@
 \item \code{load_ncaa_baseball_schedule()}: Load cleaned NCAA baseball schedule from the baseballr data repo.
 \item \code{load_ncaa_baseball_season_ids()}: Load cleaned NCAA men's college baseball season IDs from the baseballr data repo.
 \item \code{load_ncaa_baseball_teams()}: Load cleaned NCAA men's college baseball teams from the baseballr data repo.
+\item \code{load_ncaa_baseball_games()}, \code{load_ncaa_baseball_linescore()},
+\code{load_ncaa_baseball_player_stats()}, \code{load_ncaa_baseball_rosters()},
+\code{load_ncaa_baseball_situational_stats()}, \code{load_ncaa_baseball_team_stats()}:
+NCAA baseball games, line scores, box scores and rosters by season.
+\item \code{load_mlb_pbp()}, \code{load_mlb_pitches()}, \code{load_mlb_runners()},
+\code{load_mlb_schedule()}, \code{load_mlb_statcast()}: MLB play-by-play (plate
+appearances, pitches, runner movements), schedules and Statcast pitches
+by season.
+\item \code{load_mlb_team_aliases()}: every other source's ids and names for each
+MLB team, keyed on the ESPN team id.
+\item \code{load_mlb_leverage_index()}, \code{load_mlb_oaa_direction()} and the other
+pre-computed model tables in \link{mlb_model_loaders}.
 }
 }
 \details{

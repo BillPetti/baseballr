@@ -1,0 +1,4916 @@
+{
+ "sdvpy_commit": "5e2fc0cb5ad",
+ "recorded_at": "2026-11-30",
+ "loaders": [
+  {
+   "r": "load_mlb_expected_stats",
+   "py": "load_mlb_expected_stats",
+   "season": 2020,
+   "n_rows": 1470,
+   "columns": [
+    [
+     "batter",
+     "Int64"
+    ],
+    [
+     "season",
+     "Int64"
+    ],
+    [
+     "pa",
+     "Int64"
+    ],
+    [
+     "ab",
+     "Int64"
+    ],
+    [
+     "xwoba",
+     "Float64"
+    ],
+    [
+     "xba",
+     "Float64"
+    ],
+    [
+     "xslg",
+     "Float64"
+    ]
+   ],
+   "values": {
+    "batter": {
+     "nulls": 0,
+     "sum": 918404067.0
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 2969400.0
+    },
+    "pa": {
+     "nulls": 0,
+     "sum": 336648.0
+    },
+    "ab": {
+     "nulls": 0,
+     "sum": 326659.0
+    },
+    "xwoba": {
+     "nulls": 659,
+     "sum": 1038.78944708779
+    },
+    "xba": {
+     "nulls": 2,
+     "sum": 34.17876489326377
+    },
+    "xslg": {
+     "nulls": 2,
+     "sum": 56.006037199854404
+    }
+   }
+  },
+  {
+   "r": "load_mlb_expected_hr",
+   "py": "load_mlb_expected_hr",
+   "season": 2020,
+   "n_rows": 806,
+   "columns": [
+    [
+     "batter",
+     "Int64"
+    ],
+    [
+     "season",
+     "Int64"
+    ],
+    [
+     "hr",
+     "Int64"
+    ],
+    [
+     "xhr_neutral",
+     "Float64"
+    ],
+    [
+     "xhr_park_adj",
+     "Float64"
+    ],
+    [
+     "hr_above_expected",
+     "Float64"
+    ]
+   ],
+   "values": {
+    "batter": {
+     "nulls": 0,
+     "sum": 486834126.0
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 1628120.0
+    },
+    "hr": {
+     "nulls": 0,
+     "sum": 2578.0
+    },
+    "xhr_neutral": {
+     "nulls": 0,
+     "sum": 2542.5815968306247
+    },
+    "xhr_park_adj": {
+     "nulls": 0,
+     "sum": 2555.299318323149
+    },
+    "hr_above_expected": {
+     "nulls": 0,
+     "sum": 35.41840316937539
+    }
+   }
+  },
+  {
+   "r": "load_mlb_batter_projection",
+   "py": "load_mlb_batter_projection",
+   "season": 2020,
+   "n_rows": 3342,
+   "columns": [
+    [
+     "batter",
+     "Int64"
+    ],
+    [
+     "age",
+     "Int64"
+    ],
+    [
+     "proj_xwoba",
+     "Float64"
+    ],
+    [
+     "proj_pa",
+     "Float64"
+    ]
+   ],
+   "values": {
+    "batter": {
+     "nulls": 0,
+     "sum": 2016783736.0
+    },
+    "age": {
+     "nulls": 0,
+     "sum": 89753.0
+    },
+    "proj_xwoba": {
+     "nulls": 0,
+     "sum": 1628.0642712941758
+    },
+    "proj_pa": {
+     "nulls": 0,
+     "sum": 2461012.0
+    }
+   }
+  },
+  {
+   "r": "load_mlb_stuff_plus",
+   "py": "load_mlb_stuff_plus",
+   "season": 2020,
+   "n_rows": 3944,
+   "columns": [
+    [
+     "pitcher",
+     "Int64"
+    ],
+    [
+     "pitch_type",
+     "String"
+    ],
+    [
+     "stuff_rv_hat",
+     "Float64"
+    ],
+    [
+     "stuff_plus",
+     "Float64"
+    ],
+    [
+     "season",
+     "Int64"
+    ]
+   ],
+   "values": {
+    "pitcher": {
+     "nulls": 0,
+     "sum": 2380079834.0
+    },
+    "pitch_type": {
+     "nulls": 447,
+     "n_unique": 16
+    },
+    "stuff_rv_hat": {
+     "nulls": 0,
+     "sum": 39.05877127113464
+    },
+    "stuff_plus": {
+     "nulls": 0,
+     "sum": 378279.08477394376
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 7966880.0
+    }
+   }
+  },
+  {
+   "r": "load_mlb_command_plus",
+   "py": "load_mlb_command_plus",
+   "season": 2020,
+   "n_rows": 869,
+   "columns": [
+    [
+     "pitcher",
+     "Int64"
+    ],
+    [
+     "location_rv_hat",
+     "Float64"
+    ],
+    [
+     "command_plus",
+     "Float64"
+    ],
+    [
+     "season",
+     "Int64"
+    ]
+   ],
+   "values": {
+    "pitcher": {
+     "nulls": 0,
+     "sum": 523570527.0
+    },
+    "location_rv_hat": {
+     "nulls": 0,
+     "sum": 3.259360486292162
+    },
+    "command_plus": {
+     "nulls": 0,
+     "sum": 85896.50324123476
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 1755380.0
+    }
+   }
+  },
+  {
+   "r": "load_mlb_xera",
+   "py": "load_mlb_xera",
+   "season": 2020,
+   "n_rows": 737,
+   "columns": [
+    [
+     "pitcher",
+     "Int64"
+    ],
+    [
+     "season",
+     "Int64"
+    ],
+    [
+     "x_woba",
+     "Float64"
+    ],
+    [
+     "x_era",
+     "Float64"
+    ]
+   ],
+   "values": {
+    "pitcher": {
+     "nulls": 0,
+     "sum": 440955017.0
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 1488740.0
+    },
+    "x_woba": {
+     "nulls": 0,
+     "sum": 255.7050207844149
+    },
+    "x_era": {
+     "nulls": 0,
+     "sum": 3922.7550318462127
+    }
+   }
+  },
+  {
+   "r": "load_mlb_oaa",
+   "py": "load_mlb_oaa",
+   "season": 2020,
+   "n_rows": 1343,
+   "columns": [
+    [
+     "fielder_id",
+     "String"
+    ],
+    [
+     "position",
+     "Int64"
+    ],
+    [
+     "opportunities",
+     "UInt32"
+    ],
+    [
+     "oaa",
+     "Float64"
+    ],
+    [
+     "season",
+     "Int64"
+    ]
+   ],
+   "values": {
+    "fielder_id": {
+     "nulls": 0,
+     "n_unique": 732
+    },
+    "position": {
+     "nulls": 0,
+     "sum": 7909.0
+    },
+    "opportunities": {
+     "nulls": 0,
+     "sum": 44547.0
+    },
+    "oaa": {
+     "nulls": 0,
+     "sum": 2.0266172236321154
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 2712860.0
+    }
+   }
+  },
+  {
+   "r": "load_mlb_catcher_framing",
+   "py": "load_mlb_catcher_framing",
+   "season": 2020,
+   "n_rows": 140,
+   "columns": [
+    [
+     "catcher_id",
+     "String"
+    ],
+    [
+     "takes",
+     "UInt32"
+    ],
+    [
+     "framing_runs",
+     "Float64"
+    ],
+    [
+     "strikes_gained",
+     "Float64"
+    ],
+    [
+     "season",
+     "Int64"
+    ]
+   ],
+   "values": {
+    "catcher_id": {
+     "nulls": 0,
+     "n_unique": 140
+    },
+    "takes": {
+     "nulls": 0,
+     "sum": 151704.0
+    },
+    "framing_runs": {
+     "nulls": 0,
+     "sum": -155.3145589193452
+    },
+    "strikes_gained": {
+     "nulls": 0,
+     "sum": -404.3327060413712
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 282800.0
+    }
+   }
+  },
+  {
+   "r": "load_mlb_re24_matrix",
+   "py": "load_mlb_re24_matrix",
+   "season": 2020,
+   "n_rows": 24,
+   "columns": [
+    [
+     "base_state",
+     "String"
+    ],
+    [
+     "outs",
+     "Int64"
+    ],
+    [
+     "re",
+     "Float64"
+    ],
+    [
+     "n",
+     "UInt32"
+    ],
+    [
+     "season",
+     "Int64"
+    ]
+   ],
+   "values": {
+    "base_state": {
+     "nulls": 0,
+     "n_unique": 8
+    },
+    "outs": {
+     "nulls": 0,
+     "sum": 24.0
+    },
+    "re": {
+     "nulls": 0,
+     "sum": 23.393018970732083
+    },
+    "n": {
+     "nulls": 0,
+     "sum": 64595.0
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 48480.0
+    }
+   }
+  },
+  {
+   "r": "load_mlb_we_table",
+   "py": "load_mlb_we_table",
+   "season": 2020,
+   "n_rows": 4403,
+   "columns": [
+    [
+     "inning_capped",
+     "Int64"
+    ],
+    [
+     "half",
+     "String"
+    ],
+    [
+     "base_state",
+     "String"
+    ],
+    [
+     "outs_start",
+     "Int64"
+    ],
+    [
+     "score_diff_bucket",
+     "Int64"
+    ],
+    [
+     "home_win_exp",
+     "Float64"
+    ],
+    [
+     "n",
+     "UInt32"
+    ],
+    [
+     "thin",
+     "Boolean"
+    ],
+    [
+     "season",
+     "Int64"
+    ]
+   ],
+   "values": {
+    "inning_capped": {
+     "nulls": 0,
+     "sum": 22982.0
+    },
+    "half": {
+     "nulls": 0,
+     "n_unique": 2
+    },
+    "base_state": {
+     "nulls": 0,
+     "n_unique": 8
+    },
+    "outs_start": {
+     "nulls": 0,
+     "sum": 4750.0
+    },
+    "score_diff_bucket": {
+     "nulls": 0,
+     "sum": -853.0
+    },
+    "home_win_exp": {
+     "nulls": 0,
+     "sum": 2243.2314764458847
+    },
+    "n": {
+     "nulls": 0,
+     "sum": 66647.0
+    },
+    "thin": {
+     "nulls": 0,
+     "sum": 4099
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 8894060.0
+    }
+   }
+  },
+  {
+   "r": "load_mlb_wpa",
+   "py": "load_mlb_wpa",
+   "season": 2020,
+   "n_rows": 67545,
+   "columns": [
+    [
+     "game_id",
+     "String"
+    ],
+    [
+     "at_bat_index",
+     "Int64"
+    ],
+    [
+     "wpa",
+     "Float64"
+    ],
+    [
+     "season",
+     "Int64"
+    ]
+   ],
+   "values": {
+    "game_id": {
+     "nulls": 0,
+     "n_unique": 898
+    },
+    "at_bat_index": {
+     "nulls": 0,
+     "sum": 2543874.0
+    },
+    "wpa": {
+     "nulls": 0,
+     "sum": 45.0
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 136440900.0
+    }
+   }
+  },
+  {
+   "r": "load_mlb_leverage_index",
+   "py": "load_mlb_leverage_index",
+   "season": 2020,
+   "n_rows": 4403,
+   "columns": [
+    [
+     "inning_capped",
+     "Int64"
+    ],
+    [
+     "half",
+     "String"
+    ],
+    [
+     "base_state",
+     "String"
+    ],
+    [
+     "outs_start",
+     "Int64"
+    ],
+    [
+     "score_diff_bucket",
+     "Int64"
+    ],
+    [
+     "leverage_index",
+     "Float64"
+    ],
+    [
+     "n",
+     "UInt32"
+    ],
+    [
+     "thin",
+     "Boolean"
+    ],
+    [
+     "season",
+     "Int64"
+    ]
+   ],
+   "values": {
+    "inning_capped": {
+     "nulls": 0,
+     "sum": 22982.0
+    },
+    "half": {
+     "nulls": 0,
+     "n_unique": 2
+    },
+    "base_state": {
+     "nulls": 0,
+     "n_unique": 8
+    },
+    "outs_start": {
+     "nulls": 0,
+     "sum": 4750.0
+    },
+    "score_diff_bucket": {
+     "nulls": 0,
+     "sum": -853.0
+    },
+    "leverage_index": {
+     "nulls": 0,
+     "sum": 6060.443842383443
+    },
+    "n": {
+     "nulls": 0,
+     "sum": 66647.0
+    },
+    "thin": {
+     "nulls": 0,
+     "sum": 4099
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 8894060.0
+    }
+   }
+  },
+  {
+   "r": "load_mlb_pbp",
+   "py": "load_mlb_pbp",
+   "season": 2020,
+   "n_rows": 70667,
+   "columns": [
+    [
+     "game_pk",
+     "Int64"
+    ],
+    [
+     "at_bat_index",
+     "Int64"
+    ],
+    [
+     "inning",
+     "Int64"
+    ],
+    [
+     "half_inning",
+     "String"
+    ],
+    [
+     "batter_id",
+     "Int64"
+    ],
+    [
+     "pitcher_id",
+     "Int64"
+    ],
+    [
+     "event_type",
+     "String"
+    ],
+    [
+     "event",
+     "String"
+    ],
+    [
+     "description",
+     "String"
+    ],
+    [
+     "rbi",
+     "Int64"
+    ],
+    [
+     "away_score",
+     "Int64"
+    ],
+    [
+     "home_score",
+     "Int64"
+    ],
+    [
+     "is_scoring_play",
+     "Boolean"
+    ],
+    [
+     "outs",
+     "Int64"
+    ],
+    [
+     "start_time",
+     "String"
+    ],
+    [
+     "end_time",
+     "String"
+    ],
+    [
+     "post_on_first_id",
+     "Int64"
+    ],
+    [
+     "post_on_second_id",
+     "Int64"
+    ],
+    [
+     "post_on_third_id",
+     "Int64"
+    ]
+   ],
+   "values": {
+    "game_pk": {
+     "nulls": 0,
+     "sum": 44623582295.0
+    },
+    "at_bat_index": {
+     "nulls": 0,
+     "sum": 2629411.0
+    },
+    "inning": {
+     "nulls": 0,
+     "sum": 344324.0
+    },
+    "half_inning": {
+     "nulls": 0,
+     "n_unique": 2
+    },
+    "batter_id": {
+     "nulls": 0,
+     "sum": 41496515016.0
+    },
+    "pitcher_id": {
+     "nulls": 0,
+     "sum": 41880531233.0
+    },
+    "event_type": {
+     "nulls": 0,
+     "n_unique": 34
+    },
+    "event": {
+     "nulls": 0,
+     "n_unique": 40
+    },
+    "description": {
+     "nulls": 1,
+     "n_unique": 48261
+    },
+    "rbi": {
+     "nulls": 0,
+     "sum": 8432.0
+    },
+    "away_score": {
+     "nulls": 0,
+     "sum": 173414.0
+    },
+    "home_score": {
+     "nulls": 0,
+     "sum": 166067.0
+    },
+    "is_scoring_play": {
+     "nulls": 0,
+     "sum": 6580
+    },
+    "outs": {
+     "nulls": 0,
+     "sum": 118096.0
+    },
+    "start_time": {
+     "nulls": 0,
+     "n_unique": 70666
+    },
+    "end_time": {
+     "nulls": 0,
+     "n_unique": 70667
+    },
+    "post_on_first_id": {
+     "nulls": 46816,
+     "sum": 14015394560.0
+    },
+    "post_on_second_id": {
+     "nulls": 57727,
+     "sum": 7602283184.0
+    },
+    "post_on_third_id": {
+     "nulls": 63871,
+     "sum": 3997659394.0
+    }
+   }
+  },
+  {
+   "r": "load_mlb_pitches",
+   "py": "load_mlb_pitches",
+   "season": 2020,
+   "n_rows": 279660,
+   "columns": [
+    [
+     "game_pk",
+     "Int64"
+    ],
+    [
+     "at_bat_index",
+     "Int64"
+    ],
+    [
+     "pitch_number",
+     "Int64"
+    ],
+    [
+     "batter_id",
+     "Int64"
+    ],
+    [
+     "pitcher_id",
+     "Int64"
+    ],
+    [
+     "pitch_type",
+     "String"
+    ],
+    [
+     "pitch_name",
+     "String"
+    ],
+    [
+     "call_code",
+     "String"
+    ],
+    [
+     "call_description",
+     "String"
+    ],
+    [
+     "balls",
+     "Int64"
+    ],
+    [
+     "strikes",
+     "Int64"
+    ],
+    [
+     "outs",
+     "Int64"
+    ],
+    [
+     "start_speed",
+     "Float64"
+    ],
+    [
+     "end_speed",
+     "Float64"
+    ],
+    [
+     "spin_rate",
+     "Float64"
+    ],
+    [
+     "extension",
+     "Float64"
+    ],
+    [
+     "px",
+     "Float64"
+    ],
+    [
+     "pz",
+     "Float64"
+    ],
+    [
+     "sz_top",
+     "Float64"
+    ],
+    [
+     "sz_bot",
+     "Float64"
+    ],
+    [
+     "launch_speed",
+     "Float64"
+    ],
+    [
+     "launch_angle",
+     "Float64"
+    ],
+    [
+     "total_distance",
+     "Float64"
+    ],
+    [
+     "trajectory",
+     "String"
+    ],
+    [
+     "hardness",
+     "String"
+    ]
+   ],
+   "values": {
+    "game_pk": {
+     "nulls": 0,
+     "sum": 176595781981.0
+    },
+    "at_bat_index": {
+     "nulls": 0,
+     "sum": 10378515.0
+    },
+    "pitch_number": {
+     "nulls": 0,
+     "sum": 819930.0
+    },
+    "batter_id": {
+     "nulls": 0,
+     "sum": 164327077690.0
+    },
+    "pitcher_id": {
+     "nulls": 0,
+     "sum": 165836204173.0
+    },
+    "pitch_type": {
+     "nulls": 369,
+     "n_unique": 14
+    },
+    "pitch_name": {
+     "nulls": 345,
+     "n_unique": 15
+    },
+    "call_code": {
+     "nulls": 0,
+     "n_unique": 15
+    },
+    "call_description": {
+     "nulls": 0,
+     "n_unique": 14
+    },
+    "balls": {
+     "nulls": 0,
+     "sum": 356768.0
+    },
+    "strikes": {
+     "nulls": 0,
+     "sum": 362288.0
+    },
+    "outs": {
+     "nulls": 0,
+     "sum": 274003.0
+    },
+    "start_speed": {
+     "nulls": 369,
+     "sum": 24718332.300000004
+    },
+    "end_speed": {
+     "nulls": 369,
+     "sum": 22736431.099999998
+    },
+    "spin_rate": {
+     "nulls": 1690,
+     "sum": 628870045.0
+    },
+    "extension": {
+     "nulls": 950,
+     "sum": 1760513.1775016824
+    },
+    "px": {
+     "nulls": 369,
+     "sum": 12358.603205385023
+    },
+    "pz": {
+     "nulls": 369,
+     "sum": 624930.1955156735
+    },
+    "sz_top": {
+     "nulls": 0,
+     "sum": 943239.5780614158
+    },
+    "sz_bot": {
+     "nulls": 0,
+     "sum": 444900.0320619136
+    },
+    "launch_speed": {
+     "nulls": 233499,
+     "sum": 4064739.2
+    },
+    "launch_angle": {
+     "nulls": 233499,
+     "sum": 573337.0
+    },
+    "total_distance": {
+     "nulls": 233504,
+     "sum": 7728607.0
+    },
+    "trajectory": {
+     "nulls": 233137,
+     "n_unique": 8
+    },
+    "hardness": {
+     "nulls": 233137,
+     "n_unique": 3
+    }
+   }
+  },
+  {
+   "r": "load_mlb_runners",
+   "py": "load_mlb_runners",
+   "season": 2020,
+   "n_rows": 95346,
+   "columns": [
+    [
+     "game_pk",
+     "Int64"
+    ],
+    [
+     "at_bat_index",
+     "Int64"
+    ],
+    [
+     "runner_id",
+     "Int64"
+    ],
+    [
+     "origin_base",
+     "String"
+    ],
+    [
+     "start_base",
+     "String"
+    ],
+    [
+     "end_base",
+     "String"
+    ],
+    [
+     "out_base",
+     "String"
+    ],
+    [
+     "is_out",
+     "Boolean"
+    ],
+    [
+     "out_number",
+     "Int64"
+    ],
+    [
+     "event",
+     "String"
+    ],
+    [
+     "event_type",
+     "String"
+    ],
+    [
+     "movement_reason",
+     "String"
+    ],
+    [
+     "is_scoring_event",
+     "Boolean"
+    ],
+    [
+     "rbi",
+     "Boolean"
+    ],
+    [
+     "earned",
+     "Boolean"
+    ],
+    [
+     "responsible_pitcher_id",
+     "Int64"
+    ]
+   ],
+   "values": {
+    "game_pk": {
+     "nulls": 0,
+     "sum": 60206638272.0
+    },
+    "at_bat_index": {
+     "nulls": 0,
+     "sum": 3605297.0
+    },
+    "runner_id": {
+     "nulls": 0,
+     "sum": 56046704281.0
+    },
+    "origin_base": {
+     "nulls": 71062,
+     "n_unique": 3
+    },
+    "start_base": {
+     "nulls": 70553,
+     "n_unique": 3
+    },
+    "end_base": {
+     "nulls": 49243,
+     "n_unique": 4
+    },
+    "out_base": {
+     "nulls": 46137,
+     "n_unique": 4
+    },
+    "is_out": {
+     "nulls": 34,
+     "sum": 49209
+    },
+    "out_number": {
+     "nulls": 46137,
+     "sum": 98348.0
+    },
+    "event": {
+     "nulls": 0,
+     "n_unique": 48
+    },
+    "event_type": {
+     "nulls": 0,
+     "n_unique": 42
+    },
+    "movement_reason": {
+     "nulls": 70519,
+     "n_unique": 28
+    },
+    "is_scoring_event": {
+     "nulls": 0,
+     "sum": 8810
+    },
+    "rbi": {
+     "nulls": 0,
+     "sum": 8432
+    },
+    "earned": {
+     "nulls": 0,
+     "sum": 8085
+    },
+    "responsible_pitcher_id": {
+     "nulls": 86536,
+     "sum": 5227247045.0
+    }
+   }
+  },
+  {
+   "r": "load_mlb_schedule",
+   "py": "load_mlb_schedule",
+   "season": 2020,
+   "n_rows": 1375,
+   "columns": [
+    [
+     "game_pk",
+     "Int64"
+    ],
+    [
+     "game_date",
+     "String"
+    ],
+    [
+     "game_datetime",
+     "String"
+    ],
+    [
+     "season",
+     "Int64"
+    ],
+    [
+     "game_type",
+     "String"
+    ],
+    [
+     "status_code",
+     "String"
+    ],
+    [
+     "detailed_state",
+     "String"
+    ],
+    [
+     "abstract_state",
+     "String"
+    ],
+    [
+     "home_team_id",
+     "Int64"
+    ],
+    [
+     "home_team_name",
+     "String"
+    ],
+    [
+     "home_score",
+     "Int64"
+    ],
+    [
+     "away_team_id",
+     "Int64"
+    ],
+    [
+     "away_team_name",
+     "String"
+    ],
+    [
+     "away_score",
+     "Int64"
+    ],
+    [
+     "venue_id",
+     "Int64"
+    ],
+    [
+     "venue_name",
+     "String"
+    ],
+    [
+     "double_header",
+     "String"
+    ],
+    [
+     "game_number",
+     "Int64"
+    ],
+    [
+     "series_description",
+     "String"
+    ]
+   ],
+   "values": {
+    "game_pk": {
+     "nulls": 0,
+     "sum": 860064766.0
+    },
+    "game_date": {
+     "nulls": 0,
+     "n_unique": 116
+    },
+    "game_datetime": {
+     "nulls": 0,
+     "n_unique": 911
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 2777500.0
+    },
+    "game_type": {
+     "nulls": 0,
+     "n_unique": 7
+    },
+    "status_code": {
+     "nulls": 0,
+     "n_unique": 15
+    },
+    "detailed_state": {
+     "nulls": 0,
+     "n_unique": 4
+    },
+    "abstract_state": {
+     "nulls": 0,
+     "n_unique": 1
+    },
+    "home_team_id": {
+     "nulls": 0,
+     "sum": 177389.0
+    },
+    "home_team_name": {
+     "nulls": 0,
+     "n_unique": 30
+    },
+    "home_score": {
+     "nulls": 89,
+     "sum": 6128.0
+    },
+    "away_team_id": {
+     "nulls": 0,
+     "sum": 188951.0
+    },
+    "away_team_name": {
+     "nulls": 0,
+     "n_unique": 34
+    },
+    "away_score": {
+     "nulls": 89,
+     "sum": 5914.0
+    },
+    "venue_id": {
+     "nulls": 0,
+     "sum": 2856677.0
+    },
+    "venue_name": {
+     "nulls": 0,
+     "n_unique": 55
+    },
+    "double_header": {
+     "nulls": 0,
+     "n_unique": 2
+    },
+    "game_number": {
+     "nulls": 0,
+     "sum": 1490.0
+    },
+    "series_description": {
+     "nulls": 0,
+     "n_unique": 10
+    }
+   }
+  },
+  {
+   "r": "load_mlb_statcast",
+   "py": "load_mlb_statcast",
+   "season": 2020,
+   "n_rows": 316350,
+   "columns": [
+    [
+     "pitch_type",
+     "String"
+    ],
+    [
+     "game_date",
+     "String"
+    ],
+    [
+     "release_speed",
+     "Float64"
+    ],
+    [
+     "release_pos_x",
+     "Float64"
+    ],
+    [
+     "release_pos_z",
+     "Float64"
+    ],
+    [
+     "player_name",
+     "String"
+    ],
+    [
+     "batter",
+     "Int64"
+    ],
+    [
+     "pitcher",
+     "Int64"
+    ],
+    [
+     "events",
+     "String"
+    ],
+    [
+     "description",
+     "String"
+    ],
+    [
+     "spin_dir",
+     "Float64"
+    ],
+    [
+     "spin_rate_deprecated",
+     "Float64"
+    ],
+    [
+     "break_angle_deprecated",
+     "Float64"
+    ],
+    [
+     "break_length_deprecated",
+     "Float64"
+    ],
+    [
+     "zone",
+     "Float64"
+    ],
+    [
+     "des",
+     "String"
+    ],
+    [
+     "game_type",
+     "String"
+    ],
+    [
+     "stand",
+     "String"
+    ],
+    [
+     "p_throws",
+     "String"
+    ],
+    [
+     "home_team",
+     "String"
+    ],
+    [
+     "away_team",
+     "String"
+    ],
+    [
+     "type",
+     "String"
+    ],
+    [
+     "hit_location",
+     "Float64"
+    ],
+    [
+     "bb_type",
+     "String"
+    ],
+    [
+     "balls",
+     "Int64"
+    ],
+    [
+     "strikes",
+     "Int64"
+    ],
+    [
+     "game_year",
+     "Int64"
+    ],
+    [
+     "pfx_x",
+     "Float64"
+    ],
+    [
+     "pfx_z",
+     "Float64"
+    ],
+    [
+     "plate_x",
+     "Float64"
+    ],
+    [
+     "plate_z",
+     "Float64"
+    ],
+    [
+     "on_3b",
+     "Int64"
+    ],
+    [
+     "on_2b",
+     "Int64"
+    ],
+    [
+     "on_1b",
+     "Int64"
+    ],
+    [
+     "outs_when_up",
+     "Int64"
+    ],
+    [
+     "inning",
+     "Int64"
+    ],
+    [
+     "inning_topbot",
+     "String"
+    ],
+    [
+     "hc_x",
+     "Float64"
+    ],
+    [
+     "hc_y",
+     "Float64"
+    ],
+    [
+     "tfs_deprecated",
+     "Float64"
+    ],
+    [
+     "tfs_zulu_deprecated",
+     "Float64"
+    ],
+    [
+     "umpire",
+     "Float64"
+    ],
+    [
+     "sv_id",
+     "String"
+    ],
+    [
+     "vx0",
+     "Float64"
+    ],
+    [
+     "vy0",
+     "Float64"
+    ],
+    [
+     "vz0",
+     "Float64"
+    ],
+    [
+     "ax",
+     "Float64"
+    ],
+    [
+     "ay",
+     "Float64"
+    ],
+    [
+     "az",
+     "Float64"
+    ],
+    [
+     "sz_top",
+     "Float64"
+    ],
+    [
+     "sz_bot",
+     "Float64"
+    ],
+    [
+     "hit_distance_sc",
+     "Float64"
+    ],
+    [
+     "launch_speed",
+     "Float64"
+    ],
+    [
+     "launch_angle",
+     "Float64"
+    ],
+    [
+     "effective_speed",
+     "Float64"
+    ],
+    [
+     "release_spin_rate",
+     "Float64"
+    ],
+    [
+     "release_extension",
+     "Float64"
+    ],
+    [
+     "game_pk",
+     "Int64"
+    ],
+    [
+     "fielder_2",
+     "Int64"
+    ],
+    [
+     "fielder_3",
+     "Int64"
+    ],
+    [
+     "fielder_4",
+     "Int64"
+    ],
+    [
+     "fielder_5",
+     "Int64"
+    ],
+    [
+     "fielder_6",
+     "Int64"
+    ],
+    [
+     "fielder_7",
+     "Int64"
+    ],
+    [
+     "fielder_8",
+     "Int64"
+    ],
+    [
+     "fielder_9",
+     "Int64"
+    ],
+    [
+     "release_pos_y",
+     "Float64"
+    ],
+    [
+     "estimated_ba_using_speedangle",
+     "Float64"
+    ],
+    [
+     "estimated_woba_using_speedangle",
+     "Float64"
+    ],
+    [
+     "woba_value",
+     "Float64"
+    ],
+    [
+     "woba_denom",
+     "Float64"
+    ],
+    [
+     "babip_value",
+     "Float64"
+    ],
+    [
+     "iso_value",
+     "Float64"
+    ],
+    [
+     "launch_speed_angle",
+     "Float64"
+    ],
+    [
+     "at_bat_number",
+     "Int64"
+    ],
+    [
+     "pitch_number",
+     "Int64"
+    ],
+    [
+     "pitch_name",
+     "String"
+    ],
+    [
+     "home_score",
+     "Int64"
+    ],
+    [
+     "away_score",
+     "Int64"
+    ],
+    [
+     "bat_score",
+     "Int64"
+    ],
+    [
+     "fld_score",
+     "Int64"
+    ],
+    [
+     "post_away_score",
+     "Int64"
+    ],
+    [
+     "post_home_score",
+     "Int64"
+    ],
+    [
+     "post_bat_score",
+     "Int64"
+    ],
+    [
+     "post_fld_score",
+     "Int64"
+    ],
+    [
+     "if_fielding_alignment",
+     "String"
+    ],
+    [
+     "of_fielding_alignment",
+     "String"
+    ],
+    [
+     "spin_axis",
+     "Float64"
+    ],
+    [
+     "delta_home_win_exp",
+     "Float64"
+    ],
+    [
+     "delta_run_exp",
+     "Float64"
+    ],
+    [
+     "bat_speed",
+     "Float64"
+    ],
+    [
+     "swing_length",
+     "Float64"
+    ],
+    [
+     "miss_distance",
+     "Float64"
+    ],
+    [
+     "estimated_slg_using_speedangle",
+     "Float64"
+    ],
+    [
+     "delta_pitcher_run_exp",
+     "Float64"
+    ],
+    [
+     "hyper_speed",
+     "Float64"
+    ],
+    [
+     "home_score_diff",
+     "Int64"
+    ],
+    [
+     "bat_score_diff",
+     "Int64"
+    ],
+    [
+     "home_win_exp",
+     "Float64"
+    ],
+    [
+     "bat_win_exp",
+     "Float64"
+    ],
+    [
+     "age_pit_legacy",
+     "Int64"
+    ],
+    [
+     "age_bat_legacy",
+     "Int64"
+    ],
+    [
+     "age_pit",
+     "Int64"
+    ],
+    [
+     "age_bat",
+     "Int64"
+    ],
+    [
+     "n_thruorder_pitcher",
+     "Int64"
+    ],
+    [
+     "n_priorpa_thisgame_player_at_bat",
+     "Int64"
+    ],
+    [
+     "pitcher_days_since_prev_game",
+     "Float64"
+    ],
+    [
+     "batter_days_since_prev_game",
+     "Float64"
+    ],
+    [
+     "pitcher_days_until_next_game",
+     "Float64"
+    ],
+    [
+     "batter_days_until_next_game",
+     "Float64"
+    ],
+    [
+     "api_break_z_with_gravity",
+     "Float64"
+    ],
+    [
+     "api_break_x_arm",
+     "Float64"
+    ],
+    [
+     "api_break_x_batter_in",
+     "Float64"
+    ],
+    [
+     "arm_angle",
+     "Float64"
+    ],
+    [
+     "attack_angle",
+     "Float64"
+    ],
+    [
+     "attack_direction",
+     "Float64"
+    ],
+    [
+     "swing_path_tilt",
+     "Float64"
+    ],
+    [
+     "intercept_ball_minus_batter_pos_x_inches",
+     "Float64"
+    ],
+    [
+     "intercept_ball_minus_batter_pos_y_inches",
+     "Float64"
+    ],
+    [
+     "season",
+     "Int64"
+    ]
+   ],
+   "values": {
+    "pitch_type": {
+     "nulls": 22134,
+     "n_unique": 16
+    },
+    "game_date": {
+     "nulls": 0,
+     "n_unique": 107
+    },
+    "release_speed": {
+     "nulls": 22109,
+     "sum": 26036365.5
+    },
+    "release_pos_x": {
+     "nulls": 22134,
+     "sum": -229701.9
+    },
+    "release_pos_z": {
+     "nulls": 22134,
+     "sum": 1718697.32
+    },
+    "player_name": {
+     "nulls": 0,
+     "n_unique": 1312
+    },
+    "batter": {
+     "nulls": 0,
+     "sum": 186285186354.0
+    },
+    "pitcher": {
+     "nulls": 0,
+     "sum": 187812661473.0
+    },
+    "events": {
+     "nulls": 230721,
+     "n_unique": 22
+    },
+    "description": {
+     "nulls": 0,
+     "n_unique": 14
+    },
+    "spin_dir": {
+     "nulls": 316350,
+     "sum": 0.0
+    },
+    "spin_rate_deprecated": {
+     "nulls": 316350,
+     "sum": 0.0
+    },
+    "break_angle_deprecated": {
+     "nulls": 316350,
+     "sum": 0.0
+    },
+    "break_length_deprecated": {
+     "nulls": 316350,
+     "sum": 0.0
+    },
+    "zone": {
+     "nulls": 22134,
+     "sum": 2714732.0
+    },
+    "des": {
+     "nulls": 230847,
+     "n_unique": 59226
+    },
+    "game_type": {
+     "nulls": 0,
+     "n_unique": 7
+    },
+    "stand": {
+     "nulls": 0,
+     "n_unique": 2
+    },
+    "p_throws": {
+     "nulls": 0,
+     "n_unique": 2
+    },
+    "home_team": {
+     "nulls": 0,
+     "n_unique": 30
+    },
+    "away_team": {
+     "nulls": 0,
+     "n_unique": 31
+    },
+    "type": {
+     "nulls": 0,
+     "n_unique": 3
+    },
+    "hit_location": {
+     "nulls": 242812,
+     "sum": 369690.0
+    },
+    "bb_type": {
+     "nulls": 260067,
+     "n_unique": 4
+    },
+    "balls": {
+     "nulls": 0,
+     "sum": 275173.0
+    },
+    "strikes": {
+     "nulls": 0,
+     "sum": 273600.0
+    },
+    "game_year": {
+     "nulls": 0,
+     "sum": 639027000.0
+    },
+    "pfx_x": {
+     "nulls": 22134,
+     "sum": -42653.39
+    },
+    "pfx_z": {
+     "nulls": 22134,
+     "sum": 186707.07999999996
+    },
+    "plate_x": {
+     "nulls": 22134,
+     "sum": 13113.864480298493
+    },
+    "plate_z": {
+     "nulls": 22134,
+     "sum": 658674.246791563
+    },
+    "on_3b": {
+     "nulls": 285645,
+     "sum": 18131566814.0
+    },
+    "on_2b": {
+     "nulls": 255873,
+     "sum": 35736185358.0
+    },
+    "on_1b": {
+     "nulls": 217094,
+     "sum": 58521569274.0
+    },
+    "outs_when_up": {
+     "nulls": 0,
+     "sum": 310028.0
+    },
+    "inning": {
+     "nulls": 0,
+     "sum": 1541640.0
+    },
+    "inning_topbot": {
+     "nulls": 0,
+     "n_unique": 2
+    },
+    "hc_x": {
+     "nulls": 260126,
+     "sum": 7076204.95
+    },
+    "hc_y": {
+     "nulls": 260126,
+     "sum": 6744615.7299999995
+    },
+    "tfs_deprecated": {
+     "nulls": 316350,
+     "sum": 0.0
+    },
+    "tfs_zulu_deprecated": {
+     "nulls": 316350,
+     "sum": 0.0
+    },
+    "umpire": {
+     "nulls": 316350,
+     "sum": 0.0
+    },
+    "sv_id": {
+     "nulls": 316350,
+     "n_unique": 0
+    },
+    "vx0": {
+     "nulls": 22134,
+     "sum": 701063.9869391993
+    },
+    "vy0": {
+     "nulls": 22134,
+     "sum": -37865726.75115217
+    },
+    "vz0": {
+     "nulls": 22134,
+     "sum": -1193871.2822106641
+    },
+    "ax": {
+     "nulls": 22134,
+     "sum": -738647.8916594215
+    },
+    "ay": {
+     "nulls": 22134,
+     "sum": 7700704.844742053
+    },
+    "az": {
+     "nulls": 22134,
+     "sum": -6939664.896710261
+    },
+    "sz_top": {
+     "nulls": 22134,
+     "sum": 992599.6528630102
+    },
+    "sz_bot": {
+     "nulls": 22134,
+     "sum": 468063.7709350134
+    },
+    "hit_distance_sc": {
+     "nulls": 229497,
+     "sum": 13574396.0
+    },
+    "launch_speed": {
+     "nulls": 229480,
+     "sum": 7198161.6
+    },
+    "launch_angle": {
+     "nulls": 229472,
+     "sum": 1449676.0
+    },
+    "effective_speed": {
+     "nulls": 22916,
+     "sum": 25994275.2
+    },
+    "release_spin_rate": {
+     "nulls": 23621,
+     "sum": 661886645.0
+    },
+    "release_extension": {
+     "nulls": 22896,
+     "sum": 1852970.6
+    },
+    "game_pk": {
+     "nulls": 0,
+     "sum": 199076789213.0
+    },
+    "fielder_2": {
+     "nulls": 0,
+     "sum": 179746626260.0
+    },
+    "fielder_3": {
+     "nulls": 0,
+     "sum": 180726650111.0
+    },
+    "fielder_4": {
+     "nulls": 0,
+     "sum": 190116107078.0
+    },
+    "fielder_5": {
+     "nulls": 0,
+     "sum": 186824298767.0
+    },
+    "fielder_6": {
+     "nulls": 0,
+     "sum": 192327611709.0
+    },
+    "fielder_7": {
+     "nulls": 0,
+     "sum": 189282596483.0
+    },
+    "fielder_8": {
+     "nulls": 0,
+     "sum": 193719657255.0
+    },
+    "fielder_9": {
+     "nulls": 0,
+     "sum": 186857112566.0
+    },
+    "release_pos_y": {
+     "nulls": 22134,
+     "sum": 15942245.099999998
+    },
+    "estimated_ba_using_speedangle": {
+     "nulls": 270698,
+     "sum": 15209.098000000002
+    },
+    "estimated_woba_using_speedangle": {
+     "nulls": 246526,
+     "sum": 22585.439355
+    },
+    "woba_value": {
+     "nulls": 230721,
+     "sum": 28530.899999999994
+    },
+    "woba_denom": {
+     "nulls": 246262,
+     "sum": 69861.0
+    },
+    "babip_value": {
+     "nulls": 230721,
+     "sum": 15613.0
+    },
+    "iso_value": {
+     "nulls": 230721,
+     "sum": 13148.0
+    },
+    "launch_speed_angle": {
+     "nulls": 267706,
+     "sum": 155362.0
+    },
+    "at_bat_number": {
+     "nulls": 0,
+     "sum": 12089326.0
+    },
+    "pitch_number": {
+     "nulls": 0,
+     "sum": 903080.0
+    },
+    "pitch_name": {
+     "nulls": 22134,
+     "n_unique": 16
+    },
+    "home_score": {
+     "nulls": 0,
+     "sum": 729668.0
+    },
+    "away_score": {
+     "nulls": 0,
+     "sum": 757463.0
+    },
+    "bat_score": {
+     "nulls": 0,
+     "sum": 738678.0
+    },
+    "fld_score": {
+     "nulls": 0,
+     "sum": 748453.0
+    },
+    "post_away_score": {
+     "nulls": 0,
+     "sum": 762737.0
+    },
+    "post_home_score": {
+     "nulls": 0,
+     "sum": 735114.0
+    },
+    "post_bat_score": {
+     "nulls": 0,
+     "sum": 749398.0
+    },
+    "post_fld_score": {
+     "nulls": 0,
+     "sum": 748453.0
+    },
+    "if_fielding_alignment": {
+     "nulls": 23802,
+     "n_unique": 4
+    },
+    "of_fielding_alignment": {
+     "nulls": 23802,
+     "n_unique": 4
+    },
+    "spin_axis": {
+     "nulls": 23639,
+     "sum": 51888864.0
+    },
+    "delta_home_win_exp": {
+     "nulls": 744,
+     "sum": 55.995000000000005
+    },
+    "delta_run_exp": {
+     "nulls": 749,
+     "sum": 55.19699999999999
+    },
+    "bat_speed": {
+     "nulls": 316350,
+     "sum": 0.0
+    },
+    "swing_length": {
+     "nulls": 316350,
+     "sum": 0.0
+    },
+    "miss_distance": {
+     "nulls": 316350,
+     "sum": 0.0
+    },
+    "estimated_slg_using_speedangle": {
+     "nulls": 270698,
+     "sum": 25917.655
+    },
+    "delta_pitcher_run_exp": {
+     "nulls": 749,
+     "sum": -55.19699999999999
+    },
+    "hyper_speed": {
+     "nulls": 229014,
+     "sum": 8019003.6
+    },
+    "home_score_diff": {
+     "nulls": 0,
+     "sum": -27795.0
+    },
+    "bat_score_diff": {
+     "nulls": 0,
+     "sum": -9775.0
+    },
+    "home_win_exp": {
+     "nulls": 703,
+     "sum": 162674.182
+    },
+    "bat_win_exp": {
+     "nulls": 703,
+     "sum": 162274.168
+    },
+    "age_pit_legacy": {
+     "nulls": 0,
+     "sum": 8880304.0
+    },
+    "age_bat_legacy": {
+     "nulls": 0,
+     "sum": 8839402.0
+    },
+    "age_pit": {
+     "nulls": 0,
+     "sum": 9047241.0
+    },
+    "age_bat": {
+     "nulls": 0,
+     "sum": 9010680.0
+    },
+    "n_thruorder_pitcher": {
+     "nulls": 0,
+     "sum": 438698.0
+    },
+    "n_priorpa_thisgame_player_at_bat": {
+     "nulls": 0,
+     "sum": 456142.0
+    },
+    "pitcher_days_since_prev_game": {
+     "nulls": 62533,
+     "sum": 1340974.0
+    },
+    "batter_days_since_prev_game": {
+     "nulls": 43290,
+     "sum": 435860.0
+    },
+    "pitcher_days_until_next_game": {
+     "nulls": 61735,
+     "sum": 1374983.0
+    },
+    "batter_days_until_next_game": {
+     "nulls": 43251,
+     "sum": 434513.0
+    },
+    "api_break_z_with_gravity": {
+     "nulls": 22134,
+     "sum": 682224.5800000001
+    },
+    "api_break_x_arm": {
+     "nulls": 22134,
+     "sum": 106366.99
+    },
+    "api_break_x_batter_in": {
+     "nulls": 22134,
+     "sum": -30778.03
+    },
+    "arm_angle": {
+     "nulls": 108052,
+     "sum": 8279257.6
+    },
+    "attack_angle": {
+     "nulls": 316350,
+     "sum": 0.0
+    },
+    "attack_direction": {
+     "nulls": 316350,
+     "sum": 0.0
+    },
+    "swing_path_tilt": {
+     "nulls": 316350,
+     "sum": 0.0
+    },
+    "intercept_ball_minus_batter_pos_x_inches": {
+     "nulls": 316350,
+     "sum": 0.0
+    },
+    "intercept_ball_minus_batter_pos_y_inches": {
+     "nulls": 316350,
+     "sum": 0.0
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 639027000.0
+    }
+   }
+  },
+  {
+   "r": "load_ncaa_baseball_pbp",
+   "py": "load_ncaa_baseball_pbp",
+   "season": 2024,
+   "n_rows": 843540,
+   "columns": [
+    [
+     "contest_id",
+     "String"
+    ],
+    [
+     "inning",
+     "Int64"
+    ],
+    [
+     "inning_top_bot",
+     "String"
+    ],
+    [
+     "batting",
+     "String"
+    ],
+    [
+     "fielding",
+     "String"
+    ],
+    [
+     "play_number",
+     "Int64"
+    ],
+    [
+     "score_away",
+     "Int64"
+    ],
+    [
+     "score_home",
+     "Int64"
+    ],
+    [
+     "batter",
+     "String"
+    ],
+    [
+     "play_type",
+     "String"
+    ],
+    [
+     "hit_trajectory",
+     "String"
+    ],
+    [
+     "fielded_position",
+     "String"
+    ],
+    [
+     "is_hit",
+     "Boolean"
+    ],
+    [
+     "is_out",
+     "Boolean"
+    ],
+    [
+     "strikeout_type",
+     "String"
+    ],
+    [
+     "is_sacrifice",
+     "Boolean"
+    ],
+    [
+     "sac_type",
+     "String"
+    ],
+    [
+     "is_double_play",
+     "Boolean"
+    ],
+    [
+     "rbi",
+     "Int64"
+    ],
+    [
+     "count_balls",
+     "Int64"
+    ],
+    [
+     "count_strikes",
+     "Int64"
+    ],
+    [
+     "pitch_sequence",
+     "String"
+    ],
+    [
+     "error_position",
+     "String"
+    ],
+    [
+     "unearned",
+     "Boolean"
+    ],
+    [
+     "runs_scored",
+     "Int64"
+    ],
+    [
+     "scoring_runners",
+     "List(String)"
+    ],
+    [
+     "runners_advanced",
+     "List(String)"
+    ],
+    [
+     "outs_on_play",
+     "Int64"
+    ],
+    [
+     "is_scoring_play",
+     "Boolean"
+    ],
+    [
+     "description",
+     "String"
+    ],
+    [
+     "source",
+     "String"
+    ],
+    [
+     "espn_game_id",
+     "String"
+    ],
+    [
+     "game_key",
+     "String"
+    ],
+    [
+     "game_date",
+     "String"
+    ],
+    [
+     "location",
+     "String"
+    ],
+    [
+     "attendance",
+     "Int64"
+    ],
+    [
+     "season",
+     "Int64"
+    ]
+   ],
+   "values": {
+    "contest_id": {
+     "nulls": 0,
+     "n_unique": 8472
+    },
+    "inning": {
+     "nulls": 0,
+     "sum": 4308046.0
+    },
+    "inning_top_bot": {
+     "nulls": 0,
+     "n_unique": 2
+    },
+    "batting": {
+     "nulls": 0,
+     "n_unique": 359
+    },
+    "fielding": {
+     "nulls": 0,
+     "n_unique": 359
+    },
+    "play_number": {
+     "nulls": 0,
+     "sum": 43444619.0
+    },
+    "score_away": {
+     "nulls": 0,
+     "sum": 2982407.0
+    },
+    "score_home": {
+     "nulls": 0,
+     "sum": 3342795.0
+    },
+    "batter": {
+     "nulls": 104071,
+     "n_unique": 9676
+    },
+    "play_type": {
+     "nulls": 0,
+     "n_unique": 23
+    },
+    "hit_trajectory": {
+     "nulls": 596903,
+     "n_unique": 5
+    },
+    "fielded_position": {
+     "nulls": 451244,
+     "n_unique": 91
+    },
+    "is_hit": {
+     "nulls": 0,
+     "sum": 160084
+    },
+    "is_out": {
+     "nulls": 0,
+     "sum": 406284
+    },
+    "strikeout_type": {
+     "nulls": 709954,
+     "n_unique": 2
+    },
+    "is_sacrifice": {
+     "nulls": 0,
+     "sum": 8574
+    },
+    "sac_type": {
+     "nulls": 837083,
+     "n_unique": 2
+    },
+    "is_double_play": {
+     "nulls": 0,
+     "sum": 11239
+    },
+    "rbi": {
+     "nulls": 0,
+     "sum": 105367.0
+    },
+    "count_balls": {
+     "nulls": 299373,
+     "sum": 739328.0
+    },
+    "count_strikes": {
+     "nulls": 299373,
+     "sum": 681631.0
+    },
+    "pitch_sequence": {
+     "nulls": 449464,
+     "n_unique": 6738
+    },
+    "error_position": {
+     "nulls": 825558,
+     "n_unique": 20
+    },
+    "unearned": {
+     "nulls": 0,
+     "sum": 12663
+    },
+    "runs_scored": {
+     "nulls": 0,
+     "sum": 115058.0
+    },
+    "scoring_runners": {
+     "nulls": 0
+    },
+    "runners_advanced": {
+     "nulls": 0
+    },
+    "outs_on_play": {
+     "nulls": 0,
+     "sum": 435940.0
+    },
+    "is_scoring_play": {
+     "nulls": 0,
+     "sum": 88897
+    },
+    "description": {
+     "nulls": 0,
+     "n_unique": 696863
+    },
+    "source": {
+     "nulls": 0,
+     "n_unique": 1
+    },
+    "espn_game_id": {
+     "nulls": 537083,
+     "n_unique": 3074
+    },
+    "game_key": {
+     "nulls": 0,
+     "n_unique": 8472
+    },
+    "game_date": {
+     "nulls": 0,
+     "n_unique": 278
+    },
+    "location": {
+     "nulls": 34302,
+     "n_unique": 327
+    },
+    "attendance": {
+     "nulls": 0,
+     "sum": 1122439759.0
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 1707324960.0
+    }
+   }
+  },
+  {
+   "r": "load_ncaa_baseball_schedule",
+   "py": "load_ncaa_baseball_schedule",
+   "season": 2024,
+   "n_rows": 45913,
+   "columns": [
+    [
+     "team_id",
+     "String"
+    ],
+    [
+     "team_name",
+     "String"
+    ],
+    [
+     "date",
+     "String"
+    ],
+    [
+     "game_number",
+     "Int64"
+    ],
+    [
+     "opponent_id",
+     "String"
+    ],
+    [
+     "opponent",
+     "String"
+    ],
+    [
+     "result",
+     "String"
+    ],
+    [
+     "outcome",
+     "String"
+    ],
+    [
+     "team_score",
+     "Int64"
+    ],
+    [
+     "opponent_score",
+     "Int64"
+    ],
+    [
+     "contest_id",
+     "String"
+    ],
+    [
+     "attendance",
+     "Int64"
+    ],
+    [
+     "division",
+     "Int64"
+    ],
+    [
+     "season",
+     "Int64"
+    ]
+   ],
+   "values": {
+    "team_id": {
+     "nulls": 0,
+     "n_unique": 945
+    },
+    "team_name": {
+     "nulls": 0,
+     "n_unique": 945
+    },
+    "date": {
+     "nulls": 0,
+     "n_unique": 346
+    },
+    "game_number": {
+     "nulls": 28145,
+     "sum": 26649.0
+    },
+    "opponent_id": {
+     "nulls": 485,
+     "n_unique": 945
+    },
+    "opponent": {
+     "nulls": 0,
+     "n_unique": 4425
+    },
+    "result": {
+     "nulls": 2,
+     "n_unique": 1461
+    },
+    "outcome": {
+     "nulls": 997,
+     "n_unique": 3
+    },
+    "team_score": {
+     "nulls": 997,
+     "sum": 307648.0
+    },
+    "opponent_score": {
+     "nulls": 997,
+     "sum": 306728.0
+    },
+    "contest_id": {
+     "nulls": 1022,
+     "n_unique": 22668
+    },
+    "attendance": {
+     "nulls": 1023,
+     "sum": 26231358.0
+    },
+    "division": {
+     "nulls": 0,
+     "sum": 90167.0
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 92927912.0
+    }
+   }
+  },
+  {
+   "r": "load_ncaa_baseball_teams",
+   "py": "load_ncaa_baseball_teams",
+   "season": 2024,
+   "n_rows": 946,
+   "columns": [
+    [
+     "team_id",
+     "String"
+    ],
+    [
+     "team_name",
+     "String"
+    ],
+    [
+     "division",
+     "Int64"
+    ],
+    [
+     "season",
+     "Int64"
+    ]
+   ],
+   "values": {
+    "team_id": {
+     "nulls": 0,
+     "n_unique": 946
+    },
+    "team_name": {
+     "nulls": 0,
+     "n_unique": 946
+    },
+    "division": {
+     "nulls": 0,
+     "sum": 1973.0
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 1914704.0
+    }
+   }
+  },
+  {
+   "r": "load_ncaa_baseball_games",
+   "py": "load_ncaa_baseball_games",
+   "season": 2024,
+   "n_rows": 8472,
+   "columns": [
+    [
+     "game_key",
+     "String"
+    ],
+    [
+     "contest_id",
+     "String"
+    ],
+    [
+     "game_pbp_id",
+     "Int64"
+    ],
+    [
+     "season",
+     "Int64"
+    ],
+    [
+     "source",
+     "String"
+    ],
+    [
+     "espn_game_id",
+     "String"
+    ],
+    [
+     "away_team",
+     "String"
+    ],
+    [
+     "away_final",
+     "Int64"
+    ],
+    [
+     "home_team",
+     "String"
+    ],
+    [
+     "home_final",
+     "Int64"
+    ]
+   ],
+   "values": {
+    "game_key": {
+     "nulls": 0,
+     "n_unique": 8472
+    },
+    "contest_id": {
+     "nulls": 0,
+     "n_unique": 8472
+    },
+    "game_pbp_id": {
+     "nulls": 8472,
+     "sum": 0.0
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 17147328.0
+    },
+    "source": {
+     "nulls": 0,
+     "n_unique": 1
+    },
+    "espn_game_id": {
+     "nulls": 5398,
+     "n_unique": 3074
+    },
+    "away_team": {
+     "nulls": 0,
+     "n_unique": 357
+    },
+    "away_final": {
+     "nulls": 0,
+     "sum": 52722.0
+    },
+    "home_team": {
+     "nulls": 0,
+     "n_unique": 310
+    },
+    "home_final": {
+     "nulls": 0,
+     "sum": 62491.0
+    }
+   }
+  },
+  {
+   "r": "load_ncaa_baseball_linescore",
+   "py": "load_ncaa_baseball_linescore",
+   "season": 2024,
+   "n_rows": 150664,
+   "columns": [
+    [
+     "contest_id",
+     "String"
+    ],
+    [
+     "team",
+     "String"
+    ],
+    [
+     "home_away",
+     "String"
+    ],
+    [
+     "inning",
+     "String"
+    ],
+    [
+     "runs",
+     "Int64"
+    ],
+    [
+     "runs_total",
+     "Int64"
+    ],
+    [
+     "hits",
+     "Int64"
+    ],
+    [
+     "errors",
+     "Int64"
+    ],
+    [
+     "game_date",
+     "String"
+    ],
+    [
+     "venue",
+     "String"
+    ],
+    [
+     "attendance",
+     "Int64"
+    ],
+    [
+     "source",
+     "String"
+    ],
+    [
+     "espn_game_id",
+     "String"
+    ],
+    [
+     "game_key",
+     "String"
+    ],
+    [
+     "location",
+     "String"
+    ],
+    [
+     "season",
+     "Int64"
+    ]
+   ],
+   "values": {
+    "contest_id": {
+     "nulls": 0,
+     "n_unique": 8472
+    },
+    "team": {
+     "nulls": 0,
+     "n_unique": 359
+    },
+    "home_away": {
+     "nulls": 0,
+     "n_unique": 2
+    },
+    "inning": {
+     "nulls": 0,
+     "n_unique": 17
+    },
+    "runs": {
+     "nulls": 4080,
+     "sum": 115213.0
+    },
+    "runs_total": {
+     "nulls": 0,
+     "sum": 1018477.0
+    },
+    "hits": {
+     "nulls": 0,
+     "sum": 1430153.0
+    },
+    "errors": {
+     "nulls": 0,
+     "sum": 167083.0
+    },
+    "game_date": {
+     "nulls": 0,
+     "n_unique": 278
+    },
+    "venue": {
+     "nulls": 6030,
+     "n_unique": 327
+    },
+    "attendance": {
+     "nulls": 0,
+     "sum": 202198032.0
+    },
+    "source": {
+     "nulls": 0,
+     "n_unique": 1
+    },
+    "espn_game_id": {
+     "nulls": 95790,
+     "n_unique": 3074
+    },
+    "game_key": {
+     "nulls": 0,
+     "n_unique": 8472
+    },
+    "location": {
+     "nulls": 6030,
+     "n_unique": 327
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 304943936.0
+    }
+   }
+  },
+  {
+   "r": "load_ncaa_baseball_player_stats",
+   "py": "load_ncaa_baseball_player_stats",
+   "season": 2024,
+   "n_rows": 490895,
+   "columns": [
+    [
+     "contest_id",
+     "String"
+    ],
+    [
+     "team_id",
+     "String"
+    ],
+    [
+     "number",
+     "String"
+    ],
+    [
+     "name",
+     "String"
+    ],
+    [
+     "position",
+     "String"
+    ],
+    [
+     "r",
+     "String"
+    ],
+    [
+     "ab",
+     "String"
+    ],
+    [
+     "h",
+     "String"
+    ],
+    [
+     "2b",
+     "String"
+    ],
+    [
+     "3b",
+     "String"
+    ],
+    [
+     "tb",
+     "String"
+    ],
+    [
+     "hr",
+     "String"
+    ],
+    [
+     "rbi",
+     "String"
+    ],
+    [
+     "bb",
+     "String"
+    ],
+    [
+     "hbp",
+     "String"
+    ],
+    [
+     "sf",
+     "String"
+    ],
+    [
+     "sh",
+     "String"
+    ],
+    [
+     "k",
+     "String"
+    ],
+    [
+     "opp_dp",
+     "String"
+    ],
+    [
+     "cs",
+     "String"
+    ],
+    [
+     "picked",
+     "String"
+    ],
+    [
+     "sb",
+     "String"
+    ],
+    [
+     "ibb",
+     "String"
+    ],
+    [
+     "kl",
+     "String"
+    ],
+    [
+     "category",
+     "String"
+    ],
+    [
+     "source",
+     "String"
+    ],
+    [
+     "espn_game_id",
+     "String"
+    ],
+    [
+     "game_key",
+     "String"
+    ],
+    [
+     "game_date",
+     "String"
+    ],
+    [
+     "location",
+     "String"
+    ],
+    [
+     "attendance",
+     "Int64"
+    ],
+    [
+     "ip",
+     "String"
+    ],
+    [
+     "er",
+     "String"
+    ],
+    [
+     "so",
+     "String"
+    ],
+    [
+     "bf",
+     "String"
+    ],
+    [
+     "2b_a",
+     "String"
+    ],
+    [
+     "3b_a",
+     "String"
+    ],
+    [
+     "bk",
+     "String"
+    ],
+    [
+     "hr_a",
+     "String"
+    ],
+    [
+     "wp",
+     "String"
+    ],
+    [
+     "hb",
+     "String"
+    ],
+    [
+     "inh_run",
+     "String"
+    ],
+    [
+     "inh_run_score",
+     "String"
+    ],
+    [
+     "sha",
+     "String"
+    ],
+    [
+     "sfa",
+     "String"
+    ],
+    [
+     "tuer",
+     "String"
+    ],
+    [
+     "pickoffs",
+     "String"
+    ],
+    [
+     "po",
+     "String"
+    ],
+    [
+     "a",
+     "String"
+    ],
+    [
+     "tc",
+     "String"
+    ],
+    [
+     "e",
+     "String"
+    ],
+    [
+     "ci",
+     "String"
+    ],
+    [
+     "pb",
+     "String"
+    ],
+    [
+     "sba",
+     "String"
+    ],
+    [
+     "csb",
+     "String"
+    ],
+    [
+     "idp",
+     "String"
+    ],
+    [
+     "tp",
+     "String"
+    ],
+    [
+     "sbapct",
+     "String"
+    ],
+    [
+     "season",
+     "Int64"
+    ]
+   ],
+   "values": {
+    "contest_id": {
+     "nulls": 0,
+     "n_unique": 8472
+    },
+    "team_id": {
+     "nulls": 0,
+     "n_unique": 16944
+    },
+    "number": {
+     "nulls": 50836,
+     "n_unique": 77
+    },
+    "name": {
+     "nulls": 0,
+     "n_unique": 11728
+    },
+    "position": {
+     "nulls": 50832,
+     "n_unique": 140
+    },
+    "r": {
+     "nulls": 202257,
+     "n_unique": 35
+    },
+    "ab": {
+     "nulls": 288638,
+     "n_unique": 52
+    },
+    "h": {
+     "nulls": 202257,
+     "n_unique": 31
+    },
+    "2b": {
+     "nulls": 288638,
+     "n_unique": 12
+    },
+    "3b": {
+     "nulls": 288638,
+     "n_unique": 6
+    },
+    "tb": {
+     "nulls": 288638,
+     "n_unique": 55
+    },
+    "hr": {
+     "nulls": 288638,
+     "n_unique": 12
+    },
+    "rbi": {
+     "nulls": 288638,
+     "n_unique": 32
+    },
+    "bb": {
+     "nulls": 202257,
+     "n_unique": 21
+    },
+    "hbp": {
+     "nulls": 288638,
+     "n_unique": 11
+    },
+    "sf": {
+     "nulls": 288638,
+     "n_unique": 6
+    },
+    "sh": {
+     "nulls": 288638,
+     "n_unique": 7
+    },
+    "k": {
+     "nulls": 288638,
+     "n_unique": 26
+    },
+    "opp_dp": {
+     "nulls": 288638,
+     "n_unique": 8
+    },
+    "cs": {
+     "nulls": 288638,
+     "n_unique": 6
+    },
+    "picked": {
+     "nulls": 288638,
+     "n_unique": 5
+    },
+    "sb": {
+     "nulls": 288638,
+     "n_unique": 14
+    },
+    "ibb": {
+     "nulls": 202257,
+     "n_unique": 5
+    },
+    "kl": {
+     "nulls": 202257,
+     "n_unique": 13
+    },
+    "category": {
+     "nulls": 0,
+     "n_unique": 3
+    },
+    "source": {
+     "nulls": 0,
+     "n_unique": 1
+    },
+    "espn_game_id": {
+     "nulls": 310051,
+     "n_unique": 3074
+    },
+    "game_key": {
+     "nulls": 0,
+     "n_unique": 8472
+    },
+    "game_date": {
+     "nulls": 0,
+     "n_unique": 278
+    },
+    "location": {
+     "nulls": 19532,
+     "n_unique": 327
+    },
+    "attendance": {
+     "nulls": 0,
+     "sum": 666031361.0
+    },
+    "ip": {
+     "nulls": 404514,
+     "n_unique": 46
+    },
+    "er": {
+     "nulls": 404514,
+     "n_unique": 30
+    },
+    "so": {
+     "nulls": 404514,
+     "n_unique": 26
+    },
+    "bf": {
+     "nulls": 404514,
+     "n_unique": 73
+    },
+    "2b_a": {
+     "nulls": 404514,
+     "n_unique": 12
+    },
+    "3b_a": {
+     "nulls": 404514,
+     "n_unique": 6
+    },
+    "bk": {
+     "nulls": 404514,
+     "n_unique": 6
+    },
+    "hr_a": {
+     "nulls": 404514,
+     "n_unique": 12
+    },
+    "wp": {
+     "nulls": 404514,
+     "n_unique": 9
+    },
+    "hb": {
+     "nulls": 404514,
+     "n_unique": 11
+    },
+    "inh_run": {
+     "nulls": 404514,
+     "n_unique": 7
+    },
+    "inh_run_score": {
+     "nulls": 404514,
+     "n_unique": 4
+    },
+    "sha": {
+     "nulls": 404514,
+     "n_unique": 7
+    },
+    "sfa": {
+     "nulls": 404514,
+     "n_unique": 6
+    },
+    "tuer": {
+     "nulls": 404514,
+     "n_unique": 7
+    },
+    "pickoffs": {
+     "nulls": 404514,
+     "n_unique": 7
+    },
+    "po": {
+     "nulls": 288638,
+     "n_unique": 46
+    },
+    "a": {
+     "nulls": 288638,
+     "n_unique": 25
+    },
+    "tc": {
+     "nulls": 288638,
+     "n_unique": 69
+    },
+    "e": {
+     "nulls": 288638,
+     "n_unique": 9
+    },
+    "ci": {
+     "nulls": 288638,
+     "n_unique": 3
+    },
+    "pb": {
+     "nulls": 288638,
+     "n_unique": 7
+    },
+    "sba": {
+     "nulls": 288638,
+     "n_unique": 14
+    },
+    "csb": {
+     "nulls": 288638,
+     "n_unique": 6
+    },
+    "idp": {
+     "nulls": 288638,
+     "n_unique": 8
+    },
+    "tp": {
+     "nulls": 288638,
+     "n_unique": 2
+    },
+    "sbapct": {
+     "nulls": 288638,
+     "n_unique": 25
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 993571480.0
+    }
+   }
+  },
+  {
+   "r": "load_ncaa_baseball_rosters",
+   "py": "load_ncaa_baseball_rosters",
+   "season": 2024,
+   "n_rows": 11963,
+   "columns": [
+    [
+     "team_id",
+     "String"
+    ],
+    [
+     "team_name",
+     "String"
+    ],
+    [
+     "player_id",
+     "String"
+    ],
+    [
+     "player_name",
+     "String"
+    ],
+    [
+     "jersey",
+     "String"
+    ],
+    [
+     "statcrew_jersey",
+     "String"
+    ],
+    [
+     "player_class",
+     "String"
+    ],
+    [
+     "position",
+     "String"
+    ],
+    [
+     "height",
+     "String"
+    ],
+    [
+     "weight",
+     "Int64"
+    ],
+    [
+     "hometown",
+     "String"
+    ],
+    [
+     "high_school",
+     "String"
+    ],
+    [
+     "games_played",
+     "Int64"
+    ],
+    [
+     "games_started",
+     "Int64"
+    ],
+    [
+     "season",
+     "Int64"
+    ]
+   ],
+   "values": {
+    "team_id": {
+     "nulls": 0,
+     "n_unique": 305
+    },
+    "team_name": {
+     "nulls": 0,
+     "n_unique": 305
+    },
+    "player_id": {
+     "nulls": 0,
+     "n_unique": 11963
+    },
+    "player_name": {
+     "nulls": 0,
+     "n_unique": 11795
+    },
+    "jersey": {
+     "nulls": 0,
+     "n_unique": 80
+    },
+    "statcrew_jersey": {
+     "nulls": 11963,
+     "n_unique": 0
+    },
+    "player_class": {
+     "nulls": 0,
+     "n_unique": 5
+    },
+    "position": {
+     "nulls": 92,
+     "n_unique": 25
+    },
+    "height": {
+     "nulls": 0,
+     "n_unique": 27
+    },
+    "weight": {
+     "nulls": 11963,
+     "sum": 0.0
+    },
+    "hometown": {
+     "nulls": 460,
+     "n_unique": 4312
+    },
+    "high_school": {
+     "nulls": 1495,
+     "n_unique": 6157
+    },
+    "games_played": {
+     "nulls": 0,
+     "sum": 251832.0
+    },
+    "games_started": {
+     "nulls": 0,
+     "sum": 168460.0
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 24213112.0
+    }
+   }
+  },
+  {
+   "r": "load_ncaa_baseball_situational_stats",
+   "py": "load_ncaa_baseball_situational_stats",
+   "season": 2024,
+   "n_rows": 617840,
+   "columns": [
+    [
+     "contest_id",
+     "String"
+    ],
+    [
+     "team_seq",
+     "Int64"
+    ],
+    [
+     "player",
+     "String"
+    ],
+    [
+     "position",
+     "String"
+    ],
+    [
+     "with_runrs",
+     "String"
+    ],
+    [
+     "hits_scorepos",
+     "String"
+    ],
+    [
+     "vs_lhp",
+     "String"
+    ],
+    [
+     "vs_rhp",
+     "String"
+    ],
+    [
+     "leadoff_pct",
+     "String"
+    ],
+    [
+     "rbi3rd",
+     "String"
+    ],
+    [
+     "h_pinchit",
+     "String"
+    ],
+    [
+     "adv_ops",
+     "String"
+    ],
+    [
+     "with_2_outs",
+     "String"
+    ],
+    [
+     "with_runrs2",
+     "String"
+    ],
+    [
+     "with_scorepos2",
+     "String"
+    ],
+    [
+     "bases_empty",
+     "String"
+    ],
+    [
+     "bases_loaded",
+     "String"
+    ],
+    [
+     "category",
+     "String"
+    ],
+    [
+     "source",
+     "String"
+    ],
+    [
+     "espn_game_id",
+     "String"
+    ],
+    [
+     "game_key",
+     "String"
+    ],
+    [
+     "game_date",
+     "String"
+    ],
+    [
+     "location",
+     "String"
+    ],
+    [
+     "attendance",
+     "Int64"
+    ],
+    [
+     "runners",
+     "String"
+    ],
+    [
+     "vs_lhb",
+     "String"
+    ],
+    [
+     "with_2outs",
+     "String"
+    ],
+    [
+     "emtpy",
+     "String"
+    ],
+    [
+     "with_scorepos",
+     "String"
+    ],
+    [
+     "with_runners2",
+     "String"
+    ],
+    [
+     "vs_rhb",
+     "String"
+    ],
+    [
+     "field_pct",
+     "String"
+    ],
+    [
+     "season",
+     "Int64"
+    ]
+   ],
+   "values": {
+    "contest_id": {
+     "nulls": 0,
+     "n_unique": 8472
+    },
+    "team_seq": {
+     "nulls": 0,
+     "sum": 311483.0
+    },
+    "player": {
+     "nulls": 0,
+     "n_unique": 11760
+    },
+    "position": {
+     "nulls": 50828,
+     "n_unique": 138
+    },
+    "with_runrs": {
+     "nulls": 444405,
+     "n_unique": 370
+    },
+    "hits_scorepos": {
+     "nulls": 470887,
+     "n_unique": 268
+    },
+    "vs_lhp": {
+     "nulls": 511735,
+     "n_unique": 383
+    },
+    "vs_rhp": {
+     "nulls": 432900,
+     "n_unique": 620
+    },
+    "leadoff_pct": {
+     "nulls": 421272,
+     "n_unique": 110
+    },
+    "rbi3rd": {
+     "nulls": 560763,
+     "n_unique": 118
+    },
+    "h_pinchit": {
+     "nulls": 596958,
+     "n_unique": 31
+    },
+    "adv_ops": {
+     "nulls": 447694,
+     "n_unique": 511
+    },
+    "with_2_outs": {
+     "nulls": 480494,
+     "n_unique": 165
+    },
+    "with_runrs2": {
+     "nulls": 498745,
+     "n_unique": 122
+    },
+    "with_scorepos2": {
+     "nulls": 455607,
+     "n_unique": 94
+    },
+    "bases_empty": {
+     "nulls": 445924,
+     "n_unique": 314
+    },
+    "bases_loaded": {
+     "nulls": 547387,
+     "n_unique": 58
+    },
+    "category": {
+     "nulls": 0,
+     "n_unique": 3
+    },
+    "source": {
+     "nulls": 0,
+     "n_unique": 1
+    },
+    "espn_game_id": {
+     "nulls": 385915,
+     "n_unique": 3074
+    },
+    "game_key": {
+     "nulls": 0,
+     "n_unique": 8472
+    },
+    "game_date": {
+     "nulls": 0,
+     "n_unique": 278
+    },
+    "location": {
+     "nulls": 23938,
+     "n_unique": 327
+    },
+    "attendance": {
+     "nulls": 0,
+     "sum": 853615909.0
+    },
+    "runners": {
+     "nulls": 536040,
+     "n_unique": 381
+    },
+    "vs_lhb": {
+     "nulls": 539887,
+     "n_unique": 330
+    },
+    "with_2outs": {
+     "nulls": 539302,
+     "n_unique": 179
+    },
+    "emtpy": {
+     "nulls": 539353,
+     "n_unique": 316
+    },
+    "with_scorepos": {
+     "nulls": 542815,
+     "n_unique": 271
+    },
+    "with_runners2": {
+     "nulls": 545113,
+     "n_unique": 123
+    },
+    "vs_rhb": {
+     "nulls": 533284,
+     "n_unique": 536
+    },
+    "field_pct": {
+     "nulls": 352410,
+     "n_unique": 324
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 1250508160.0
+    }
+   }
+  },
+  {
+   "r": "load_ncaa_baseball_team_stats",
+   "py": "load_ncaa_baseball_team_stats",
+   "season": 2024,
+   "n_rows": 5614266,
+   "columns": [
+    [
+     "contest_id",
+     "String"
+    ],
+    [
+     "category",
+     "String"
+    ],
+    [
+     "stat",
+     "String"
+    ],
+    [
+     "period",
+     "String"
+    ],
+    [
+     "away_team",
+     "String"
+    ],
+    [
+     "away_value",
+     "String"
+    ],
+    [
+     "home_team",
+     "String"
+    ],
+    [
+     "home_value",
+     "String"
+    ],
+    [
+     "source",
+     "String"
+    ],
+    [
+     "espn_game_id",
+     "String"
+    ],
+    [
+     "game_key",
+     "String"
+    ],
+    [
+     "game_date",
+     "String"
+    ],
+    [
+     "location",
+     "String"
+    ],
+    [
+     "attendance",
+     "Int64"
+    ],
+    [
+     "season",
+     "Int64"
+    ]
+   ],
+   "values": {
+    "contest_id": {
+     "nulls": 0,
+     "n_unique": 8472
+    },
+    "category": {
+     "nulls": 5614266,
+     "n_unique": 0
+    },
+    "stat": {
+     "nulls": 0,
+     "n_unique": 64
+    },
+    "period": {
+     "nulls": 0,
+     "n_unique": 18
+    },
+    "away_team": {
+     "nulls": 68,
+     "n_unique": 357
+    },
+    "away_value": {
+     "nulls": 0,
+     "n_unique": 232
+    },
+    "home_team": {
+     "nulls": 68,
+     "n_unique": 309
+    },
+    "home_value": {
+     "nulls": 0,
+     "n_unique": 218
+    },
+    "source": {
+     "nulls": 0,
+     "n_unique": 1
+    },
+    "espn_game_id": {
+     "nulls": 3570029,
+     "n_unique": 3074
+    },
+    "game_key": {
+     "nulls": 0,
+     "n_unique": 8472
+    },
+    "game_date": {
+     "nulls": 0,
+     "n_unique": 278
+    },
+    "location": {
+     "nulls": 223982,
+     "n_unique": 327
+    },
+    "attendance": {
+     "nulls": 0,
+     "sum": 7532565249.0
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 11363274384.0
+    }
+   }
+  },
+  {
+   "r": "load_mlb_groups",
+   "py": "load_mlb_groups",
+   "season": null,
+   "n_rows": 17,
+   "columns": [
+    [
+     "league",
+     "String"
+    ],
+    [
+     "group_id",
+     "String"
+    ],
+    [
+     "level",
+     "String"
+    ],
+    [
+     "first_season",
+     "Int32"
+    ],
+    [
+     "last_season",
+     "Int32"
+    ],
+    [
+     "notes",
+     "String"
+    ]
+   ],
+   "values": {
+    "league": {
+     "nulls": 0,
+     "n_unique": 1
+    },
+    "group_id": {
+     "nulls": 0,
+     "n_unique": 17
+    },
+    "level": {
+     "nulls": 0,
+     "n_unique": 3
+    },
+    "first_season": {
+     "nulls": 0,
+     "sum": 32987.0
+    },
+    "last_season": {
+     "nulls": 0,
+     "sum": 33697.0
+    },
+    "notes": {
+     "nulls": 0,
+     "n_unique": 14
+    }
+   }
+  },
+  {
+   "r": "load_mlb_group_seasons",
+   "py": "load_mlb_group_seasons",
+   "season": null,
+   "n_rows": 727,
+   "columns": [
+    [
+     "league",
+     "String"
+    ],
+    [
+     "group_id",
+     "String"
+    ],
+    [
+     "season",
+     "Int32"
+    ],
+    [
+     "level",
+     "String"
+    ],
+    [
+     "name",
+     "String"
+    ],
+    [
+     "short_name",
+     "String"
+    ],
+    [
+     "abbreviation",
+     "String"
+    ],
+    [
+     "parent_group_id",
+     "String"
+    ],
+    [
+     "n_teams",
+     "Int32"
+    ]
+   ],
+   "values": {
+    "league": {
+     "nulls": 0,
+     "n_unique": 1
+    },
+    "group_id": {
+     "nulls": 0,
+     "n_unique": 17
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 1436922.0
+    },
+    "level": {
+     "nulls": 0,
+     "n_unique": 3
+    },
+    "name": {
+     "nulls": 0,
+     "n_unique": 17
+    },
+    "short_name": {
+     "nulls": 0,
+     "n_unique": 17
+    },
+    "abbreviation": {
+     "nulls": 0,
+     "n_unique": 17
+    },
+    "parent_group_id": {
+     "nulls": 126,
+     "n_unique": 3
+    },
+    "n_teams": {
+     "nulls": 0,
+     "sum": 7890.0
+    }
+   }
+  },
+  {
+   "r": "load_mlb_group_aliases",
+   "py": "load_mlb_group_aliases",
+   "season": null,
+   "n_rows": 96,
+   "columns": [
+    [
+     "league",
+     "String"
+    ],
+    [
+     "group_id",
+     "String"
+    ],
+    [
+     "source",
+     "String"
+    ],
+    [
+     "source_id",
+     "String"
+    ],
+    [
+     "name_kind",
+     "String"
+    ],
+    [
+     "value",
+     "String"
+    ],
+    [
+     "valid_from",
+     "Int32"
+    ],
+    [
+     "valid_to",
+     "Int32"
+    ]
+   ],
+   "values": {
+    "league": {
+     "nulls": 0,
+     "n_unique": 1
+    },
+    "group_id": {
+     "nulls": 0,
+     "n_unique": 17
+    },
+    "source": {
+     "nulls": 0,
+     "n_unique": 2
+    },
+    "source_id": {
+     "nulls": 0,
+     "n_unique": 31
+    },
+    "name_kind": {
+     "nulls": 0,
+     "n_unique": 3
+    },
+    "value": {
+     "nulls": 0,
+     "n_unique": 54
+    },
+    "valid_from": {
+     "nulls": 0,
+     "sum": 186480.0
+    },
+    "valid_to": {
+     "nulls": 51,
+     "sum": 87033.0
+    }
+   }
+  },
+  {
+   "r": "load_mlb_team_group_seasons",
+   "py": "load_mlb_team_group_seasons",
+   "season": 2024,
+   "n_rows": 30,
+   "columns": [
+    [
+     "league",
+     "String"
+    ],
+    [
+     "season",
+     "Int32"
+    ],
+    [
+     "team_id",
+     "String"
+    ],
+    [
+     "team_id_source",
+     "String"
+    ],
+    [
+     "team_name",
+     "String"
+    ],
+    [
+     "subdivision_id",
+     "String"
+    ],
+    [
+     "conference_id",
+     "String"
+    ],
+    [
+     "division_id",
+     "String"
+    ],
+    [
+     "source",
+     "String"
+    ],
+    [
+     "sources_agree",
+     "Boolean"
+    ],
+    [
+     "notes",
+     "String"
+    ]
+   ],
+   "values": {
+    "league": {
+     "nulls": 0,
+     "n_unique": 1
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 60720.0
+    },
+    "team_id": {
+     "nulls": 0,
+     "n_unique": 30
+    },
+    "team_id_source": {
+     "nulls": 0,
+     "n_unique": 1
+    },
+    "team_name": {
+     "nulls": 0,
+     "n_unique": 30
+    },
+    "subdivision_id": {
+     "nulls": 30,
+     "n_unique": 0
+    },
+    "conference_id": {
+     "nulls": 0,
+     "n_unique": 2
+    },
+    "division_id": {
+     "nulls": 0,
+     "n_unique": 6
+    },
+    "source": {
+     "nulls": 0,
+     "n_unique": 1
+    },
+    "sources_agree": {
+     "nulls": 0,
+     "sum": 30
+    },
+    "notes": {
+     "nulls": 0,
+     "n_unique": 30
+    }
+   }
+  },
+  {
+   "r": "load_mlb_team_aliases",
+   "py": "load_mlb_team_aliases",
+   "season": null,
+   "n_rows": 289,
+   "columns": [
+    [
+     "league",
+     "String"
+    ],
+    [
+     "team_id",
+     "String"
+    ],
+    [
+     "team_id_source",
+     "String"
+    ],
+    [
+     "source",
+     "String"
+    ],
+    [
+     "source_id",
+     "String"
+    ],
+    [
+     "id_kind",
+     "String"
+    ],
+    [
+     "name_kind",
+     "String"
+    ],
+    [
+     "value",
+     "String"
+    ],
+    [
+     "valid_from",
+     "Int32"
+    ],
+    [
+     "valid_to",
+     "Int32"
+    ],
+    [
+     "match_method",
+     "String"
+    ],
+    [
+     "evidence",
+     "String"
+    ]
+   ],
+   "values": {
+    "league": {
+     "nulls": 0,
+     "n_unique": 1
+    },
+    "team_id": {
+     "nulls": 0,
+     "n_unique": 91
+    },
+    "team_id_source": {
+     "nulls": 0,
+     "n_unique": 1
+    },
+    "source": {
+     "nulls": 0,
+     "n_unique": 4
+    },
+    "source_id": {
+     "nulls": 0,
+     "n_unique": 182
+    },
+    "id_kind": {
+     "nulls": 0,
+     "n_unique": 1
+    },
+    "name_kind": {
+     "nulls": 109,
+     "n_unique": 2
+    },
+    "value": {
+     "nulls": 109,
+     "n_unique": 63
+    },
+    "valid_from": {
+     "nulls": 0,
+     "sum": 575203.0
+    },
+    "valid_to": {
+     "nulls": 0,
+     "sum": 578210.0
+    },
+    "match_method": {
+     "nulls": 0,
+     "n_unique": 2
+    },
+    "evidence": {
+     "nulls": 0,
+     "n_unique": 4
+    }
+   }
+  },
+  {
+   "r": "load_ncaa_baseball_groups",
+   "py": "load_ncaa_baseball_groups",
+   "season": null,
+   "n_rows": 107,
+   "columns": [
+    [
+     "league",
+     "String"
+    ],
+    [
+     "group_id",
+     "String"
+    ],
+    [
+     "level",
+     "String"
+    ],
+    [
+     "first_season",
+     "Int32"
+    ],
+    [
+     "last_season",
+     "Int32"
+    ],
+    [
+     "notes",
+     "String"
+    ]
+   ],
+   "values": {
+    "league": {
+     "nulls": 0,
+     "n_unique": 1
+    },
+    "group_id": {
+     "nulls": 0,
+     "n_unique": 107
+    },
+    "level": {
+     "nulls": 0,
+     "n_unique": 3
+    },
+    "first_season": {
+     "nulls": 0,
+     "sum": 215117.0
+    },
+    "last_season": {
+     "nulls": 0,
+     "sum": 216719.0
+    },
+    "notes": {
+     "nulls": 0,
+     "n_unique": 107
+    }
+   }
+  },
+  {
+   "r": "load_ncaa_baseball_group_seasons",
+   "py": "load_ncaa_baseball_group_seasons",
+   "season": null,
+   "n_rows": 1709,
+   "columns": [
+    [
+     "league",
+     "String"
+    ],
+    [
+     "group_id",
+     "String"
+    ],
+    [
+     "season",
+     "Int32"
+    ],
+    [
+     "level",
+     "String"
+    ],
+    [
+     "name",
+     "String"
+    ],
+    [
+     "short_name",
+     "String"
+    ],
+    [
+     "abbreviation",
+     "String"
+    ],
+    [
+     "parent_group_id",
+     "String"
+    ],
+    [
+     "n_teams",
+     "Int32"
+    ]
+   ],
+   "values": {
+    "league": {
+     "nulls": 0,
+     "n_unique": 1
+    },
+    "group_id": {
+     "nulls": 0,
+     "n_unique": 107
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 3448753.0
+    },
+    "level": {
+     "nulls": 0,
+     "n_unique": 3
+    },
+    "name": {
+     "nulls": 0,
+     "n_unique": 116
+    },
+    "short_name": {
+     "nulls": 0,
+     "n_unique": 114
+    },
+    "abbreviation": {
+     "nulls": 0,
+     "n_unique": 111
+    },
+    "parent_group_id": {
+     "nulls": 17,
+     "n_unique": 4
+    },
+    "n_teams": {
+     "nulls": 0,
+     "sum": 47431.0
+    }
+   }
+  },
+  {
+   "r": "load_ncaa_baseball_group_aliases",
+   "py": "load_ncaa_baseball_group_aliases",
+   "season": null,
+   "n_rows": 620,
+   "columns": [
+    [
+     "league",
+     "String"
+    ],
+    [
+     "group_id",
+     "String"
+    ],
+    [
+     "source",
+     "String"
+    ],
+    [
+     "source_id",
+     "String"
+    ],
+    [
+     "name_kind",
+     "String"
+    ],
+    [
+     "value",
+     "String"
+    ],
+    [
+     "valid_from",
+     "Int32"
+    ],
+    [
+     "valid_to",
+     "Int32"
+    ]
+   ],
+   "values": {
+    "league": {
+     "nulls": 0,
+     "n_unique": 1
+    },
+    "group_id": {
+     "nulls": 0,
+     "n_unique": 107
+    },
+    "source": {
+     "nulls": 0,
+     "n_unique": 2
+    },
+    "source_id": {
+     "nulls": 482,
+     "n_unique": 104
+    },
+    "name_kind": {
+     "nulls": 0,
+     "n_unique": 4
+    },
+    "value": {
+     "nulls": 0,
+     "n_unique": 386
+    },
+    "valid_from": {
+     "nulls": 453,
+     "sum": 335992.0
+    },
+    "valid_to": {
+     "nulls": 450,
+     "sum": 343505.0
+    }
+   }
+  },
+  {
+   "r": "load_ncaa_baseball_team_group_seasons",
+   "py": "load_ncaa_baseball_team_group_seasons",
+   "season": 2024,
+   "n_rows": 1258,
+   "columns": [
+    [
+     "league",
+     "String"
+    ],
+    [
+     "season",
+     "Int32"
+    ],
+    [
+     "team_id",
+     "String"
+    ],
+    [
+     "team_id_source",
+     "String"
+    ],
+    [
+     "team_name",
+     "String"
+    ],
+    [
+     "subdivision_id",
+     "String"
+    ],
+    [
+     "conference_id",
+     "String"
+    ],
+    [
+     "division_id",
+     "String"
+    ],
+    [
+     "source",
+     "String"
+    ],
+    [
+     "sources_agree",
+     "Boolean"
+    ],
+    [
+     "notes",
+     "String"
+    ]
+   ],
+   "values": {
+    "league": {
+     "nulls": 0,
+     "n_unique": 1
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 2546192.0
+    },
+    "team_id": {
+     "nulls": 0,
+     "n_unique": 1028
+    },
+    "team_id_source": {
+     "nulls": 0,
+     "n_unique": 2
+    },
+    "team_name": {
+     "nulls": 0,
+     "n_unique": 947
+    },
+    "subdivision_id": {
+     "nulls": 0,
+     "n_unique": 3
+    },
+    "conference_id": {
+     "nulls": 12,
+     "n_unique": 97
+    },
+    "division_id": {
+     "nulls": 1258,
+     "n_unique": 0
+    },
+    "source": {
+     "nulls": 0,
+     "n_unique": 1
+    },
+    "sources_agree": {
+     "nulls": 1258,
+     "sum": 0
+    },
+    "notes": {
+     "nulls": 936,
+     "n_unique": 313
+    }
+   }
+  },
+  {
+   "r": "load_mlb_park_dimensions",
+   "py": "load_mlb_park_dimensions",
+   "season": null,
+   "n_rows": 1503,
+   "columns": [
+    [
+     "league",
+     "String"
+    ],
+    [
+     "season",
+     "Int32"
+    ],
+    [
+     "venue_id",
+     "String"
+    ],
+    [
+     "venue_name",
+     "String"
+    ],
+    [
+     "retro_park_id",
+     "String"
+    ],
+    [
+     "left_line_ft",
+     "Int32"
+    ],
+    [
+     "left_ft",
+     "Int32"
+    ],
+    [
+     "left_center_ft",
+     "Int32"
+    ],
+    [
+     "center_ft",
+     "Int32"
+    ],
+    [
+     "right_center_ft",
+     "Int32"
+    ],
+    [
+     "right_ft",
+     "Int32"
+    ],
+    [
+     "right_line_ft",
+     "Int32"
+    ],
+    [
+     "capacity",
+     "Int32"
+    ],
+    [
+     "turf_type",
+     "String"
+    ],
+    [
+     "roof_type",
+     "String"
+    ],
+    [
+     "azimuth_deg",
+     "Float64"
+    ],
+    [
+     "elevation_ft",
+     "Int32"
+    ],
+    [
+     "latitude",
+     "Float64"
+    ],
+    [
+     "longitude",
+     "Float64"
+    ],
+    [
+     "notes",
+     "String"
+    ]
+   ],
+   "values": {
+    "league": {
+     "nulls": 0,
+     "n_unique": 1
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 3027197.0
+    },
+    "venue_id": {
+     "nulls": 0,
+     "n_unique": 161
+    },
+    "venue_name": {
+     "nulls": 0,
+     "n_unique": 221
+    },
+    "retro_park_id": {
+     "nulls": 692,
+     "n_unique": 47
+    },
+    "left_line_ft": {
+     "nulls": 11,
+     "sum": 497977.0
+    },
+    "left_ft": {
+     "nulls": 973,
+     "sum": 199496.0
+    },
+    "left_center_ft": {
+     "nulls": 605,
+     "sum": 346312.0
+    },
+    "center_ft": {
+     "nulls": 11,
+     "sum": 605740.0
+    },
+    "right_center_ft": {
+     "nulls": 605,
+     "sum": 343913.0
+    },
+    "right_ft": {
+     "nulls": 1080,
+     "sum": 159408.0
+    },
+    "right_line_ft": {
+     "nulls": 14,
+     "sum": 494121.0
+    },
+    "capacity": {
+     "nulls": 18,
+     "sum": 41535084.0
+    },
+    "turf_type": {
+     "nulls": 0,
+     "n_unique": 2
+    },
+    "roof_type": {
+     "nulls": 0,
+     "n_unique": 3
+    },
+    "azimuth_deg": {
+     "nulls": 712,
+     "sum": 72440.86
+    },
+    "elevation_ft": {
+     "nulls": 712,
+     "sum": 416698.0
+    },
+    "latitude": {
+     "nulls": 196,
+     "sum": 46046.47118776
+    },
+    "longitude": {
+     "nulls": 196,
+     "sum": -120630.19041997001
+    },
+    "notes": {
+     "nulls": 1485,
+     "n_unique": 7
+    }
+   }
+  }
+ ]
+}
