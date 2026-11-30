@@ -7,6 +7,8 @@
 ### case); the oracle is sdv-py's output, keyed by `case`
 ### (fixtures/game_story/README.md and data-raw/parity_game_story_oracle.py).
 
+skip_on_cran()
+
 gs_fixture <- function() readRDS(testthat::test_path("fixtures", "game_story", "game_story.rds"))
 
 gs_frames <- c("summary", "edges", "moment", "periods", "runs", "performers")
