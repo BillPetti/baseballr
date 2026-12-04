@@ -11,11 +11,12 @@ every fingerprint (to 1e-9). The sdv-reference-data tables (groups, team aliases
 in place as they are curated, so for those only the columns and types are pinned. In CI the live checks run on
 Linux only (they download about 100 MB).
 
-It was written by `data-raw/parity_loader_schemas.py`:
+It was written by `data-raw/parity_loader_schemas.py`, from a GitHub checkout of baseballr (`data-raw/` is not in
+the CRAN package):
 
 ```sh
-export SDV_PY_ROOT=<sdv-py checkout>
-"$SDV_PY_ROOT/.venv/Scripts/python.exe" data-raw/parity_loader_schemas.py
+export SDV_PY_ROOT=<sportsdataverse-py checkout>
+uv run --project "$SDV_PY_ROOT" python data-raw/parity_loader_schemas.py
 ```
 
 Captured 2026-11-30 from sportsdataverse-py `5e2fc0cb5ad` (origin/main, exported with `git archive` and run with
@@ -29,7 +30,7 @@ tables (the short season, so the smallest files), 2024 for the NCAA tables and t
 | `load_ncaa_baseball_{pbp,schedule,games,linescore,player_stats,rosters,situational_stats,team_stats}` | `ncaa_baseball_*` | `.rds` |
 | `load_{mlb,ncaa_baseball}_{groups,group_seasons,group_aliases,team_group_seasons}`, `load_mlb_team_aliases`, `load_mlb_park_dimensions` | `mlb_groups`, `ncaa_baseball_groups`, `mlb_parks` | `.csv` with fixed column classes |
 
-sdv-py reads the `.parquet` of the same release and season, so the live test checks both the files and the loaders.
+sportsdataverse-py reads the `.parquet` of the same release and season, so the live test checks both the files and the loaders.
 The test maps polars dtypes to R types (`Int*`/`UInt*` to integer, `Float*` to double, `String` to character,
 `Boolean` to logical, `List(...)` to list). The csv-read tables are also checked offline, from baseballr's column
 classes alone.
@@ -49,7 +50,7 @@ Known differences, pinned in the test so it fails once they change:
   republished without ALTREP.
 
 `load_ncaa_baseball_teams` is compared in its `seasons` mode, which reads the per-season `ncaa_baseball_teams`
-release; its default (`seasons = NULL`) is the legacy all-years lookup, which sdv-py has no twin for.
+release; its default (`seasons = NULL`) is the legacy all-years lookup, which sportsdataverse-py has no twin for.
 
 `load_mlb_oaa_direction` has no sportsdataverse-py twin yet, so it is not in the fixture.
 

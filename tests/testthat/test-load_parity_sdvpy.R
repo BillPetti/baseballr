@@ -3,7 +3,7 @@
 # sportsdataverse-py's output for one pinned season of each (row count, and
 # each column's name and polars dtype, in order), recorded from the live
 # releases by data-raw/parity_loader_schemas.py; see the README beside it.
-# sdv-py reads each release's .parquet, baseballr its .rds (or .csv for the
+# sportsdataverse-py reads each release's .parquet, baseballr its .rds (or .csv for the
 # sdv-reference-data tables), so the live tests check that the two files and
 # the two loaders agree: same columns in the same order, matching types, same
 # row count.
@@ -46,7 +46,7 @@ test_that("the parity fixture covers the shared loaders with a type map for ever
   expect_false(anyDuplicated(loaders) > 0)
   exported <- getNamespaceExports("baseballr")
   expect_in(loaders, exported)
-  # every baseballr release loader sdv-py has a twin for is in the fixture
+  # every baseballr release loader sportsdataverse-py has a twin for is in the fixture
   expect_in(c("load_mlb_pbp", "load_mlb_pitches", "load_mlb_runners", "load_mlb_schedule",
               "load_mlb_statcast", "load_mlb_team_aliases", "load_mlb_leverage_index",
               "load_ncaa_baseball_games", "load_ncaa_baseball_linescore",
@@ -62,7 +62,7 @@ test_that("the parity fixture covers the shared loaders with a type map for ever
 test_that("the csv contracts baseballr reads with match sportsdataverse-py's columns and types", {
   skip_on_cran()
   # The sdv-reference-data tables are read with fixed column classes, so this
-  # needs no download: those classes against sdv-py's output.
+  # needs no download: those classes against sportsdataverse-py's output.
   contracts <- list(
     load_mlb_groups = .groups_col_classes$groups,
     load_mlb_group_seasons = .groups_col_classes$group_seasons,
@@ -98,7 +98,7 @@ reference_tables <- c(
   "load_mlb_park_dimensions"
 )
 
-# The same fingerprint data-raw/parity_loader_schemas.py records from sdv-py.
+# The same fingerprint data-raw/parity_loader_schemas.py records from sportsdataverse-py.
 fingerprint <- function(x) {
   out <- list(nulls = sum(is.na(x)))
   if (is.numeric(x)) out$sum <- sum(as.double(x), na.rm = TRUE)

@@ -4,7 +4,7 @@
 ###   sportsdataverse/_common/game_story.py (core) -> mlb_game_story()
 ###
 ### Inputs are real released MLB games (and the same games edited one way per
-### case); the oracle is sdv-py's output, keyed by `case`
+### case); the oracle is sportsdataverse-py's output, keyed by `case`
 ### (fixtures/game_story/README.md and data-raw/parity_game_story_oracle.py).
 
 skip_on_cran()
@@ -38,7 +38,7 @@ gs_expect_frame <- function(r, o, info) {
   }
 }
 
-test_that("mlb_game_story matches sdv-py on every frame, row and column", {
+test_that("mlb_game_story matches sportsdataverse-py on every frame, row and column", {
   fx <- gs_fixture()
   cases <- unique(fx$inputs$pbp$case)
   expect_setequal(cases, c("as_released", "null_game_key", "no_wpa", "tie", "pbp_twice"))
