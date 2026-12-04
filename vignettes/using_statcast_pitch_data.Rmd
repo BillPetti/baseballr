@@ -63,7 +63,8 @@ Some of the more common data points used for pitching analysis:
 - `pfx_z`/`pfx_x` : Pitch Movement
 - `release_spin_rate` : Spin Rate
 - `spin_axis` : Spin Axis
-- `release_pos_z`/`release_pos_z`/`extension` : Release Point
+- `release_pos_x`/`release_pos_y`/`release_pos_z` : Release position
+- `release_extension` : Distance toward home plate at release (feet)
 - `plate_z`/`plate_x` : Pitch Location
 
 
@@ -135,6 +136,23 @@ burnes_cleaned_data %>%
 ```
 
 I like to use `pitch_name` to color my scatterplots as it gives the full pitch name in the legend, but `pitch_type` would also work if you prefer the shorter abbreviations (ex: 4-Seam Fastball = FF). If you were to use `pitch_type` instead, be sure to make a new vector for the colors.
+
+# Count Tracked Pitches Per Game
+
+For a workload summary, count pitches from the original query result before
+filtering out missing movement measurements. A pitch can be present in the
+export even when its movement measurements are missing. Use `game_pk` to keep
+the games of a doubleheader separate.
+
+```{r tracked-pitches-per-game}
+burnes_pitch_counts <- burnes_data |>
+  dplyr::filter(game_type == "R", !is.na(game_pk), !is.na(pitch_type)) |>
+  dplyr::distinct(game_pk, at_bat_number, pitch_number) |>
+  dplyr::count(game_pk, name = "tracked_pitches")
+```
+
+This counts classified pitch records in the Statcast export. If you need an
+official pitch count, compare it with the game box score.
 
 # Velo By Inning
 
