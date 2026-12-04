@@ -5,7 +5,6 @@
 # NOTE: Fox does not expose MLB play-by-play or boxscore via event/{id}/data
 # (it returns only header / top-performers), so there is no fox_mlb_pbp /
 # fox_mlb_boxscore -- only the team/league endpoints + game odds.
-# Reverse-engineering notes + an OpenAPI 3.1 spec live in the sdv-internal-refs repo.
 
 # Publicly-observable Fox Sports web client key; used as a last-resort fallback.
 # Override per-session with `options(baseballr.fox_data_key = ...)` or the
