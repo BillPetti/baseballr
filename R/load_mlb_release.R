@@ -2,7 +2,7 @@
 # from the MLB Stats API game feeds (tags mlb_pbp, mlb_pitches, mlb_runners,
 # mlb_schedules) and Baseball Savant (tag mlb_statcast) on the
 # sportsdataverse-data GitHub releases. Same assets as sportsdataverse-py's
-# load_mlb_{pbp,pitches,runners,schedule,statcast}(): sdv-py reads the
+# load_mlb_{pbp,pitches,runners,schedule,statcast}(): sportsdataverse-py reads the
 # .parquet, these read the .rds of the same release and season.
 # test-load_parity_sdvpy.R checks the two agree.
 

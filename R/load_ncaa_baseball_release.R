@@ -2,7 +2,7 @@
 # sportsdataverse/baseballr-data from stored stats.ncaa.org pages (tags
 # ncaa_baseball_{games,linescore,player_stats,rosters,situational_stats,team_stats})
 # on the sportsdataverse-data GitHub releases. Same assets as
-# sportsdataverse-py's load_ncaa_baseball_*(): sdv-py reads the .parquet,
+# sportsdataverse-py's load_ncaa_baseball_*(): sportsdataverse-py reads the .parquet,
 # these read the .rds of the same release and season.
 # test-load_parity_sdvpy.R checks the two agree. Reading a release does not
 # touch stats.ncaa.org.
