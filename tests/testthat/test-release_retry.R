@@ -100,6 +100,88 @@ test_that("rds_from_url reads a local file", {
   expect_equal(rds_from_url(url)$x, 1:2)
 })
 
+test_that("an .rds whose columns came back short warns about arrow and is dropped", {
+  # What readRDS() returns without arrow for an .rds holding arrow ALTREP
+  # strings: the character column is zero-length, the frame still has 3 rows.
+  broken <- structure(
+    list(team_id = character(0), season = 2024:2026),
+    class = "data.frame", row.names = c(NA, -3L)
+  )
+  # readRDS() also warns once per unreadable value; only the one warning that
+  # names the file is passed on.
+  local_mocked_bindings(
+    .read_release_asset = function(url, read) {
+      warning("cannot unserialize ALTVEC object of class 'x' from package 'arrow'")
+      warning("cannot unserialize ALTVEC object of class 'x' from package 'arrow'")
+      broken
+    },
+    is_installed = function(pkg) FALSE
+  )
+  ws <- list()
+  out <- withCallingHandlers(
+    rds_from_url("https://x/ncaa_baseball_teams_2024.rds"),
+    warning = function(w) {
+      ws[[length(ws) + 1L]] <<- w
+      invokeRestart("muffleWarning")
+    }
+  )
+  expect_length(ws, 1L)
+  expect_s3_class(ws[[1]], "baseballr_rds_incomplete")
+  expect_match(conditionMessage(ws[[1]]), "ncaa_baseball_teams_2024.rds")
+  expect_match(conditionMessage(ws[[1]]), "install.packages(\"arrow\")", fixed = TRUE)
+  expect_match(conditionMessage(ws[[1]]), "cannot unserialize ALTVEC", fixed = TRUE)
+  expect_equal(nrow(out), 0L)
+  expect_s3_class(out, "data.table")
+})
+
+test_that("the short-column warning gives no install hint when arrow is installed", {
+  broken <- structure(list(a = character(0)), class = "data.frame", row.names = c(NA, -2L))
+  local_mocked_bindings(
+    .read_release_asset = function(url, read) broken,
+    is_installed = function(pkg) TRUE
+  )
+  expect_warning(out <- rds_from_url("https://x/a_2024.rds"), class = "baseballr_rds_incomplete")
+  msg <- tryCatch(rds_from_url("https://x/a_2024.rds"), warning = conditionMessage)
+  expect_false(grepl("install.packages", msg, fixed = TRUE))
+})
+
+test_that("a quoted read warning with braces does not break the short-column warning", {
+  broken <- structure(list(a = character(0)), class = "data.frame", row.names = c(NA, -2L))
+  local_mocked_bindings(.read_release_asset = function(url, read) {
+    warning("odd {text} from the reader")
+    broken
+  })
+  expect_warning(
+    rds_from_url("https://x/a_2024.rds"),
+    "odd {text} from the reader", fixed = TRUE, class = "baseballr_rds_incomplete"
+  )
+})
+
+test_that("a complete file's read warnings are still passed on", {
+  local_mocked_bindings(.read_release_asset = function(url, read) {
+    warning("a note from the reader")
+    data.frame(x = 1:2)
+  })
+  expect_warning(out <- rds_from_url("https://x/a_2024.rds"), "a note from the reader")
+  expect_equal(out$x, 1:2)
+})
+
+test_that("complete frames of every column shape pass the column check", {
+  expect_true(.rds_columns_complete(data.frame(x = 1:2, y = c("a", "b"))))
+  lc <- data.frame(x = 1:2)
+  lc$l <- list(1:3, NULL)
+  expect_true(.rds_columns_complete(lc))
+  mc <- data.frame(x = 1:3)
+  mc$m <- matrix(1:6, nrow = 3)
+  expect_true(.rds_columns_complete(mc))
+  dc <- data.frame(x = 1:3)
+  dc$d <- data.frame(a = 1:3, b = 4:6)
+  expect_true(.rds_columns_complete(dc))
+  expect_true(.rds_columns_complete(data.frame(x = integer())))
+  expect_true(.rds_columns_complete(data.frame(row.names = 1:3)))
+  expect_true(.rds_columns_complete(list(a = 1)))
+})
+
 test_that("a group loader retries a failed csv read", {
   calls <- 0L
   local_mocked_bindings(csv_from_url = function(input, ...) {
