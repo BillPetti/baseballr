@@ -7,11 +7,22 @@ renamed.
   Suggests/Enhances imported in NAMESPACE: 'stats'": `stats` moves from
   `Suggests` to `Imports`.
 
-* **New loaders (9).** `load_mlb_groups()`, `load_mlb_group_seasons()`,
-  `load_mlb_group_aliases()`, `load_mlb_team_group_seasons()` and their four
-  `load_ncaa_baseball_*()` twins (season-by-season league, division and
-  conference memberships), and `load_mlb_park_dimensions()` (MLB park
-  dimensions by season). All read public GitHub release assets.
+* **New loaders (23).** All read public GitHub release assets.
+  - League, division and conference memberships by season:
+    `load_mlb_groups()`, `load_mlb_group_seasons()`,
+    `load_mlb_group_aliases()`, `load_mlb_team_group_seasons()` and their
+    four `load_ncaa_baseball_*()` twins.
+  - MLB: `load_mlb_park_dimensions()`, `load_mlb_team_aliases()`,
+    `load_mlb_pbp()`, `load_mlb_pitches()`, `load_mlb_runners()`,
+    `load_mlb_schedule()`, `load_mlb_statcast()`,
+    `load_mlb_leverage_index()` and `load_mlb_oaa_direction()`.
+  - NCAA baseball box scores, line scores and rosters:
+    `load_ncaa_baseball_games()`, `load_ncaa_baseball_linescore()`,
+    `load_ncaa_baseball_player_stats()`,
+    `load_ncaa_baseball_situational_stats()`,
+    `load_ncaa_baseball_team_stats()` and `load_ncaa_baseball_rosters()`.
+  - `load_ncaa_baseball_teams()` gains a `seasons` argument; its default
+    (`seasons = NULL`) returns the same all-years lookup as before.
 
 * **New function.** `mlb_game_story()`: how the winner won an MLB game, in
   runs (starters' and bullpens' runs saved, the decisive plate appearance,
@@ -19,6 +30,11 @@ renamed.
   public play-by-play and schedule release assets.
 
 * **Behavior changes users may notice.**
+  - `run_expectancy_code()` leaves `next_avg_re` (and so `change_re` and
+    `re24`) `NA` when the next base-out state has no row in the
+    run-expectancy table; it scored that state 0. An event with no next state
+    in its half-inning still scores 0, and `linear_weights_savant()` leaves
+    the `NA` events out of its means.
   - Warnings raised while a wrapper parses are now passed on as a
     `baseballr_warning` that names the function, and the function still
     returns its data. 29 wrappers used to drop these warnings with no
@@ -76,7 +92,10 @@ renamed.
     ESPN's current responses; `edge_code()` accepts Statcast columns.
   - Release-dataset loaders and `chadwick_player_lu()` raise the download
     timeout to at least 150 s and retry a failed download twice; a file that
-    still fails is named in a warning.
+    still fails is named in a warning. A release `.rds` that holds arrow
+    vectors (its columns come back shorter than its rows without the arrow
+    package) is left out with a warning that says to install arrow, instead
+    of being returned empty or malformed.
   - `tail()` works on returned tibbles: their class vector no longer lists
     `data.table`.
 
@@ -90,14 +109,15 @@ renamed.
   first appeared in 1.1.0). `Rcpp` and `RcppParallel` are dropped from
   `Imports` (the package has no compiled code and used neither). The unused
   `furrr`, `ggrepel`, `RSQLite`, `stringi` and `usethis` are dropped from
-  `Suggests`; `bit64` is added to it (for `mlb_game_story()`).
+  `Suggests`; `bit64` (for `mlb_game_story()`) and `arrow` (named in the
+  warning above; no code calls it) are added to it.
 
 Examples that contact remote services are wrapped in `\donttest{}` and fail
 gracefully. The NCAA examples need an optional headless-browser fallback, so
 they are shown in each function's `Details` rather than run. Tests that contact
 remote services, and the offline tests that replay recorded responses, skip on
 CRAN. The tests that run on CRAN use mocked reads and no network: they check
-the download-retry logic, the warning wrapper, the `statcast_search()`
+the download-retry logic and the `.rds` column check, the warning wrapper, the `statcast_search()`
 `end_date` fallback and `chadwick_path()`.
 
 ## Test environments
