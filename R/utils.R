@@ -207,27 +207,45 @@ csv_from_url <- function(...){
 #' @importFrom data.table data.table setDT
 #' @import rvest
 rds_from_url <- function(url) {
-  load <- .read_release_asset(url, .read_rds_url)
-  if (inherits(load, "try-error")) return(data.table::data.table())
-  if (!.rds_columns_complete(load)) {
+  # Hold the read's warnings until the frame is checked: an .rds that holds
+  # arrow vectors raises one "cannot unserialize ALTVEC" warning per value
+  # without arrow, and the one warning below says what happened instead.
+  warns <- list()
+  load <- withCallingHandlers(
+    .read_release_asset(url, .read_rds_url),
+    warning = function(w) {
+      warns[[length(warns) + 1L]] <<- w
+      invokeRestart("muffleWarning")
+    }
+  )
+  if (!inherits(load, "try-error") && !.rds_columns_complete(load)) {
     # An .rds written from arrow::read_parquet() can hold arrow ALTREP vectors.
     # Without the arrow package, readRDS() returns those columns zero-length
     # and the frame is unusable (#457).
-    cli::cli_warn(c(
-      "{.url {url}} stores some columns as arrow vectors, which cannot be read without the {.pkg arrow} package.",
-      "!" = "The result is incomplete: it is missing this file.",
-      "i" = "Install arrow with {.code install.packages(\"arrow\")} to read it."
-    ))
+    msg <- c(
+      "Some columns of {.url {url}} came back shorter than its rows.",
+      "!" = "The result is incomplete: it is missing this file."
+    )
+    if (!is_installed("arrow")) {
+      msg <- c(msg, "i" = paste(
+        "The file may store them as arrow vectors, which need the {.pkg arrow}",
+        "package: {.code install.packages(\"arrow\")}."
+      ))
+    }
+    cli::cli_warn(msg, class = "baseballr_rds_incomplete")
     return(data.table::data.table())
   }
+  for (w in warns) warning(w)
+  if (inherits(load, "try-error")) return(data.table::data.table())
 
   data.table::setDT(load)
   return(load)
 }
 
-# TRUE unless `x` is a data frame with a column shorter or longer than its rows.
+# TRUE unless `x` is a data frame with a column whose row count is not the
+# frame's (NROW() counts the rows of a matrix or data frame column too).
 .rds_columns_complete <- function(x) {
-  !is.data.frame(x) || all(lengths(unclass(x)) == nrow(x))
+  !is.data.frame(x) || all(vapply(x, NROW, integer(1)) == nrow(x))
 }
 
 # Read one release asset with `read(url)`, retrying a failed read.

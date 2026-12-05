@@ -92,10 +92,10 @@ renamed.
     ESPN's current responses; `edge_code()` accepts Statcast columns.
   - Release-dataset loaders and `chadwick_player_lu()` raise the download
     timeout to at least 150 s and retry a failed download twice; a file that
-    still fails is named in a warning. A release `.rds` that holds arrow
-    vectors (its columns come back shorter than its rows without the arrow
-    package) is left out with a warning that says to install arrow, instead
-    of being returned empty or malformed.
+    still fails is named in a warning. A release `.rds` whose columns come
+    back shorter than its rows (one holding arrow vectors, read without the
+    arrow package) is left out with one warning naming the file, instead of
+    being returned as an empty frame.
   - `tail()` works on returned tibbles: their class vector no longer lists
     `data.table`.
 
@@ -109,15 +109,16 @@ renamed.
   first appeared in 1.1.0). `Rcpp` and `RcppParallel` are dropped from
   `Imports` (the package has no compiled code and used neither). The unused
   `furrr`, `ggrepel`, `RSQLite`, `stringi` and `usethis` are dropped from
-  `Suggests`; `bit64` (for `mlb_game_story()`) and `arrow` (named in the
-  warning above; no code calls it) are added to it.
+  `Suggests`; `bit64` (for `mlb_game_story()`) and `arrow` (`readRDS()`
+  loads it for a release `.rds` that holds arrow vectors) are added to it.
 
 Examples that contact remote services are wrapped in `\donttest{}` and fail
 gracefully. The NCAA examples need an optional headless-browser fallback, so
 they are shown in each function's `Details` rather than run. Tests that contact
 remote services, and the offline tests that replay recorded responses, skip on
 CRAN. The tests that run on CRAN use mocked reads and no network: they check
-the download-retry logic and the `.rds` column check, the warning wrapper, the `statcast_search()`
+the download-retry logic and the `.rds` column check, the warning wrapper,
+the `statcast_search()`
 `end_date` fallback and `chadwick_path()`.
 
 ## Test environments

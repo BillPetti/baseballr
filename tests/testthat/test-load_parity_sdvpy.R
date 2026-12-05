@@ -123,7 +123,14 @@ for (e in parity_fixture()$loaders) local({
     skip_live_parity_off_linux_ci()
     skip_if_offline("github.com")
     fn <- getExportedValue("baseballr", e$r)
+    arrow_was_loaded <- "arrow" %in% loadedNamespaces()
     x <- if (is.null(e$season)) fn() else fn(seasons = e$season)
+    # readRDS() loads arrow to rebuild arrow vectors, so a release .rds that
+    # still holds them (#457) shows up here even where arrow is installed.
+    if (!arrow_was_loaded) {
+      expect_false("arrow" %in% loadedNamespaces(),
+                   label = paste(e$r, "loaded arrow: its .rds holds arrow vectors"))
+    }
 
     py_names <- vapply(e$columns, `[[`, "", 1)
     py_types <- vapply(vapply(e$columns, `[[`, "", 2), py_to_r_type, "")
