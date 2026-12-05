@@ -138,7 +138,7 @@ for games scheduled or played
 # \donttest{
   try(mlb_schedule_postseason(season = 2021))
 #> ── MLB Schedule - Post-season data from MLB.com ───── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:16:50 UTC
+#> ℹ Data updated: 2026-12-05 08:22:53 UTC
 #> # A tibble: 38 × 70
 #>    date      total_items total_events total_games total_games_in_progr…¹
 #>    <chr>           <int>        <int>       <int>                  <int>

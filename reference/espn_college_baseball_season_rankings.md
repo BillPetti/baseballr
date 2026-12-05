@@ -119,7 +119,7 @@ Saiem Gilani
 # \donttest{
   try(espn_college_baseball_season_rankings(season = 2025))
 #> ── ESPN COLLEGE-BASEBALL Season Rankings Index ────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:06:37 UTC
+#> ℹ Data updated: 2026-12-05 08:20:21 UTC
 #> # A tibble: 1 × 4
 #>   league           season ranking_id ref                                
 #>   <chr>             <int> <chr>      <chr>                              

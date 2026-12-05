@@ -98,7 +98,7 @@ Returns a tibble that includes time codes from the game_pk requested
 # \donttest{
   try(mlb_game_context_metrics(game_pk = 531060, timecode = "20180803_182458"))
 #> ── MLB Game Context Metrics data from MLB.com ─────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:16:22 UTC
+#> ℹ Data updated: 2026-12-05 08:22:29 UTC
 #> # A tibble: 1 × 68
 #>   game_pk game_guid       link  game_type season game_date official_date
 #>     <int> <chr>           <chr> <chr>     <chr>  <chr>     <chr>        

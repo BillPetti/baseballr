@@ -172,7 +172,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_draft_rounds(season = 2024)
 #> ── ESPN MLB Draft Rounds ──────────────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:06:53 UTC
+#> ℹ Data updated: 2026-12-05 08:20:38 UTC
 #> # A tibble: 0 × 7
 #> # ℹ 7 variables: league <chr>, season <int>, round <int>,
 #> #   display_name <chr>, short_display_name <chr>, n_picks <int>,

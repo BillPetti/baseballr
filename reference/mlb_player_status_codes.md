@@ -24,7 +24,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_player_status_codes())
 #> ── MLB Player Status Codes data from MLB.com ──────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:16:44 UTC
+#> ℹ Data updated: 2026-12-05 08:22:48 UTC
 #> # A tibble: 36 × 2
 #>    player_status_code player_status_description
 #>    <chr>              <chr>                    

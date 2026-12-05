@@ -70,7 +70,7 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_mlb_schedule(2020))
 #> ── MLB schedule from the SportsDataverse data repo ── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:08:11 UTC
+#> ℹ Data updated: 2026-12-05 08:21:51 UTC
 #> # A tibble: 1,375 × 19
 #>    game_pk game_date  game_datetime        season game_type status_code
 #>      <int> <chr>      <chr>                 <int> <chr>     <chr>      

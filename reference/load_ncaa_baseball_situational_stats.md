@@ -84,52 +84,21 @@ A `baseballr_data` tibble:
 ``` r
 # \donttest{
   try(load_ncaa_baseball_situational_stats(2020))
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: Column 1 ['contest_id'] of item 1 is length 0. This (and 29 others like it) has been filled with NA (NULL for list columns) to make each item uniform.
 #> ── NCAA baseball situational stats from the SportsDataverse data repo ──
-#> ℹ Data updated: 2026-11-30 23:16:02 UTC
+#> ℹ Data updated: 2026-12-05 08:22:11 UTC
 #> # A tibble: 171,367 × 33
-#>    contest_id team_seq player position with_runrs hits_scorepos vs_lhp
-#>    <chr>         <int> <chr>  <chr>    <chr>      <chr>         <chr> 
-#>  1 NA                0 NA     NA       NA         NA            NA    
-#>  2 NA                0 NA     NA       NA         NA            NA    
-#>  3 NA                0 NA     NA       NA         NA            NA    
-#>  4 NA                0 NA     NA       NA         NA            NA    
-#>  5 NA                0 NA     NA       NA         NA            NA    
-#>  6 NA                0 NA     NA       NA         NA            NA    
-#>  7 NA                0 NA     NA       NA         NA            NA    
-#>  8 NA                0 NA     NA       NA         NA            NA    
-#>  9 NA                0 NA     NA       NA         NA            NA    
-#> 10 NA                0 NA     NA       NA         NA            NA    
+#>    contest_id team_seq player   position with_runrs hits_scorepos vs_lhp
+#>    <chr>         <int> <chr>    <chr>    <chr>      <chr>         <chr> 
+#>  1 1829869           0 Yamauch… ss       0-2        0-2           0-1   
+#>  2 1829869           0 Ho, Rus… cf       0-1        0-1           0-1   
+#>  3 1829869           0 Igawa, … dh       1-1        0-0           1-1   
+#>  4 1829869           0 Russell… 1b       0-2        0-2           0-1   
+#>  5 1829869           0 Kanbarr… c        0-1        0-1           0-1   
+#>  6 1829869           0 Faria, … 2b       1-1        NA            0-1   
+#>  7 1829869           0 Bicos, … lf       0-1        0-1           0-2   
+#>  8 1829869           0 Aubort,… rf       0-0        0-0           1-1   
+#>  9 1829869           0 Sakay, … 3b       0-2        0-1           0-2   
+#> 10 1829869           0 Alcorn,… p        NA         NA            NA    
 #> # ℹ 171,357 more rows
 #> # ℹ 26 more variables: vs_rhp <chr>, leadoff_pct <chr>, rbi3rd <chr>,
 #> #   h_pinchit <chr>, adv_ops <chr>, with_2_outs <chr>,

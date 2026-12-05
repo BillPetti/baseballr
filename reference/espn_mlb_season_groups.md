@@ -165,7 +165,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_season_groups(season = 2025)
 #> ── ESPN MLB Season Groups Index ───────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:07:18 UTC
+#> ℹ Data updated: 2026-12-05 08:21:00 UTC
 #> # A tibble: 4 × 5
 #>   league season season_type group_id ref                                
 #>   <chr>   <int>       <int> <chr>    <chr>                              

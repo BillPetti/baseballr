@@ -43,16 +43,26 @@ Returns a tibble
 ``` r
 # \donttest{
   try(load_ncaa_baseball_pbp(seasons = 2021))
-#> Warning: Failed to read
-#> <https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_baseball_pbp/ncaa_baseball_pbp_2021.rds>
-#> after 3 attempts.
-#> ! The result is incomplete: it is missing this file.
-#> ✖ cannot read from connection; cannot unserialize ALTVEC object of
-#>   class 'arrow::array_large_string_vector' from package 'arrow';
-#>   returning length zero vector; URL
-#>   'https://release-assets.githubusercontent.com/github-production-release-asset/609614414/b3236922-0fa2-49bf-a5da-b1d93ed74f99?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-11-30T23%3A52%3A27Z&rscd=attachment%3B+filename%3Dncaa_baseball_pbp_2021.rds&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-11-30T22%3A52%3A24Z&ske=2026-11-30T23%3A52%3A27Z&sks=b&skv=2018-11-09&sig=Fic3qkTskzvqOC%2Bflz%2FfkCxgjJ90QkbJGOEBL71rgcI%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjA4MjA1MiwibmJmIjoxNzk2MDgwMjUyLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.Dc3rukmX49XJQ4wydNtptCo_9rZhg4ALBamxrog9iaY&response-content-disposition=attachment%3B%20filename%3Dncaa_baseball_pbp_2021.rds&response-content-type=application%2Foctet-stream':
-#>   Timeout of 150 seconds was reached
 #> ───────────────────────────────────────────────────── baseballr 2.1.0 ──
-#> # A tibble: 0 × 0
+#> # A tibble: 1,684,731 × 37
+#>    contest_id inning inning_top_bot batting    fielding   play_number
+#>    <chr>       <int> <chr>          <chr>      <chr>            <int>
+#>  1 2016109         1 top            Cincinnati Clemson              1
+#>  2 2016109         1 top            Cincinnati Clemson              2
+#>  3 2016109         1 top            Cincinnati Clemson              3
+#>  4 2016109         1 top            Cincinnati Clemson              4
+#>  5 2016109         1 bot            Clemson    Cincinnati           5
+#>  6 2016109         1 bot            Clemson    Cincinnati           6
+#>  7 2016109         1 bot            Clemson    Cincinnati           7
+#>  8 2016109         2 top            Cincinnati Clemson              8
+#>  9 2016109         2 top            Cincinnati Clemson              9
+#> 10 2016109         2 top            Cincinnati Clemson             10
+#> # ℹ 1,684,721 more rows
+#> # ℹ 31 more variables: score_away <int>, score_home <int>,
+#> #   batter <chr>, play_type <chr>, hit_trajectory <chr>,
+#> #   fielded_position <chr>, is_hit <lgl>, is_out <lgl>,
+#> #   strikeout_type <chr>, is_sacrifice <lgl>, sac_type <chr>,
+#> #   is_double_play <lgl>, rbi <int>, count_balls <int>,
+#> #   count_strikes <int>, pitch_sequence <chr>, error_position <chr>, …
 # }
 ```

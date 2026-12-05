@@ -183,7 +183,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_week_rankings(week = 5, season = 2025)
 #> ── ESPN MLB Week Rankings Index ───────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:07:34 UTC
+#> ℹ Data updated: 2026-12-05 08:21:17 UTC
 #> # A tibble: 0 × 6
 #> # ℹ 6 variables: league <chr>, season <int>, season_type <int>,
 #> #   week <int>, ranking_id <chr>, ref <chr>

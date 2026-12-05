@@ -25,7 +25,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_roster_types())
 #> ── MLB Roster Types data from MLB.com ─────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:16:45 UTC
+#> ℹ Data updated: 2026-12-05 08:22:49 UTC
 #> # A tibble: 9 × 3
 #>   roster_type_description   roster_type_lookup_n…¹ roster_type_parameter
 #>   <chr>                     <chr>                  <chr>                

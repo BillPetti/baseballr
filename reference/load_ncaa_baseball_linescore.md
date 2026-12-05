@@ -65,32 +65,21 @@ A `baseballr_data` tibble:
 ``` r
 # \donttest{
   try(load_ncaa_baseball_linescore(2020))
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: Column 1 ['contest_id'] of item 1 is length 0. This (and 9 others like it) has been filled with NA (NULL for list columns) to make each item uniform.
 #> ── NCAA baseball line scores from the SportsDataverse data repo ────────
-#> ℹ Data updated: 2026-11-30 23:08:18 UTC
+#> ℹ Data updated: 2026-12-05 08:21:58 UTC
 #> # A tibble: 42,372 × 16
-#>    contest_id team  home_away inning  runs runs_total  hits errors
-#>    <chr>      <chr> <chr>     <chr>  <int>      <int> <int>  <int>
-#>  1 NA         NA    NA        NA         2          4     8      3
-#>  2 NA         NA    NA        NA         0          4     8      3
-#>  3 NA         NA    NA        NA         1          4     8      3
-#>  4 NA         NA    NA        NA         0          4     8      3
-#>  5 NA         NA    NA        NA         0          4     8      3
-#>  6 NA         NA    NA        NA         0          4     8      3
-#>  7 NA         NA    NA        NA         1          4     8      3
-#>  8 NA         NA    NA        NA         0          4     8      3
-#>  9 NA         NA    NA        NA         0          4     8      3
-#> 10 NA         NA    NA        NA         1          5     5      0
+#>    contest_id team        home_away inning  runs runs_total  hits errors
+#>    <chr>      <chr>       <chr>     <chr>  <int>      <int> <int>  <int>
+#>  1 1829869    Hawaii Hilo away      1          2          4     8      3
+#>  2 1829869    Hawaii Hilo away      2          0          4     8      3
+#>  3 1829869    Hawaii Hilo away      3          1          4     8      3
+#>  4 1829869    Hawaii Hilo away      4          0          4     8      3
+#>  5 1829869    Hawaii Hilo away      5          0          4     8      3
+#>  6 1829869    Hawaii Hilo away      6          0          4     8      3
+#>  7 1829869    Hawaii Hilo away      7          1          4     8      3
+#>  8 1829869    Hawaii Hilo away      8          0          4     8      3
+#>  9 1829869    Hawaii Hilo away      9          0          4     8      3
+#> 10 1829869    Hawaii      home      1          1          5     5      0
 #> # ℹ 42,362 more rows
 #> # ℹ 8 more variables: game_date <chr>, venue <chr>, attendance <int>,
 #> #   source <chr>, espn_game_id <chr>, game_key <chr>, location <chr>,

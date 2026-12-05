@@ -58,15 +58,6 @@
     per-season `ncaa_baseball_teams` release (`team_id`, `team_name`,
     `division`, `season`, with `team_id` character). The default
     `seasons = NULL` returns the all-years team lookup as before.
-  - Known issue
-    ([\#457](https://github.com/billpetti/baseballr/issues/457)): the
-    NCAA `.rds` release files (rebuilt 2026-11-26/27) store their
-    columns as arrow vectors, so until they are republished every NCAA
-    release loader
-    ([`load_ncaa_baseball_pbp()`](https://billpetti.github.io/baseballr/reference/load_ncaa_baseball_pbp.md),
-    `_schedule()`, the new box-score loaders and
-    `load_ncaa_baseball_teams(seasons = )`) needs the arrow package
-    installed to read them.
 
   Each documents its columns, and a parity test checks every release
   loader the two packages share (these, the model tables, the group and
@@ -75,9 +66,7 @@
   same order, matching types, and (for a past season) the same row count
   and per-column null counts and sums. It found that the
   `mlb_hitting_models` `.rds` files disagree with the `.parquet` in
-  values (under investigation upstream). The NCAA cases run only where
-  arrow is installed until
-  [\#457](https://github.com/billpetti/baseballr/issues/457) is fixed.
+  values (under investigation upstream).
 - [`mlb_game_story()`](https://billpetti.github.io/baseballr/reference/mlb_game_story.md)
   — how the winner won it, in runs, for one or many MLB games: the
   starting pitchers’ and bullpens’ runs saved (RE24 against the season’s
@@ -97,6 +86,21 @@
 
 ### Bug fixes
 
+- The NCAA `.rds` release files read without the arrow package again
+  ([\#457](https://github.com/billpetti/baseballr/issues/457)). Rebuilt
+  on 2026-11-26/27, they stored their text columns as arrow vectors,
+  which [`readRDS()`](https://rdrr.io/r/base/readRDS.html) returns empty
+  in an R without arrow, so
+  [`load_ncaa_baseball_pbp()`](https://billpetti.github.io/baseballr/reference/load_ncaa_baseball_pbp.md),
+  [`load_ncaa_baseball_schedule()`](https://billpetti.github.io/baseballr/reference/load_ncaa_baseball_schedule.md)
+  and the other NCAA release loaders returned an empty frame. They were
+  republished as plain R vectors on 2026-12-04 (US Eastern) with the
+  same data. A release `.rds` whose columns come back shorter than its
+  rows is now left out of the result with one warning (class
+  `baseballr_rds_incomplete`) naming the file, quoting R’s own warnings
+  and, when arrow is not installed, saying how to install it; before,
+  the only explanation was R’s “cannot unserialize ALTVEC” warning for
+  each such column.
 - **Behavior change:**
   [`run_expectancy_code()`](https://billpetti.github.io/baseballr/reference/run_expectancy_code.md)
   now leaves `next_avg_re` missing (`NA`) when the next base-out (or
@@ -356,6 +360,11 @@
 - `furrr`, `ggrepel`, `RSQLite`, `stringi` and `usethis` leave
   `Suggests`: nothing in the package, its tests or its articles uses
   them.
+- `arrow` joins `Suggests`, so a release `.rds` written with arrow
+  vectors can still be read, and the release loaders’ warning names it
+  ([\#457](https://github.com/billpetti/baseballr/issues/457)).
+- `testthat (>= 3.1.7)` in `Suggests`: the tests use
+  `local_mocked_bindings()`.
 
 ### Documentation
 
@@ -550,8 +559,7 @@ CRAN release: 2026-08-26
   cells) into tidy `baseballr_data` tibbles. Fox does not expose MLB
   play-by-play or boxscore via `event/{id}/data`, so those are
   intentionally omitted. Parallels the cfbfastR / hoopR / fastRhockey /
-  sportsdataverse-py `fox_*` families; reverse-engineering notes + an
-  OpenAPI 3.1 spec live in the `sdv-internal-refs` repo.
+  sportsdataverse-py `fox_*` families.
 
 - Added a full **ESPN MLB** wrapper family (`espn_mlb_*()`, 100+
   functions) mirroring the naming and structure of the sister
@@ -618,8 +626,7 @@ CRAN release: 2026-08-26
   transactions, draft, depth charts) are intentionally omitted. A new
   helper
   [`most_recent_college_baseball_season()`](https://billpetti.github.io/baseballr/reference/most_recent_college_baseball_season.md)
-  supplies the season default. Endpoint/return catalog and captured
-  sample bodies live in the `sdv-internal-refs` repo.
+  supplies the season default.
 
 #### Bug fixes
 

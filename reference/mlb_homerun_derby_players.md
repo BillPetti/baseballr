@@ -119,7 +119,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_homerun_derby_players(game_pk = 511101))
 #> ── MLB Homerun Derby Players data from MLB.com ────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:16:34 UTC
+#> ℹ Data updated: 2026-12-05 08:22:40 UTC
 #> # A tibble: 8 × 91
 #>   game_pk event_name event_date event_type_code event_type_name venue_id
 #>     <int> <chr>      <chr>      <chr>           <chr>              <int>

@@ -62,28 +62,21 @@ A `baseballr_data` tibble:
 ``` r
 # \donttest{
   try(load_ncaa_baseball_games(2020))
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: Column 1 ['game_key'] of item 1 is length 0. This (and 5 others like it) has been filled with NA (NULL for list columns) to make each item uniform.
 #> ── NCAA baseball games from the SportsDataverse data repo ──────────────
-#> ℹ Data updated: 2026-11-30 23:08:17 UTC
+#> ℹ Data updated: 2026-12-05 08:21:56 UTC
 #> # A tibble: 6,603 × 10
-#>    game_key contest_id game_pbp_id season source espn_game_id away_team
-#>    <chr>    <chr>            <int>  <int> <chr>  <chr>        <chr>    
-#>  1 NA       NA                  NA   2020 NA     NA           NA       
-#>  2 NA       NA                  NA   2020 NA     NA           NA       
-#>  3 NA       NA                  NA   2020 NA     NA           NA       
-#>  4 NA       NA                  NA   2020 NA     NA           NA       
-#>  5 NA       NA                  NA   2020 NA     NA           NA       
-#>  6 NA       NA                  NA   2020 NA     NA           NA       
-#>  7 NA       NA                  NA   2020 NA     NA           NA       
-#>  8 NA       NA                  NA   2020 NA     NA           NA       
-#>  9 NA       NA                  NA   2020 NA     NA           NA       
-#> 10 NA       NA                  NA   2020 NA     NA           NA       
+#>    game_key contest_id game_pbp_id season source  espn_game_id away_team
+#>    <chr>    <chr>            <int>  <int> <chr>   <chr>        <chr>    
+#>  1 1829869  1829869             NA   2020 capture NA           Hawaii H…
+#>  2 1829969  1829969             NA   2020 capture NA           Hawaii H…
+#>  3 1830135  1830135             NA   2020 capture 401200839    UIC      
+#>  4 1830137  1830137             NA   2020 capture NA           Bowling …
+#>  5 1830138  1830138             NA   2020 capture NA           Toledo   
+#>  6 1830139  1830139             NA   2020 capture 401205273    Notre Da…
+#>  7 1830140  1830140             NA   2020 capture NA           Washingt…
+#>  8 1830141  1830141             NA   2020 capture NA           Missouri…
+#>  9 1830142  1830142             NA   2020 capture NA           Southern…
+#> 10 1830145  1830145             NA   2020 capture NA           Southern…
 #> # ℹ 6,593 more rows
 #> # ℹ 3 more variables: away_final <int>, home_team <chr>,
 #> #   home_final <int>

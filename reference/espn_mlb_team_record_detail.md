@@ -184,7 +184,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_team_record_detail(team_id = 13, season = 2024, record_id = 0)
 #> ── ESPN MLB Team Record Detail ────────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:07:28 UTC
+#> ℹ Data updated: 2026-12-05 08:21:12 UTC
 #> # A tibble: 33 × 15
 #>    league team_id season season_type record_id record_name record_abbrev
 #>    <chr>  <chr>    <int>       <int> <chr>     <chr>       <chr>        

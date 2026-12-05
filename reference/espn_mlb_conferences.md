@@ -157,7 +157,7 @@ Saiem Gilani
 # \donttest{
   try(espn_mlb_conferences())
 #> ── ESPN MLB Conferences Information from ESPN.com ─── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:06:51 UTC
+#> ℹ Data updated: 2026-12-05 08:20:37 UTC
 #> # A tibble: 0 × 7
 #> # ℹ 7 variables: group_id <chr>, conference_short_name <chr>,
 #> #   conference_uid <chr>, conference_name <chr>, conference_logo <chr>,

@@ -110,33 +110,21 @@ A `baseballr_data` tibble:
 ``` r
 # \donttest{
   try(load_ncaa_baseball_player_stats(2020))
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: Column 1 ['contest_id'] of item 1 is length 0. This (and 10 others like it) has been filled with NA (NULL for list columns) to make each item uniform.
 #> ── NCAA baseball player box scores from the SportsDataverse data repo ──
-#> ℹ Data updated: 2026-11-30 23:15:59 UTC
+#> ℹ Data updated: 2026-12-05 08:22:08 UTC
 #> # A tibble: 138,833 × 13
 #>    contest_id team_id number name  position category source espn_game_id
 #>    <chr>      <chr>   <chr>  <chr> <chr>    <chr>    <chr>  <chr>       
-#>  1 NA         NA      NA     NA    NA       NA       NA     NA          
-#>  2 NA         NA      NA     NA    NA       NA       NA     NA          
-#>  3 NA         NA      NA     NA    NA       NA       NA     NA          
-#>  4 NA         NA      NA     NA    NA       NA       NA     NA          
-#>  5 NA         NA      NA     NA    NA       NA       NA     NA          
-#>  6 NA         NA      NA     NA    NA       NA       NA     NA          
-#>  7 NA         NA      NA     NA    NA       NA       NA     NA          
-#>  8 NA         NA      NA     NA    NA       NA       NA     NA          
-#>  9 NA         NA      NA     NA    NA       NA       NA     NA          
-#> 10 NA         NA      NA     NA    NA       NA       NA     NA          
+#>  1 1829869    3526724 15     Case… SS       other    captu… NA          
+#>  2 1829869    3526724 2      Rust… CF       other    captu… NA          
+#>  3 1829869    3526724 20     Jaco… DH       other    captu… NA          
+#>  4 1829869    3526724 40     Kobi… 1B       other    captu… NA          
+#>  5 1829869    3526724 25     Jary… C        other    captu… NA          
+#>  6 1829869    3526724 8      Laws… 2B       other    captu… NA          
+#>  7 1829869    3526724 9      John… LF       other    captu… NA          
+#>  8 1829869    3526724 42     Chri… RF       other    captu… NA          
+#>  9 1829869    3526724 34     Luca… 3B       other    captu… NA          
+#> 10 1829869    3526724 NA     Hawa… NA       other    captu… NA          
 #> # ℹ 138,823 more rows
 #> # ℹ 5 more variables: game_key <chr>, game_date <chr>, location <chr>,
 #> #   attendance <int>, season <int>

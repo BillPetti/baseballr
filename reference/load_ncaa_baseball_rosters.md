@@ -64,33 +64,21 @@ A `baseballr_data` tibble:
 ``` r
 # \donttest{
   try(load_ncaa_baseball_rosters(2020))
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: Column 1 ['team_id'] of item 1 is length 0. This (and 10 others like it) has been filled with NA (NULL for list columns) to make each item uniform.
 #> ── NCAA baseball rosters from the SportsDataverse data repo ────────────
-#> ℹ Data updated: 2026-11-30 23:15:59 UTC
+#> ℹ Data updated: 2026-12-05 08:22:08 UTC
 #> # A tibble: 10,432 × 15
-#>    team_id team_name player_id player_name jersey statcrew_jersey
-#>    <chr>   <chr>     <chr>     <chr>       <chr>  <chr>          
-#>  1 NA      NA        NA        NA          NA     NA             
-#>  2 NA      NA        NA        NA          NA     NA             
-#>  3 NA      NA        NA        NA          NA     NA             
-#>  4 NA      NA        NA        NA          NA     NA             
-#>  5 NA      NA        NA        NA          NA     NA             
-#>  6 NA      NA        NA        NA          NA     NA             
-#>  7 NA      NA        NA        NA          NA     NA             
-#>  8 NA      NA        NA        NA          NA     NA             
-#>  9 NA      NA        NA        NA          NA     NA             
-#> 10 NA      NA        NA        NA          NA     NA             
+#>    team_id team_name        player_id player_name jersey statcrew_jersey
+#>    <chr>   <chr>            <chr>     <chr>       <chr>  <chr>          
+#>  1 494219  Col. of Charles… 6710625   Jaxon Weat… 32     NA             
+#>  2 494219  Col. of Charles… 6710618   Jordan Carr 17     NA             
+#>  3 494219  Col. of Charles… 6712691   Oliver Hill 4      NA             
+#>  4 494219  Col. of Charles… 6712692   Ben Wetenh… 31     NA             
+#>  5 494219  Col. of Charles… 6543875   Steven Cook 40     NA             
+#>  6 494219  Col. of Charles… 6543872   Landon Cho… 14     NA             
+#>  7 494219  Col. of Charles… 6543873   Jared Kirv… 18     NA             
+#>  8 494219  Col. of Charles… 6543874   Josh Price  25     NA             
+#>  9 494219  Col. of Charles… 6543879   Zach Willi… 27     NA             
+#> 10 494219  Col. of Charles… 6543881   Ari Sechop… 11     NA             
 #> # ℹ 10,422 more rows
 #> # ℹ 9 more variables: player_class <chr>, position <chr>, height <chr>,
 #> #   weight <int>, hometown <chr>, high_school <chr>,

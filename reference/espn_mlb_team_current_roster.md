@@ -242,8 +242,8 @@ Saiem Gilani
 # \donttest{
 try(espn_mlb_team_current_roster(team_id = 13))
 #> ── ESPN MLB Team Current Roster Information from ESPN.com ──────────────
-#> ℹ Data updated: 2026-11-30 23:07:25 UTC
-#> # A tibble: 40 × 70
+#> ℹ Data updated: 2026-12-05 08:21:06 UTC
+#> # A tibble: 41 × 70
 #>    team_abbreviation team_alternate_color team_color team_display_name
 #>    <chr>             <chr>                <chr>      <chr>            
 #>  1 TEX               c0111f               003278     Texas Rangers    
@@ -256,7 +256,7 @@ try(espn_mlb_team_current_roster(team_id = 13))
 #>  8 TEX               c0111f               003278     Texas Rangers    
 #>  9 TEX               c0111f               003278     Texas Rangers    
 #> 10 TEX               c0111f               003278     Texas Rangers    
-#> # ℹ 30 more rows
+#> # ℹ 31 more rows
 #> # ℹ 66 more variables: franchise.abbreviation <chr>,
 #> #   franchise.color <chr>, franchise.displayName <chr>,
 #> #   franchise.id <chr>, franchise.isActive <lgl>,

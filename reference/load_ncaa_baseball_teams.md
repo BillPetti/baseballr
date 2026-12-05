@@ -97,24 +97,21 @@ With `seasons` given:
 #> # ℹ 15,918 more rows
 #> # ℹ 2 more variables: season_id <dbl>, season_team_id <dbl>
   try(load_ncaa_baseball_teams(seasons = 2024))
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: Column 1 ['team_id'] of item 1 is length 0. This (and 1 other like it) has been filled with NA (NULL for list columns) to make each item uniform.
 #> ── NCAA baseball teams from the SportsDataverse data repo ──────────────
-#> ℹ Data updated: 2026-11-30 23:16:08 UTC
+#> ℹ Data updated: 2026-12-05 08:22:16 UTC
 #> # A tibble: 946 × 4
-#>    team_id team_name division season
-#>    <chr>   <chr>        <int>  <int>
-#>  1 NA      NA               1   2024
-#>  2 NA      NA               1   2024
-#>  3 NA      NA               1   2024
-#>  4 NA      NA               1   2024
-#>  5 NA      NA               1   2024
-#>  6 NA      NA               1   2024
-#>  7 NA      NA               1   2024
-#>  8 NA      NA               1   2024
-#>  9 NA      NA               1   2024
-#> 10 NA      NA               1   2024
+#>    team_id team_name          division season
+#>    <chr>   <chr>                 <int>  <int>
+#>  1 573989  A&M-Corpus Christi        1   2024
+#>  2 573995  Abilene Christian         1   2024
+#>  3 573924  Air Force                 1   2024
+#>  4 573912  Akron                     1   2024
+#>  5 573998  Alabama                   1   2024
+#>  6 573996  Alabama A&M               1   2024
+#>  7 573997  Alabama St.               1   2024
+#>  8 574001  Alcorn                    1   2024
+#>  9 574002  App State                 1   2024
+#> 10 574004  Arizona                   1   2024
 #> # ℹ 936 more rows
 # }
 ```

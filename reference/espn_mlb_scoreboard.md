@@ -204,7 +204,7 @@ Other ESPN MLB Functions:
 # \donttest{
 try(espn_mlb_scoreboard(season = 20230423))
 #> ── ESPN MLB Scoreboard Information from ESPN.com ──── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:07:16 UTC
+#> ℹ Data updated: 2026-12-05 08:20:58 UTC
 #> # A tibble: 15 × 60
 #>    matchup matchup_short season season_type season_slug game_id game_uid
 #>    <chr>   <chr>          <int>       <int> <chr>         <int> <chr>   

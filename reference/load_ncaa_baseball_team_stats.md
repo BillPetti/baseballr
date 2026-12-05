@@ -68,35 +68,21 @@ A `baseballr_data` tibble:
 ``` r
 # \donttest{
   try(load_ncaa_baseball_team_stats(2020))
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: cannot unserialize ALTVEC object of class 'arrow::array_large_string_vector' from package 'arrow'; returning length zero vector
-#> Warning: Column 1 ['contest_id'] of item 1 is length 0. This (and 12 others like it) has been filled with NA (NULL for list columns) to make each item uniform.
 #> ── NCAA baseball team box scores from the SportsDataverse data repo ────
-#> ℹ Data updated: 2026-11-30 23:16:07 UTC
+#> ℹ Data updated: 2026-12-05 08:22:15 UTC
 #> # A tibble: 1,551,860 × 15
-#>    contest_id category stat  period away_team away_value home_team
-#>    <chr>      <chr>    <chr> <chr>  <chr>     <chr>      <chr>    
-#>  1 NA         NA       NA    NA     NA        NA         NA       
-#>  2 NA         NA       NA    NA     NA        NA         NA       
-#>  3 NA         NA       NA    NA     NA        NA         NA       
-#>  4 NA         NA       NA    NA     NA        NA         NA       
-#>  5 NA         NA       NA    NA     NA        NA         NA       
-#>  6 NA         NA       NA    NA     NA        NA         NA       
-#>  7 NA         NA       NA    NA     NA        NA         NA       
-#>  8 NA         NA       NA    NA     NA        NA         NA       
-#>  9 NA         NA       NA    NA     NA        NA         NA       
-#> 10 NA         NA       NA    NA     NA        NA         NA       
+#>    contest_id category stat  period     away_team   away_value home_team
+#>    <chr>      <chr>    <chr> <chr>      <chr>       <chr>      <chr>    
+#>  1 1829869    NA       App   total      Hawaii Hilo 0          Hawaii   
+#>  2 1829869    NA       App   1st Inning Hawaii Hilo 0          Hawaii   
+#>  3 1829869    NA       App   2nd Inning Hawaii Hilo 0          Hawaii   
+#>  4 1829869    NA       App   3rd Inning Hawaii Hilo 0          Hawaii   
+#>  5 1829869    NA       App   4th Inning Hawaii Hilo 0          Hawaii   
+#>  6 1829869    NA       App   5th Inning Hawaii Hilo 0          Hawaii   
+#>  7 1829869    NA       App   6th Inning Hawaii Hilo 0          Hawaii   
+#>  8 1829869    NA       App   7th Inning Hawaii Hilo 0          Hawaii   
+#>  9 1829869    NA       App   8th Inning Hawaii Hilo 0          Hawaii   
+#> 10 1829869    NA       App   9th Inning Hawaii Hilo 0          Hawaii   
 #> # ℹ 1,551,850 more rows
 #> # ℹ 8 more variables: home_value <chr>, source <chr>,
 #> #   espn_game_id <chr>, game_key <chr>, game_date <chr>,

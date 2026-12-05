@@ -191,7 +191,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_draft(season = 2024)
 #> ── ESPN MLB Draft Picks from ESPN.com ─────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-11-30 23:06:52 UTC
+#> ℹ Data updated: 2026-12-05 08:20:37 UTC
 #> # A tibble: 0 × 0
 # }
 ```
