@@ -129,6 +129,7 @@ test_that("an .rds whose columns came back short warns about arrow and is droppe
   expect_s3_class(ws[[1]], "baseballr_rds_incomplete")
   expect_match(conditionMessage(ws[[1]]), "ncaa_baseball_teams_2024.rds")
   expect_match(conditionMessage(ws[[1]]), "install.packages(\"arrow\")", fixed = TRUE)
+  expect_match(conditionMessage(ws[[1]]), "cannot unserialize ALTVEC", fixed = TRUE)
   expect_equal(nrow(out), 0L)
   expect_s3_class(out, "data.table")
 })
@@ -142,6 +143,18 @@ test_that("the short-column warning gives no install hint when arrow is installe
   expect_warning(out <- rds_from_url("https://x/a_2024.rds"), class = "baseballr_rds_incomplete")
   msg <- tryCatch(rds_from_url("https://x/a_2024.rds"), warning = conditionMessage)
   expect_false(grepl("install.packages", msg, fixed = TRUE))
+})
+
+test_that("a quoted read warning with braces does not break the short-column warning", {
+  broken <- structure(list(a = character(0)), class = "data.frame", row.names = c(NA, -2L))
+  local_mocked_bindings(.read_release_asset = function(url, read) {
+    warning("odd {text} from the reader")
+    broken
+  })
+  expect_warning(
+    rds_from_url("https://x/a_2024.rds"),
+    "odd {text} from the reader", fixed = TRUE, class = "baseballr_rds_incomplete"
+  )
 })
 
 test_that("a complete file's read warnings are still passed on", {

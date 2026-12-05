@@ -208,8 +208,9 @@ csv_from_url <- function(...){
 #' @import rvest
 rds_from_url <- function(url) {
   # Hold the read's warnings until the frame is checked: an .rds that holds
-  # arrow vectors raises one "cannot unserialize ALTVEC" warning per value
-  # without arrow, and the one warning below says what happened instead.
+  # arrow vectors raises a "cannot unserialize ALTVEC" warning for each such
+  # column without arrow, and the one warning below says what happened
+  # instead, quoting them.
   warns <- list()
   load <- withCallingHandlers(
     .read_release_asset(url, .read_rds_url),
@@ -226,6 +227,12 @@ rds_from_url <- function(url) {
       "Some columns of {.url {url}} came back shorter than its rows.",
       "!" = "The result is incomplete: it is missing this file."
     )
+    why <- unique(vapply(warns, conditionMessage, character(1)))
+    why <- why[seq_len(min(3L, length(why)))]
+    # cli would read braces in a quoted warning as glue.
+    why <- gsub("}", "}}", gsub("{", "{{", why, fixed = TRUE), fixed = TRUE)
+    names(why) <- rep("x", length(why))
+    msg <- c(msg, why)
     if (!is_installed("arrow")) {
       msg <- c(msg, "i" = paste(
         "The file may store them as arrow vectors, which need the {.pkg arrow}",

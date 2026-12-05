@@ -123,14 +123,24 @@ for (e in parity_fixture()$loaders) local({
     skip_live_parity_off_linux_ci()
     skip_if_offline("github.com")
     fn <- getExportedValue("baseballr", e$r)
-    arrow_was_loaded <- "arrow" %in% loadedNamespaces()
+    # Read each release .rds from a file and look for serialized arrow ALTREP
+    # classes in its bytes (#457): an .rds that holds them reads only where
+    # arrow is installed, which CI's is (arrow is in Suggests), so this checks
+    # the file itself rather than what this session can read.
+    arrow_rds <- character()
+    local_mocked_bindings(.read_rds_url = function(url) {
+      f <- tempfile(fileext = ".rds")
+      on.exit(unlink(f), add = TRUE)
+      utils::download.file(url, f, mode = "wb", quiet = TRUE)
+      b <- memDecompress(readBin(f, "raw", file.size(f)), "unknown")
+      if (length(grepRaw("arrow::array_", b, fixed = TRUE))) {
+        arrow_rds <<- c(arrow_rds, basename(url))
+      }
+      readRDS(f)
+    })
     x <- if (is.null(e$season)) fn() else fn(seasons = e$season)
-    # readRDS() loads arrow to rebuild arrow vectors, so a release .rds that
-    # still holds them (#457) shows up here even where arrow is installed.
-    if (!arrow_was_loaded) {
-      expect_false("arrow" %in% loadedNamespaces(),
-                   label = paste(e$r, "loaded arrow: its .rds holds arrow vectors"))
-    }
+    expect_identical(arrow_rds, character(),
+                     label = paste(e$r, "release .rds files holding arrow vectors"))
 
     py_names <- vapply(e$columns, `[[`, "", 1)
     py_types <- vapply(vapply(e$columns, `[[`, "", 2), py_to_r_type, "")

@@ -61,11 +61,12 @@
   which `readRDS()` returns empty in an R without arrow, so
   `load_ncaa_baseball_pbp()`, `load_ncaa_baseball_schedule()` and the other
   NCAA release loaders returned an empty frame. They were republished as
-  plain R vectors on 2026-12-04 with the same data. A release `.rds` whose
-  columns come back shorter than its rows is now left out of the result with
-  one warning (class `baseballr_rds_incomplete`) naming the file and, when
-  arrow is not installed, how to install it; before, the only explanation
-  was R's own "cannot unserialize ALTVEC" warning for each value.
+  plain R vectors on 2026-12-04 (US Eastern) with the same data. A release
+  `.rds` whose columns come back shorter than its rows is now left out of the
+  result with one warning (class `baseballr_rds_incomplete`) naming the file,
+  quoting R's own warnings and, when arrow is not installed, saying how to
+  install it; before, the only explanation was R's "cannot unserialize
+  ALTVEC" warning for each such column.
 - **Behavior change:** `run_expectancy_code()` now leaves `next_avg_re`
   missing (`NA`) when the next base-out (or count-base-out) state has no row
   in the run-expectancy table, instead of scoring it 0, so `change_re` and
@@ -230,9 +231,10 @@
   code and used neither; `RcppParallel` pulled in TBB on source installs.
 - `furrr`, `ggrepel`, `RSQLite`, `stringi` and `usethis` leave `Suggests`:
   nothing in the package, its tests or its articles uses them.
-- `arrow` joins `Suggests`: `readRDS()` loads it to read a release `.rds` that
-  holds arrow vectors, and the release loaders name it when such a file
-  cannot be read (#457).
+- `arrow` joins `Suggests`, so a release `.rds` written with arrow vectors
+  can still be read, and the release loaders' warning names it (#457).
+- `testthat (>= 3.1.7)` in `Suggests`: the tests use
+  `local_mocked_bindings()`.
 
 ## Documentation
 

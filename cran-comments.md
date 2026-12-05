@@ -109,8 +109,9 @@ renamed.
   first appeared in 1.1.0). `Rcpp` and `RcppParallel` are dropped from
   `Imports` (the package has no compiled code and used neither). The unused
   `furrr`, `ggrepel`, `RSQLite`, `stringi` and `usethis` are dropped from
-  `Suggests`; `bit64` (for `mlb_game_story()`) and `arrow` (`readRDS()`
-  loads it for a release `.rds` that holds arrow vectors) are added to it.
+  `Suggests`; `bit64` (for `mlb_game_story()`) and `arrow` (so a release
+  `.rds` written with arrow vectors can still be read) are added to it, and
+  `testthat` gains `(>= 3.1.7)` for `local_mocked_bindings()`.
 
 Examples that contact remote services are wrapped in `\donttest{}` and fail
 gracefully. The NCAA examples need an optional headless-browser fallback, so
@@ -118,8 +119,7 @@ they are shown in each function's `Details` rather than run. Tests that contact
 remote services, and the offline tests that replay recorded responses, skip on
 CRAN. The tests that run on CRAN use mocked reads and no network: they check
 the download-retry logic and the `.rds` column check, the warning wrapper,
-the `statcast_search()`
-`end_date` fallback and `chadwick_path()`.
+the `statcast_search()` `end_date` fallback and `chadwick_path()`.
 
 ## Test environments
 
