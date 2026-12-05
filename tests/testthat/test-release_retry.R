@@ -100,6 +100,31 @@ test_that("rds_from_url reads a local file", {
   expect_equal(rds_from_url(url)$x, 1:2)
 })
 
+test_that("an .rds whose columns came back short warns about arrow and is dropped", {
+  # What readRDS() returns without arrow for an .rds holding arrow ALTREP
+  # strings: the character column is zero-length, the frame still has 3 rows.
+  broken <- structure(
+    list(team_id = character(0), season = 2024:2026),
+    class = "data.frame", row.names = c(NA, -3L)
+  )
+  local_mocked_bindings(.read_release_asset = function(url, read) broken)
+  expect_warning(
+    out <- rds_from_url("https://x/ncaa_baseball_teams_2024.rds"),
+    "ncaa_baseball_teams_2024.rds.*arrow"
+  )
+  expect_equal(nrow(out), 0L)
+  expect_s3_class(out, "data.table")
+})
+
+test_that("a complete frame, a list column and a zero-row frame pass the column check", {
+  expect_true(.rds_columns_complete(data.frame(x = 1:2, y = c("a", "b"))))
+  lc <- data.frame(x = 1:2)
+  lc$l <- list(1:3, NULL)
+  expect_true(.rds_columns_complete(lc))
+  expect_true(.rds_columns_complete(data.frame(x = integer())))
+  expect_true(.rds_columns_complete(list(a = 1)))
+})
+
 test_that("a group loader retries a failed csv read", {
   calls <- 0L
   local_mocked_bindings(csv_from_url = function(input, ...) {

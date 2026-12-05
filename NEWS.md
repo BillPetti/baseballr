@@ -34,11 +34,13 @@
     seasons, it reads the per-season `ncaa_baseball_teams` release
     (`team_id`, `team_name`, `division`, `season`, with `team_id` character).
     The default `seasons = NULL` returns the all-years team lookup as before.
-  - Known issue (#457): the NCAA `.rds` release files (rebuilt 2026-11-26/27)
-    store their columns as arrow vectors, so until they are republished every
-    NCAA release loader (`load_ncaa_baseball_pbp()`, `_schedule()`, the new
-    box-score loaders and `load_ncaa_baseball_teams(seasons = )`) needs the
-    arrow package installed to read them.
+  - The NCAA `.rds` release files read without the arrow package again
+    (#457). Rebuilt on 2026-11-26/27, they stored their text columns as arrow
+    vectors, which `readRDS()` returns empty in an R without arrow; they were
+    republished as plain R vectors on 2026-12-04 with the same data. A release
+    `.rds` whose columns come back shorter than its rows is now left out of
+    the result with a warning that says to install arrow; it used to come
+    back as an empty or malformed frame with no explanation.
 
   Each documents its columns, and a parity test checks every release loader
   the two packages share (these, the model tables, the group and park tables
@@ -47,7 +49,6 @@
   order, matching types, and (for a past season) the same row count and per-column
   null counts and sums. It found that the `mlb_hitting_models` `.rds` files
   disagree with the `.parquet` in values (under investigation upstream).
-  The NCAA cases run only where arrow is installed until #457 is fixed.
 - `mlb_game_story()` — how the winner won it, in runs, for one or many MLB
   games: the starting pitchers' and bullpens' runs saved (RE24 against the
   season's run-expectancy matrix, with the extra-inning automatic runner
@@ -226,6 +227,8 @@
   code and used neither; `RcppParallel` pulled in TBB on source installs.
 - `furrr`, `ggrepel`, `RSQLite`, `stringi` and `usethis` leave `Suggests`:
   nothing in the package, its tests or its articles uses them.
+- `arrow` joins `Suggests`: the release loaders name it when a release `.rds`
+  can only be read with it (#457).
 
 ## Documentation
 

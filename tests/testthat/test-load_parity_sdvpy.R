@@ -121,13 +121,6 @@ for (e in parity_fixture()$loaders) local({
     skip_on_cran()
     skip_load_test()
     skip_live_parity_off_linux_ci()
-    # The ncaa_baseball_* .rds assets store their strings as arrow ALTREP
-    # vectors (written by arrow::read_parquet() then saveRDS() in
-    # baseballr-data); without arrow, readRDS() returns them zero-length.
-    # Until those files are republished, they are only comparable with arrow.
-    if (startsWith(e$r, "load_ncaa_baseball_") && !e$r %in% reference_tables) {
-      skip_if_not_installed("arrow")
-    }
     skip_if_offline("github.com")
     fn <- getExportedValue("baseballr", e$r)
     x <- if (is.null(e$season)) fn() else fn(seasons = e$season)

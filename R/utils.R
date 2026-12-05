@@ -209,9 +209,25 @@ csv_from_url <- function(...){
 rds_from_url <- function(url) {
   load <- .read_release_asset(url, .read_rds_url)
   if (inherits(load, "try-error")) return(data.table::data.table())
+  if (!.rds_columns_complete(load)) {
+    # An .rds written from arrow::read_parquet() can hold arrow ALTREP vectors.
+    # Without the arrow package, readRDS() returns those columns zero-length
+    # and the frame is unusable (#457).
+    cli::cli_warn(c(
+      "{.url {url}} stores some columns as arrow vectors, which cannot be read without the {.pkg arrow} package.",
+      "!" = "The result is incomplete: it is missing this file.",
+      "i" = "Install arrow with {.code install.packages(\"arrow\")} to read it."
+    ))
+    return(data.table::data.table())
+  }
 
   data.table::setDT(load)
   return(load)
+}
+
+# TRUE unless `x` is a data frame with a column shorter or longer than its rows.
+.rds_columns_complete <- function(x) {
+  !is.data.frame(x) || all(lengths(unclass(x)) == nrow(x))
 }
 
 # Read one release asset with `read(url)`, retrying a failed read.
