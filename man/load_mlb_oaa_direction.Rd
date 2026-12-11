@@ -7,15 +7,21 @@
 load_mlb_oaa_direction(
   seasons = most_recent_mlb_season(),
   ...,
+  season_type = "regular",
   dbConnection = NULL,
   tablename = NULL
 )
 }
 \arguments{
 \item{seasons}{A vector of 4-digit seasons, or \code{TRUE} for every published
-season. (Min: 2026)}
+season. (Min: 2015)}
 
-\item{...}{Additional arguments passed to the underlying database write.}
+\item{...}{Must be empty: a misspelled or positional argument is an error
+rather than silently ignored.}
+
+\item{season_type}{\code{"regular"} (default) reads \verb{mlb_oaa_direction_\{season\}};
+\code{"postseason"} reads \verb{mlb_oaa_direction_postseason_\{season\}}, the
+postseason balls in play scored against the regular-season fit.}
 
 \item{dbConnection}{A \code{DBIConnection} object, as returned by \code{\link[DBI:dbConnect]{DBI::dbConnect()}}}
 
@@ -25,7 +31,7 @@ season. (Min: 2026)}
 A \code{baseballr_data} tibble:\tabular{lll}{
    col_name \tab types \tab description \cr
    fielder_id \tab character \tab MLBAM player id of the fielder, as a string (as in \code{\link[=load_mlb_oaa]{load_mlb_oaa()}}). \cr
-   position \tab integer \tab Fielding position number (2 = catcher ... 9 = right field). \cr
+   position \tab integer \tab Responsible fielding position (Savant \code{hit_location}, 2 = catcher ... 9 = right field); balls the pitcher fields are not scored. \cr
    direction \tab character \tab Direction the fielder moved to the ball: \verb{in}, \code{back} or \code{lateral}. \cr
    opportunities \tab integer \tab Scored balls in play in that direction. \cr
    oaa \tab numeric \tab Outs above average on those balls in play. \cr
@@ -36,11 +42,14 @@ A \code{baseballr_data} tibble:\tabular{lll}{
 \code{\link[=load_mlb_oaa]{load_mlb_oaa()}} split by the direction the fielder moved to
 the ball: one row per (fielder, position, direction, season), with
 direction \verb{in}, \code{back} or \code{lateral}. The split re-groups the same scored
-balls in play (it is not a re-fit), so a fielder-position's three rows sum
-to its \code{\link[=load_mlb_oaa]{load_mlb_oaa()}} value and opportunities. Published to the
+balls in play (it is not a re-fit), so a fielder-position's rows (up to three) sum
+to its \code{\link[=load_mlb_oaa]{load_mlb_oaa()}} value and opportunities for the same
+\code{season_type}. Published to the
 \code{mlb_fielding_models} release tag on the
-\href{https://github.com/sportsdataverse/sportsdataverse-data/releases}{sportsdataverse-data releases};
-only the 2026 season is published so far.
+\href{https://github.com/sportsdataverse/sportsdataverse-data/releases}{sportsdataverse-data releases}.
+The producer builds it for every season from 2015, alongside
+\code{\link[=load_mlb_oaa]{load_mlb_oaa()}}; a season whose asset is not published yet comes back
+empty with a warning.
 }
 \examples{
 \donttest{

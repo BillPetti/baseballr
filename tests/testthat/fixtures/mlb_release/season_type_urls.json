@@ -1,0 +1,170 @@
+[
+  {
+    "loader": "load_mlb_expected_stats",
+    "season_type": "regular",
+    "season": 2024,
+    "parquet_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_hitting_models/mlb_expected_stats_2024.parquet",
+    "rds_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_hitting_models/mlb_expected_stats_2024.rds"
+  },
+  {
+    "loader": "load_mlb_expected_stats",
+    "season_type": "postseason",
+    "season": 2024,
+    "parquet_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_hitting_models/mlb_expected_stats_postseason_2024.parquet",
+    "rds_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_hitting_models/mlb_expected_stats_postseason_2024.rds"
+  },
+  {
+    "loader": "load_mlb_expected_stats",
+    "season_type": "postseason",
+    "season": 2015,
+    "parquet_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_hitting_models/mlb_expected_stats_postseason_2015.parquet",
+    "rds_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_hitting_models/mlb_expected_stats_postseason_2015.rds"
+  },
+  {
+    "loader": "load_mlb_expected_hr",
+    "season_type": "regular",
+    "season": 2024,
+    "parquet_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_hitting_models/mlb_expected_hr_2024.parquet",
+    "rds_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_hitting_models/mlb_expected_hr_2024.rds"
+  },
+  {
+    "loader": "load_mlb_expected_hr",
+    "season_type": "postseason",
+    "season": 2024,
+    "parquet_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_hitting_models/mlb_expected_hr_postseason_2024.parquet",
+    "rds_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_hitting_models/mlb_expected_hr_postseason_2024.rds"
+  },
+  {
+    "loader": "load_mlb_expected_hr",
+    "season_type": "postseason",
+    "season": 2015,
+    "parquet_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_hitting_models/mlb_expected_hr_postseason_2015.parquet",
+    "rds_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_hitting_models/mlb_expected_hr_postseason_2015.rds"
+  },
+  {
+    "loader": "load_mlb_oaa",
+    "season_type": "regular",
+    "season": 2024,
+    "parquet_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_oaa_2024.parquet",
+    "rds_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_oaa_2024.rds"
+  },
+  {
+    "loader": "load_mlb_oaa",
+    "season_type": "postseason",
+    "season": 2024,
+    "parquet_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_oaa_postseason_2024.parquet",
+    "rds_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_oaa_postseason_2024.rds"
+  },
+  {
+    "loader": "load_mlb_oaa",
+    "season_type": "postseason",
+    "season": 2015,
+    "parquet_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_oaa_postseason_2015.parquet",
+    "rds_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_oaa_postseason_2015.rds"
+  },
+  {
+    "loader": "load_mlb_oaa_direction",
+    "season_type": "regular",
+    "season": 2024,
+    "parquet_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_oaa_direction_2024.parquet",
+    "rds_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_oaa_direction_2024.rds"
+  },
+  {
+    "loader": "load_mlb_oaa_direction",
+    "season_type": "postseason",
+    "season": 2024,
+    "parquet_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_oaa_direction_postseason_2024.parquet",
+    "rds_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_oaa_direction_postseason_2024.rds"
+  },
+  {
+    "loader": "load_mlb_oaa_direction",
+    "season_type": "postseason",
+    "season": 2015,
+    "parquet_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_oaa_direction_postseason_2015.parquet",
+    "rds_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_oaa_direction_postseason_2015.rds"
+  },
+  {
+    "loader": "load_mlb_catcher_framing",
+    "season_type": "regular",
+    "season": 2024,
+    "parquet_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_catcher_framing_2024.parquet",
+    "rds_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_catcher_framing_2024.rds"
+  },
+  {
+    "loader": "load_mlb_catcher_framing",
+    "season_type": "postseason",
+    "season": 2024,
+    "parquet_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_catcher_framing_postseason_2024.parquet",
+    "rds_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_catcher_framing_postseason_2024.rds"
+  },
+  {
+    "loader": "load_mlb_catcher_framing",
+    "season_type": "postseason",
+    "season": 2015,
+    "parquet_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_catcher_framing_postseason_2015.parquet",
+    "rds_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_catcher_framing_postseason_2015.rds"
+  },
+  {
+    "loader": "load_mlb_xera",
+    "season_type": "regular",
+    "season": 2024,
+    "parquet_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_xera_2024.parquet",
+    "rds_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_xera_2024.rds"
+  },
+  {
+    "loader": "load_mlb_xera",
+    "season_type": "postseason",
+    "season": 2024,
+    "parquet_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_xera_postseason_2024.parquet",
+    "rds_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_xera_postseason_2024.rds"
+  },
+  {
+    "loader": "load_mlb_xera",
+    "season_type": "postseason",
+    "season": 2015,
+    "parquet_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_xera_postseason_2015.parquet",
+    "rds_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_xera_postseason_2015.rds"
+  },
+  {
+    "loader": "load_mlb_stuff_plus",
+    "season_type": "regular",
+    "season": 2024,
+    "parquet_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_stuff_plus_2024.parquet",
+    "rds_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_stuff_plus_2024.rds"
+  },
+  {
+    "loader": "load_mlb_stuff_plus",
+    "season_type": "postseason",
+    "season": 2024,
+    "parquet_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_stuff_plus_postseason_2024.parquet",
+    "rds_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_stuff_plus_postseason_2024.rds"
+  },
+  {
+    "loader": "load_mlb_stuff_plus",
+    "season_type": "postseason",
+    "season": 2015,
+    "parquet_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_stuff_plus_postseason_2015.parquet",
+    "rds_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_stuff_plus_postseason_2015.rds"
+  },
+  {
+    "loader": "load_mlb_command_plus",
+    "season_type": "regular",
+    "season": 2024,
+    "parquet_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_command_plus_2024.parquet",
+    "rds_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_command_plus_2024.rds"
+  },
+  {
+    "loader": "load_mlb_command_plus",
+    "season_type": "postseason",
+    "season": 2024,
+    "parquet_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_command_plus_postseason_2024.parquet",
+    "rds_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_command_plus_postseason_2024.rds"
+  },
+  {
+    "loader": "load_mlb_command_plus",
+    "season_type": "postseason",
+    "season": 2015,
+    "parquet_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_command_plus_postseason_2015.parquet",
+    "rds_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_command_plus_postseason_2015.rds"
+  }
+]

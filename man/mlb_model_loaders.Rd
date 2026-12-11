@@ -18,6 +18,7 @@
 load_mlb_expected_stats(
   seasons = most_recent_mlb_season(),
   ...,
+  season_type = "regular",
   dbConnection = NULL,
   tablename = NULL
 )
@@ -25,6 +26,7 @@ load_mlb_expected_stats(
 load_mlb_expected_hr(
   seasons = most_recent_mlb_season(),
   ...,
+  season_type = "regular",
   dbConnection = NULL,
   tablename = NULL
 )
@@ -39,6 +41,7 @@ load_mlb_batter_projection(
 load_mlb_stuff_plus(
   seasons = most_recent_mlb_season(),
   ...,
+  season_type = "regular",
   dbConnection = NULL,
   tablename = NULL
 )
@@ -46,6 +49,7 @@ load_mlb_stuff_plus(
 load_mlb_command_plus(
   seasons = most_recent_mlb_season(),
   ...,
+  season_type = "regular",
   dbConnection = NULL,
   tablename = NULL
 )
@@ -53,6 +57,7 @@ load_mlb_command_plus(
 load_mlb_xera(
   seasons = most_recent_mlb_season(),
   ...,
+  season_type = "regular",
   dbConnection = NULL,
   tablename = NULL
 )
@@ -60,6 +65,7 @@ load_mlb_xera(
 load_mlb_oaa(
   seasons = most_recent_mlb_season(),
   ...,
+  season_type = "regular",
   dbConnection = NULL,
   tablename = NULL
 )
@@ -67,6 +73,7 @@ load_mlb_oaa(
 load_mlb_catcher_framing(
   seasons = most_recent_mlb_season(),
   ...,
+  season_type = "regular",
   dbConnection = NULL,
   tablename = NULL
 )
@@ -96,7 +103,21 @@ load_mlb_wpa(
 \item{seasons}{A vector of 4-digit seasons, or \code{TRUE} for every published
 season.}
 
-\item{...}{Additional arguments passed to the underlying database write.}
+\item{...}{Must be empty: a misspelled or positional argument is an error
+rather than silently ignored.}
+
+\item{season_type}{\code{"regular"} (default) or \code{"postseason"}. Every table
+except \code{load_mlb_batter_projection()} and the game-state references is
+published per season type: \code{"regular"} reads \verb{\{stem\}_\{season\}} (regular
+season games only from the next rebuild; the assets published before it
+also count spring training, exhibitions and the postseason) and
+\code{"postseason"} reads \verb{\{stem\}_postseason_\{season\}}
+(wild card, division series, LCS and World Series), scored against the
+regular-season fit. Spring training, exhibitions and the All-Star Game are
+in neither. A season whose asset is not published yet is skipped with a
+warning; when no requested season is published the result is a tibble
+with no rows and no columns (sportsdataverse-py returns the documented
+columns with zero rows), so check \code{nrow()} before using its columns.}
 
 \item{dbConnection}{A \code{DBIConnection} object, as returned by \code{\link[DBI:dbConnect]{DBI::dbConnect()}}}
 
@@ -144,5 +165,6 @@ through the most recent season.
 \examples{
 \donttest{
   try(load_mlb_expected_stats(2024))
+  try(load_mlb_expected_stats(2024, season_type = "postseason"))
 }
 }

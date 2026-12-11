@@ -15,7 +15,8 @@ load_mlb_pbp(
 \item{seasons}{A vector of 4-digit seasons, or \code{TRUE} for every published
 season. (Min: 1988)}
 
-\item{...}{Additional arguments passed to the underlying database write.}
+\item{...}{Must be empty: a misspelled or positional argument is an error
+rather than silently ignored.}
 
 \item{dbConnection}{A \code{DBIConnection} object, as returned by \code{\link[DBI:dbConnect]{DBI::dbConnect()}}}
 

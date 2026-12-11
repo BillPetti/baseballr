@@ -41,6 +41,7 @@
 #' }
 load_ncaa_baseball_games <- function(seasons = most_recent_ncaa_baseball_season(), ...,
                                      dbConnection = NULL, tablename = NULL) {
+  rlang::check_dots_empty()
   .mlb_model_release_loader(seasons, "ncaa_baseball_games", "ncaa_baseball_games", 2012,
     "NCAA baseball games from the SportsDataverse data repo",
     dbConnection = dbConnection, tablename = tablename,
@@ -85,6 +86,7 @@ load_ncaa_baseball_games <- function(seasons = most_recent_ncaa_baseball_season(
 #' }
 load_ncaa_baseball_linescore <- function(seasons = most_recent_ncaa_baseball_season(), ...,
                                          dbConnection = NULL, tablename = NULL) {
+  rlang::check_dots_empty()
   .mlb_model_release_loader(seasons, "ncaa_baseball_linescore", "ncaa_baseball_linescore", 2012,
     "NCAA baseball line scores from the SportsDataverse data repo",
     dbConnection = dbConnection, tablename = tablename,
@@ -174,6 +176,7 @@ load_ncaa_baseball_linescore <- function(seasons = most_recent_ncaa_baseball_sea
 #' }
 load_ncaa_baseball_player_stats <- function(seasons = most_recent_ncaa_baseball_season(), ...,
                                             dbConnection = NULL, tablename = NULL) {
+  rlang::check_dots_empty()
   .mlb_model_release_loader(seasons, "ncaa_baseball_player_stats", "ncaa_baseball_player_stats", 2012,
     "NCAA baseball player box scores from the SportsDataverse data repo",
     dbConnection = dbConnection, tablename = tablename,
@@ -217,6 +220,7 @@ load_ncaa_baseball_player_stats <- function(seasons = most_recent_ncaa_baseball_
 #' }
 load_ncaa_baseball_rosters <- function(seasons = most_recent_ncaa_baseball_season(), ...,
                                        dbConnection = NULL, tablename = NULL) {
+  rlang::check_dots_empty()
   .mlb_model_release_loader(seasons, "ncaa_baseball_rosters", "ncaa_baseball_rosters", 2011,
     "NCAA baseball rosters from the SportsDataverse data repo",
     dbConnection = dbConnection, tablename = tablename,
@@ -280,6 +284,7 @@ load_ncaa_baseball_rosters <- function(seasons = most_recent_ncaa_baseball_seaso
 #' }
 load_ncaa_baseball_situational_stats <- function(seasons = most_recent_ncaa_baseball_season(), ...,
                                                  dbConnection = NULL, tablename = NULL) {
+  rlang::check_dots_empty()
   .mlb_model_release_loader(seasons, "ncaa_baseball_situational_stats", "ncaa_baseball_situational_stats", 2012,
     "NCAA baseball situational stats from the SportsDataverse data repo",
     dbConnection = dbConnection, tablename = tablename,
@@ -327,6 +332,7 @@ load_ncaa_baseball_situational_stats <- function(seasons = most_recent_ncaa_base
 #' }
 load_ncaa_baseball_team_stats <- function(seasons = most_recent_ncaa_baseball_season(), ...,
                                           dbConnection = NULL, tablename = NULL) {
+  rlang::check_dots_empty()
   .mlb_model_release_loader(seasons, "ncaa_baseball_team_stats", "ncaa_baseball_team_stats", 2012,
     "NCAA baseball team box scores from the SportsDataverse data repo",
     dbConnection = dbConnection, tablename = tablename,

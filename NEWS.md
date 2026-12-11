@@ -2,6 +2,20 @@
 
 ## New features
 
+- The MLB model-table loaders take `season_type = "regular"` (default) or
+  `"postseason"`: `load_mlb_expected_stats()`, `load_mlb_expected_hr()`,
+  `load_mlb_stuff_plus()`, `load_mlb_command_plus()`, `load_mlb_xera()`,
+  `load_mlb_oaa()`, `load_mlb_oaa_direction()` and `load_mlb_catcher_framing()`.
+  The producer builds each table per season type from Savant's `game_type`
+  (sportsdataverse-py `season_type=`). The regular-season tables keep their
+  asset names; the next rebuild limits them to regular-season games (the
+  tables published so far also count spring training, exhibitions and the
+  postseason) and publishes the new `{stem}_postseason_{season}` assets in
+  the same release tags. Until then a postseason request, and a
+  `load_mlb_oaa_direction()` season before 2026, comes back empty with a
+  warning. Parity with sportsdataverse-py is tested on a shared URL fixture.
+- `load_mlb_oaa_direction()` documents `position` as Savant's `hit_location`
+  (2 = catcher ... 9 = right field; balls the pitcher fields are not scored).
 - `load_mlb_groups()`, `load_mlb_group_seasons()`, `load_mlb_group_aliases()`,
   `load_mlb_team_group_seasons()` and their `load_ncaa_baseball_*()` twins —
   season-by-season league / division / conference reference tables from the
@@ -23,9 +37,11 @@
     `on_2b` and `on_3b` as integers (the release stores doubles).
   - `load_mlb_team_aliases()`: every CBS, Fox, MLB and Yahoo id and name for
     each MLB team, keyed on the ESPN team id (`team_id` stays character).
-  - `load_mlb_leverage_index()` (2020+) and `load_mlb_oaa_direction()` (2026,
-    the only season published): the leverage index by win-expectancy state
-    bucket, and outs above average split into `in` / `back` / `lateral`.
+  - `load_mlb_leverage_index()` (2020+) and `load_mlb_oaa_direction()` (2015+,
+    floored with the other fielding tables; 2026 is published, 2015-2025 arrive
+    with the next rebuild): the leverage index by
+    win-expectancy state bucket, and outs above average split into `in` /
+    `back` / `lateral`.
   - `load_ncaa_baseball_games()`, `load_ncaa_baseball_linescore()`,
     `load_ncaa_baseball_player_stats()`, `load_ncaa_baseball_situational_stats()`,
     `load_ncaa_baseball_team_stats()` (2012+) and `load_ncaa_baseball_rosters()`
@@ -55,6 +71,15 @@
   function's output on real games.
 
 ## Bug fixes
+
+- Every MLB model-table loader, and the `load_mlb_pbp()` / `_pitches()` /
+  `_runners()` / `_schedule()` / `_statcast()` and `load_ncaa_baseball_*()`
+  release loaders, now errors on anything in `...` (a misspelled argument, or
+  `season_type` given by position) instead of silently ignoring it. A call such
+  as `load_mlb_oaa(2024, con, "tbl")` never wrote to the database: the
+  positional `dbConnection` and `tablename` fell into `...` and the data came
+  back instead. It now errors; name them. The batter projection and the
+  game-state tables are regular season only and take no `season_type`.
 
 - The NCAA `.rds` release files read without the arrow package again (#457).
   Rebuilt on 2026-11-26/27, they stored their text columns as arrow vectors,
