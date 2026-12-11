@@ -53,6 +53,8 @@ LOADERS = [
     ("load_mlb_xera", "load_mlb_xera", MLB_SEASON),
     ("load_mlb_oaa", "load_mlb_oaa", MLB_SEASON),
     ("load_mlb_catcher_framing", "load_mlb_catcher_framing", MLB_SEASON),
+    # the direction split is published for 2026 only until the NM-0104 rebuild
+    ("load_mlb_oaa_direction", "load_mlb_oaa_direction", 2026),
     ("load_mlb_re24_matrix", "load_mlb_re24_matrix", MLB_SEASON),
     ("load_mlb_we_table", "load_mlb_we_table", MLB_SEASON),
     ("load_mlb_wpa", "load_mlb_wpa", MLB_SEASON),

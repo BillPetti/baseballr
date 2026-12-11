@@ -1,6 +1,6 @@
 {
- "sdvpy_commit": "5e2fc0cb5ad",
- "recorded_at": "2026-11-30",
+ "sdvpy_commit": "582aefe4727",
+ "recorded_at": "2026-12-11",
  "loaders": [
   {
    "r": "load_mlb_expected_stats",
@@ -399,6 +399,64 @@
     "season": {
      "nulls": 0,
      "sum": 282800.0
+    }
+   }
+  },
+  {
+   "r": "load_mlb_oaa_direction",
+   "py": "load_mlb_oaa_direction",
+   "season": 2026,
+   "n_rows": 7163,
+   "columns": [
+    [
+     "fielder_id",
+     "String"
+    ],
+    [
+     "position",
+     "Int64"
+    ],
+    [
+     "direction",
+     "String"
+    ],
+    [
+     "opportunities",
+     "UInt32"
+    ],
+    [
+     "oaa",
+     "Float64"
+    ],
+    [
+     "season",
+     "Int64"
+    ]
+   ],
+   "values": {
+    "fielder_id": {
+     "nulls": 0,
+     "n_unique": 1656
+    },
+    "position": {
+     "nulls": 0,
+     "sum": 44189.0
+    },
+    "direction": {
+     "nulls": 0,
+     "n_unique": 3
+    },
+    "opportunities": {
+     "nulls": 0,
+     "sum": 137215.0
+    },
+    "oaa": {
+     "nulls": 0,
+     "sum": 9.80056465722032
+    },
+    "season": {
+     "nulls": 0,
+     "sum": 14512238.0
     }
    }
   },

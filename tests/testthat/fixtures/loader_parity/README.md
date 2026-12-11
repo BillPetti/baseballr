@@ -19,9 +19,11 @@ export SDV_PY_ROOT=<sportsdataverse-py checkout>
 uv run --project "$SDV_PY_ROOT" python data-raw/parity_loader_schemas.py
 ```
 
-Captured 2026-11-30 from sportsdataverse-py `5e2fc0cb5ad` (origin/main, exported with `git archive` and run with
-`SDV_PY_COMMIT=5e2fc0cb5ad`; the commit and date are in the file). Pinned seasons: 2020 for the per-season MLB
-tables (the short season, so the smallest files), 2024 for the NCAA tables and the team-group tables.
+Captured 2026-12-11 from sportsdataverse-py `582aefe4727` (origin/main, a worktree checkout; the commit and date
+are in the file). Pinned seasons: 2020 for the per-season MLB tables (the short season, so the smallest files),
+2026 for `load_mlb_oaa_direction` (its release starts there), and 2024 for the NCAA tables and the team-group tables.
+The MLB model files pinned here hold the whole year until the sportsdataverse-data `mlb_*_models` releases are
+rebuilt per season type; re-capture after that rebuild, since its row counts and fingerprints will change.
 
 | Loaders | Release tags | What baseballr reads |
 |---|---|---|
