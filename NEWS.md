@@ -8,14 +8,18 @@
   `load_mlb_oaa()`, `load_mlb_oaa_direction()` and `load_mlb_catcher_framing()`.
   The producer builds each table per season type from Savant's `game_type`
   (sportsdataverse-py `season_type=`). The regular-season tables keep their
-  asset names and, once rebuilt, hold regular-season games only: the tables
-  published before the rebuild also count spring training, exhibitions and
-  the postseason. The postseason tables are new `{stem}_postseason_{season}`
-  assets in the same release tags; a season not yet published comes back
-  empty with a warning. Parity with sportsdataverse-py is tested on a shared
-  URL fixture. The batter projection and the game-state tables are regular
-  season only, and now refuse `season_type = "postseason"` instead of
-  ignoring it.
+  asset names; the next rebuild limits them to regular-season games (the
+  tables published so far also count spring training, exhibitions and the
+  postseason) and publishes the new `{stem}_postseason_{season}` assets in
+  the same release tags. Until then a postseason request, and a
+  `load_mlb_oaa_direction()` season before 2026, comes back empty with a
+  warning. Parity with sportsdataverse-py is tested on a shared URL fixture.
+- Every MLB model-table loader now errors on anything in `...` (a misspelled
+  argument, or `season_type` given by position) instead of ignoring it; the
+  batter projection and the game-state tables are regular season only and take
+  no `season_type`.
+- `load_mlb_oaa_direction()` documents `position` as Savant's `hit_location`
+  (1 = pitcher ... 9 = right field).
 - `load_mlb_groups()`, `load_mlb_group_seasons()`, `load_mlb_group_aliases()`,
   `load_mlb_team_group_seasons()` and their `load_ncaa_baseball_*()` twins —
   season-by-season league / division / conference reference tables from the
@@ -38,7 +42,8 @@
   - `load_mlb_team_aliases()`: every CBS, Fox, MLB and Yahoo id and name for
     each MLB team, keyed on the ESPN team id (`team_id` stays character).
   - `load_mlb_leverage_index()` (2020+) and `load_mlb_oaa_direction()` (2015+,
-    floored with the other fielding tables): the leverage index by
+    floored with the other fielding tables; 2026 is published, 2015-2025 arrive
+    with the next rebuild): the leverage index by
     win-expectancy state bucket, and outs above average split into `in` /
     `back` / `lateral`.
   - `load_ncaa_baseball_games()`, `load_ncaa_baseball_linescore()`,

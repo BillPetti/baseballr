@@ -78,18 +78,45 @@ test_that("a postseason table carries a postseason description", {
   expect_match(attr(out, "baseballr_type"), "^MLB outs above average")
 })
 
-test_that("regular-season-only tables refuse a postseason request instead of ignoring it", {
+test_that("a named season_type reads by its value, not its name", {
+  seen <- record_urls()
+  load_mlb_xera(2024, season_type = c(a = "regular"))
+  expect_match(seen(), "/mlb_xera_2024\\.rds$")
+  seen <- record_urls()
+  load_mlb_xera(2024, season_type = c(a = "postseason"))
+  expect_match(seen(), "/mlb_xera_postseason_2024\\.rds$")
+})
+
+test_that("a positional or misspelled season_type errors instead of being ignored", {
+  seen <- record_urls()
+  expect_error(load_mlb_xera(2024, "postseason"))
+  expect_error(load_mlb_xera(2024, seasontype = "postseason"))
+  expect_length(seen(), 0)
+})
+
+test_that("regular-season-only tables take no season_type", {
   regular_only <- c("load_mlb_batter_projection", "load_mlb_re24_matrix",
                     "load_mlb_we_table", "load_mlb_wpa", "load_mlb_leverage_index")
   for (fn in regular_only) {
     seen <- record_urls()
     f <- getExportedValue("baseballr", fn)
-    expect_error(f(2024, season_type = "postseason"), "regular season only", label = fn)
+    expect_null(formals(f)$season_type, label = fn)
+    expect_error(f(2024, season_type = "postseason"), label = fn)
+    expect_error(f(2024, season_type = "regular"), label = fn)
     expect_length(seen(), 0)
-    # "regular" is what the table holds, so it stays accepted
-    expect_no_error(f(2024, season_type = "regular"))
-    expect_null(formals(f)$season_type)
+    expect_no_error(f(2024))
   }
+})
+
+test_that("an unpublished postseason asset comes back empty with a warning", {
+  local_mocked_bindings(.read_rds_url = function(url) {
+    stop("cannot open URL '", url, "': HTTP status was '404 Not Found'")
+  })
+  expect_warning(
+    out <- load_mlb_oaa(2024, season_type = "postseason"),
+    "Failed to read"
+  )
+  expect_equal(nrow(out), 0)
 })
 
 test_that("load_mlb_oaa_direction accepts the 2015 floor like the other fielding tables", {

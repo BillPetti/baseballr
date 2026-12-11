@@ -16,16 +16,13 @@ load_mlb_oaa_direction(
 \item{seasons}{A vector of 4-digit seasons, or \code{TRUE} for every published
 season. (Min: 2015)}
 
-\item{...}{Additional arguments passed to the underlying database write.}
+\item{...}{Unused. The MLB model-table loaders error on anything passed
+here (a misspelled argument, or \code{season_type} given by position) rather
+than ignore it.}
 
-\item{season_type}{\code{"regular"} (default) or \code{"postseason"}. Every table
-except \code{load_mlb_batter_projection()} and the game-state references is
-published per season type: \code{"regular"} reads \verb{\{stem\}_\{season\}} (regular
-season games only) and \code{"postseason"} reads \verb{\{stem\}_postseason_\{season\}}
-(wild card, division series, LCS and World Series), scored against the
-regular-season fit. Spring training, exhibitions and the All-Star Game are
-in neither. A season whose asset is not published yet comes back empty
-with a warning.}
+\item{season_type}{\code{"regular"} (default) reads \verb{mlb_oaa_direction_\{season\}};
+\code{"postseason"} reads \verb{mlb_oaa_direction_postseason_\{season\}}, the
+postseason balls in play scored against the regular-season fit.}
 
 \item{dbConnection}{A \code{DBIConnection} object, as returned by \code{\link[DBI:dbConnect]{DBI::dbConnect()}}}
 

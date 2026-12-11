@@ -15,7 +15,9 @@ load_ncaa_baseball_games(
 \item{seasons}{A vector of 4-digit seasons, or \code{TRUE} for every published
 season. (Min: 2012)}
 
-\item{...}{Additional arguments passed to the underlying database write.}
+\item{...}{Unused. The MLB model-table loaders error on anything passed
+here (a misspelled argument, or \code{season_type} given by position) rather
+than ignore it.}
 
 \item{dbConnection}{A \code{DBIConnection} object, as returned by \code{\link[DBI:dbConnect]{DBI::dbConnect()}}}
 

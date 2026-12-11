@@ -103,7 +103,9 @@ load_mlb_wpa(
 \item{seasons}{A vector of 4-digit seasons, or \code{TRUE} for every published
 season.}
 
-\item{...}{Additional arguments passed to the underlying database write.}
+\item{...}{Unused. The MLB model-table loaders error on anything passed
+here (a misspelled argument, or \code{season_type} given by position) rather
+than ignore it.}
 
 \item{season_type}{\code{"regular"} (default) or \code{"postseason"}. Every table
 except \code{load_mlb_batter_projection()} and the game-state references is
