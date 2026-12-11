@@ -52,6 +52,52 @@
     make_baseballr_data(description, Sys.time())
 }
 
+# Season types the MLB model tables are published for (owner decision
+# 2026-11-30): "regular" reads {stem}_{season}, "postseason" (wild card,
+# division series, LCS, World Series) reads {stem}_postseason_{season} under
+# the same release tag. Spring training, exhibitions and the All-Star Game are
+# in neither. Mirrors sportsdataverse-py's `season_type=` loader keyword.
+.mlb_model_season_types <- c("regular", "postseason")
+
+#' @keywords internal
+#' @noRd
+.mlb_season_type_stem <- function(file_prefix, season_type) {
+  if (!is.character(season_type) || length(season_type) != 1L || is.na(season_type) ||
+      !season_type %in% .mlb_model_season_types) {
+    cli::cli_abort(c(
+      "{.arg season_type} must be one of {.val {(.mlb_model_season_types)}}.",
+      "x" = "You supplied {.val {season_type}}."
+    ))
+  }
+  if (identical(season_type, "regular")) file_prefix else paste0(file_prefix, "_postseason")
+}
+
+# Tables published for the regular season only (the batter projection and the
+# game-state references) take no season_type; `...` would otherwise swallow it
+# and quietly return regular-season rows for a postseason request.
+#' @keywords internal
+#' @noRd
+.mlb_regular_season_only <- function(fn, ...) {
+  dots <- list(...)
+  if ("season_type" %in% names(dots) && !identical(dots$season_type, "regular")) {
+    cli::cli_abort(c(
+      "{.fn {fn}} is published for the regular season only.",
+      "x" = "It has no {.arg season_type}; you supplied {.val {dots$season_type}}."
+    ))
+  }
+  invisible(NULL)
+}
+
+#' @keywords internal
+#' @noRd
+.mlb_season_type_description <- function(description, season_type) {
+  if (identical(season_type, "postseason")) {
+    sub("^MLB ", "MLB postseason ", description)
+  } else {
+    description
+  }
+}
+
 #' @name mlb_model_loaders
 #' @title
 #' **Load pre-computed MLB model datasets from the SportsDataverse data repo**
@@ -78,6 +124,14 @@
 #' @param seasons A vector of 4-digit seasons, or `TRUE` for every published
 #'   season.
 #' @param ... Additional arguments passed to the underlying database write.
+#' @param season_type `"regular"` (default) or `"postseason"`. Every table
+#'   except `load_mlb_batter_projection()` and the game-state references is
+#'   published per season type: `"regular"` reads `{stem}_{season}` (regular
+#'   season games only) and `"postseason"` reads `{stem}_postseason_{season}`
+#'   (wild card, division series, LCS and World Series), scored against the
+#'   regular-season fit. Spring training, exhibitions and the All-Star Game are
+#'   in neither. A season whose asset is not published yet comes back empty
+#'   with a warning.
 #' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
 #' @param tablename The name of the data table within the database
 #' @return A `baseballr_data` tibble. The row grain depends on the dataset:
@@ -102,18 +156,22 @@ NULL
 #' @rdname mlb_model_loaders
 #' @export
 load_mlb_expected_stats <- function(seasons = most_recent_mlb_season(), ...,
+                                    season_type = "regular",
                                     dbConnection = NULL, tablename = NULL) {
-  .mlb_model_release_loader(seasons, "mlb_hitting_models", "mlb_expected_stats", 2015,
-    "MLB expected stats data from the SportsDataverse data repo",
+  .mlb_model_release_loader(seasons, "mlb_hitting_models",
+    .mlb_season_type_stem("mlb_expected_stats", season_type), 2015,
+    .mlb_season_type_description("MLB expected stats data from the SportsDataverse data repo", season_type),
     dbConnection = dbConnection, tablename = tablename)
 }
 
 #' @rdname mlb_model_loaders
 #' @export
 load_mlb_expected_hr <- function(seasons = most_recent_mlb_season(), ...,
+                                 season_type = "regular",
                                  dbConnection = NULL, tablename = NULL) {
-  .mlb_model_release_loader(seasons, "mlb_hitting_models", "mlb_expected_hr", 2015,
-    "MLB expected home runs data from the SportsDataverse data repo",
+  .mlb_model_release_loader(seasons, "mlb_hitting_models",
+    .mlb_season_type_stem("mlb_expected_hr", season_type), 2015,
+    .mlb_season_type_description("MLB expected home runs data from the SportsDataverse data repo", season_type),
     dbConnection = dbConnection, tablename = tablename)
 }
 
@@ -121,6 +179,7 @@ load_mlb_expected_hr <- function(seasons = most_recent_mlb_season(), ...,
 #' @export
 load_mlb_batter_projection <- function(seasons = most_recent_mlb_season(), ...,
                                        dbConnection = NULL, tablename = NULL) {
+  .mlb_regular_season_only("load_mlb_batter_projection", ...)
   .mlb_model_release_loader(seasons, "mlb_hitting_models", "mlb_batter_projection", 2016,
     "MLB batter projection data from the SportsDataverse data repo",
     dbConnection = dbConnection, tablename = tablename)
@@ -129,45 +188,55 @@ load_mlb_batter_projection <- function(seasons = most_recent_mlb_season(), ...,
 #' @rdname mlb_model_loaders
 #' @export
 load_mlb_stuff_plus <- function(seasons = most_recent_mlb_season(), ...,
+                                season_type = "regular",
                                 dbConnection = NULL, tablename = NULL) {
-  .mlb_model_release_loader(seasons, "mlb_pitching_models", "mlb_stuff_plus", 2015,
-    "MLB Stuff+ data from the SportsDataverse data repo",
+  .mlb_model_release_loader(seasons, "mlb_pitching_models",
+    .mlb_season_type_stem("mlb_stuff_plus", season_type), 2015,
+    .mlb_season_type_description("MLB Stuff+ data from the SportsDataverse data repo", season_type),
     dbConnection = dbConnection, tablename = tablename)
 }
 
 #' @rdname mlb_model_loaders
 #' @export
 load_mlb_command_plus <- function(seasons = most_recent_mlb_season(), ...,
+                                  season_type = "regular",
                                   dbConnection = NULL, tablename = NULL) {
-  .mlb_model_release_loader(seasons, "mlb_pitching_models", "mlb_command_plus", 2015,
-    "MLB Command+ data from the SportsDataverse data repo",
+  .mlb_model_release_loader(seasons, "mlb_pitching_models",
+    .mlb_season_type_stem("mlb_command_plus", season_type), 2015,
+    .mlb_season_type_description("MLB Command+ data from the SportsDataverse data repo", season_type),
     dbConnection = dbConnection, tablename = tablename)
 }
 
 #' @rdname mlb_model_loaders
 #' @export
 load_mlb_xera <- function(seasons = most_recent_mlb_season(), ...,
+                          season_type = "regular",
                           dbConnection = NULL, tablename = NULL) {
-  .mlb_model_release_loader(seasons, "mlb_pitching_models", "mlb_xera", 2015,
-    "MLB expected ERA data from the SportsDataverse data repo",
+  .mlb_model_release_loader(seasons, "mlb_pitching_models",
+    .mlb_season_type_stem("mlb_xera", season_type), 2015,
+    .mlb_season_type_description("MLB expected ERA data from the SportsDataverse data repo", season_type),
     dbConnection = dbConnection, tablename = tablename)
 }
 
 #' @rdname mlb_model_loaders
 #' @export
 load_mlb_oaa <- function(seasons = most_recent_mlb_season(), ...,
+                         season_type = "regular",
                          dbConnection = NULL, tablename = NULL) {
-  .mlb_model_release_loader(seasons, "mlb_fielding_models", "mlb_oaa", 2015,
-    "MLB outs above average data from the SportsDataverse data repo",
+  .mlb_model_release_loader(seasons, "mlb_fielding_models",
+    .mlb_season_type_stem("mlb_oaa", season_type), 2015,
+    .mlb_season_type_description("MLB outs above average data from the SportsDataverse data repo", season_type),
     dbConnection = dbConnection, tablename = tablename)
 }
 
 #' @rdname mlb_model_loaders
 #' @export
 load_mlb_catcher_framing <- function(seasons = most_recent_mlb_season(), ...,
+                                     season_type = "regular",
                                      dbConnection = NULL, tablename = NULL) {
-  .mlb_model_release_loader(seasons, "mlb_fielding_models", "mlb_catcher_framing", 2015,
-    "MLB catcher framing data from the SportsDataverse data repo",
+  .mlb_model_release_loader(seasons, "mlb_fielding_models",
+    .mlb_season_type_stem("mlb_catcher_framing", season_type), 2015,
+    .mlb_season_type_description("MLB catcher framing data from the SportsDataverse data repo", season_type),
     dbConnection = dbConnection, tablename = tablename)
 }
 
@@ -175,6 +244,7 @@ load_mlb_catcher_framing <- function(seasons = most_recent_mlb_season(), ...,
 #' @export
 load_mlb_re24_matrix <- function(seasons = most_recent_mlb_season(), ...,
                                  dbConnection = NULL, tablename = NULL) {
+  .mlb_regular_season_only("load_mlb_re24_matrix", ...)
   .mlb_model_release_loader(seasons, "mlb_game_state", "mlb_re24_matrix", 2015,
     "MLB run expectancy matrix from the SportsDataverse data repo",
     dbConnection = dbConnection, tablename = tablename)
@@ -184,6 +254,7 @@ load_mlb_re24_matrix <- function(seasons = most_recent_mlb_season(), ...,
 #' @export
 load_mlb_we_table <- function(seasons = most_recent_mlb_season(), ...,
                               dbConnection = NULL, tablename = NULL) {
+  .mlb_regular_season_only("load_mlb_we_table", ...)
   .mlb_model_release_loader(seasons, "mlb_game_state", "mlb_we_table", 2015,
     "MLB win expectancy table from the SportsDataverse data repo",
     dbConnection = dbConnection, tablename = tablename)
@@ -193,6 +264,7 @@ load_mlb_we_table <- function(seasons = most_recent_mlb_season(), ...,
 #' @export
 load_mlb_wpa <- function(seasons = most_recent_mlb_season(), ...,
                          dbConnection = NULL, tablename = NULL) {
+  .mlb_regular_season_only("load_mlb_wpa", ...)
   .mlb_model_release_loader(seasons, "mlb_game_state", "mlb_wpa", 2015,
     "MLB win probability added data from the SportsDataverse data repo",
     dbConnection = dbConnection, tablename = tablename)
@@ -235,6 +307,7 @@ load_mlb_wpa <- function(seasons = most_recent_mlb_season(), ...,
 #' }
 load_mlb_leverage_index <- function(seasons = most_recent_mlb_season(), ...,
                                     dbConnection = NULL, tablename = NULL) {
+  .mlb_regular_season_only("load_mlb_leverage_index", ...)
   .mlb_model_release_loader(seasons, "mlb_game_state", "mlb_leverage_index", 2020,
     "MLB leverage index table from the SportsDataverse data repo",
     dbConnection = dbConnection, tablename = tablename)
@@ -249,17 +322,19 @@ load_mlb_leverage_index <- function(seasons = most_recent_mlb_season(), ...,
 #'   balls in play (it is not a re-fit), so a fielder-position's three rows sum
 #'   to its [load_mlb_oaa()] value and opportunities. Published to the
 #'   `mlb_fielding_models` release tag on the
-#'   [sportsdataverse-data releases](https://github.com/sportsdataverse/sportsdataverse-data/releases);
-#'   only the 2026 season is published so far.
+#'   [sportsdataverse-data releases](https://github.com/sportsdataverse/sportsdataverse-data/releases).
+#'   The producer builds it for every season from 2015, alongside
+#'   [load_mlb_oaa()]; a season whose asset is not published yet comes back
+#'   empty with a warning.
 #' @inheritParams mlb_model_loaders
 #' @param seasons A vector of 4-digit seasons, or `TRUE` for every published
-#'   season. (Min: 2026)
+#'   season. (Min: 2015)
 #' @return A `baseballr_data` tibble:
 #'
 #'    |col_name      |types     |description |
 #'    |:-------------|:---------|:-----------|
 #'    |fielder_id    |character |MLBAM player id of the fielder, as a string (as in [load_mlb_oaa()]). |
-#'    |position      |integer   |Fielding position number (2 = catcher ... 9 = right field). |
+#'    |position      |integer   |Responsible fielding position (Savant `hit_location`, 1 = pitcher ... 9 = right field). |
 #'    |direction     |character |Direction the fielder moved to the ball: `in`, `back` or `lateral`. |
 #'    |opportunities |integer   |Scored balls in play in that direction. |
 #'    |oaa           |numeric   |Outs above average on those balls in play. |
@@ -271,8 +346,10 @@ load_mlb_leverage_index <- function(seasons = most_recent_mlb_season(), ...,
 #'   try(load_mlb_oaa_direction(2026))
 #' }
 load_mlb_oaa_direction <- function(seasons = most_recent_mlb_season(), ...,
+                                   season_type = "regular",
                                    dbConnection = NULL, tablename = NULL) {
-  .mlb_model_release_loader(seasons, "mlb_fielding_models", "mlb_oaa_direction", 2026,
-    "MLB outs above average by direction from the SportsDataverse data repo",
+  .mlb_model_release_loader(seasons, "mlb_fielding_models",
+    .mlb_season_type_stem("mlb_oaa_direction", season_type), 2015,
+    .mlb_season_type_description("MLB outs above average by direction from the SportsDataverse data repo", season_type),
     dbConnection = dbConnection, tablename = tablename)
 }

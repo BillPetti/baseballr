@@ -18,6 +18,7 @@
 load_mlb_expected_stats(
   seasons = most_recent_mlb_season(),
   ...,
+  season_type = "regular",
   dbConnection = NULL,
   tablename = NULL
 )
@@ -25,6 +26,7 @@ load_mlb_expected_stats(
 load_mlb_expected_hr(
   seasons = most_recent_mlb_season(),
   ...,
+  season_type = "regular",
   dbConnection = NULL,
   tablename = NULL
 )
@@ -39,6 +41,7 @@ load_mlb_batter_projection(
 load_mlb_stuff_plus(
   seasons = most_recent_mlb_season(),
   ...,
+  season_type = "regular",
   dbConnection = NULL,
   tablename = NULL
 )
@@ -46,6 +49,7 @@ load_mlb_stuff_plus(
 load_mlb_command_plus(
   seasons = most_recent_mlb_season(),
   ...,
+  season_type = "regular",
   dbConnection = NULL,
   tablename = NULL
 )
@@ -53,6 +57,7 @@ load_mlb_command_plus(
 load_mlb_xera(
   seasons = most_recent_mlb_season(),
   ...,
+  season_type = "regular",
   dbConnection = NULL,
   tablename = NULL
 )
@@ -60,6 +65,7 @@ load_mlb_xera(
 load_mlb_oaa(
   seasons = most_recent_mlb_season(),
   ...,
+  season_type = "regular",
   dbConnection = NULL,
   tablename = NULL
 )
@@ -67,6 +73,7 @@ load_mlb_oaa(
 load_mlb_catcher_framing(
   seasons = most_recent_mlb_season(),
   ...,
+  season_type = "regular",
   dbConnection = NULL,
   tablename = NULL
 )
@@ -97,6 +104,15 @@ load_mlb_wpa(
 season.}
 
 \item{...}{Additional arguments passed to the underlying database write.}
+
+\item{season_type}{\code{"regular"} (default) or \code{"postseason"}. Every table
+except \code{load_mlb_batter_projection()} and the game-state references is
+published per season type: \code{"regular"} reads \verb{\{stem\}_\{season\}} (regular
+season games only) and \code{"postseason"} reads \verb{\{stem\}_postseason_\{season\}}
+(wild card, division series, LCS and World Series), scored against the
+regular-season fit. Spring training, exhibitions and the All-Star Game are
+in neither. A season whose asset is not published yet comes back empty
+with a warning.}
 
 \item{dbConnection}{A \code{DBIConnection} object, as returned by \code{\link[DBI:dbConnect]{DBI::dbConnect()}}}
 

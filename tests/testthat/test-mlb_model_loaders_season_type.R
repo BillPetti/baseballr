@@ -1,0 +1,100 @@
+# season_type on the MLB model-table loaders: the regular-season tables keep
+# their {stem}_{season} assets and the postseason tables read
+# {stem}_postseason_{season} under the same release tag.
+#
+# fixtures/mlb_release/season_type_urls.json is a copy of sportsdataverse-py's
+# tests/fixtures/mlb_release/season_type_urls.json, the R <-> Python parity
+# contract: sdv-py asserts its loaders read each `parquet_url`, and this file
+# asserts the R loaders read each `rds_url` for the same (loader, season_type,
+# season). Offline: rds_from_url() is mocked to record the URLs.
+
+season_type_cases <- function() {
+  jsonlite::fromJSON(
+    test_path("fixtures", "mlb_release", "season_type_urls.json"),
+    simplifyDataFrame = TRUE
+  )
+}
+
+record_urls <- function(env = parent.frame()) {
+  seen <- character()
+  local_mocked_bindings(
+    rds_from_url = function(url) {
+      seen <<- c(seen, url)
+      data.table::data.table(season = 2024L)
+    },
+    .env = env
+  )
+  function() seen
+}
+
+test_that("each loader reads the same asset per season type as sportsdataverse-py", {
+  cases <- season_type_cases()
+  expect_gt(nrow(cases), 0)
+  for (i in seq_len(nrow(cases))) {
+    case <- cases[i, ]
+    seen <- record_urls()
+    fn <- getExportedValue("baseballr", case$loader)
+    fn(case$season, season_type = case$season_type)
+    expect_identical(seen(), case$rds_url,
+                     label = paste(case$loader, case$season_type, case$season))
+  }
+})
+
+test_that("the fixture covers every season-typed loader in both season types", {
+  cases <- season_type_cases()
+  typed <- c("load_mlb_expected_stats", "load_mlb_expected_hr", "load_mlb_oaa",
+             "load_mlb_oaa_direction", "load_mlb_catcher_framing", "load_mlb_xera",
+             "load_mlb_stuff_plus", "load_mlb_command_plus")
+  got <- unique(paste(cases$loader, cases$season_type))
+  expect_setequal(got, as.vector(outer(typed, c("regular", "postseason"), paste)))
+  for (fn in typed) {
+    expect_identical(formals(getExportedValue("baseballr", fn))$season_type, "regular",
+                     label = fn)
+  }
+})
+
+test_that("season_type defaults to the regular-season asset", {
+  seen <- record_urls()
+  load_mlb_xera(c(2023, 2024))
+  expect_identical(seen(), paste0(
+    "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/",
+    "mlb_pitching_models/mlb_xera_", c(2023, 2024), ".rds"
+  ))
+})
+
+test_that("an unknown season_type errors before any download", {
+  for (bad in list("Postseason", "post", "spring", "R", NA_character_, c("regular", "postseason"), 1)) {
+    seen <- record_urls()
+    expect_error(load_mlb_expected_stats(2024, season_type = bad), "season_type")
+    expect_length(seen(), 0)
+  }
+})
+
+test_that("a postseason table carries a postseason description", {
+  record_urls()
+  out <- load_mlb_oaa(2024, season_type = "postseason")
+  expect_match(attr(out, "baseballr_type"), "^MLB postseason outs above average")
+  out <- load_mlb_oaa(2024)
+  expect_match(attr(out, "baseballr_type"), "^MLB outs above average")
+})
+
+test_that("regular-season-only tables refuse a postseason request instead of ignoring it", {
+  regular_only <- c("load_mlb_batter_projection", "load_mlb_re24_matrix",
+                    "load_mlb_we_table", "load_mlb_wpa", "load_mlb_leverage_index")
+  for (fn in regular_only) {
+    seen <- record_urls()
+    f <- getExportedValue("baseballr", fn)
+    expect_error(f(2024, season_type = "postseason"), "regular season only", label = fn)
+    expect_length(seen(), 0)
+    # "regular" is what the table holds, so it stays accepted
+    expect_no_error(f(2024, season_type = "regular"))
+    expect_null(formals(f)$season_type)
+  }
+})
+
+test_that("load_mlb_oaa_direction accepts the 2015 floor like the other fielding tables", {
+  seen <- record_urls()
+  load_mlb_oaa_direction(2015)
+  expect_match(seen(), "mlb_oaa_direction_2015\\.rds$")
+  expect_error(load_mlb_oaa_direction(2014))
+})
