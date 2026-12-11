@@ -14,12 +14,8 @@
   the same release tags. Until then a postseason request, and a
   `load_mlb_oaa_direction()` season before 2026, comes back empty with a
   warning. Parity with sportsdataverse-py is tested on a shared URL fixture.
-- Every MLB model-table loader now errors on anything in `...` (a misspelled
-  argument, or `season_type` given by position) instead of ignoring it; the
-  batter projection and the game-state tables are regular season only and take
-  no `season_type`.
 - `load_mlb_oaa_direction()` documents `position` as Savant's `hit_location`
-  (1 = pitcher ... 9 = right field).
+  (2 = catcher ... 9 = right field; balls the pitcher fields are not scored).
 - `load_mlb_groups()`, `load_mlb_group_seasons()`, `load_mlb_group_aliases()`,
   `load_mlb_team_group_seasons()` and their `load_ncaa_baseball_*()` twins —
   season-by-season league / division / conference reference tables from the
@@ -75,6 +71,14 @@
   function's output on real games.
 
 ## Bug fixes
+
+- Every MLB model-table loader, and the `load_mlb_pbp()` / `_pitches()` /
+  `_runners()` / `_schedule()` / `_statcast()` and `load_ncaa_baseball_*()`
+  release loaders, now errors on anything in `...` (a misspelled argument, or
+  `season_type` given by position) instead of silently ignoring it. A call such
+  as `load_mlb_oaa(2024, con, "tbl")` that passed `dbConnection` and
+  `tablename` by position must now name them. The batter projection and the
+  game-state tables are regular season only and take no `season_type`.
 
 - The NCAA `.rds` release files read without the arrow package again (#457).
   Rebuilt on 2026-11-26/27, they stored their text columns as arrow vectors,

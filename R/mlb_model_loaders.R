@@ -65,7 +65,7 @@
   if (!is.character(season_type) || length(season_type) != 1L || is.na(season_type) ||
       !season_type %in% .mlb_model_season_types) {
     cli::cli_abort(c(
-      "{.arg season_type} must be one of {.val {(.mlb_model_season_types)}}.",
+      "{.arg season_type} must be one of {.or {.val {(.mlb_model_season_types)}}}.",
       "x" = "You supplied {.val {season_type}}."
     ))
   }
@@ -107,13 +107,14 @@
 #' through the most recent season.
 #' @param seasons A vector of 4-digit seasons, or `TRUE` for every published
 #'   season.
-#' @param ... Unused. The MLB model-table loaders error on anything passed
-#'   here (a misspelled argument, or `season_type` given by position) rather
-#'   than ignore it.
+#' @param ... Must be empty: a misspelled or positional argument is an error
+#'   rather than silently ignored.
 #' @param season_type `"regular"` (default) or `"postseason"`. Every table
 #'   except `load_mlb_batter_projection()` and the game-state references is
 #'   published per season type: `"regular"` reads `{stem}_{season}` (regular
-#'   season games only) and `"postseason"` reads `{stem}_postseason_{season}`
+#'   season games only from the next rebuild; the assets published before it
+#'   also count spring training, exhibitions and the postseason) and
+#'   `"postseason"` reads `{stem}_postseason_{season}`
 #'   (wild card, division series, LCS and World Series), scored against the
 #'   regular-season fit. Spring training, exhibitions and the All-Star Game are
 #'   in neither. A season whose asset is not published yet comes back empty
@@ -330,7 +331,7 @@ load_mlb_leverage_index <- function(seasons = most_recent_mlb_season(), ...,
 #'    |col_name      |types     |description |
 #'    |:-------------|:---------|:-----------|
 #'    |fielder_id    |character |MLBAM player id of the fielder, as a string (as in [load_mlb_oaa()]). |
-#'    |position      |integer   |Responsible fielding position (Savant `hit_location`, 1 = pitcher ... 9 = right field). |
+#'    |position      |integer   |Responsible fielding position (Savant `hit_location`, 2 = catcher ... 9 = right field); balls the pitcher fields are not scored. |
 #'    |direction     |character |Direction the fielder moved to the ball: `in`, `back` or `lateral`. |
 #'    |opportunities |integer   |Scored balls in play in that direction. |
 #'    |oaa           |numeric   |Outs above average on those balls in play. |

@@ -49,6 +49,7 @@
 #' }
 load_mlb_pbp <- function(seasons = most_recent_mlb_season(), ...,
                          dbConnection = NULL, tablename = NULL) {
+  rlang::check_dots_empty()
   .mlb_model_release_loader(seasons, "mlb_pbp", "mlb_pbp", 1988,
     "MLB play-by-play from the SportsDataverse data repo",
     dbConnection = dbConnection, tablename = tablename)
@@ -102,6 +103,7 @@ load_mlb_pbp <- function(seasons = most_recent_mlb_season(), ...,
 #' }
 load_mlb_pitches <- function(seasons = most_recent_mlb_season(), ...,
                              dbConnection = NULL, tablename = NULL) {
+  rlang::check_dots_empty()
   .mlb_model_release_loader(seasons, "mlb_pitches", "mlb_pitches", 1988,
     "MLB pitches from the SportsDataverse data repo",
     dbConnection = dbConnection, tablename = tablename)
@@ -146,6 +148,7 @@ load_mlb_pitches <- function(seasons = most_recent_mlb_season(), ...,
 #' }
 load_mlb_runners <- function(seasons = most_recent_mlb_season(), ...,
                              dbConnection = NULL, tablename = NULL) {
+  rlang::check_dots_empty()
   .mlb_model_release_loader(seasons, "mlb_runners", "mlb_runners", 1988,
     "MLB runner movements from the SportsDataverse data repo",
     dbConnection = dbConnection, tablename = tablename)
@@ -193,6 +196,7 @@ load_mlb_runners <- function(seasons = most_recent_mlb_season(), ...,
 #' }
 load_mlb_schedule <- function(seasons = most_recent_mlb_season(), ...,
                               dbConnection = NULL, tablename = NULL) {
+  rlang::check_dots_empty()
   .mlb_model_release_loader(seasons, "mlb_schedules", "mlb_schedule", 1988,
     "MLB schedule from the SportsDataverse data repo",
     dbConnection = dbConnection, tablename = tablename)
@@ -343,6 +347,7 @@ load_mlb_schedule <- function(seasons = most_recent_mlb_season(), ...,
 #' }
 load_mlb_statcast <- function(seasons = most_recent_mlb_season(), ...,
                               dbConnection = NULL, tablename = NULL) {
+  rlang::check_dots_empty()
   .mlb_model_release_loader(seasons, "mlb_statcast", "mlb_statcast", 2015,
     "MLB Statcast pitches from the SportsDataverse data repo",
     dbConnection = dbConnection, tablename = tablename,

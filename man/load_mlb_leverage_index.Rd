@@ -15,9 +15,8 @@ load_mlb_leverage_index(
 \item{seasons}{A vector of 4-digit seasons, or \code{TRUE} for every published
 season. (Min: 2020)}
 
-\item{...}{Unused. The MLB model-table loaders error on anything passed
-here (a misspelled argument, or \code{season_type} given by position) rather
-than ignore it.}
+\item{...}{Must be empty: a misspelled or positional argument is an error
+rather than silently ignored.}
 
 \item{dbConnection}{A \code{DBIConnection} object, as returned by \code{\link[DBI:dbConnect]{DBI::dbConnect()}}}
 

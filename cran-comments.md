@@ -26,7 +26,8 @@ renamed.
 
 * **New argument.** The eight MLB model-table loaders gain
   `season_type = "regular"` (default) or `"postseason"`; the MLB model-table
-  loaders now error on unused `...` arguments instead of ignoring them.
+  and release loaders now error on unused `...` arguments instead of
+  ignoring them.
 
 * **New function.** `mlb_game_story()`: how the winner won an MLB game, in
   runs (starters' and bullpens' runs saved, the decisive plate appearance,

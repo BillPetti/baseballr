@@ -16,9 +16,8 @@ load_mlb_oaa_direction(
 \item{seasons}{A vector of 4-digit seasons, or \code{TRUE} for every published
 season. (Min: 2015)}
 
-\item{...}{Unused. The MLB model-table loaders error on anything passed
-here (a misspelled argument, or \code{season_type} given by position) rather
-than ignore it.}
+\item{...}{Must be empty: a misspelled or positional argument is an error
+rather than silently ignored.}
 
 \item{season_type}{\code{"regular"} (default) reads \verb{mlb_oaa_direction_\{season\}};
 \code{"postseason"} reads \verb{mlb_oaa_direction_postseason_\{season\}}, the
@@ -32,7 +31,7 @@ postseason balls in play scored against the regular-season fit.}
 A \code{baseballr_data} tibble:\tabular{lll}{
    col_name \tab types \tab description \cr
    fielder_id \tab character \tab MLBAM player id of the fielder, as a string (as in \code{\link[=load_mlb_oaa]{load_mlb_oaa()}}). \cr
-   position \tab integer \tab Responsible fielding position (Savant \code{hit_location}, 1 = pitcher ... 9 = right field). \cr
+   position \tab integer \tab Responsible fielding position (Savant \code{hit_location}, 2 = catcher ... 9 = right field); balls the pitcher fields are not scored. \cr
    direction \tab character \tab Direction the fielder moved to the ball: \verb{in}, \code{back} or \code{lateral}. \cr
    opportunities \tab integer \tab Scored balls in play in that direction. \cr
    oaa \tab numeric \tab Outs above average on those balls in play. \cr

@@ -88,10 +88,22 @@ test_that("a named season_type reads by its value, not its name", {
 })
 
 test_that("a positional or misspelled season_type errors instead of being ignored", {
-  seen <- record_urls()
-  expect_error(load_mlb_xera(2024, "postseason"))
-  expect_error(load_mlb_xera(2024, seasontype = "postseason"))
-  expect_length(seen(), 0)
+  dots <- "rlib_error_dots_nonempty"
+  typed <- c("load_mlb_expected_stats", "load_mlb_expected_hr", "load_mlb_oaa",
+             "load_mlb_oaa_direction", "load_mlb_catcher_framing", "load_mlb_xera",
+             "load_mlb_stuff_plus", "load_mlb_command_plus")
+  release <- c("load_mlb_pbp", "load_mlb_pitches", "load_mlb_runners",
+               "load_mlb_schedule", "load_mlb_statcast", "load_ncaa_baseball_games",
+               "load_ncaa_baseball_linescore", "load_ncaa_baseball_player_stats",
+               "load_ncaa_baseball_rosters", "load_ncaa_baseball_situational_stats",
+               "load_ncaa_baseball_team_stats")
+  for (fn in c(typed, release)) {
+    seen <- record_urls()
+    f <- getExportedValue("baseballr", fn)
+    expect_error(f(2024, "postseason"), class = dots, label = fn)
+    expect_error(f(2024, seasontype = "postseason"), class = dots, label = fn)
+    expect_length(seen(), 0)
+  }
 })
 
 test_that("regular-season-only tables take no season_type", {
@@ -101,8 +113,8 @@ test_that("regular-season-only tables take no season_type", {
     seen <- record_urls()
     f <- getExportedValue("baseballr", fn)
     expect_null(formals(f)$season_type, label = fn)
-    expect_error(f(2024, season_type = "postseason"), label = fn)
-    expect_error(f(2024, season_type = "regular"), label = fn)
+    expect_error(f(2024, season_type = "postseason"), class = "rlib_error_dots_nonempty", label = fn)
+    expect_error(f(2024, season_type = "regular"), class = "rlib_error_dots_nonempty", label = fn)
     expect_length(seen(), 0)
     expect_no_error(f(2024))
   }

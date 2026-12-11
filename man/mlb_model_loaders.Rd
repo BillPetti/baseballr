@@ -103,14 +103,15 @@ load_mlb_wpa(
 \item{seasons}{A vector of 4-digit seasons, or \code{TRUE} for every published
 season.}
 
-\item{...}{Unused. The MLB model-table loaders error on anything passed
-here (a misspelled argument, or \code{season_type} given by position) rather
-than ignore it.}
+\item{...}{Must be empty: a misspelled or positional argument is an error
+rather than silently ignored.}
 
 \item{season_type}{\code{"regular"} (default) or \code{"postseason"}. Every table
 except \code{load_mlb_batter_projection()} and the game-state references is
 published per season type: \code{"regular"} reads \verb{\{stem\}_\{season\}} (regular
-season games only) and \code{"postseason"} reads \verb{\{stem\}_postseason_\{season\}}
+season games only from the next rebuild; the assets published before it
+also count spring training, exhibitions and the postseason) and
+\code{"postseason"} reads \verb{\{stem\}_postseason_\{season\}}
 (wild card, division series, LCS and World Series), scored against the
 regular-season fit. Spring training, exhibitions and the All-Star Game are
 in neither. A season whose asset is not published yet comes back empty
