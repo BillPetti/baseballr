@@ -116,20 +116,20 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_teams_stats(stat_type = 'season', stat_group = 'hitting', season = 2021))
 #> ── MLB Teams Stats data from MLB.com ──────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-05 08:23:01 UTC
+#> ℹ Data updated: 2026-12-11 12:18:40 UTC
 #> # A tibble: 50 × 43
 #>    total_splits season  rank games_played ground_outs air_outs  runs
 #>           <int> <chr>  <int>        <int>       <int>    <int> <int>
-#>  1          371 2021       1            2           8        6    10
-#>  2          371 2021       2            2          14       19    18
-#>  3          371 2021       3            2          14        8     9
-#>  4          371 2021       4            1           4       17     7
-#>  5          371 2021       5            2          18       15    19
-#>  6          371 2021       6            1           9        7    13
-#>  7          371 2021       7           63         546      495   500
-#>  8          371 2021       8            1           8        4     9
-#>  9          371 2021       9            3          24       26    23
-#> 10          371 2021      10           66         593      594   438
+#>  1          370 2021       1            2           8        6    10
+#>  2          370 2021       2            2          14       19    18
+#>  3          370 2021       3            2          14        8     9
+#>  4          370 2021       4            1           4       17     7
+#>  5          370 2021       5            2          18       15    19
+#>  6          370 2021       6            1           9        7    13
+#>  7          370 2021       7           63         546      495   500
+#>  8          370 2021       8            1           8        4     9
+#>  9          370 2021       9            3          24       26    23
+#> 10          370 2021      10           66         593      594   438
 #> # ℹ 40 more rows
 #> # ℹ 36 more variables: doubles <int>, triples <int>, home_runs <int>,
 #> #   strike_outs <int>, base_on_balls <int>, intentional_walks <int>,

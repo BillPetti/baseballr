@@ -179,7 +179,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_season_leaders(season = 2025)
 #> ── ESPN MLB Season-Type Leaders ───────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-05 08:21:02 UTC
+#> ℹ Data updated: 2026-12-11 12:16:25 UTC
 #> # A tibble: 1,000 × 15
 #>    league season season_type category_name category_display
 #>    <chr>   <int>       <int> <chr>         <chr>           

@@ -208,7 +208,7 @@ try(espn_mlb_betting(game_id = 401701044))
 #> 
 #> $againstTheSpread
 #> ── ESPN MLB Against the Spread Information from ESPN.com ───────────────
-#> ℹ Data updated: 2026-12-05 08:20:34 UTC
+#> ℹ Data updated: 2026-12-11 12:15:51 UTC
 #> # A tibble: 2 × 9
 #>      id uid        display_name abbreviation logo  logos records game_id
 #>   <int> <chr>      <chr>        <chr>        <chr> <lis> <list>    <int>

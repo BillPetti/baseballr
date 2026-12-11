@@ -164,7 +164,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_futures()
 #> ── ESPN MLB Season Futures ────────────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-05 08:20:39 UTC
+#> ℹ Data updated: 2026-12-11 12:15:57 UTC
 #> # A tibble: 60 × 11
 #>    season league market_id market_name        market_type market_display
 #>     <int> <chr>      <int> <chr>              <chr>       <chr>         

@@ -116,7 +116,7 @@ Saiem Gilani
 # \donttest{
   try(espn_college_baseball_seasons())
 #> ── ESPN COLLEGE-BASEBALL Seasons from ESPN.com ────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-05 08:20:23 UTC
+#> ℹ Data updated: 2026-12-11 12:15:38 UTC
 #> # A tibble: 1 × 5
 #>   season start_date end_date display_name season_type_count
 #>    <int> <chr>      <chr>    <chr>                    <int>

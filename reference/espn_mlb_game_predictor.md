@@ -171,7 +171,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_game_predictor(event_id = 401701044)
 #> ── ESPN MLB Event Predictor ───────────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-05 08:20:43 UTC
+#> ℹ Data updated: 2026-12-11 12:16:02 UTC
 #> # A tibble: 14 × 13
 #>    league event_id  name          short_name last_modified side  team_id
 #>    <chr>  <chr>     <chr>         <chr>      <chr>         <chr> <chr>  

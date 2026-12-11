@@ -26,7 +26,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_languages())
 #> ── MLB Languages data from MLB.com ────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-05 08:22:41 UTC
+#> ℹ Data updated: 2026-12-11 12:18:17 UTC
 #> # A tibble: 16 × 4
 #>    language_id language_code language_name locale
 #>          <int> <chr>         <chr>         <chr> 

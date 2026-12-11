@@ -124,8 +124,8 @@ Saiem Gilani
 # \donttest{
 try(espn_college_baseball_teams())
 #> ── ESPN College Baseball Teams Information from ESPN.com ───────────────
-#> ℹ Data updated: 2026-12-05 08:20:30 UTC
-#> # A tibble: 437 × 22
+#> ℹ Data updated: 2026-12-11 12:15:46 UTC
+#> # A tibble: 438 × 22
 #>    abbreviation color  display_name        team_id team  logo  logo_dark
 #>    <chr>        <chr>  <chr>                 <int> <chr> <chr> <chr>    
 #>  1 ACU          000000 Abilene Christian …     315 Abil… http… https://…
@@ -138,7 +138,7 @@ try(espn_college_baseball_teams())
 #>  8 ALMA         NA     Alma Scots              821 Alma  http… https://…
 #>  9 AMER         c41130 American Universit…     319 Amer… http… https://…
 #> 10 ANDC         NA     Anderson (IN) Rave…     822 Ande… http… https://…
-#> # ℹ 427 more rows
+#> # ℹ 428 more rows
 #> # ℹ 15 more variables: logos_href_3 <chr>, logos_href_4 <chr>,
 #> #   logos_href_5 <chr>, logos_href_6 <chr>, logos_href_7 <chr>,
 #> #   logos_href_8 <chr>, logos_href_9 <chr>, logos_href_10 <chr>,

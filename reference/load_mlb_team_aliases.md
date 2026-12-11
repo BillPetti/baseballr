@@ -61,7 +61,7 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_mlb_team_aliases())
 #> ── MLB team aliases from the SportsDataverse data repo ─────────────────
-#> ℹ Data updated: 2026-12-05 08:21:55 UTC
+#> ℹ Data updated: 2026-12-11 12:17:26 UTC
 #> # A tibble: 289 × 12
 #>    league team_id team_id_source source source_id id_kind name_kind   
 #>    <chr>  <chr>   <chr>          <chr>  <chr>     <chr>   <chr>       

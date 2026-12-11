@@ -124,7 +124,7 @@ Saiem Gilani
 # \donttest{
   try(espn_college_baseball_player_awards(athlete_id = "83667"))
 #> ── ESPN COLLEGE-BASEBALL Athlete Awards from ESPN.com ──────────────────
-#> ℹ Data updated: 2026-12-05 08:20:14 UTC
+#> ℹ Data updated: 2026-12-11 12:15:28 UTC
 #> # A tibble: 0 × 6
 #> # ℹ 6 variables: season <chr>, award_id <chr>, name <chr>,
 #> #   description <chr>, date <chr>, type <chr>

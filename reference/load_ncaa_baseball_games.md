@@ -28,7 +28,8 @@ load_ncaa_baseball_games(
 
 - ...:
 
-  Additional arguments passed to the underlying database write.
+  Must be empty: a misspelled or positional argument is an error rather
+  than silently ignored.
 
 - dbConnection:
 
@@ -63,7 +64,7 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_ncaa_baseball_games(2020))
 #> ── NCAA baseball games from the SportsDataverse data repo ──────────────
-#> ℹ Data updated: 2026-12-05 08:21:56 UTC
+#> ℹ Data updated: 2026-12-11 12:17:27 UTC
 #> # A tibble: 6,603 × 10
 #>    game_key contest_id game_pbp_id season source  espn_game_id away_team
 #>    <chr>    <chr>            <int>  <int> <chr>   <chr>        <chr>    

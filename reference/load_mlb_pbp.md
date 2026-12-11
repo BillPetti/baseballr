@@ -31,7 +31,8 @@ load_mlb_pbp(
 
 - ...:
 
-  Additional arguments passed to the underlying database write.
+  Must be empty: a misspelled or positional argument is an error rather
+  than silently ignored.
 
 - dbConnection:
 
@@ -75,7 +76,7 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_mlb_pbp(2020))
 #> ── MLB play-by-play from the SportsDataverse data repo ─────────────────
-#> ℹ Data updated: 2026-12-05 08:21:48 UTC
+#> ℹ Data updated: 2026-12-11 12:17:19 UTC
 #> # A tibble: 70,667 × 19
 #>    game_pk at_bat_index inning half_inning batter_id pitcher_id
 #>      <int>        <int>  <int> <chr>           <int>      <int>

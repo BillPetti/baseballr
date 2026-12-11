@@ -162,7 +162,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_game_team_linescores(event_id = 401701044, team_id = 10)
 #> ── ESPN MLB Competitor Linescores ─────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-05 08:20:48 UTC
+#> ℹ Data updated: 2026-12-11 12:16:08 UTC
 #> # A tibble: 27 × 7
 #>    league event_id  team_id period value display_value source
 #>    <chr>  <chr>     <chr>    <int> <dbl> <chr>         <chr> 

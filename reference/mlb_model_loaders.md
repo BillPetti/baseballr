@@ -35,6 +35,7 @@ runs through the most recent season.
 load_mlb_expected_stats(
   seasons = most_recent_mlb_season(),
   ...,
+  season_type = "regular",
   dbConnection = NULL,
   tablename = NULL
 )
@@ -42,6 +43,7 @@ load_mlb_expected_stats(
 load_mlb_expected_hr(
   seasons = most_recent_mlb_season(),
   ...,
+  season_type = "regular",
   dbConnection = NULL,
   tablename = NULL
 )
@@ -56,6 +58,7 @@ load_mlb_batter_projection(
 load_mlb_stuff_plus(
   seasons = most_recent_mlb_season(),
   ...,
+  season_type = "regular",
   dbConnection = NULL,
   tablename = NULL
 )
@@ -63,6 +66,7 @@ load_mlb_stuff_plus(
 load_mlb_command_plus(
   seasons = most_recent_mlb_season(),
   ...,
+  season_type = "regular",
   dbConnection = NULL,
   tablename = NULL
 )
@@ -70,6 +74,7 @@ load_mlb_command_plus(
 load_mlb_xera(
   seasons = most_recent_mlb_season(),
   ...,
+  season_type = "regular",
   dbConnection = NULL,
   tablename = NULL
 )
@@ -77,6 +82,7 @@ load_mlb_xera(
 load_mlb_oaa(
   seasons = most_recent_mlb_season(),
   ...,
+  season_type = "regular",
   dbConnection = NULL,
   tablename = NULL
 )
@@ -84,6 +90,7 @@ load_mlb_oaa(
 load_mlb_catcher_framing(
   seasons = most_recent_mlb_season(),
   ...,
+  season_type = "regular",
   dbConnection = NULL,
   tablename = NULL
 )
@@ -118,7 +125,24 @@ load_mlb_wpa(
 
 - ...:
 
-  Additional arguments passed to the underlying database write.
+  Must be empty: a misspelled or positional argument is an error rather
+  than silently ignored.
+
+- season_type:
+
+  `"regular"` (default) or `"postseason"`. Every table except
+  `load_mlb_batter_projection()` and the game-state references is
+  published per season type: `"regular"` reads `{stem}_{season}`
+  (regular season games only from the next rebuild; the assets published
+  before it also count spring training, exhibitions and the postseason)
+  and `"postseason"` reads `{stem}_postseason_{season}` (wild card,
+  division series, LCS and World Series), scored against the
+  regular-season fit. Spring training, exhibitions and the All-Star Game
+  are in neither. A season whose asset is not published yet is skipped
+  with a warning; when no requested season is published the result is a
+  tibble with no rows and no columns (sportsdataverse-py returns the
+  documented columns with zero rows), so check
+  [`nrow()`](https://rdrr.io/r/base/nrow.html) before using its columns.
 
 - dbConnection:
 
@@ -154,7 +178,7 @@ A `baseballr_data` tibble. The row grain depends on the dataset:
 # \donttest{
   try(load_mlb_expected_stats(2024))
 #> ── MLB expected stats data from the SportsDataverse data repo ──────────
-#> ℹ Data updated: 2026-12-05 08:22:43 UTC
+#> ℹ Data updated: 2026-12-11 12:18:19 UTC
 #> # A tibble: 1,777 × 9
 #>    batter season    pa    ab  xwoba    xba   xslg  woba    ba
 #>     <int>  <int> <int> <int>  <dbl>  <dbl>  <dbl> <dbl> <dbl>
@@ -169,5 +193,18 @@ A `baseballr_data` tibble. The row grain depends on the dataset:
 #>  9 687526   2024     1     1 0      0      0      0     0    
 #> 10 642451   2024    33    30 0.232  0.159  0.260  0.233 0.167
 #> # ℹ 1,767 more rows
+  try(load_mlb_expected_stats(2024, season_type = "postseason"))
+#> Warning: Failed to read
+#> <https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_hitting_models/mlb_expected_stats_postseason_2024.rds>
+#> after 1 attempt.
+#> ! The result is incomplete: it is missing this file.
+#> ✖ cannot open the connection to
+#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_hitting_models/mlb_expected_stats_postseason_2024.rds';
+#>   cannot open URL
+#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_hitting_models/mlb_expected_stats_postseason_2024.rds':
+#>   HTTP status was '404 Not Found'
+#> ── MLB postseason expected stats data from the SportsDataverse data repo
+#> ℹ Data updated: 2026-12-11 12:18:19 UTC
+#> # A tibble: 0 × 0
 # }
 ```

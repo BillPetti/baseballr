@@ -141,11 +141,11 @@ Saiem Gilani
 ``` r
 # \donttest{
   try(espn_college_baseball_leaders(season = 2025, season_type = 2))
-#> ✖ 2026-12-05 08:20:12.201782: espn_college_baseball_leaders(): Failed to retrieve ESPN college-baseball leaders for season=2025
+#> ✖ 2026-12-11 12:15:25.744371: espn_college_baseball_leaders(): Failed to retrieve ESPN college-baseball leaders for season=2025
 #> ✖ Args: league = "college-baseball", season = 2025, season_type = 2
 #> ✖ Error: HTTP 404 Not Found from https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons/2025/types/2/leaders
 #> ── ESPN COLLEGE-BASEBALL Leaders from ESPN.com ────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-05 08:20:12 UTC
+#> ℹ Data updated: 2026-12-11 12:15:25 UTC
 #> # A tibble: 0 × 0
 # }
 ```

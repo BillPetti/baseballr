@@ -181,7 +181,7 @@ Saiem Gilani
                                             team_id = 10,
                                             athlete_id = 33192)
 #> ── ESPN MLB Event Competitor Roster Entry ─────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-05 08:20:49 UTC
+#> ℹ Data updated: 2026-12-11 12:16:09 UTC
 #> # A tibble: 1 × 16
 #>   league event_id  team_id athlete_id player_id period active starter
 #>   <chr>  <chr>     <chr>   <chr>      <chr>      <int> <lgl>  <lgl>  

@@ -177,7 +177,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_season_ranking(ranking_id = 1, season = 2025)
 #> ── ESPN MLB Season Ranking Snapshots Index ────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-05 08:21:02 UTC
+#> ℹ Data updated: 2026-12-11 12:16:26 UTC
 #> # A tibble: 0 × 9
 #> # ℹ 9 variables: league <chr>, season <int>, ranking_id <chr>,
 #> #   name <chr>, short_name <chr>, type <chr>, season_type <int>,

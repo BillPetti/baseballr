@@ -4,6 +4,30 @@
 
 ### New features
 
+- The MLB model-table loaders take `season_type = "regular"` (default)
+  or `"postseason"`:
+  [`load_mlb_expected_stats()`](https://billpetti.github.io/baseballr/reference/mlb_model_loaders.md),
+  [`load_mlb_expected_hr()`](https://billpetti.github.io/baseballr/reference/mlb_model_loaders.md),
+  [`load_mlb_stuff_plus()`](https://billpetti.github.io/baseballr/reference/mlb_model_loaders.md),
+  [`load_mlb_command_plus()`](https://billpetti.github.io/baseballr/reference/mlb_model_loaders.md),
+  [`load_mlb_xera()`](https://billpetti.github.io/baseballr/reference/mlb_model_loaders.md),
+  [`load_mlb_oaa()`](https://billpetti.github.io/baseballr/reference/mlb_model_loaders.md),
+  [`load_mlb_oaa_direction()`](https://billpetti.github.io/baseballr/reference/load_mlb_oaa_direction.md)
+  and
+  [`load_mlb_catcher_framing()`](https://billpetti.github.io/baseballr/reference/mlb_model_loaders.md).
+  The producer builds each table per season type from Savant’s
+  `game_type` (sportsdataverse-py `season_type=`). The regular-season
+  tables keep their asset names; the next rebuild limits them to
+  regular-season games (the tables published so far also count spring
+  training, exhibitions and the postseason) and publishes the new
+  `{stem}_postseason_{season}` assets in the same release tags. Until
+  then a postseason request, and a
+  [`load_mlb_oaa_direction()`](https://billpetti.github.io/baseballr/reference/load_mlb_oaa_direction.md)
+  season before 2026, comes back empty with a warning. Parity with
+  sportsdataverse-py is tested on a shared URL fixture.
+- [`load_mlb_oaa_direction()`](https://billpetti.github.io/baseballr/reference/load_mlb_oaa_direction.md)
+  documents `position` as Savant’s `hit_location` (2 = catcher … 9 =
+  right field; balls the pitcher fields are not scored).
 - [`load_mlb_groups()`](https://billpetti.github.io/baseballr/reference/load_mlb_groups.md),
   [`load_mlb_group_seasons()`](https://billpetti.github.io/baseballr/reference/load_mlb_group_seasons.md),
   [`load_mlb_group_aliases()`](https://billpetti.github.io/baseballr/reference/load_mlb_group_aliases.md),
@@ -41,7 +65,8 @@
   - [`load_mlb_leverage_index()`](https://billpetti.github.io/baseballr/reference/load_mlb_leverage_index.md)
     (2020+) and
     [`load_mlb_oaa_direction()`](https://billpetti.github.io/baseballr/reference/load_mlb_oaa_direction.md)
-    (2026, the only season published): the leverage index by
+    (2015+, floored with the other fielding tables; 2026 is published,
+    2015-2025 arrive with the next rebuild): the leverage index by
     win-expectancy state bucket, and outs above average split into `in`
     / `back` / `lateral`.
   - [`load_ncaa_baseball_games()`](https://billpetti.github.io/baseballr/reference/load_ncaa_baseball_games.md),
@@ -86,6 +111,18 @@
 
 ### Bug fixes
 
+- Every MLB model-table loader, and the
+  [`load_mlb_pbp()`](https://billpetti.github.io/baseballr/reference/load_mlb_pbp.md)
+  / `_pitches()` / `_runners()` / `_schedule()` / `_statcast()` and
+  `load_ncaa_baseball_*()` release loaders, now errors on anything in
+  `...` (a misspelled argument, or `season_type` given by position)
+  instead of silently ignoring it. A call such as
+  `load_mlb_oaa(2024, con, "tbl")` never wrote to the database: the
+  positional `dbConnection` and `tablename` fell into `...` and the data
+  came back instead. It now errors; name them. The batter projection and
+  the game-state tables are regular season only and take no
+  `season_type`.
+
 - The NCAA `.rds` release files read without the arrow package again
   ([\#457](https://github.com/billpetti/baseballr/issues/457)). Rebuilt
   on 2026-11-26/27, they stored their text columns as arrow vectors,
@@ -101,6 +138,7 @@
   and, when arrow is not installed, saying how to install it; before,
   the only explanation was R’s “cannot unserialize ALTVEC” warning for
   each such column.
+
 - **Behavior change:**
   [`run_expectancy_code()`](https://billpetti.github.io/baseballr/reference/run_expectancy_code.md)
   now leaves `next_avg_re` missing (`NA`) when the next base-out (or
@@ -119,6 +157,7 @@
   [`linear_weights_savant()`](https://billpetti.github.io/baseballr/reference/linear_weights_savant.md)
   examples now pass `level = "plate appearance"`; the plural they used
   ran the pitch level.
+
 - [`ggspraychart()`](https://billpetti.github.io/baseballr/reference/ggspraychart.md)
   and
   [`statline_from_statcast()`](https://billpetti.github.io/baseballr/reference/statline_from_statcast.md)
@@ -140,12 +179,14 @@
   and
   [`ncaa_schedule_info()`](https://billpetti.github.io/baseballr/reference/ncaa_schedule_info.md)
   are now strings too.
+
 - `stats` moves from `Suggests` to `Imports`
   ([\#424](https://github.com/billpetti/baseballr/issues/424),
   [@MichaelChirico](https://github.com/billpetti/MichaelChirico)). The
   package imports from it in `NAMESPACE`, which R-devel reports as “Base
   package in Suggests/Enhances imported in NAMESPACE”; this clears that
   NOTE on the CRAN r-devel check flavours.
+
 - A warning while parsing no longer throws away the result. The ESPN
   wrappers,
   [`bref_daily_batter()`](https://billpetti.github.io/baseballr/reference/bref_daily_batter.md)
@@ -158,6 +199,7 @@
   [`espn_mlb_team_current_roster()`](https://billpetti.github.io/baseballr/reference/espn_mlb_team_current_roster.md)
   returned 0 rows for every team. Those 124 calls now raise the warning
   and carry on (see “Warnings and errors now name their source” below).
+
 - [`espn_mlb_game_team_roster()`](https://billpetti.github.io/baseballr/reference/espn_mlb_game_team_roster.md)
   /
   [`espn_college_baseball_game_team_roster()`](https://billpetti.github.io/baseballr/reference/espn_college_baseball_game_team_roster.md)
@@ -165,12 +207,14 @@
   `pitchers`. Rows now carry `role`, `display_name`, `bat_order`,
   `starter`, `position_id` and substitution flags alongside the existing
   columns.
+
 - [`espn_mlb_team_leaders()`](https://billpetti.github.io/baseballr/reference/espn_mlb_team_leaders.md)
   /
   [`espn_college_baseball_team_leaders()`](https://billpetti.github.io/baseballr/reference/espn_college_baseball_team_leaders.md)
   return leaders again (ESPN’s site-v2 leaders route now answers with an
   empty body): they read the core API, which also honours `season`, and
   add `category_abbr` and `display_value`.
+
 - [`espn_mlb_team_injuries()`](https://billpetti.github.io/baseballr/reference/espn_mlb_team_injuries.md)
   returns injuries again. ESPN’s site route answers an empty object or
   HTTP 500 for every team, so it reads the core API
@@ -180,6 +224,7 @@
   they were always `NA`), `date` is the report’s ISO 8601 timestamp, and
   `injury_id` and `detail` (e.g. “Surgery”, “Strain”) are new. A team
   with no injuries gives a zero-row frame with the same columns.
+
 - [`espn_mlb_injuries()`](https://billpetti.github.io/baseballr/reference/espn_mlb_injuries.md)
   returns one row per injury again. ESPN groups the league-wide response
   by team, with each team’s injuries one level down, and the parser read
@@ -188,6 +233,7 @@
   [`espn_mlb_team_injuries()`](https://billpetti.github.io/baseballr/reference/espn_mlb_team_injuries.md)
   plus `season`; `athlete_id` comes from the player’s ESPN links, since
   the athlete object carries no id.
+
 - [`ncaa_team_player_stats()`](https://billpetti.github.io/baseballr/reference/ncaa_team_player_stats.md)
   stops with an error naming the cause instead of returning nothing
   ([\#442](https://github.com/billpetti/baseballr/issues/442)).
@@ -203,19 +249,23 @@
   bot-challenge page or a roster page without a Team Statistics link: it
   raises a `baseballr_error` naming which, so no url is built from a
   missing id.
+
 - [`espn_mlb_conferences()`](https://billpetti.github.io/baseballr/reference/espn_mlb_conferences.md)
   /
   [`espn_college_baseball_conferences()`](https://billpetti.github.io/baseballr/reference/espn_college_baseball_conferences.md)
   return the documented empty frame instead of erroring when ESPN sends
   no conferences.
+
 - [`espn_mlb_betting()`](https://billpetti.github.io/baseballr/reference/espn_mlb_betting.md)
   keeps the against-the-spread table for a completed game. ESPN sends an
   empty `pickcenter` once a game is over, and parsing it raised an error
   that emptied all three tables.
+
 - [`edge_code()`](https://billpetti.github.io/baseballr/reference/edge_code.md)
   accepts Statcast data: `plate_x` / `plate_z` / `description` are used
   when the PITCHf/x `px` / `pz` / `des2` columns are absent, and pitch
   descriptions are matched case-insensitively.
+
 - The
   [`espn_mlb_pbp()`](https://billpetti.github.io/baseballr/reference/espn_mlb_pbp.md),
   [`espn_mlb_team_box()`](https://billpetti.github.io/baseballr/reference/espn_mlb_team_box.md),
@@ -223,12 +273,14 @@
   and
   [`espn_mlb_game_rosters()`](https://billpetti.github.io/baseballr/reference/espn_mlb_game_rosters.md)
   examples use a game ESPN still serves.
+
 - [`statcast_search_minors()`](https://billpetti.github.io/baseballr/reference/statcast_search.md)
   returns minor-league games again
   ([\#432](https://github.com/billpetti/baseballr/issues/432)). Baseball
   Savant’s `statcast-search-minors` route serves the MLB search unless
   the query also carries `minors=true`, so the function was returning
   MLB pitches.
+
 - [`mlb_standings()`](https://billpetti.github.io/baseballr/reference/mlb_standings.md)
   accepts a vector `league_id`, as documented (`league_id = c(103, 104)`
   for both leagues):
@@ -236,10 +288,12 @@
   refused it (“All vector elements of `...` must be length 1”), so the
   call failed before reaching the API. The ids are now comma-joined,
   which the MLB Stats API reads.
+
 - `httr2 (>= 1.1.0)`:
   [`httr2::url_modify_query()`](https://httr2.r-lib.org/reference/url_modify.html),
   which the MLB Stats API wrappers build every request with, first
   appeared in httr2 1.1.0.
+
 - [`tail()`](https://rdrr.io/r/utils/head.html) works on the result of
   every loader,
   [`chadwick_player_lu()`](https://billpetti.github.io/baseballr/reference/chadwick_player_lu.md),
@@ -256,6 +310,7 @@
   `inherits(x, "data.table")` on them now gets `FALSE`. Convert with
   [`data.table::as.data.table()`](https://rdrr.io/pkg/data.table/man/as.data.table.html)
   if you need one.
+
 - A slow release download no longer drops a season from a multi-season
   load. The `.rds` and group `.csv` reads behind every release-backed
   `load_*()` loader raise the download timeout to at least 150 seconds
@@ -263,6 +318,7 @@
   afterwards) and retry a failed download twice. A 404 is not retried.
   If a file still fails, the warning names its URL and says the result
   is incomplete; the seasons that loaded are still returned.
+
 - [`chadwick_player_lu()`](https://billpetti.github.io/baseballr/reference/chadwick_player_lu.md)
   (and
   [`playerid_lookup()`](https://billpetti.github.io/baseballr/reference/chadwick_player_id_lu.md)
@@ -272,6 +328,7 @@
   so one slow `people-*.csv` no longer fails the whole lookup. A file
   that still fails is named in a warning and left out of the result; if
   no file downloads, it raises an error.
+
 - [`statcast_search()`](https://billpetti.github.io/baseballr/reference/statcast_search.md)
   (and
   [`statcast_search_batters()`](https://billpetti.github.io/baseballr/reference/statcast_search.md),
@@ -282,6 +339,7 @@
   returns a one-row result, such as a single-pitch query, instead of
   warning “No valid data found” and returning it unprocessed. An empty
   export still gives that warning.
+
 - An HTTP error is reported as one instead of being read as data. The
   MLB Stats API and FanGraphs request helpers parsed the body of a 401,
   404 or 500 answer as if it were the result, so a wrapper returned the

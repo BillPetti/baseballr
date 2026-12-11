@@ -27,7 +27,8 @@ load_mlb_pitches(
 
 - ...:
 
-  Additional arguments passed to the underlying database write.
+  Must be empty: a misspelled or positional argument is an error rather
+  than silently ignored.
 
 - dbConnection:
 
@@ -77,7 +78,7 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_mlb_pitches(2020))
 #> ── MLB pitches from the SportsDataverse data repo ─── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-05 08:21:50 UTC
+#> ℹ Data updated: 2026-12-11 12:17:20 UTC
 #> # A tibble: 279,660 × 25
 #>    game_pk at_bat_index pitch_number batter_id pitcher_id pitch_type
 #>      <int>        <int>        <int>     <int>      <int> <chr>     

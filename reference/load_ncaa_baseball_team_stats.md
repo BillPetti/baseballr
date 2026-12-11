@@ -29,7 +29,8 @@ load_ncaa_baseball_team_stats(
 
 - ...:
 
-  Additional arguments passed to the underlying database write.
+  Must be empty: a misspelled or positional argument is an error rather
+  than silently ignored.
 
 - dbConnection:
 
@@ -69,7 +70,7 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_ncaa_baseball_team_stats(2020))
 #> ── NCAA baseball team box scores from the SportsDataverse data repo ────
-#> ℹ Data updated: 2026-12-05 08:22:15 UTC
+#> ℹ Data updated: 2026-12-11 12:17:48 UTC
 #> # A tibble: 1,551,860 × 15
 #>    contest_id category stat  period     away_team   away_value home_team
 #>    <chr>      <chr>    <chr> <chr>      <chr>       <chr>      <chr>    

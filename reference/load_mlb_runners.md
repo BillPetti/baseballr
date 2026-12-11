@@ -27,7 +27,8 @@ load_mlb_runners(
 
 - ...:
 
-  Additional arguments passed to the underlying database write.
+  Must be empty: a misspelled or positional argument is an error rather
+  than silently ignored.
 
 - dbConnection:
 
@@ -68,7 +69,7 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_mlb_runners(2020))
 #> ── MLB runner movements from the SportsDataverse data repo ─────────────
-#> ℹ Data updated: 2026-12-05 08:21:50 UTC
+#> ℹ Data updated: 2026-12-11 12:17:21 UTC
 #> # A tibble: 95,346 × 16
 #>    game_pk at_bat_index runner_id origin_base start_base end_base
 #>      <int>        <int>     <int> <chr>       <chr>      <chr>   

@@ -42,8 +42,8 @@ Returns a tibble with the following columns:
 # \donttest{
   try(mlb_venues())
 #> ── MLB Venues data from MLB.com ───────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-05 08:23:03 UTC
-#> # A tibble: 1,671 × 5
+#> ℹ Data updated: 2026-12-11 12:18:41 UTC
+#> # A tibble: 1,678 × 5
 #>    venue_id venue_name                   venue_link        active season
 #>       <int> <chr>                        <chr>             <lgl>  <chr> 
 #>  1        1 Angel Stadium                /api/v1/venues/1  TRUE   2026  
@@ -56,17 +56,17 @@ Returns a tibble with the following columns:
 #>  8        8 Hubert H. Humphrey Metrodome /api/v1/venues/8  FALSE  2009  
 #>  9        9 Yankee Stadium I             /api/v1/venues/9  FALSE  2008  
 #> 10       10 Oakland Coliseum             /api/v1/venues/10 TRUE   2024  
-#> # ℹ 1,661 more rows
+#> # ℹ 1,668 more rows
   try(mlb_venues(venue_ids = 4781))
 #> ── MLB Venues data from MLB.com ───────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-05 08:23:03 UTC
+#> ℹ Data updated: 2026-12-11 12:18:41 UTC
 #> # A tibble: 1 × 5
 #>   venue_id venue_name venue_link          active season
 #>      <int> <chr>      <chr>               <lgl>  <chr> 
 #> 1     4781 Bush Field /api/v1/venues/4781 FALSE  1995  
   try(mlb_venues(sport_ids = 1))
 #> ── MLB Venues data from MLB.com ───────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-05 08:23:03 UTC
+#> ℹ Data updated: 2026-12-11 12:18:41 UTC
 #> # A tibble: 59 × 5
 #>    venue_id venue_name                     venue_link      active season
 #>       <int> <chr>                          <chr>           <lgl>  <chr> 

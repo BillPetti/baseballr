@@ -23,7 +23,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_runner_detail_types())
 #> ── MLB Runner Detail Types data from MLB.com ──────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-05 08:22:50 UTC
+#> ℹ Data updated: 2026-12-11 12:18:27 UTC
 #> # A tibble: 31 × 1
 #>    stat_name          
 #>    <chr>              

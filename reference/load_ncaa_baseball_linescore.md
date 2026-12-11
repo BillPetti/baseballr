@@ -25,7 +25,8 @@ load_ncaa_baseball_linescore(
 
 - ...:
 
-  Additional arguments passed to the underlying database write.
+  Must be empty: a misspelled or positional argument is an error rather
+  than silently ignored.
 
 - dbConnection:
 
@@ -66,7 +67,7 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_ncaa_baseball_linescore(2020))
 #> ── NCAA baseball line scores from the SportsDataverse data repo ────────
-#> ℹ Data updated: 2026-12-05 08:21:58 UTC
+#> ℹ Data updated: 2026-12-11 12:17:30 UTC
 #> # A tibble: 42,372 × 16
 #>    contest_id team        home_away inning  runs runs_total  hits errors
 #>    <chr>      <chr>       <chr>     <chr>  <int>      <int> <int>  <int>

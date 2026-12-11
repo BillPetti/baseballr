@@ -56,8 +56,8 @@ set varies by system and by `stats`).
 # \donttest{
   try(fg_projections(type = "steamer", stats = "bat"))
 #> ── FanGraphs steamer bat projections data from FanGraphs.com ───────────
-#> ℹ Data updated: 2026-12-05 08:21:28 UTC
-#> # A tibble: 4,165 × 82
+#> ℹ Data updated: 2026-12-11 12:16:57 UTC
+#> # A tibble: 4,166 × 82
 #>    team  short_name     g    ab    pa     h   x1b   x2b   x3b    hr
 #>    <chr> <chr>      <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl>
 #>  1 CHC   Cubs        145.  575.  650.  148.  82.4  27.6  5.12  33.2
@@ -70,7 +70,7 @@ set varies by system and by `stats`).
 #>  8 SDP   Padres      140.  563.  645.  156.  98.8  27.9  2.16  26.8
 #>  9 NYM   Mets        139.  499.  626.  135.  78.2  21.3  2.18  33.5
 #> 10 BAL   Orioles     142.  554.  632.  143.  86.2  27.7  4.21  24.7
-#> # ℹ 4,155 more rows
+#> # ℹ 4,156 more rows
 #> # ℹ 72 more variables: r <dbl>, rbi <dbl>, bb <dbl>, ibb <dbl>,
 #> #   so <dbl>, hbp <dbl>, sf <dbl>, sh <dbl>, gdp <lgl>, sb <dbl>,
 #> #   cs <dbl>, avg <dbl>, obp <dbl>, slg <dbl>, ops <dbl>, w_oba <dbl>,

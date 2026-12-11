@@ -24,7 +24,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_wind_direction_codes())
 #> ── MLB Wind Direction Codes data from MLB.com ─────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-05 08:23:03 UTC
+#> ℹ Data updated: 2026-12-11 12:18:41 UTC
 #> # A tibble: 11 × 2
 #>    wind_direction_code wind_direction_description
 #>    <chr>               <chr>                     

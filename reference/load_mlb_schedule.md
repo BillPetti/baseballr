@@ -26,7 +26,8 @@ load_mlb_schedule(
 
 - ...:
 
-  Additional arguments passed to the underlying database write.
+  Must be empty: a misspelled or positional argument is an error rather
+  than silently ignored.
 
 - dbConnection:
 
@@ -70,7 +71,7 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_mlb_schedule(2020))
 #> ── MLB schedule from the SportsDataverse data repo ── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-05 08:21:51 UTC
+#> ℹ Data updated: 2026-12-11 12:17:22 UTC
 #> # A tibble: 1,375 × 19
 #>    game_pk game_date  game_datetime        season game_type status_code
 #>      <int> <chr>      <chr>                 <int> <chr>     <chr>      

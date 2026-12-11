@@ -176,8 +176,8 @@ Saiem Gilani
 # \donttest{
   espn_mlb_injuries()
 #> ── ESPN MLB Injury Information from ESPN.com ──────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-05 08:20:50 UTC
-#> # A tibble: 148 × 14
+#> ℹ Data updated: 2026-12-11 12:16:10 UTC
+#> # A tibble: 150 × 14
 #>    team_id athlete_id athlete_name     position status date  type  side 
 #>    <chr>   <chr>      <chr>            <chr>    <chr>  <chr> <chr> <chr>
 #>  1 29      4872649    Jordan Lawlar    CF       Out    2026… Elbow Right
@@ -190,7 +190,7 @@ Saiem Gilani
 #>  8 11      40926      Brent Rooker     DH       Out    2026… Knee  Left 
 #>  9 11      4872686    Max Muncy        3B       Out    2026… Knee  Left 
 #> 10 11      42542      Seth Johnson     RP       Out    2026… Knee  Left 
-#> # ℹ 138 more rows
+#> # ℹ 140 more rows
 #> # ℹ 6 more variables: returns_at <chr>, short_comment <chr>,
 #> #   long_comment <chr>, injury_id <chr>, detail <chr>, season <int>
 # }

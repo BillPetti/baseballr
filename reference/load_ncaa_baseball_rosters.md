@@ -25,7 +25,8 @@ load_ncaa_baseball_rosters(
 
 - ...:
 
-  Additional arguments passed to the underlying database write.
+  Must be empty: a misspelled or positional argument is an error rather
+  than silently ignored.
 
 - dbConnection:
 
@@ -65,7 +66,7 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_ncaa_baseball_rosters(2020))
 #> ── NCAA baseball rosters from the SportsDataverse data repo ────────────
-#> ℹ Data updated: 2026-12-05 08:22:08 UTC
+#> ℹ Data updated: 2026-12-11 12:17:41 UTC
 #> # A tibble: 10,432 × 15
 #>    team_id team_name        player_id player_name jersey statcrew_jersey
 #>    <chr>   <chr>            <chr>     <chr>       <chr>  <chr>          
