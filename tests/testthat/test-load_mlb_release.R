@@ -98,6 +98,26 @@ test_that("load_mlb_statcast() returns the runner ids as integers", {
   expect_equal(nrow(x), nrow(rows))
 })
 
+test_that("load_ncaa_baseball_teams() errors on a stray argument instead of ignoring it", {
+  skip_on_cran()
+  local_mocked_bindings(rds_from_url = function(url) data.table::data.table())
+  expect_error(load_ncaa_baseball_teams(2024, "con", "tbl"), class = "rlib_error_dots_nonempty")
+  expect_error(load_ncaa_baseball_teams(NULL, "con"), class = "rlib_error_dots_nonempty")
+})
+
+test_that("an unpublished season writes nothing to the database", {
+  skip_on_cran()
+  skip_if_not_installed("DBI")
+  local_mocked_bindings(.read_rds_url = function(url) stop("HTTP status was '404 Not Found'"))
+  written <- FALSE
+  local_mocked_bindings(dbWriteTable = function(...) { written <<- TRUE; TRUE }, .package = "DBI")
+  expect_warning(
+    expect_null(load_mlb_oaa(2024, season_type = "postseason", dbConnection = "con", tablename = "oaa")),
+    "404"
+  )
+  expect_false(written)
+})
+
 test_that("a release file that fails to download warns and is left out", {
   skip_on_cran()
   local_mocked_bindings(.read_rds_url = function(url) stop("HTTP status was '404 Not Found'"))

@@ -42,7 +42,7 @@ A \code{baseballr_data} tibble:\tabular{lll}{
 \code{\link[=load_mlb_oaa]{load_mlb_oaa()}} split by the direction the fielder moved to
 the ball: one row per (fielder, position, direction, season), with
 direction \verb{in}, \code{back} or \code{lateral}. The split re-groups the same scored
-balls in play (it is not a re-fit), so a fielder-position's three rows sum
+balls in play (it is not a re-fit), so a fielder-position's rows (up to three) sum
 to its \code{\link[=load_mlb_oaa]{load_mlb_oaa()}} value and opportunities for the same
 \code{season_type}. Published to the
 \code{mlb_fielding_models} release tag on the

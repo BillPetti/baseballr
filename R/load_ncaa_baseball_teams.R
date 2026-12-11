@@ -50,6 +50,7 @@
 #' }
 load_ncaa_baseball_teams <- function(seasons = NULL, ...,
                               dbConnection = NULL, tablename = NULL) {
+  rlang::check_dots_empty()
   if (!is.null(seasons)) {
     return(.mlb_model_release_loader(seasons, "ncaa_baseball_teams", "ncaa_baseball_teams", 2011,
       "NCAA baseball teams from the SportsDataverse data repo",
@@ -58,7 +59,6 @@ load_ncaa_baseball_teams <- function(seasons = NULL, ...,
   }
   old <- options(list(stringsAsFactors = FALSE, scipen = 999))
   on.exit(options(old))
-  dots <- rlang::dots_list(...)
 
   loader <- rds_from_url
 

@@ -45,7 +45,8 @@
   out <- data.table::rbindlist(out, use.names = TRUE, fill = TRUE)
   if (!is.null(transform)) out <- transform(out)
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE)
+    # nothing published for the requested seasons: there is nothing to append
+    if (nrow(out) > 0L) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE)
     return(invisible(NULL))
   }
   out |>
@@ -65,8 +66,8 @@
   if (!is.character(season_type) || length(season_type) != 1L || is.na(season_type) ||
       !season_type %in% .mlb_model_season_types) {
     cli::cli_abort(c(
-      "{.arg season_type} must be one of {.or {.val {(.mlb_model_season_types)}}}.",
-      "x" = "You supplied {.val {season_type}}."
+      "{.arg season_type} must be {.val regular} or {.val postseason}.",
+      "x" = "You supplied {.code {paste(deparse(season_type), collapse = \"\")}}."
     ))
   }
   if (identical(unname(season_type), "regular")) file_prefix else paste0(file_prefix, "_postseason")
@@ -316,7 +317,7 @@ load_mlb_leverage_index <- function(seasons = most_recent_mlb_season(), ...,
 #' @description [load_mlb_oaa()] split by the direction the fielder moved to
 #'   the ball: one row per (fielder, position, direction, season), with
 #'   direction `in`, `back` or `lateral`. The split re-groups the same scored
-#'   balls in play (it is not a re-fit), so a fielder-position's three rows sum
+#'   balls in play (it is not a re-fit), so a fielder-position's rows (up to three) sum
 #'   to its [load_mlb_oaa()] value and opportunities for the same
 #'   `season_type`. Published to the
 #'   `mlb_fielding_models` release tag on the
