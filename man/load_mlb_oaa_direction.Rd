@@ -43,7 +43,8 @@ A \code{baseballr_data} tibble:\tabular{lll}{
 the ball: one row per (fielder, position, direction, season), with
 direction \verb{in}, \code{back} or \code{lateral}. The split re-groups the same scored
 balls in play (it is not a re-fit), so a fielder-position's three rows sum
-to its \code{\link[=load_mlb_oaa]{load_mlb_oaa()}} value and opportunities. Published to the
+to its \code{\link[=load_mlb_oaa]{load_mlb_oaa()}} value and opportunities for the same
+\code{season_type}. Published to the
 \code{mlb_fielding_models} release tag on the
 \href{https://github.com/sportsdataverse/sportsdataverse-data/releases}{sportsdataverse-data releases}.
 The producer builds it for every season from 2015, alongside

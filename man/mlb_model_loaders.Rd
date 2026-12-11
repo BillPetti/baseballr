@@ -114,8 +114,10 @@ also count spring training, exhibitions and the postseason) and
 \code{"postseason"} reads \verb{\{stem\}_postseason_\{season\}}
 (wild card, division series, LCS and World Series), scored against the
 regular-season fit. Spring training, exhibitions and the All-Star Game are
-in neither. A season whose asset is not published yet comes back empty
-with a warning.}
+in neither. A season whose asset is not published yet is skipped with a
+warning; when no requested season is published the result is a tibble
+with no rows and no columns (sportsdataverse-py returns the documented
+columns with zero rows), so check \code{nrow()} before using its columns.}
 
 \item{dbConnection}{A \code{DBIConnection} object, as returned by \code{\link[DBI:dbConnect]{DBI::dbConnect()}}}
 
@@ -163,5 +165,6 @@ through the most recent season.
 \examples{
 \donttest{
   try(load_mlb_expected_stats(2024))
+  try(load_mlb_expected_stats(2024, season_type = "postseason"))
 }
 }

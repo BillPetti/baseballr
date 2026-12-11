@@ -76,8 +76,9 @@
   `_runners()` / `_schedule()` / `_statcast()` and `load_ncaa_baseball_*()`
   release loaders, now errors on anything in `...` (a misspelled argument, or
   `season_type` given by position) instead of silently ignoring it. A call such
-  as `load_mlb_oaa(2024, con, "tbl")` that passed `dbConnection` and
-  `tablename` by position must now name them. The batter projection and the
+  as `load_mlb_oaa(2024, con, "tbl")` never wrote to the database: the
+  positional `dbConnection` and `tablename` fell into `...` and the data came
+  back instead. It now errors; name them. The batter projection and the
   game-state tables are regular season only and take no `season_type`.
 
 - The NCAA `.rds` release files read without the arrow package again (#457).

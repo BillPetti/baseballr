@@ -17,7 +17,7 @@ release_loaders <- list(
   list("load_mlb_schedule", "mlb_schedules", "mlb_schedule", 1988, most_recent_mlb_season()),
   list("load_mlb_statcast", "mlb_statcast", "mlb_statcast", 2015, most_recent_mlb_season()),
   list("load_mlb_leverage_index", "mlb_game_state", "mlb_leverage_index", 2020, most_recent_mlb_season()),
-  list("load_mlb_oaa_direction", "mlb_fielding_models", "mlb_oaa_direction", 2026, most_recent_mlb_season()),
+  list("load_mlb_oaa_direction", "mlb_fielding_models", "mlb_oaa_direction", 2015, most_recent_mlb_season()),
   list("load_ncaa_baseball_games", "ncaa_baseball_games", "ncaa_baseball_games", 2012, most_recent_ncaa_baseball_season()),
   list("load_ncaa_baseball_linescore", "ncaa_baseball_linescore", "ncaa_baseball_linescore", 2012, most_recent_ncaa_baseball_season()),
   list("load_ncaa_baseball_player_stats", "ncaa_baseball_player_stats", "ncaa_baseball_player_stats", 2012, most_recent_ncaa_baseball_season()),

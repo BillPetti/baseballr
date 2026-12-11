@@ -117,8 +117,10 @@
 #'   `"postseason"` reads `{stem}_postseason_{season}`
 #'   (wild card, division series, LCS and World Series), scored against the
 #'   regular-season fit. Spring training, exhibitions and the All-Star Game are
-#'   in neither. A season whose asset is not published yet comes back empty
-#'   with a warning.
+#'   in neither. A season whose asset is not published yet is skipped with a
+#'   warning; when no requested season is published the result is a tibble
+#'   with no rows and no columns (sportsdataverse-py returns the documented
+#'   columns with zero rows), so check `nrow()` before using its columns.
 #' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
 #' @param tablename The name of the data table within the database
 #' @return A `baseballr_data` tibble. The row grain depends on the dataset:
@@ -137,6 +139,7 @@
 #' @examples
 #' \donttest{
 #'   try(load_mlb_expected_stats(2024))
+#'   try(load_mlb_expected_stats(2024, season_type = "postseason"))
 #' }
 NULL
 
@@ -314,7 +317,8 @@ load_mlb_leverage_index <- function(seasons = most_recent_mlb_season(), ...,
 #'   the ball: one row per (fielder, position, direction, season), with
 #'   direction `in`, `back` or `lateral`. The split re-groups the same scored
 #'   balls in play (it is not a re-fit), so a fielder-position's three rows sum
-#'   to its [load_mlb_oaa()] value and opportunities. Published to the
+#'   to its [load_mlb_oaa()] value and opportunities for the same
+#'   `season_type`. Published to the
 #'   `mlb_fielding_models` release tag on the
 #'   [sportsdataverse-data releases](https://github.com/sportsdataverse/sportsdataverse-data/releases).
 #'   The producer builds it for every season from 2015, alongside

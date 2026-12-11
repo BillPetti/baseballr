@@ -8,6 +8,8 @@
 # asserts the R loaders read each `rds_url` for the same (loader, season_type,
 # season). Offline: rds_from_url() is mocked to record the URLs.
 
+skip_on_cran()
+
 season_type_cases <- function() {
   jsonlite::fromJSON(
     test_path("fixtures", "mlb_release", "season_type_urls.json"),
@@ -129,6 +131,8 @@ test_that("an unpublished postseason asset comes back empty with a warning", {
     "Failed to read"
   )
   expect_equal(nrow(out), 0)
+  # documented: no columns either (sdv-py keeps its schema; R has none to use)
+  expect_equal(ncol(out), 0)
 })
 
 test_that("load_mlb_oaa_direction accepts the 2015 floor like the other fielding tables", {
