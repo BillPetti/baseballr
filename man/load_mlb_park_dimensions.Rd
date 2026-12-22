@@ -19,7 +19,7 @@ A \code{baseballr_data} tibble:\tabular{lll}{
    col_name \tab types \tab description \cr
    league \tab character \tab League key (\code{mlb}). \cr
    season \tab integer \tab Season (calendar year, 2001 on). \cr
-   venue_id \tab character \tab MLB Stats API venue id (\code{venue.id} in MLB game feeds and schedules). \cr
+   venue_id \tab integer \tab MLB Stats API venue id (\code{venue.id} in MLB game feeds and schedules). \cr
    venue_name \tab character \tab Venue name as of that season (e.g. PacBell Park 2001-03, Oracle Park 2019-). \cr
    retro_park_id \tab character \tab Retrosheet park id (e.g. \code{BOS07}); \code{NA} for most spring-training parks. \cr
    left_line_ft \tab integer \tab Feet from home plate to the fence at the left-field pole. \cr

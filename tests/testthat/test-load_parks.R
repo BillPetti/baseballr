@@ -21,8 +21,8 @@ test_that("load_mlb_park_dimensions reads the season-less file with contract dty
   ))
   expect_s3_class(x, "baseballr_data")
   expect_equal(colnames(x), names(.park_dimensions_col_classes))
-  expect_type(x$venue_id, "character")
-  expect_equal(x$venue_id, c("3", "2680"))
+  expect_type(x$venue_id, "integer")
+  expect_equal(x$venue_id, c(3L, 2680L))
   expect_type(x$center_ft, "integer")
   expect_true(is.na(x$right_ft[1]))
   expect_type(x$azimuth_deg, "double")
@@ -43,7 +43,7 @@ test_that("load_mlb_park_dimensions live: Fenway Park 2025 fences", {
   skip_load_test()
   x <- load_mlb_park_dimensions()
   expect_gt(nrow(x), 0)
-  fenway <- x[x$venue_id == "3" & x$season == 2025L, ]
+  fenway <- x[x$venue_id == 3L & x$season == 2025L, ]
   expect_equal(nrow(fenway), 1)
   expect_equal(fenway$venue_name, "Fenway Park")
   expect_equal(
