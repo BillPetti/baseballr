@@ -23,21 +23,6 @@ py_to_r_type <- function(dtype) {
 
 r_type <- function(x) if (is.list(x)) "list" else typeof(x)
 
-# Known release divergences, each pinned so the test fails once it is fixed.
-# mlb_expected_stats: the 2015-2025 .parquet were rewritten on 2026-10-11
-# without `woba` and `ba`; the .rds (and .csv) still date from 2026-09-03 and
-# carry them (sportsdataverse-data release mlb_hitting_models).
-known_r_only <- list(load_mlb_expected_stats = c("woba", "ba"))
-# The same rewrite changed the values: the hitting-model .rds and .parquet of
-# a season disagree (2020 expected_stats `pa` sums to 95,377 in the .rds and
-# 336,648 in the .parquet). The test pins exactly which columns differ, so it
-# fails once the release is rebuilt or another column drifts.
-known_value_divergence <- list(
-  load_mlb_expected_stats = c("pa", "ab", "xwoba", "xba", "xslg"),
-  load_mlb_expected_hr = "xhr_park_adj",
-  load_mlb_batter_projection = c("proj_pa", "proj_xwoba")
-)
-
 test_that("the parity fixture covers the shared loaders with a type map for every dtype", {
   skip_on_cran()
   fx <- parity_fixture()
@@ -49,6 +34,7 @@ test_that("the parity fixture covers the shared loaders with a type map for ever
   # every baseballr release loader sportsdataverse-py has a twin for is in the fixture
   expect_in(c("load_mlb_pbp", "load_mlb_pitches", "load_mlb_runners", "load_mlb_schedule",
               "load_mlb_statcast", "load_mlb_team_aliases", "load_mlb_leverage_index",
+              "load_mlb_oaa_direction",
               "load_ncaa_baseball_games", "load_ncaa_baseball_linescore",
               "load_ncaa_baseball_player_stats", "load_ncaa_baseball_rosters",
               "load_ncaa_baseball_situational_stats", "load_ncaa_baseball_team_stats",
@@ -145,11 +131,9 @@ for (e in parity_fixture()$loaders) local({
     py_names <- vapply(e$columns, `[[`, "", 1)
     py_types <- vapply(vapply(e$columns, `[[`, "", 2), py_to_r_type, "")
     names(py_types) <- py_names
-    extra <- known_r_only[[e$r]] %||% character()
 
     expect_s3_class(x, "baseballr_data")
-    expect_equal(setdiff(colnames(x), extra), py_names, info = label)
-    expect_equal(intersect(extra, colnames(x)), extra, info = label)
+    expect_equal(colnames(x), py_names, info = label)
     r_types <- vapply(as.list(x)[py_names], r_type, "")
     expect_equal(r_types, py_types, info = label)
 
@@ -158,13 +142,7 @@ for (e in parity_fixture()$loaders) local({
       return(invisible())
     }
     expect_equal(nrow(x), e$n_rows, info = label)
-    same <- vapply(py_names, function(col) {
-      isTRUE(all.equal(fingerprint(x[[col]]), e$values[[col]], tolerance = 1e-9))
-    }, logical(1))
-    diverging <- known_value_divergence[[e$r]] %||% character()
-    expect_setequal(names(same)[!same], diverging)
-    same[diverging] <- TRUE
-    for (col in names(same)[!same]) {
+    for (col in py_names) {
       expect_equal(fingerprint(x[[col]]), e$values[[col]], tolerance = 1e-9,
                    info = paste(label, col))
     }
