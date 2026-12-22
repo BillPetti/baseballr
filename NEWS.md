@@ -8,12 +8,13 @@
   `load_mlb_oaa()`, `load_mlb_oaa_direction()` and `load_mlb_catcher_framing()`.
   The producer builds each table per season type from Savant's `game_type`
   (sportsdataverse-py `season_type=`). The regular-season tables keep their
-  asset names; the next rebuild limits them to regular-season games (the
-  tables published so far also count spring training, exhibitions and the
-  postseason) and publishes the new `{stem}_postseason_{season}` assets in
-  the same release tags. Until then a postseason request, and a
-  `load_mlb_oaa_direction()` season before 2026, comes back empty with a
-  warning. Parity with sportsdataverse-py is tested on a shared URL fixture.
+  asset names and count regular-season games only (before the December 2026
+  rebuild they also counted spring training, exhibitions and the postseason);
+  the postseason tables are the new `{stem}_postseason_{season}` assets in the
+  same release tags. Both are published for every season from 2015.
+  `load_mlb_catcher_framing()` gains the rebuild's `abs_era` column, `TRUE`
+  from 2026, when ball-strike challenges began. Parity with
+  sportsdataverse-py is tested on a shared URL fixture.
 - `load_mlb_oaa_direction()` documents `position` as Savant's `hit_location`
   (2 = catcher ... 9 = right field; balls the pitcher fields are not scored).
 - `load_mlb_groups()`, `load_mlb_group_seasons()`, `load_mlb_group_aliases()`,
@@ -38,8 +39,7 @@
   - `load_mlb_team_aliases()`: every CBS, Fox, MLB and Yahoo id and name for
     each MLB team, keyed on the ESPN team id (`team_id` stays character).
   - `load_mlb_leverage_index()` (2020+) and `load_mlb_oaa_direction()` (2015+,
-    floored with the other fielding tables; 2026 is published, 2015-2025 arrive
-    with the next rebuild): the leverage index by
+    like the other fielding tables): the leverage index by
     win-expectancy state bucket, and outs above average split into `in` /
     `back` / `lateral`.
   - `load_ncaa_baseball_games()`, `load_ncaa_baseball_linescore()`,
@@ -56,8 +56,7 @@
   and the NCAA play-by-play and schedule loaders) against
   sportsdataverse-py's output for a pinned season: same columns in the same
   order, matching types, and (for a past season) the same row count and per-column
-  null counts and sums. It found that the `mlb_hitting_models` `.rds` files
-  disagree with the `.parquet` in values (under investigation upstream).
+  null counts and sums.
 - `mlb_game_story()` — how the winner won it, in runs, for one or many MLB
   games: the starting pitchers' and bullpens' runs saved (RE24 against the
   season's run-expectancy matrix, with the extra-inning automatic runner
@@ -71,6 +70,11 @@
   function's output on real games.
 
 ## Bug fixes
+
+- `fg_batter_leaders()`, `fg_pitcher_leaders()`, `fg_fielder_leaders()` and
+  the three `fg_team_*()` functions keep a documented column that is empty for
+  every row in the request, as `NA`. Such a column was lost while the response
+  was parsed.
 
 - Every MLB model-table loader, and the `load_mlb_pbp()` / `_pitches()` /
   `_runners()` / `_schedule()` / `_statcast()` and `load_ncaa_baseball_*()`

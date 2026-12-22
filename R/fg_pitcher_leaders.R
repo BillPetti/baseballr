@@ -620,7 +620,9 @@ fg_pitcher_leaders <- function(
         fg_api_call()
       
       fg_df <- resp$data |> 
-        jsonlite::toJSON() |>
+        # na = "null" keeps a column FanGraphs sends empty for every row; by
+        # default toJSON() omits missing values, and with them the column.
+        jsonlite::toJSON(na = "null") |>
         jsonlite::fromJSON(flatten=TRUE)
       
       c <- colnames(fg_df)

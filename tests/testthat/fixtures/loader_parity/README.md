@@ -19,15 +19,17 @@ export SDV_PY_ROOT=<sportsdataverse-py checkout>
 uv run --project "$SDV_PY_ROOT" python data-raw/parity_loader_schemas.py
 ```
 
-Captured 2026-12-11 from sportsdataverse-py `582aefe4727` (origin/main, a worktree checkout; the commit and date
-are in the file). Pinned seasons: 2020 for the per-season MLB tables (the short season, so the smallest files),
-2026 for `load_mlb_oaa_direction` (its release starts there), and 2024 for the NCAA tables and the team-group tables.
-The MLB model files pinned here hold the whole year until the sportsdataverse-data `mlb_*_models` releases are
-rebuilt per season type; re-capture after that rebuild, since its row counts and fingerprints will change.
+Captured 2026-12-22 from sportsdataverse-py `1eccd5a8cae` (origin/main; the commit and date are in the file).
+Pinned seasons: 2020 for the per-season MLB tables (the short season, so the smallest files) and 2024 for the NCAA
+tables and the team-group tables. The previous capture (2026-12-11) predated the rebuild of the
+`mlb_{hitting,pitching,fielding}_models` releases per season type, finished on 2026-12-12: the regular-season files
+now hold regular-season games only, and their `.rds`, `.csv` and `.parquet` were written together, so the `.rds`
+no longer disagrees with the `.parquet` for the hitting models. The nine entries read from those releases are the
+only ones that changed.
 
 | Loaders | Release tags | What baseballr reads |
 |---|---|---|
-| `load_mlb_{expected_stats,expected_hr,batter_projection,stuff_plus,command_plus,xera,oaa,catcher_framing,re24_matrix,we_table,wpa,leverage_index}` | `mlb_{hitting,pitching,fielding}_models`, `mlb_game_state` | `.rds` |
+| `load_mlb_{expected_stats,expected_hr,batter_projection,stuff_plus,command_plus,xera,oaa,oaa_direction,catcher_framing,re24_matrix,we_table,wpa,leverage_index}` | `mlb_{hitting,pitching,fielding}_models`, `mlb_game_state` | `.rds` |
 | `load_mlb_{pbp,pitches,runners,schedule,statcast}` | `mlb_pbp`, `mlb_pitches`, `mlb_runners`, `mlb_schedules`, `mlb_statcast` | `.rds` |
 | `load_ncaa_baseball_{pbp,schedule,games,linescore,player_stats,rosters,situational_stats,team_stats}` | `ncaa_baseball_*` | `.rds` |
 | `load_{mlb,ncaa_baseball}_{groups,group_seasons,group_aliases,team_group_seasons}`, `load_mlb_team_aliases`, `load_mlb_park_dimensions` | `mlb_groups`, `ncaa_baseball_groups`, `mlb_parks` | `.csv` with fixed column classes |
@@ -37,19 +39,8 @@ The test maps polars dtypes to R types (`Int*`/`UInt*` to integer, `Float*` to d
 `Boolean` to logical, `List(...)` to list). The csv-read tables are also checked offline, from baseballr's column
 classes alone.
 
-Known differences, pinned in the test so it fails once they change:
-
-- `load_mlb_expected_stats`: the 2015-2025 `.parquet` files were rewritten on 2026-10-11 without `woba` and `ba`,
-  but the `.rds` and `.csv` (2026-09-03) still carry them, so baseballr returns two more columns.
-- `load_mlb_expected_stats`, `load_mlb_expected_hr`, `load_mlb_batter_projection`: the `.rds` and `.parquet` of the
-  same season disagree in values (2020 expected_stats `pa` sums to 95,377 in the `.rds`, 336,648 in the `.parquet`).
-  The test pins exactly which columns differ (expected_stats `pa`, `ab`, `xwoba`, `xba`, `xslg`; expected_hr
-  `xhr_park_adj`; batter_projection `proj_pa`, `proj_xwoba`).
-
 `load_ncaa_baseball_teams` is compared in its `seasons` mode, which reads the per-season `ncaa_baseball_teams`
 release; its default (`seasons = NULL`) is the legacy all-years lookup, which sportsdataverse-py has no twin for.
-
-`load_mlb_oaa_direction` has no sportsdataverse-py twin yet, so it is not in the fixture.
 
 Re-record when a release's schema changes on purpose, and check the diff: a changed row count for a past season
 means the release was rebuilt.

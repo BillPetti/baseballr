@@ -113,9 +113,7 @@
 #' @param season_type `"regular"` (default) or `"postseason"`. Every table
 #'   except `load_mlb_batter_projection()` and the game-state references is
 #'   published per season type: `"regular"` reads `{stem}_{season}` (regular
-#'   season games only from the next rebuild; the assets published before it
-#'   also count spring training, exhibitions and the postseason) and
-#'   `"postseason"` reads `{stem}_postseason_{season}`
+#'   season games only) and `"postseason"` reads `{stem}_postseason_{season}`
 #'   (wild card, division series, LCS and World Series), scored against the
 #'   regular-season fit. Spring training, exhibitions and the All-Star Game are
 #'   in neither. A season whose asset is not published yet is skipped with a
@@ -133,7 +131,8 @@
 #'   `load_mlb_stuff_plus()`: one row per (pitcher, pitch type, season).
 #'   `load_mlb_command_plus()`: one row per pitcher-season.
 #' * `load_mlb_oaa()`: one row per (fielder, position, season).
-#'   `load_mlb_catcher_framing()`: one row per catcher-season.
+#'   `load_mlb_catcher_framing()`: one row per catcher-season, with `abs_era`
+#'   (logical) `TRUE` from 2026, when ball-strike challenges began.
 #' * `load_mlb_re24_matrix()`: one row per base-out state.
 #'   `load_mlb_we_table()`: one row per game-state bucket.
 #'   `load_mlb_wpa()`: one row per plate appearance.
