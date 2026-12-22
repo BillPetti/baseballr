@@ -80,8 +80,9 @@ renamed.
     pitches; it now sends `minors=true`.
   - `espn_mlb_betting()` keeps the against-the-spread table for a completed
     game instead of erroring on ESPN's empty `pickcenter`.
-  - `load_ncaa_baseball_pbp(seasons = TRUE)` starts at 2013, the first
-    season published, instead of requesting a 2012 file that does not exist.
+  - `load_ncaa_baseball_pbp(seasons = TRUE)` starts at 2012 and
+    `load_ncaa_baseball_schedule(seasons = TRUE)` at 2011, the first seasons
+    published.
   - `mlb_standings()` accepts a vector `league_id` as documented.
   - `ggspraychart()` and `statline_from_statcast()` no longer raise
     deprecation warnings from ggplot2 (`aes_string()`, `..level..`,

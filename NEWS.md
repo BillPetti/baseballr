@@ -287,9 +287,11 @@
   grain (for example `load_mlb_wpa()` is one row per plate appearance and
   `load_mlb_oaa()` one row per fielder, position and season); it had said
   every dataset was one row per player-season or game-state cell.
-- `load_ncaa_baseball_pbp()` documents its first season as 2013, the first one
-  published, and `seasons = TRUE` now starts there instead of requesting a
-  2012 file that does not exist. It had documented 2022.
+- `load_ncaa_baseball_pbp()` documents its first season as 2012 (it had
+  documented 2022) and `load_ncaa_baseball_schedule()` as 2011, the first ones
+  published, and `seasons = TRUE` starts there. The schedule loader had refused
+  2011. Nearly every `contest_id` is missing in the 2011 schedule and about 60%
+  are in 2012, so those games cannot all be joined to play-by-play.
 - Help pages and the contributor instructions no longer name functions that
   do not exist: the `?metrics` example calls `fip_plus()` (it said
   `fips_plus()`), `?mlb_stats_endpoints` drops `mlb_stats_streaks()` (never

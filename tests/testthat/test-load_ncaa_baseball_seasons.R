@@ -1,0 +1,25 @@
+test_that("the NCAA baseball loaders start at their first published season", {
+  urls <- character()
+  local_mocked_bindings(.read_rds_url = function(url) {
+    urls <<- c(urls, url)
+    data.frame(season = as.integer(sub(".*_(\\d{4})\\.rds$", "\\1", url)))
+  })
+  pbp <- load_ncaa_baseball_pbp(TRUE)
+  schedule <- load_ncaa_baseball_schedule(TRUE)
+  last <- most_recent_ncaa_baseball_season()
+  expect_equal(pbp$season, 2012:last)
+  expect_equal(schedule$season, 2011:last)
+  expect_length(urls, length(2012:last) + length(2011:last))
+  expect_error(load_ncaa_baseball_pbp(2011), "seasons >= 2012", fixed = TRUE)
+  expect_error(load_ncaa_baseball_schedule(2010), "seasons >= 2011", fixed = TRUE)
+})
+
+test_that("the first published NCAA baseball seasons load", {
+  skip_on_cran()
+  skip_on_ci()
+  schedule <- load_ncaa_baseball_schedule(2011:2012)
+  expect_equal(unique(schedule$season), 2011:2012)
+  pbp <- load_ncaa_baseball_pbp(2012)
+  expect_equal(unique(pbp$season), 2012L)
+  expect_true(all(nzchar(pbp$contest_id)))
+})
