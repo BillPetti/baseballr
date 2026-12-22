@@ -667,8 +667,8 @@ A data frame of pitcher data.
 # \donttest{
   try(fg_pitcher_leaders(startseason = 2023, endseason = 2023))
 #> ── MLB Player Pitching Leaders data from FanGraphs.com ─────────────────
-#> ℹ Data updated: 2026-12-11 12:16:56 UTC
-#> # A tibble: 863 × 520
+#> ℹ Data updated: 2026-12-22 06:11:13 UTC
+#> # A tibble: 200 × 542
 #>    Season team_name Throws xMLBAMID PlayerNameRoute PlayerName  playerid
 #>     <int> <chr>     <chr>     <int> <chr>           <chr>          <int>
 #>  1   2023 PHI       R        554430 Zack Wheeler    Zack Wheel…    10310
@@ -681,8 +681,8 @@ A data frame of pitcher data.
 #>  8   2023 TBR       R        621107 Zach Eflin      Zach Eflin     13774
 #>  9   2023 CHC       L        657006 Justin Steele   Justin Ste…    17312
 #> 10   2023 MIN       R        641154 Pablo Lopez     Pablo López    17085
-#> # ℹ 853 more rows
-#> # ℹ 513 more variables: Age <int>, AgeRng <chr>, SeasonMin <int>,
+#> # ℹ 190 more rows
+#> # ℹ 535 more variables: Age <int>, AgeRng <chr>, SeasonMin <int>,
 #> #   SeasonMax <int>, W <int>, L <int>, ERA <dbl>, G <int>, GS <int>,
 #> #   QS <int>, CG <int>, ShO <int>, SV <int>, BS <int>, IP <dbl>,
 #> #   TBF <int>, H <int>, R <int>, ER <int>, HR <int>, BB <int>,

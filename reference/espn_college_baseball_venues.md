@@ -120,8 +120,8 @@ Saiem Gilani
 # \donttest{
   try(espn_college_baseball_venues())
 #> ── ESPN COLLEGE-BASEBALL Venues from ESPN.com ─────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-11 12:15:48 UTC
-#> # A tibble: 958 × 9
+#> ℹ Data updated: 2026-12-22 06:10:01 UTC
+#> # A tibble: 964 × 9
 #>    venue_id name  full_name address_city address_state capacity indoor
 #>    <chr>    <chr> <chr>     <chr>        <chr>            <int> <lgl> 
 #>  1 NA       NA    NA        NA           NA                  NA NA    
@@ -134,7 +134,7 @@ Saiem Gilani
 #>  8 NA       NA    NA        NA           NA                  NA NA    
 #>  9 NA       NA    NA        NA           NA                  NA NA    
 #> 10 NA       NA    NA        NA           NA                  NA NA    
-#> # ℹ 948 more rows
+#> # ℹ 954 more rows
 #> # ℹ 2 more variables: grass <lgl>, images_url <chr>
 # }
 ```

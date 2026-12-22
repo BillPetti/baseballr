@@ -178,7 +178,7 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_mlb_statcast(2020))
 #> ── MLB Statcast pitches from the SportsDataverse data repo ─────────────
-#> ℹ Data updated: 2026-12-11 12:17:26 UTC
+#> ℹ Data updated: 2026-12-22 06:11:42 UTC
 #> # A tibble: 316,350 × 120
 #>    pitch_type game_date  release_speed release_pos_x release_pos_z
 #>    <chr>      <chr>              <dbl>         <dbl>         <dbl>

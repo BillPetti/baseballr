@@ -211,8 +211,8 @@ A data frame of fielder data.
 # \donttest{
   try(fg_fielder_leaders(startseason = 2023, endseason = 2023))
 #> ── MLB Player Fielding Leaders data from FanGraphs.com ─────────────────
-#> ℹ Data updated: 2026-12-11 12:16:51 UTC
-#> # A tibble: 2,293 × 64
+#> ℹ Data updated: 2026-12-22 06:11:10 UTC
+#> # A tibble: 200 × 82
 #>    Season team_name xMLBAMID PlayerNameRoute   PlayerName       playerid
 #>     <int> <chr>        <int> <chr>             <chr>               <int>
 #>  1   2023 SFG         672275 Patrick Bailey    Patrick Bailey      27478
@@ -225,12 +225,12 @@ A data frame of fielder data.
 #>  8   2023 TOR         672386 Alejandro Kirk    Alejandro Kirk      22581
 #>  9   2023 SEA         663728 Cal Raleigh       Cal Raleigh         21534
 #> 10   2023 COL         678662 Ezequiel Tovar    Ezequiel Tovar      24064
-#> # ℹ 2,283 more rows
-#> # ℹ 58 more variables: SeasonMin <int>, SeasonMax <int>, Pos <chr>,
+#> # ℹ 190 more rows
+#> # ℹ 76 more variables: SeasonMin <int>, SeasonMax <int>, Pos <chr>,
 #> #   Position <chr>, G <int>, GS <int>, Inn <dbl>, PO <int>, A <int>,
 #> #   E <int>, FE <int>, TE <int>, DP <int>, DPS <int>, DPT <int>,
-#> #   DPF <int>, SB <int>, CS <int>, PB <int>, WP <int>, FP <dbl>,
-#> #   rSB <int>, rGFP <int>, rSZ <dbl>, rCERA <int>, DRS <int>,
-#> #   Defense <dbl>, CStrikes <dbl>, CFraming <dbl>, dFRP <int>, …
+#> #   DPF <int>, Scp <lgl>, SB <int>, CS <int>, PB <int>, WP <int>,
+#> #   FP <dbl>, TZ <lgl>, rSB <int>, rGDP <int>, rARM <int>, rGFP <int>,
+#> #   rPM <int>, rSZ <int>, rTS <lgl>, rCERA <int>, DRS <int>, …
 # }
 ```

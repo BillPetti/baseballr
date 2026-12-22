@@ -24,7 +24,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_standings_types())
 #> ── MLB Standings Types data from MLB.com ──────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-11 12:18:35 UTC
+#> ℹ Data updated: 2026-12-22 06:12:45 UTC
 #> # A tibble: 13 × 2
 #>    standings_type_name standings_type_description                       
 #>    <chr>               <chr>                                            

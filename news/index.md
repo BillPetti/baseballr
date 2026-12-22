@@ -17,14 +17,15 @@
   [`load_mlb_catcher_framing()`](https://billpetti.github.io/baseballr/reference/mlb_model_loaders.md).
   The producer builds each table per season type from Savant’s
   `game_type` (sportsdataverse-py `season_type=`). The regular-season
-  tables keep their asset names; the next rebuild limits them to
-  regular-season games (the tables published so far also count spring
-  training, exhibitions and the postseason) and publishes the new
-  `{stem}_postseason_{season}` assets in the same release tags. Until
-  then a postseason request, and a
-  [`load_mlb_oaa_direction()`](https://billpetti.github.io/baseballr/reference/load_mlb_oaa_direction.md)
-  season before 2026, comes back empty with a warning. Parity with
-  sportsdataverse-py is tested on a shared URL fixture.
+  tables keep their asset names and count regular-season games only
+  (before the December 2026 rebuild they also counted spring training,
+  exhibitions and the postseason); the postseason tables are the new
+  `{stem}_postseason_{season}` assets in the same release tags. Both are
+  published for every season from 2015.
+  [`load_mlb_catcher_framing()`](https://billpetti.github.io/baseballr/reference/mlb_model_loaders.md)
+  gains the rebuild’s `abs_era` column, `TRUE` from 2026, when
+  ball-strike challenges began. Parity with sportsdataverse-py is tested
+  on a shared URL fixture.
 - [`load_mlb_oaa_direction()`](https://billpetti.github.io/baseballr/reference/load_mlb_oaa_direction.md)
   documents `position` as Savant’s `hit_location` (2 = catcher … 9 =
   right field; balls the pitcher fields are not scored).
@@ -65,8 +66,7 @@
   - [`load_mlb_leverage_index()`](https://billpetti.github.io/baseballr/reference/load_mlb_leverage_index.md)
     (2020+) and
     [`load_mlb_oaa_direction()`](https://billpetti.github.io/baseballr/reference/load_mlb_oaa_direction.md)
-    (2015+, floored with the other fielding tables; 2026 is published,
-    2015-2025 arrive with the next rebuild): the leverage index by
+    (2015+, like the other fielding tables): the leverage index by
     win-expectancy state bucket, and outs above average split into `in`
     / `back` / `lateral`.
   - [`load_ncaa_baseball_games()`](https://billpetti.github.io/baseballr/reference/load_ncaa_baseball_games.md),
@@ -89,9 +89,7 @@
   park tables and the NCAA play-by-play and schedule loaders) against
   sportsdataverse-py’s output for a pinned season: same columns in the
   same order, matching types, and (for a past season) the same row count
-  and per-column null counts and sums. It found that the
-  `mlb_hitting_models` `.rds` files disagree with the `.parquet` in
-  values (under investigation upstream).
+  and per-column null counts and sums.
 - [`mlb_game_story()`](https://billpetti.github.io/baseballr/reference/mlb_game_story.md)
   — how the winner won it, in runs, for one or many MLB games: the
   starting pitchers’ and bullpens’ runs saved (RE24 against the season’s
@@ -110,6 +108,13 @@
   a parity test replays that function’s output on real games.
 
 ### Bug fixes
+
+- [`fg_batter_leaders()`](https://billpetti.github.io/baseballr/reference/fg_batter_leaders.md),
+  [`fg_pitcher_leaders()`](https://billpetti.github.io/baseballr/reference/fg_pitcher_leaders.md),
+  [`fg_fielder_leaders()`](https://billpetti.github.io/baseballr/reference/fg_fielder_leaders.md)
+  and the three `fg_team_*()` functions keep a documented column that is
+  empty for every row in the request, as `NA`. Such a column was lost
+  while the response was parsed.
 
 - Every MLB model-table loader, and the
   [`load_mlb_pbp()`](https://billpetti.github.io/baseballr/reference/load_mlb_pbp.md)

@@ -152,198 +152,198 @@
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">fg_milb_batter_game_logs</span><span class="op">(</span>playerid <span class="op">=</span> <span class="st">"sa3019999"</span>, year<span class="op">=</span><span class="fl">2023</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> 2026-12-11 12:16:52.214105: Invalid arguments or no MiLB batter game logs data available!</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> 2026-12-22 06:11:11.103583: Invalid arguments or no MiLB batter game logs data available!</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> Error: second argument must be a list</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          Date Team Level  Opp BatOrder  Pos G AB PA H 1B 2B 3B HR R RBI</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  2023-09-17  COL  (AA) @BOS     &lt;NA&gt; &lt;NA&gt; 1  2  2 1  0  0  0  1 1   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  2023-09-15  COL  (AA) @BOS     &lt;NA&gt; &lt;NA&gt; 1  4  4 1  1  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  2023-09-14  COL  (AA) @BOS     &lt;NA&gt; &lt;NA&gt; 1  5  5 1  1  0  0  0 0   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  2023-09-13  COL  (AA) @BOS     &lt;NA&gt; &lt;NA&gt; 1  4  4 0  0  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  2023-09-12  COL  (AA) @BOS     &lt;NA&gt; &lt;NA&gt; 1  3  4 0  0  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  2023-09-08  COL  (AA)  NYM     &lt;NA&gt; &lt;NA&gt; 1  4  4 1  1  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8  2023-09-07  COL  (AA) @NYM     &lt;NA&gt; &lt;NA&gt; 1  4  5 2  1  0  0  1 1   2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9  2023-09-07  COL  (AA)  NYM     &lt;NA&gt; &lt;NA&gt; 1  2  3 0  0  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10 2023-09-06  COL  (AA)  NYM     &lt;NA&gt; &lt;NA&gt; 1  4  4 0  0  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11 2023-09-05  COL  (AA)  NYM     &lt;NA&gt; &lt;NA&gt; 1  5  5 1  1  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12 2023-09-03  COL  (AA)  SFG     &lt;NA&gt; &lt;NA&gt; 1  1  2 0  0  0  0  0 1   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13 2023-09-02  COL  (AA)  SFG     &lt;NA&gt; &lt;NA&gt; 1  3  4 0  0  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14 2023-09-01  COL  (AA)  SFG     &lt;NA&gt; &lt;NA&gt; 1  4  4 1  1  0  0  0 0   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15 2023-08-31  COL  (AA)  SFG     &lt;NA&gt; &lt;NA&gt; 1  5  5 1  1  0  0  0 2   2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16 2023-08-30  COL  (AA)  SFG     &lt;NA&gt; &lt;NA&gt; 1  4  5 0  0  0  0  0 1   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17 2023-08-29  COL  (AA)  SFG     &lt;NA&gt; &lt;NA&gt; 1  3  5 1  1  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18 2023-08-27  COL  (AA) @NYY     &lt;NA&gt; &lt;NA&gt; 1  4  5 2  0  2  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19 2023-08-26  COL  (AA) @NYY     &lt;NA&gt; &lt;NA&gt; 1  2  4 0  0  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20 2023-08-25  COL  (AA) @NYY     &lt;NA&gt; &lt;NA&gt; 1  4  4 0  0  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21 2023-08-24  COL  (AA) @NYY     &lt;NA&gt; &lt;NA&gt; 1  5  5 2  1  1  0  0 0   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 22 2023-08-23  COL  (AA) @NYY     &lt;NA&gt; &lt;NA&gt; 1  5  5 1  1  0  0  0 0   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 23 2023-08-22  COL  (AA) @NYY     &lt;NA&gt; &lt;NA&gt; 1  5  5 1  1  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24 2023-08-20  COL  (AA)  TOR     &lt;NA&gt; &lt;NA&gt; 1  4  4 2  1  0  0  1 1   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 25 2023-08-19  COL  (AA)  TOR     &lt;NA&gt; &lt;NA&gt; 1  4  4 3  2  0  0  1 1   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 26 2023-08-18  COL  (AA)  TOR     &lt;NA&gt; &lt;NA&gt; 1  5  5 2  0  0  0  2 2   3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 27 2023-08-17  COL  (AA) @TOR     &lt;NA&gt; &lt;NA&gt; 1  3  3 1  1  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 28 2023-08-17  COL  (AA)  TOR     &lt;NA&gt; &lt;NA&gt; 1  3  3 0  0  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 29 2023-08-16  COL  (AA)  TOR     &lt;NA&gt; &lt;NA&gt; 1  4  5 1  1  0  0  0 1   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 30 2023-08-15  COL  (AA)  TOR     &lt;NA&gt; &lt;NA&gt; 1  3  4 2  2  0  0  0 0   2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 31 2023-08-13  COL  (AA) @BOS     &lt;NA&gt; &lt;NA&gt; 1  4  4 2  2  0  0  0 1   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 32 2023-08-12  COL  (AA) @BOS     &lt;NA&gt; &lt;NA&gt; 1  3  5 0  0  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 33 2023-08-11  COL  (AA) @BOS     &lt;NA&gt; &lt;NA&gt; 1  4  5 1  0  0  0  1 1   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 34 2023-08-09  COL  (AA) @BOS     &lt;NA&gt; &lt;NA&gt; 1  3  4 0  0  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 35 2023-08-08  COL  (AA) @BOS     &lt;NA&gt; &lt;NA&gt; 1  4  5 0  0  0  0  0 1   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 36 2023-08-06  COL  (A+) @SEA     &lt;NA&gt; &lt;NA&gt; 1  4  4 1  1  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 37 2023-08-05  COL  (A+) @SEA     &lt;NA&gt; &lt;NA&gt; 1  4  4 2  0  2  0  0 1   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 38 2023-08-03  COL  (A+) @SEA     &lt;NA&gt; &lt;NA&gt; 1  5  5 0  0  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 39 2023-08-02  COL  (A+) @SEA     &lt;NA&gt; &lt;NA&gt; 1  3  4 0  0  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 40 2023-08-01  COL  (A+) @SEA     &lt;NA&gt; &lt;NA&gt; 1  4  5 1  1  0  0  0 0   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 41 2023-07-30  COL  (A+) @SFG     &lt;NA&gt; &lt;NA&gt; 1  5  5 1  0  1  0  0 1   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 42 2023-07-29  COL  (A+) @SFG     &lt;NA&gt; &lt;NA&gt; 1  4  5 2  1  0  0  1 1   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 43 2023-07-28  COL  (A+) @SFG     &lt;NA&gt; &lt;NA&gt; 1  5  5 0  0  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 44 2023-07-27  COL  (A+) @SFG     &lt;NA&gt; &lt;NA&gt; 1  2  4 0  0  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 45 2023-07-26  COL  (A+) @SFG     &lt;NA&gt; &lt;NA&gt; 1  4  5 0  0  0  0  0 1   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 46 2023-07-25  COL  (A+) @SFG     &lt;NA&gt; &lt;NA&gt; 1  3  4 0  0  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 47 2023-07-23  COL  (A+)  TOR     &lt;NA&gt; &lt;NA&gt; 1  4  5 2  1  1  0  0 2   2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 48 2023-07-22  COL  (A+)  TOR     &lt;NA&gt; &lt;NA&gt; 1  4  4 0  0  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 49 2023-07-21  COL  (A+)  TOR     &lt;NA&gt; &lt;NA&gt; 1  3  4 0  0  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 50 2023-07-20  COL  (A+)  TOR     &lt;NA&gt; &lt;NA&gt; 1  4  4 3  2  1  0  0 1   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 51 2023-07-19  COL  (A+)  TOR     &lt;NA&gt; &lt;NA&gt; 1  3  4 1  1  0  0  0 1   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 52 2023-07-18  COL  (A+)  TOR     &lt;NA&gt; &lt;NA&gt; 1  5  5 1  1  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 53 2023-07-16  COL  (A+) @LAA     &lt;NA&gt; &lt;NA&gt; 1  4  4 1  1  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 54 2023-07-15  COL  (A+) @LAA     &lt;NA&gt; &lt;NA&gt; 1  4  4 1  1  0  0  0 1   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 55 2023-07-14  COL  (A+) @LAA     &lt;NA&gt; &lt;NA&gt; 1  4  5 2  2  0  0  0 1   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 56 2023-07-09  COL  (A+)  SEA     &lt;NA&gt; &lt;NA&gt; 1  4  4 0  0  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 57 2023-07-08  COL  (A+)  SEA     &lt;NA&gt; &lt;NA&gt; 1  4  4 0  0  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 58 2023-07-06  COL  (A+)  SEA     &lt;NA&gt; &lt;NA&gt; 1  3  5 2  1  1  0  0 2   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 59 2023-07-05  COL  (A+)  SEA     &lt;NA&gt; &lt;NA&gt; 1  4  4 1  0  1  0  0 1   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 60 2023-07-04  COL  (A+)  SEA     &lt;NA&gt; &lt;NA&gt; 1  4  5 2  1  1  0  0 2   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 61 2023-07-01  COL  (A+) @TOR     &lt;NA&gt; &lt;NA&gt; 1  4  5 1  1  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 62 2023-06-30  COL  (A+) @TOR     &lt;NA&gt; &lt;NA&gt; 1  4  5 1  0  1  0  0 1   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 63 2023-06-28  COL  (A+) @TOR     &lt;NA&gt; &lt;NA&gt; 1  5  5 2  1  1  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 64 2023-06-27  COL  (A+) @TOR     &lt;NA&gt; &lt;NA&gt; 1  4  4 1  1  0  0  0 1   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 65 2023-06-21  COL  (A+)  LAA     &lt;NA&gt; &lt;NA&gt; 1  2  2 1  1  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 66 2023-06-20  COL  (A+)  LAA     &lt;NA&gt; &lt;NA&gt; 1  3  5 1  1  0  0  0 2   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 67 2023-06-18  COL  (A+)  SFG     &lt;NA&gt; &lt;NA&gt; 1  5  5 3  1  2  0  0 0   3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 68 2023-06-17  COL  (A+)  SFG     &lt;NA&gt; &lt;NA&gt; 1  4  4 1  1  0  0  0 0   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 69 2023-06-15  COL  (A+)  SFG     &lt;NA&gt; &lt;NA&gt; 1  3  5 1  1  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 70 2023-06-14  COL  (A+)  SFG     &lt;NA&gt; &lt;NA&gt; 1  5  5 0  0  0  0  0 0   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 71 2023-06-13  COL  (A+)  SFG     &lt;NA&gt; &lt;NA&gt; 1  0  0 0  0  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 72 2023-06-08  COL  (A+) @ARI     &lt;NA&gt; &lt;NA&gt; 1  5  5 1  1  0  0  0 0   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 73 2023-06-07  COL  (A+) @ARI     &lt;NA&gt; &lt;NA&gt; 1  4  4 1  0  1  0  0 1   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 74 2023-06-06  COL  (A+) @ARI     &lt;NA&gt; &lt;NA&gt; 1  4  6 2  1  0  0  1 3   3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 75 2023-06-04  COL  (A+) @LAA     &lt;NA&gt; &lt;NA&gt; 1  5  5 2  0  0  0  2 2   2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 76 2023-06-03  COL  (A+) @LAA     &lt;NA&gt; &lt;NA&gt; 1  5  5 1  1  0  0  0 0   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 77 2023-06-02  COL  (A+) @LAA     &lt;NA&gt; &lt;NA&gt; 1  3  4 1  0  1  0  0 1   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 78 2023-04-30  COL  (A+)  SEA     &lt;NA&gt; &lt;NA&gt; 1  4  4 2  1  0  1  0 2   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 79 2023-04-29  COL  (A+)  SEA     &lt;NA&gt; &lt;NA&gt; 1  5  5 1  0  1  0  0 0   3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 80 2023-04-28  COL  (A+)  SEA     &lt;NA&gt; &lt;NA&gt; 1  3  4 2  2  0  0  0 0   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 81 2023-04-27  COL  (A+)  SEA     &lt;NA&gt; &lt;NA&gt; 1  4  5 3  1  1  0  1 4   4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 82 2023-04-26  COL  (A+)  SEA     &lt;NA&gt; &lt;NA&gt; 1  3  4 2  1  0  0  1 1   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 83 2023-04-25  COL  (A+)  SEA     &lt;NA&gt; &lt;NA&gt; 1  4  4 0  0  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 84 2023-04-23  COL  (A+) @LAA     &lt;NA&gt; &lt;NA&gt; 1  4  4 3  2  1  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 85 2023-04-22  COL  (A+) @LAA     &lt;NA&gt; &lt;NA&gt; 1  4  5 2  1  1  0  0 3   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 86 2023-04-21  COL  (A+) @LAA     &lt;NA&gt; &lt;NA&gt; 1  3  4 0  0  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 87 2023-04-20  COL  (A+) @LAA     &lt;NA&gt; &lt;NA&gt; 1  3  4 0  0  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 88 2023-04-19  COL  (A+) @LAA     &lt;NA&gt; &lt;NA&gt; 1  2  4 1  1  0  0  0 1   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 89 2023-04-18  COL  (A+) @LAA     &lt;NA&gt; &lt;NA&gt; 1  5  5 4  3  1  0  0 1   2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 90 2023-04-16  COL  (A+)  SFG     &lt;NA&gt; &lt;NA&gt; 1  4  5 2  2  0  0  0 1   2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 91 2023-04-15  COL  (A+)  SFG     &lt;NA&gt; &lt;NA&gt; 1  4  4 1  1  0  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 92 2023-04-14  COL  (A+)  SFG     &lt;NA&gt; &lt;NA&gt; 1  4  4 1  0  0  0  1 1   2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 93 2023-04-13  COL  (A+)  SFG     &lt;NA&gt; &lt;NA&gt; 1  3  4 2  1  1  0  0 1   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 94 2023-04-12  COL  (A+)  SFG     &lt;NA&gt; &lt;NA&gt; 1  3  4 2  1  1  0  0 0   0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 95 2023-04-11  COL  (A+)  SFG     &lt;NA&gt; &lt;NA&gt; 1  5  5 3  2  1  0  0 1   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    BB IBB SO HBP SF SH GDP SB CS       AVG       BB%        K% BB/K</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2   0   0  0   0  0  0   0  0  0 0.5000000 0.0000000 0.0000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3   0   0  0   0  0  0   0  0  0 0.2500000 0.0000000 0.0000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4   0   0  1   0  0  0   0  0  0 0.2000000 0.0000000 0.2000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5   0   0  3   0  0  0   0  0  0 0.0000000 0.0000000 0.7500000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6   1   0  1   0  0  0   0  0  0 0.0000000 0.2500000 0.2500000  1.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7   0   0  2   0  0  0   0  0  0 0.2500000 0.0000000 0.5000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8   1   0  0   0  0  0   0  0  0 0.5000000 0.2000000 0.0000000  1.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9   1   0  0   0  0  0   0  0  0 0.0000000 0.3333333 0.0000000  1.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10  0   0  2   0  0  0   1  0  0 0.0000000 0.0000000 0.5000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11  0   0  1   0  0  0   0  0  0 0.2000000 0.0000000 0.2000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12  1   0  0   0  0  0   0  0  0 0.0000000 0.5000000 0.0000000  1.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13  1   0  1   0  0  0   0  0  0 0.0000000 0.2500000 0.2500000  1.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14  0   0  1   0  0  0   0  0  0 0.2500000 0.0000000 0.2500000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15  0   0  0   0  0  0   0  0  0 0.2000000 0.0000000 0.0000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16  0   0  0   1  0  0   0  0  0 0.0000000 0.0000000 0.0000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17  2   0  0   0  0  0   0  0  0 0.3333333 0.4000000 0.0000000  2.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18  1   0  0   0  0  0   0  0  0 0.5000000 0.2000000 0.0000000  1.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19  2   0  1   0  0  0   0  0  0 0.0000000 0.5000000 0.2500000  2.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20  0   0  1   0  0  0   0  0  0 0.0000000 0.0000000 0.2500000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21  0   0  2   0  0  0   0  0  0 0.4000000 0.0000000 0.4000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 22  0   0  2   0  0  0   0  0  0 0.2000000 0.0000000 0.4000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 23  0   0  1   0  0  0   1  0  0 0.2000000 0.0000000 0.2000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24  0   0  2   0  0  0   0  1  0 0.5000000 0.0000000 0.5000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 25  0   0  0   0  0  0   0  1  0 0.7500000 0.0000000 0.0000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 26  0   0  1   0  0  0   0  0  0 0.4000000 0.0000000 0.2000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 27  0   0  0   0  0  0   1  0  1 0.3333333 0.0000000 0.0000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 28  0   0  1   0  0  0   0  0  0 0.0000000 0.0000000 0.3333333  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 29  1   0  2   0  0  0   0  0  0 0.2500000 0.2000000 0.4000000  0.5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 30  1   0  1   0  0  0   0  0  0 0.6666667 0.2500000 0.2500000  1.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 31  0   0  0   0  0  0   0  1  0 0.5000000 0.0000000 0.0000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 32  1   0  0   1  0  0   0  0  0 0.0000000 0.2000000 0.0000000  1.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 33  1   0  1   0  0  0   0  0  0 0.2500000 0.2000000 0.2000000  1.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 34  0   0  3   1  0  0   0  0  0 0.0000000 0.0000000 0.7500000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 35  1   0  2   0  0  0   0  0  0 0.0000000 0.2000000 0.4000000  0.5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 36  0   0  0   0  0  0   0  0  0 0.2500000 0.0000000 0.0000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 37  0   0  1   0  0  0   0  0  0 0.5000000 0.0000000 0.2500000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 38  0   0  4   0  0  0   0  0  0 0.0000000 0.0000000 0.8000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 39  1   0  0   0  0  0   0  2  0 0.0000000 0.2500000 0.0000000  1.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 40  1   0  2   0  0  0   0  1  0 0.2500000 0.2000000 0.4000000  0.5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 41  0   0  2   0  0  0   0  0  0 0.2000000 0.0000000 0.4000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 42  1   0  0   0  0  0   0  0  0 0.5000000 0.2000000 0.0000000  1.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 43  0   0  2   0  0  0   0  0  0 0.0000000 0.0000000 0.4000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 44  0   0  0   2  0  0   0  0  0 0.0000000 0.0000000 0.0000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 45  1   0  2   0  0  0   0  0  0 0.0000000 0.2000000 0.4000000  0.5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 46  1   0  2   0  0  0   0  1  0 0.0000000 0.2500000 0.5000000  0.5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 47  1   0  0   0  0  0   0  0  0 0.5000000 0.2000000 0.0000000  1.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 48  0   0  2   0  0  0   0  0  0 0.0000000 0.0000000 0.5000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 49  1   0  1   0  0  0   0  0  0 0.0000000 0.2500000 0.2500000  1.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 50  0   0  0   0  0  0   0  0  1 0.7500000 0.0000000 0.0000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 51  0   0  0   1  0  0   0  0  0 0.3333333 0.0000000 0.0000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 52  0   0  1   0  0  0   0  0  0 0.2000000 0.0000000 0.2000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 53  0   0  0   0  0  0   0  0  0 0.2500000 0.0000000 0.0000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 54  0   0  1   0  0  0   0  0  0 0.2500000 0.0000000 0.2500000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 55  1   0  1   0  0  0   0  0  0 0.5000000 0.2000000 0.2000000  1.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 56  0   0  2   0  0  0   0  0  0 0.0000000 0.0000000 0.5000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 57  0   0  1   0  0  0   0  0  0 0.0000000 0.0000000 0.2500000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 58  2   0  0   0  0  0   0  0  0 0.6666667 0.4000000 0.0000000  2.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 59  0   0  0   0  0  0   0  0  0 0.2500000 0.0000000 0.0000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 60  0   0  0   1  0  0   0  1  0 0.5000000 0.0000000 0.0000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 61  0   0  0   1  0  0   0  0  0 0.2500000 0.0000000 0.0000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 62  0   0  0   1  0  0   0  0  0 0.2500000 0.0000000 0.0000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 63  0   0  0   0  0  0   0  0  0 0.4000000 0.0000000 0.0000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 64  0   0  1   0  0  0   0  0  0 0.2500000 0.0000000 0.2500000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 65  0   0  1   0  0  0   0  1  0 0.5000000 0.0000000 0.5000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 66  2   0  1   0  0  0   0  1  0 0.3333333 0.4000000 0.2000000  2.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 67  0   0  1   0  0  0   0  1  0 0.6000000 0.0000000 0.2000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 68  0   0  1   0  0  0   0  0  0 0.2500000 0.0000000 0.2500000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 69  2   0  1   0  0  0   0  0  0 0.3333333 0.4000000 0.2000000  2.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 70  0   0  0   0  0  0   0  0  0 0.0000000 0.0000000 0.0000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 71  0   0  0   0  0  0   0  0  0 0.0000000 0.0000000 0.0000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 72  0   0  1   0  0  0   0  0  0 0.2000000 0.0000000 0.2000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 73  0   0  2   0  0  0   0  1  0 0.2500000 0.0000000 0.5000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 74  1   0  1   0  1  0   0  0  0 0.5000000 0.1666667 0.1666667  1.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 75  0   0  1   0  0  0   0  0  0 0.4000000 0.0000000 0.2000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 76  0   0  1   0  0  0   0  0  0 0.2000000 0.0000000 0.2000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 77  1   0  0   0  0  0   0  0  0 0.3333333 0.2500000 0.0000000  1.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 78  0   0  0   0  0  0   0  0  0 0.5000000 0.0000000 0.0000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 79  0   0  1   0  0  0   0  0  1 0.2000000 0.0000000 0.2000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 80  1   0  0   0  0  0   0  0  0 0.6666667 0.2500000 0.0000000  1.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 81  1   0  0   0  0  0   0  1  0 0.7500000 0.2000000 0.0000000  1.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 82  1   0  0   0  0  0   0  0  0 0.6666667 0.2500000 0.0000000  1.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 83  0   0  1   0  0  0   0  0  0 0.0000000 0.0000000 0.2500000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 84  0   0  0   0  0  0   0  0  0 0.7500000 0.0000000 0.0000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 85  1   0  0   0  0  0   0  0  0 0.5000000 0.2000000 0.0000000  1.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 86  1   1  1   0  0  0   0  0  0 0.0000000 0.2500000 0.2500000  1.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 87  1   0  1   0  0  0   0  0  0 0.0000000 0.2500000 0.2500000  1.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 88  1   0  0   1  0  0   0  1  0 0.5000000 0.2500000 0.0000000  1.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 89  0   0  0   0  0  0   0  1  0 0.8000000 0.0000000 0.0000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 90  0   0  0   0  1  0   0  0  0 0.5000000 0.0000000 0.0000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 91  0   0  0   0  0  0   0  0  0 0.2500000 0.0000000 0.0000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 92  0   0  1   0  0  0   0  0  0 0.2500000 0.0000000 0.2500000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 93  0   0  0   0  1  0   0  1  0 0.6666667 0.0000000 0.0000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 94  0   0  0   1  0  0   0  0  0 0.6666667 0.0000000 0.0000000  0.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 95  0   0  1   0  0  0   0  1  0 0.6000000 0.0000000 0.2000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          Date Team Level  Opp BatOrder   Pos G AB PA H 1B 2B 3B HR R</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  2023-09-17  COL  (AA) @BOS        0    LF 1  2  2 1  0  0  0  1 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  2023-09-15  COL  (AA) @BOS        0    DH 1  4  4 1  1  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  2023-09-14  COL  (AA) @BOS        0    LF 1  5  5 1  1  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  2023-09-13  COL  (AA) @BOS        0 LF-3B 1  4  4 0  0  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  2023-09-12  COL  (AA) @BOS        0    DH 1  3  4 0  0  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  2023-09-08  COL  (AA)  NYM        0    LF 1  4  4 1  1  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  2023-09-07  COL  (AA) @NYM        0    DH 1  4  5 2  1  0  0  1 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  2023-09-07  COL  (AA)  NYM        0    LF 1  2  3 0  0  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 2023-09-06  COL  (AA)  NYM        0    LF 1  4  4 0  0  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11 2023-09-05  COL  (AA)  NYM        0    2B 1  5  5 1  1  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12 2023-09-03  COL  (AA)  SFG        0    2B 1  1  2 0  0  0  0  0 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13 2023-09-02  COL  (AA)  SFG        0    2B 1  3  4 0  0  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14 2023-09-01  COL  (AA)  SFG        0    DH 1  4  4 1  1  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15 2023-08-31  COL  (AA)  SFG        0    LF 1  5  5 1  1  0  0  0 2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16 2023-08-30  COL  (AA)  SFG        0 3B-2B 1  4  5 0  0  0  0  0 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17 2023-08-29  COL  (AA)  SFG        0    LF 1  3  5 1  1  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18 2023-08-27  COL  (AA) @NYY        0    2B 1  4  5 2  0  2  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19 2023-08-26  COL  (AA) @NYY        0    DH 1  2  4 0  0  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20 2023-08-25  COL  (AA) @NYY        0    LF 1  4  4 0  0  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21 2023-08-24  COL  (AA) @NYY        0    2B 1  5  5 2  1  1  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22 2023-08-23  COL  (AA) @NYY        0    2B 1  5  5 1  1  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23 2023-08-22  COL  (AA) @NYY        0    2B 1  5  5 1  1  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24 2023-08-20  COL  (AA)  TOR        0    DH 1  4  4 2  1  0  0  1 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25 2023-08-19  COL  (AA)  TOR        0    2B 1  4  4 3  2  0  0  1 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26 2023-08-18  COL  (AA)  TOR        0    2B 1  5  5 2  0  0  0  2 2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27 2023-08-17  COL  (AA) @TOR        0    2B 1  3  3 1  1  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28 2023-08-17  COL  (AA)  TOR        0    DH 1  3  3 0  0  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29 2023-08-16  COL  (AA)  TOR        0    2B 1  4  5 1  1  0  0  0 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 30 2023-08-15  COL  (AA)  TOR        0    DH 1  3  4 2  2  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 31 2023-08-13  COL  (AA) @BOS        0    2B 1  4  4 2  2  0  0  0 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 32 2023-08-12  COL  (AA) @BOS        0    DH 1  3  5 0  0  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 33 2023-08-11  COL  (AA) @BOS        0    2B 1  4  5 1  0  0  0  1 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 34 2023-08-09  COL  (AA) @BOS        0    3B 1  3  4 0  0  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 35 2023-08-08  COL  (AA) @BOS        0    DH 1  4  5 0  0  0  0  0 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 36 2023-08-06  COL  (A+) @SEA        0    3B 1  4  4 1  1  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 37 2023-08-05  COL  (A+) @SEA        0    3B 1  4  4 2  0  2  0  0 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 38 2023-08-03  COL  (A+) @SEA        0    3B 1  5  5 0  0  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 39 2023-08-02  COL  (A+) @SEA        0    3B 1  3  4 0  0  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 40 2023-08-01  COL  (A+) @SEA        0    RF 1  4  5 1  1  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 41 2023-07-30  COL  (A+) @SFG        0    3B 1  5  5 1  0  1  0  0 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 42 2023-07-29  COL  (A+) @SFG        0    DH 1  4  5 2  1  0  0  1 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 43 2023-07-28  COL  (A+) @SFG        0    3B 1  5  5 0  0  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 44 2023-07-27  COL  (A+) @SFG        0    3B 1  2  4 0  0  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 45 2023-07-26  COL  (A+) @SFG        0    3B 1  4  5 0  0  0  0  0 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 46 2023-07-25  COL  (A+) @SFG        0    3B 1  3  4 0  0  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 47 2023-07-23  COL  (A+)  TOR        0    3B 1  4  5 2  1  1  0  0 2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 48 2023-07-22  COL  (A+)  TOR        0    3B 1  4  4 0  0  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 49 2023-07-21  COL  (A+)  TOR        0    DH 1  3  4 0  0  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 50 2023-07-20  COL  (A+)  TOR        0    3B 1  4  4 3  2  1  0  0 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 51 2023-07-19  COL  (A+)  TOR        0    3B 1  3  4 1  1  0  0  0 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 52 2023-07-18  COL  (A+)  TOR        0    3B 1  5  5 1  1  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 53 2023-07-16  COL  (A+) @LAA        0    3B 1  4  4 1  1  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 54 2023-07-15  COL  (A+) @LAA        0    3B 1  4  4 1  1  0  0  0 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 55 2023-07-14  COL  (A+) @LAA        0    3B 1  4  5 2  2  0  0  0 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 56 2023-07-09  COL  (A+)  SEA        0    3B 1  4  4 0  0  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 57 2023-07-08  COL  (A+)  SEA        0    3B 1  4  4 0  0  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 58 2023-07-06  COL  (A+)  SEA        0    3B 1  3  5 2  1  1  0  0 2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 59 2023-07-05  COL  (A+)  SEA        0    3B 1  4  4 1  0  1  0  0 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 60 2023-07-04  COL  (A+)  SEA        0    3B 1  4  5 2  1  1  0  0 2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 61 2023-07-01  COL  (A+) @TOR        0    3B 1  4  5 1  1  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 62 2023-06-30  COL  (A+) @TOR        0    3B 1  4  5 1  0  1  0  0 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 63 2023-06-28  COL  (A+) @TOR        0    3B 1  5  5 2  1  1  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 64 2023-06-27  COL  (A+) @TOR        0    DH 1  4  4 1  1  0  0  0 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 65 2023-06-21  COL  (A+)  LAA        0    3B 1  2  2 1  1  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 66 2023-06-20  COL  (A+)  LAA        0    3B 1  3  5 1  1  0  0  0 2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 67 2023-06-18  COL  (A+)  SFG        0    3B 1  5  5 3  1  2  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 68 2023-06-17  COL  (A+)  SFG        0    3B 1  4  4 1  1  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 69 2023-06-15  COL  (A+)  SFG        0    3B 1  3  5 1  1  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 70 2023-06-14  COL  (A+)  SFG        0    3B 1  5  5 0  0  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 71 2023-06-13  COL  (A+)  SFG        2    3B 1  0  0 0  0  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 72 2023-06-08  COL  (A+) @ARI        0    3B 1  5  5 1  1  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 73 2023-06-07  COL  (A+) @ARI        0    3B 1  4  4 1  0  1  0  0 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 74 2023-06-06  COL  (A+) @ARI        0    3B 1  4  6 2  1  0  0  1 3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 75 2023-06-04  COL  (A+) @LAA        0    3B 1  5  5 2  0  0  0  2 2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 76 2023-06-03  COL  (A+) @LAA        0    3B 1  5  5 1  1  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 77 2023-06-02  COL  (A+) @LAA        0    3B 1  3  4 1  0  1  0  0 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 78 2023-04-30  COL  (A+)  SEA        0    3B 1  4  4 2  1  0  1  0 2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 79 2023-04-29  COL  (A+)  SEA        0    3B 1  5  5 1  0  1  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 80 2023-04-28  COL  (A+)  SEA        0    3B 1  3  4 2  2  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 81 2023-04-27  COL  (A+)  SEA        0    3B 1  4  5 3  1  1  0  1 4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 82 2023-04-26  COL  (A+)  SEA        0    3B 1  3  4 2  1  0  0  1 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 83 2023-04-25  COL  (A+)  SEA        0    3B 1  4  4 0  0  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 84 2023-04-23  COL  (A+) @LAA        0    3B 1  4  4 3  2  1  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 85 2023-04-22  COL  (A+) @LAA        0    3B 1  4  5 2  1  1  0  0 3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 86 2023-04-21  COL  (A+) @LAA        0    3B 1  3  4 0  0  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 87 2023-04-20  COL  (A+) @LAA        0    3B 1  3  4 0  0  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 88 2023-04-19  COL  (A+) @LAA        0    3B 1  2  4 1  1  0  0  0 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 89 2023-04-18  COL  (A+) @LAA        0    3B 1  5  5 4  3  1  0  0 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 90 2023-04-16  COL  (A+)  SFG        0    3B 1  4  5 2  2  0  0  0 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 91 2023-04-15  COL  (A+)  SFG        0    3B 1  4  4 1  1  0  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 92 2023-04-14  COL  (A+)  SFG        0    3B 1  4  4 1  0  0  0  1 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 93 2023-04-13  COL  (A+)  SFG        0    3B 1  3  4 2  1  1  0  0 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 94 2023-04-12  COL  (A+)  SFG        0    3B 1  3  4 2  1  1  0  0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 95 2023-04-11  COL  (A+)  SFG        0    3B 1  5  5 3  2  1  0  0 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    RBI BB IBB SO HBP SF SH GDP SB CS       AVG       BB%        K% BB/K</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2    1  0   0  0   0  0  0   0  0  0 0.5000000 0.0000000 0.0000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3    0  0   0  0   0  0  0   0  0  0 0.2500000 0.0000000 0.0000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4    1  0   0  1   0  0  0   0  0  0 0.2000000 0.0000000 0.2000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5    0  0   0  3   0  0  0   0  0  0 0.0000000 0.0000000 0.7500000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6    0  1   0  1   0  0  0   0  0  0 0.0000000 0.2500000 0.2500000  1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7    0  0   0  2   0  0  0   0  0  0 0.2500000 0.0000000 0.5000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8    2  1   0  0   0  0  0   0  0  0 0.5000000 0.2000000 0.0000000  1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9    0  1   0  0   0  0  0   0  0  0 0.0000000 0.3333333 0.0000000  1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10   0  0   0  2   0  0  0   1  0  0 0.0000000 0.0000000 0.5000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11   0  0   0  1   0  0  0   0  0  0 0.2000000 0.0000000 0.2000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12   0  1   0  0   0  0  0   0  0  0 0.0000000 0.5000000 0.0000000  1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13   0  1   0  1   0  0  0   0  0  0 0.0000000 0.2500000 0.2500000  1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14   1  0   0  1   0  0  0   0  0  0 0.2500000 0.0000000 0.2500000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15   2  0   0  0   0  0  0   0  0  0 0.2000000 0.0000000 0.0000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16   0  0   0  0   1  0  0   0  0  0 0.0000000 0.0000000 0.0000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17   0  2   0  0   0  0  0   0  0  0 0.3333333 0.4000000 0.0000000  2.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18   0  1   0  0   0  0  0   0  0  0 0.5000000 0.2000000 0.0000000  1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19   0  2   0  1   0  0  0   0  0  0 0.0000000 0.5000000 0.2500000  2.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20   0  0   0  1   0  0  0   0  0  0 0.0000000 0.0000000 0.2500000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21   1  0   0  2   0  0  0   0  0  0 0.4000000 0.0000000 0.4000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22   1  0   0  2   0  0  0   0  0  0 0.2000000 0.0000000 0.4000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23   0  0   0  1   0  0  0   1  0  0 0.2000000 0.0000000 0.2000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24   1  0   0  2   0  0  0   0  1  0 0.5000000 0.0000000 0.5000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25   1  0   0  0   0  0  0   0  1  0 0.7500000 0.0000000 0.0000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26   3  0   0  1   0  0  0   0  0  0 0.4000000 0.0000000 0.2000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27   0  0   0  0   0  0  0   1  0  1 0.3333333 0.0000000 0.0000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28   0  0   0  1   0  0  0   0  0  0 0.0000000 0.0000000 0.3333333  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29   0  1   0  2   0  0  0   0  0  0 0.2500000 0.2000000 0.4000000  0.5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 30   2  1   0  1   0  0  0   0  0  0 0.6666667 0.2500000 0.2500000  1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 31   0  0   0  0   0  0  0   0  1  0 0.5000000 0.0000000 0.0000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 32   0  1   0  0   1  0  0   0  0  0 0.0000000 0.2000000 0.0000000  1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 33   1  1   0  1   0  0  0   0  0  0 0.2500000 0.2000000 0.2000000  1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 34   0  0   0  3   1  0  0   0  0  0 0.0000000 0.0000000 0.7500000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 35   0  1   0  2   0  0  0   0  0  0 0.0000000 0.2000000 0.4000000  0.5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 36   0  0   0  0   0  0  0   0  0  0 0.2500000 0.0000000 0.0000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 37   1  0   0  1   0  0  0   0  0  0 0.5000000 0.0000000 0.2500000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 38   0  0   0  4   0  0  0   0  0  0 0.0000000 0.0000000 0.8000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 39   0  1   0  0   0  0  0   0  2  0 0.0000000 0.2500000 0.0000000  1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 40   1  1   0  2   0  0  0   0  1  0 0.2500000 0.2000000 0.4000000  0.5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 41   0  0   0  2   0  0  0   0  0  0 0.2000000 0.0000000 0.4000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 42   1  1   0  0   0  0  0   0  0  0 0.5000000 0.2000000 0.0000000  1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 43   0  0   0  2   0  0  0   0  0  0 0.0000000 0.0000000 0.4000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 44   0  0   0  0   2  0  0   0  0  0 0.0000000 0.0000000 0.0000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 45   0  1   0  2   0  0  0   0  0  0 0.0000000 0.2000000 0.4000000  0.5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 46   0  1   0  2   0  0  0   0  1  0 0.0000000 0.2500000 0.5000000  0.5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 47   2  1   0  0   0  0  0   0  0  0 0.5000000 0.2000000 0.0000000  1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 48   0  0   0  2   0  0  0   0  0  0 0.0000000 0.0000000 0.5000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 49   0  1   0  1   0  0  0   0  0  0 0.0000000 0.2500000 0.2500000  1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 50   0  0   0  0   0  0  0   0  0  1 0.7500000 0.0000000 0.0000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 51   1  0   0  0   1  0  0   0  0  0 0.3333333 0.0000000 0.0000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 52   0  0   0  1   0  0  0   0  0  0 0.2000000 0.0000000 0.2000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 53   0  0   0  0   0  0  0   0  0  0 0.2500000 0.0000000 0.0000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 54   0  0   0  1   0  0  0   0  0  0 0.2500000 0.0000000 0.2500000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 55   0  1   0  1   0  0  0   0  0  0 0.5000000 0.2000000 0.2000000  1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 56   0  0   0  2   0  0  0   0  0  0 0.0000000 0.0000000 0.5000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 57   0  0   0  1   0  0  0   0  0  0 0.0000000 0.0000000 0.2500000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 58   1  2   0  0   0  0  0   0  0  0 0.6666667 0.4000000 0.0000000  2.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 59   1  0   0  0   0  0  0   0  0  0 0.2500000 0.0000000 0.0000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 60   1  0   0  0   1  0  0   0  1  0 0.5000000 0.0000000 0.0000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 61   0  0   0  0   1  0  0   0  0  0 0.2500000 0.0000000 0.0000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 62   0  0   0  0   1  0  0   0  0  0 0.2500000 0.0000000 0.0000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 63   0  0   0  0   0  0  0   0  0  0 0.4000000 0.0000000 0.0000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 64   0  0   0  1   0  0  0   0  0  0 0.2500000 0.0000000 0.2500000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 65   0  0   0  1   0  0  0   0  1  0 0.5000000 0.0000000 0.5000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 66   0  2   0  1   0  0  0   0  1  0 0.3333333 0.4000000 0.2000000  2.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 67   3  0   0  1   0  0  0   0  1  0 0.6000000 0.0000000 0.2000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 68   1  0   0  1   0  0  0   0  0  0 0.2500000 0.0000000 0.2500000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 69   0  2   0  1   0  0  0   0  0  0 0.3333333 0.4000000 0.2000000  2.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 70   1  0   0  0   0  0  0   0  0  0 0.0000000 0.0000000 0.0000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 71   0  0   0  0   0  0  0   0  0  0 0.0000000 0.0000000 0.0000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 72   1  0   0  1   0  0  0   0  0  0 0.2000000 0.0000000 0.2000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 73   0  0   0  2   0  0  0   0  1  0 0.2500000 0.0000000 0.5000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 74   3  1   0  1   0  1  0   0  0  0 0.5000000 0.1666667 0.1666667  1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 75   2  0   0  1   0  0  0   0  0  0 0.4000000 0.0000000 0.2000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 76   1  0   0  1   0  0  0   0  0  0 0.2000000 0.0000000 0.2000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 77   0  1   0  0   0  0  0   0  0  0 0.3333333 0.2500000 0.0000000  1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 78   0  0   0  0   0  0  0   0  0  0 0.5000000 0.0000000 0.0000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 79   3  0   0  1   0  0  0   0  0  1 0.2000000 0.0000000 0.2000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 80   1  1   0  0   0  0  0   0  0  0 0.6666667 0.2500000 0.0000000  1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 81   4  1   0  0   0  0  0   0  1  0 0.7500000 0.2000000 0.0000000  1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 82   1  1   0  0   0  0  0   0  0  0 0.6666667 0.2500000 0.0000000  1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 83   0  0   0  1   0  0  0   0  0  0 0.0000000 0.0000000 0.2500000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 84   0  0   0  0   0  0  0   0  0  0 0.7500000 0.0000000 0.0000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 85   1  1   0  0   0  0  0   0  0  0 0.5000000 0.2000000 0.0000000  1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 86   0  1   1  1   0  0  0   0  0  0 0.0000000 0.2500000 0.2500000  1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 87   0  1   0  1   0  0  0   0  0  0 0.0000000 0.2500000 0.2500000  1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 88   0  1   0  0   1  0  0   0  1  0 0.5000000 0.2500000 0.0000000  1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 89   2  0   0  0   0  0  0   0  1  0 0.8000000 0.0000000 0.0000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 90   2  0   0  0   0  1  0   0  0  0 0.5000000 0.0000000 0.0000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 91   0  0   0  0   0  0  0   0  0  0 0.2500000 0.0000000 0.0000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 92   2  0   0  1   0  0  0   0  0  0 0.2500000 0.0000000 0.2500000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 93   1  0   0  0   0  1  0   0  1  0 0.6666667 0.0000000 0.0000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 94   0  0   0  0   1  0  0   0  0  0 0.6666667 0.0000000 0.0000000  0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 95   1  0   0  1   0  0  0   0  1  0 0.6000000 0.0000000 0.2000000  0.0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>          OBP       SLG       OPS       ISO       Spd     BABIP</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2  0.5000000 2.0000000 2.5000000 1.5000000 0.1428571 0.0000000</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3  0.2500000 0.2500000 0.5000000 0.0000000 0.1428571 0.2500000</span>
@@ -439,101 +439,101 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span> 93 0.5000000 1.0000000 1.5000000 0.3333333 7.5000000 0.5000000</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 94 0.7500000 1.0000000 1.7500000 0.3333333 0.1428571 0.6666667</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 95 0.6000000 0.8000000 1.4000000 0.2000000 6.4583333 0.7500000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            wRC         wRAA      wOBA        wRC+         wBsR</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2   1.38204750  1.134757511 1.0345190  558.038930  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3   0.17246895 -0.322111016 0.2295053   33.624410 -0.008653340</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4   0.03087137 -0.587353591 0.1836042    3.722832 -0.008653340</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  -0.56639033 -1.060970300 0.0000000 -100.000000  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6   0.01746892 -0.477111048 0.1813590    2.260214 -0.008653340</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7   0.17246895 -0.322111016 0.2295053   33.624410 -0.008653340</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8   2.27997329  1.661748322 0.7424990  367.806750 -0.017306680</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9   0.15906651 -0.211868473 0.2418120   41.641444 -0.008653340</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10 -0.56639033 -1.060970300 0.0000000 -100.000000  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11  0.03087137 -0.587353591 0.1836042    3.722832 -0.008653340</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12  0.30066409  0.053374102 0.3627180  120.403906 -0.008653340</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13  0.01746892 -0.477111048 0.1813590    2.260214 -0.008653340</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14  0.17246895 -0.322111016 0.2295053   33.624410 -0.008653340</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15  0.03087137 -0.587353591 0.1836042    3.722832 -0.008653340</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16 -0.09912865 -0.717353609 0.1512996  -17.321530 -0.008653340</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17  1.19858988  0.580364913 0.4737786  192.752740 -0.025960020</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18  1.95358987  1.335364906 0.6613937  314.971904 -0.008653340</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19  0.60132817  0.106748204 0.3627180  120.403906 -0.017306680</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20 -0.56639033 -1.060970300 0.0000000 -100.000000  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21  1.06973064  0.451505673 0.4417575  171.893046 -0.008653340</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 22  0.03087137 -0.587353591 0.1836042    3.722832 -0.008653340</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 23  0.03087137 -0.587353591 0.1836042    3.722832 -0.008653340</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24  1.83771162  1.343131645 0.7467647  370.585614  0.191346663</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 25  2.57657090  2.081990929 0.9762700  520.093503  0.182693323</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 26  2.62249741  2.004272448 0.8276152  423.254449  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 27  0.31406654 -0.056868441 0.3060070   83.460373 -0.440886763</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 28 -0.42479275 -0.795727725 0.0000000 -100.000000  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 29  0.61473062 -0.003494339 0.3286914   98.237786 -0.017306680</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 30  1.49518749  1.000607519 0.6403695  301.275991 -0.025960020</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 31  0.91132824  0.416748267 0.4590105  183.132298  0.182693323</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 32  0.48473061 -0.133494357 0.2963868   77.193424 -0.017306680</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 33  1.54111400  0.922889038 0.5588948  248.200439 -0.008653340</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 34  0.04246894 -0.452111034 0.1891245    7.318957 -0.008653340</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 35 -0.12412866 -0.742353623 0.1450872  -21.368525 -0.008653340</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 36  0.17312982 -0.341881313 0.2313898   26.057500 -0.006952007</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 37  1.53050851  1.015497374 0.6460881  289.691054  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 38 -0.73031109 -1.374075000 0.0000000 -100.000000  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 39  0.01812984 -0.496881289 0.1840352   -4.046991  0.393047999</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 40  0.62944631 -0.014317602 0.3323400   90.233921  0.186095988</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 41  0.32706760 -0.316696313 0.2584352   43.250909  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 42  2.30426124  1.660497325 0.7416836  350.463385 -0.013904015</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 43 -0.73031109 -1.374075000 0.0000000 -100.000000  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 44  0.67050851  0.155497374 0.3833460  122.659658 -0.013904015</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 45 -0.12793237 -0.771696289 0.1472281  -27.446097 -0.006952007</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 46  0.01812984 -0.496881289 0.1840352   -4.046991  0.193047996</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 47  1.68682500  1.043061085 0.5907752  254.527351 -0.013904015</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 48 -0.58424887 -1.099260000 0.0000000 -100.000000  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 49  0.01812984 -0.496881289 0.1840352   -4.046991 -0.006952007</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 50  1.98788719  1.472876060 0.7858237  378.524310 -0.464031437</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 51  0.80050851  0.285497374 0.4230628  147.908590 -0.013904015</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 52  0.02706760 -0.616696313 0.1851119   -3.362504 -0.006952007</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 53  0.17312982 -0.341881313 0.2313898   26.057500 -0.006952007</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 54  0.17312982 -0.341881313 0.2313898   26.057500 -0.006952007</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 55  1.38682500  0.743061085 0.5174518  207.913938 -0.020856022</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 56 -0.58424887 -1.099260000 0.0000000 -100.000000  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 57 -0.58424887 -1.099260000 0.0000000 -100.000000  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 58  2.28920371  1.645439796 0.7380033  348.123775 -0.020856022</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 59  0.47312982 -0.041881313 0.3230440   84.324266  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 60  1.71182497  1.068061060 0.5968855  258.411798  0.186095988</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 61  0.65444629  0.010682374 0.3384503   94.118368 -0.013904015</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 62  0.95444629  0.310682374 0.4117736  140.731781 -0.006952007</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 63  1.08444629  0.440682374 0.4435471  160.930926 -0.006952007</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 64  0.17312982 -0.341881313 0.2313898   26.057500 -0.006952007</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 65  0.46525425  0.207748687 0.4627796  173.157522  0.193047996</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 66  1.23182502  0.588061109 0.4795681  183.830345  0.179143981</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 67  2.14182497  1.498061060 0.7019823  325.224356  0.193047996</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 68  0.17312982 -0.341881313 0.2313898   26.057500 -0.006952007</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 69  1.23182502  0.588061109 0.4795681  183.830345 -0.020856022</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 70 -0.73031109 -1.374075000 0.0000000 -100.000000  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 71  0.00000000  0.000000000 0.0000000 -100.000000  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 72  0.02706760 -0.616696313 0.1851119   -3.362504 -0.006952007</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 73  0.47312982 -0.041881313 0.3230440   84.324266  0.200000003</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 74  2.15819902  1.385682325 0.6180696  271.879067 -0.013904015</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 75  2.61931877  1.975554854 0.8186872  399.416407  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 76  0.02706760 -0.616696313 0.1851119   -3.362504 -0.006952007</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 77  1.07550853  0.560497398 0.5070792  201.319797 -0.006952007</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 78  1.50050855  0.985497422 0.6369227  283.864387 -0.006952007</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 79  0.32706760 -0.316696313 0.2584352   43.250909 -0.450127423</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 80  1.53288722  1.017876085 0.6468148  290.153053 -0.020856022</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 81  3.36163993  2.717876011 1.0001188  514.756815  0.186095988</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 82  2.45032346  1.935312325 0.9271044  468.339861 -0.013904015</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 83 -0.58424887 -1.099260000 0.0000000 -100.000000  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 84  1.98788719  1.472876060 0.7858237  378.524310 -0.013904015</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 85  1.68682500  1.043061085 0.5907752  254.527351 -0.013904015</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 86 -0.58424887 -1.099260000 0.0000000 -100.000000  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 87  0.01812984 -0.496881289 0.1840352   -4.046991 -0.006952007</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 88  1.40288722  0.887876085 0.6070980  264.904121  0.179143981</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 89  2.59920366  1.955439747 0.8137708  396.290961  0.179143981</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 90  0.78444629  0.140682374 0.3702237  114.317513 -0.013904015</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 91  0.17312982 -0.341881313 0.2313898   26.057500 -0.006952007</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 92  1.09056606  0.575554927 0.5116795  204.244309  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 93  1.23050851  0.715497374 0.5544339  231.424288  0.193047996</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 94  1.85788719  1.342876060 0.7461068  353.275378 -0.013904015</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 95  1.84182497  1.198061060 0.6286589  278.610943  0.186095988</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            wRC        wRAA      wOBA        wRC+         wBsR</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   1.38204685  1.13475686 1.0345169  557.586980  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3   0.17246711 -0.32211286 0.2295049   33.596820 -0.008653340</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4   0.03086892 -0.58735605 0.1836039    3.719421 -0.008653340</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  -0.56639277 -1.06097274 0.0000000 -100.000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6   0.01746710 -0.47711287 0.1813588    2.258017 -0.008653340</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7   0.17246711 -0.32211286 0.2295049   33.596820 -0.008653340</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8   2.27997203  1.66174706 0.7424977  367.508836 -0.017306680</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9   0.15906530 -0.21186968 0.2418117   41.607414 -0.008653340</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 -0.56639277 -1.06097274 0.0000000 -100.000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11  0.03086892 -0.58735605 0.1836039    3.719421 -0.008653340</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12  0.30066349  0.05337351 0.3627175  120.306208 -0.008653340</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13  0.01746710 -0.47711287 0.1813588    2.258017 -0.008653340</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14  0.17246711 -0.32211286 0.2295049   33.596820 -0.008653340</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15  0.03086892 -0.58735605 0.1836039    3.719421 -0.008653340</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16 -0.09913106 -0.71735603 0.1512994  -17.307901 -0.008653340</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17  1.19858867  0.58036371 0.4737780  192.596527 -0.025960020</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18  1.95358877  1.33536381 0.6613927  314.716782 -0.008653340</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19  0.60132698  0.10674701 0.3627175  120.306208 -0.017306680</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20 -0.56639277 -1.06097274 0.0000000 -100.000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21  1.06972885  0.45150388 0.4417568  171.753623 -0.008653340</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22  0.03086892 -0.58735605 0.1836039    3.719421 -0.008653340</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23  0.03086892 -0.58735605 0.1836039    3.719421 -0.008653340</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24  1.83771034  1.34313037 0.7467634  370.285398  0.191346663</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25  2.57657022  2.08199025 0.9762683  519.672393  0.182693323</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26  2.62249550  2.00427054 0.8276135  422.911549  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27  0.31406530 -0.05686968 0.3060066   83.392485 -0.440886763</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28 -0.42479458 -0.79572956 0.0000000 -100.000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29  0.61472879 -0.00349617 0.3286910   98.157974 -0.017306680</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 30  1.49518687  1.00060690 0.6403686  301.032006 -0.025960020</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 31  0.91132699  0.41674702 0.4590099  182.983815  0.182693323</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 32  0.48472881 -0.13349615 0.2963864   77.130652 -0.017306680</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 33  1.54111215  0.92288718 0.5588938  247.999240 -0.008653340</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 34  0.04246713 -0.45211284 0.1891243    7.312667 -0.008653340</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 35 -0.12413109 -0.74235605 0.1450870  -21.351622 -0.008653340</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 36  0.17312982 -0.34188131 0.2313898   26.052820 -0.006952007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 37  1.53050851  1.01549737 0.6460881  289.639015  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 38 -0.73031109 -1.37407500 0.0000000 -100.000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 39  0.01812984 -0.49688129 0.1840352   -4.046264  0.393047999</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 40  0.62944631 -0.01431760 0.3323400   90.217711  0.186095988</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 41  0.32706760 -0.31669631 0.2584352   43.243139  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 42  2.30426124  1.66049732 0.7416836  350.400429 -0.013904015</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 43 -0.73031109 -1.37407500 0.0000000 -100.000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 44  0.67050851  0.15549737 0.3833460  122.637624 -0.013904015</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 45 -0.12793237 -0.77169629 0.1472281  -27.441166 -0.006952007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 46  0.01812984 -0.49688129 0.1840352   -4.046264  0.193047996</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 47  1.68682500  1.04306108 0.5907752  254.481628 -0.013904015</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 48 -0.58424887 -1.09926000 0.0000000 -100.000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 49  0.01812984 -0.49688129 0.1840352   -4.046264 -0.006952007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 50  1.98788719  1.47287606 0.7858237  378.456313 -0.464031437</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 51  0.80050851  0.28549737 0.4230628  147.882021 -0.013904015</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 52  0.02706760 -0.61669631 0.1851119   -3.361900 -0.006952007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 53  0.17312982 -0.34188131 0.2313898   26.052820 -0.006952007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 54  0.17312982 -0.34188131 0.2313898   26.052820 -0.006952007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 55  1.38682500  0.74306108 0.5174518  207.876589 -0.020856022</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 56 -0.58424887 -1.09926000 0.0000000 -100.000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 57 -0.58424887 -1.09926000 0.0000000 -100.000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 58  2.28920371  1.64543980 0.7380033  348.061240 -0.020856022</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 59  0.47312982 -0.04188131 0.3230440   84.309118  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 60  1.71182497  1.06806106 0.5968855  258.365378  0.186095988</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 61  0.65444629  0.01068237 0.3384503   94.101461 -0.013904015</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 62  0.95444629  0.31068237 0.4117736  140.706500 -0.006952007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 63  1.08444629  0.44068237 0.4435471  160.902017 -0.006952007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 64  0.17312982 -0.34188131 0.2313898   26.052820 -0.006952007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 65  0.46525425  0.20774869 0.4627796  173.126417  0.193047996</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 66  1.23182502  0.58806111 0.4795681  183.797323  0.179143981</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 67  2.14182497  1.49806106 0.7019823  325.165934  0.193047996</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 68  0.17312982 -0.34188131 0.2313898   26.052820 -0.006952007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 69  1.23182502  0.58806111 0.4795681  183.797323 -0.020856022</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 70 -0.73031109 -1.37407500 0.0000000 -100.000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 71  0.00000000  0.00000000 0.0000000 -100.000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 72  0.02706760 -0.61669631 0.1851119   -3.361900 -0.006952007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 73  0.47312982 -0.04188131 0.3230440   84.309118  0.200000003</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 74  2.15819902  1.38568232 0.6180696  271.830228 -0.013904015</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 75  2.61931877  1.97555485 0.8186872  399.344657  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 76  0.02706760 -0.61669631 0.1851119   -3.361900 -0.006952007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 77  1.07550853  0.56049740 0.5070792  201.283633 -0.006952007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 78  1.50050855  0.98549742 0.6369227  283.813394 -0.006952007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 79  0.32706760 -0.31669631 0.2584352   43.243139 -0.450127423</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 80  1.53288722  1.01787608 0.6468148  290.100931 -0.020856022</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 81  3.36163993  2.71787601 1.0001188  514.664346  0.186095988</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 82  2.45032346  1.93531232 0.9271044  468.255731 -0.013904015</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 83 -0.58424887 -1.09926000 0.0000000 -100.000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 84  1.98788719  1.47287606 0.7858237  378.456313 -0.013904015</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 85  1.68682500  1.04306108 0.5907752  254.481628 -0.013904015</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 86 -0.58424887 -1.09926000 0.0000000 -100.000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 87  0.01812984 -0.49688129 0.1840352   -4.046264 -0.006952007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 88  1.40288722  0.88787608 0.6070980  264.856535  0.179143981</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 89  2.59920366  1.95543975 0.8137708  396.219773  0.179143981</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 90  0.78444629  0.14068237 0.3702237  114.296978 -0.013904015</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 91  0.17312982 -0.34188131 0.2313898   26.052820 -0.006952007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 92  1.09056606  0.57555493 0.5116795  204.207619  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 93  1.23050851  0.71549737 0.5544339  231.382716  0.193047996</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 94  1.85788719  1.34287606 0.7461068  353.211917 -0.013904015</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 95  1.84182497  1.19806106 0.6286589  278.560895  0.186095988</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      gamedate dh</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2  2023-09-17  1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3  2023-09-15  1</span>

@@ -127,7 +127,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_standings(season = 2021, league_id = 103))
 #> ── MLB Standings data from MLB.com ────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-11 12:18:34 UTC
+#> ℹ Data updated: 2026-12-22 06:12:45 UTC
 #> # A tibble: 15 × 57
 #>    standings_type last_updated             team_records_season
 #>    <chr>          <chr>                    <chr>              
@@ -141,11 +141,11 @@ Returns a tibble with the following columns
 #>  8 regularSeason  2026-09-11T17:17:02.952Z 2021               
 #>  9 regularSeason  2026-09-11T17:17:02.952Z 2021               
 #> 10 regularSeason  2026-09-11T17:17:02.952Z 2021               
-#> 11 regularSeason  2026-09-11T17:16:21.203Z 2021               
-#> 12 regularSeason  2026-09-11T17:16:21.203Z 2021               
-#> 13 regularSeason  2026-09-11T17:16:21.203Z 2021               
-#> 14 regularSeason  2026-09-11T17:16:21.203Z 2021               
-#> 15 regularSeason  2026-09-11T17:16:21.203Z 2021               
+#> 11 regularSeason  2026-12-11T22:31:31.932Z 2021               
+#> 12 regularSeason  2026-12-11T22:31:31.932Z 2021               
+#> 13 regularSeason  2026-12-11T22:31:31.932Z 2021               
+#> 14 regularSeason  2026-12-11T22:31:31.932Z 2021               
+#> 15 regularSeason  2026-12-11T22:31:31.932Z 2021               
 #> # ℹ 54 more variables: team_records_clinch_indicator <chr>,
 #> #   team_records_division_rank <chr>, team_records_league_rank <chr>,
 #> #   team_records_sport_rank <chr>, team_records_games_played <int>,

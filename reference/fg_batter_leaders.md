@@ -595,8 +595,8 @@ A data frame of batter data.
 # \donttest{
   try(fg_batter_leaders(startseason = 2023, endseason = 2023))
 #> ── MLB Player Batting Leaders data from FanGraphs.com ──────────────────
-#> ℹ Data updated: 2026-12-11 12:16:50 UTC
-#> # A tibble: 1,457 × 447
+#> ℹ Data updated: 2026-12-22 06:11:09 UTC
+#> # A tibble: 200 × 473
 #>    Season team_name Bats  xMLBAMID PlayerNameRoute   PlayerName playerid
 #>     <int> <chr>     <chr>    <int> <chr>             <chr>         <int>
 #>  1   2023 ATL       R       660670 Ronald Acuna Jr.  Ronald Ac…    18401
@@ -609,8 +609,8 @@ A data frame of batter data.
 #>  8   2023 SDP       L       665742 Juan Soto         Juan Soto     20123
 #>  9   2023 KCR       R       677951 Bobby Witt Jr.    Bobby Wit…    25764
 #> 10   2023 MIL       R       661388 William Contreras William C…    20503
-#> # ℹ 1,447 more rows
-#> # ℹ 440 more variables: Age <int>, AgeRng <chr>, SeasonMin <int>,
+#> # ℹ 190 more rows
+#> # ℹ 466 more variables: Age <int>, AgeRng <chr>, SeasonMin <int>,
 #> #   SeasonMax <int>, G <int>, AB <int>, PA <int>, H <int>, `1B` <int>,
 #> #   `2B` <int>, `3B` <int>, HR <int>, R <int>, RBI <int>, BB <int>,
 #> #   IBB <int>, SO <int>, HBP <int>, SF <int>, SH <int>, GDP <int>,

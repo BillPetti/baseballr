@@ -65,8 +65,13 @@ one row per player, with the following columns:
 ``` r
 # \donttest{
   try(bref_daily_batter(t1="2015-05-10", t2="2015-06-20"))
+#> Warning: ! bref_daily_batter(): The `fill` argument of `html_table()` is
+#>   deprecated as of rvest 1.0.0. ℹ An improved algorithm fills by
+#>   default so it is no longer needed. ℹ The deprecated feature was
+#>   likely used in the baseballr package.  Please report the issue at
+#>   <https://github.com/BillPetti/baseballr/issues>.
 #> ── MLB Daily Batter data from baseball-reference.com ───────────────────
-#> ℹ Data updated: 2026-12-11 12:14:15 UTC
+#> ℹ Data updated: 2026-12-22 06:08:34 UTC
 #> # A tibble: 658 × 30
 #>    bbref_id season Name    Age Level Team      G    PA    AB     R     H
 #>    <chr>     <int> <chr> <dbl> <chr> <chr> <dbl> <dbl> <dbl> <dbl> <dbl>

@@ -657,8 +657,8 @@ A data frame of pitcher data.
 # \donttest{
   try(fg_team_pitcher(startseason = 2015, endseason = 2015, qual = 150))
 #> ── MLB Team Pitching data from FanGraphs.com ──────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-11 12:16:59 UTC
-#> # A tibble: 30 × 422
+#> ℹ Data updated: 2026-12-22 06:11:15 UTC
+#> # A tibble: 30 × 535
 #>    Season team_name SeasonMin SeasonMax     W     L   ERA     G    GS
 #>     <int> <chr>         <int>     <int> <int> <int> <dbl> <int> <int>
 #>  1   2015 CHC            2015      2015    97    65  3.36   714   162
@@ -672,7 +672,7 @@ A data frame of pitcher data.
 #>  9   2015 NYY            2015      2015    87    75  4.03   659   162
 #> 10   2015 CHW            2015      2015    76    86  3.98   576   162
 #> # ℹ 20 more rows
-#> # ℹ 413 more variables: QS <int>, CG <int>, ShO <int>, SV <int>,
+#> # ℹ 526 more variables: QS <int>, CG <int>, ShO <int>, SV <int>,
 #> #   BS <int>, IP <dbl>, TBF <int>, H <int>, R <int>, ER <int>,
 #> #   HR <int>, BB <int>, IBB <int>, HBP <int>, WP <int>, BK <int>,
 #> #   SO <int>, GB <int>, FB <int>, LD <int>, IFFB <int>, Pitches <int>,
