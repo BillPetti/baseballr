@@ -2,10 +2,10 @@
 # sportsdataverse/sdv-reference-data to the sportsdataverse-data release tag
 # mlb_parks. Schema: that repo's CONTRACT.md ("mlb_park_dimensions"). Reads the
 # csv through .groups_release_loader() (R/load_groups.R) with the contract's
-# column classes, so venue_id stays character.
+# column classes, so venue_id is integer like the schedule loaders' ids.
 
 .park_dimensions_col_classes <- c(
-  league = "character", season = "integer", venue_id = "character",
+  league = "character", season = "integer", venue_id = "integer",
   venue_name = "character", retro_park_id = "character",
   left_line_ft = "integer", left_ft = "integer", left_center_ft = "integer",
   center_ft = "integer", right_center_ft = "integer", right_ft = "integer",
@@ -35,7 +35,7 @@
 #'    |:---------------|:---------|:---------------------------------------------------------------------------------|
 #'    |league          |character |League key (`mlb`).                                                               |
 #'    |season          |integer   |Season (calendar year, 2001 on).                                                  |
-#'    |venue_id        |character |MLB Stats API venue id (`venue.id` in MLB game feeds and schedules).              |
+#'    |venue_id        |integer   |MLB Stats API venue id (`venue.id` in MLB game feeds and schedules).              |
 #'    |venue_name      |character |Venue name as of that season (e.g. PacBell Park 2001-03, Oracle Park 2019-).      |
 #'    |retro_park_id   |character |Retrosheet park id (e.g. `BOS07`); `NA` for most spring-training parks.           |
 #'    |left_line_ft    |integer   |Feet from home plate to the fence at the left-field pole.                         |

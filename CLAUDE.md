@@ -60,7 +60,7 @@ There are 16 `load_mlb_*` loaders, all mirroring sportsdataverse-py's
   (`team_id`, `group_id`) stay character, so cast before joining to the
   integer ids from `mlb_teams()` and the Stats API.
 - `load_mlb_park_dimensions()` (`R/load_parks.R`) reads the `mlb_parks` release;
-  `venue_id` stays character.
+  `venue_id` is integer.
 
 Other NCAA loaders cover ncaa_baseball_pbp (2015-2026) / _schedules
 (2012-2026). Every release read goes through `.read_release_asset()`

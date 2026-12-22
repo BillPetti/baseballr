@@ -1,5 +1,5 @@
 {
- "sdvpy_commit": "1eccd5a8cae",
+ "sdvpy_commit": "afe0745e7ec",
  "recorded_at": "2026-12-22",
  "loaders": [
   {
@@ -4840,7 +4840,7 @@
     ],
     [
      "venue_id",
-     "String"
+     "Int64"
     ],
     [
      "venue_name",
@@ -4922,7 +4922,7 @@
     },
     "venue_id": {
      "nulls": 0,
-     "n_unique": 161
+     "sum": 2998972.0
     },
     "venue_name": {
      "nulls": 0,
@@ -4986,7 +4986,7 @@
     },
     "longitude": {
      "nulls": 196,
-     "sum": -120630.19041997001
+     "sum": -120630.19041997
     },
     "notes": {
      "nulls": 1485,

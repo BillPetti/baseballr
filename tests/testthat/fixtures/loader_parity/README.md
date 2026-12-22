@@ -19,13 +19,10 @@ export SDV_PY_ROOT=<sportsdataverse-py checkout>
 uv run --project "$SDV_PY_ROOT" python data-raw/parity_loader_schemas.py
 ```
 
-Captured 2026-12-22 from sportsdataverse-py `1eccd5a8cae` (origin/main; the commit and date are in the file).
+Captured 2026-12-22 from sportsdataverse-py `afe0745e7ec` (origin/main; the commit and date are in the file).
 Pinned seasons: 2020 for the per-season MLB tables (the short season, so the smallest files) and 2024 for the NCAA
-tables and the team-group tables. The previous capture (2026-12-11) predated the rebuild of the
-`mlb_{hitting,pitching,fielding}_models` releases per season type, finished on 2026-12-12: the regular-season files
-now hold regular-season games only, and their `.rds`, `.csv` and `.parquet` were written together, so the `.rds`
-no longer disagrees with the `.parquet` for the hitting models. The nine entries read from those releases are the
-only ones that changed.
+tables and the team-group tables. The only entry that changed since the capture earlier that day is
+`load_mlb_park_dimensions`: the `mlb_parks` release now holds `venue_id` as a whole number, like `mlb_schedules`.
 
 | Loaders | Release tags | What baseballr reads |
 |---|---|---|
