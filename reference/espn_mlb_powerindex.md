@@ -183,11 +183,11 @@ Saiem Gilani
 ``` r
 # \donttest{
   espn_mlb_powerindex(season = 2025)
-#> ✖ 2026-12-22 06:10:28.420579: espn_mlb_powerindex(): Failed to retrieve ESPN mlb powerindex for season=2025
+#> ✖ 2026-12-22 06:29:33.8441: espn_mlb_powerindex(): Failed to retrieve ESPN mlb powerindex for season=2025
 #> ✖ Args: league = "mlb", season = 2025, season_type = 2:3
 #> ✖ Error: HTTP 400 Bad Request from https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2025/powerindex
 #> ── ESPN MLB Season Power Index ────────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-22 06:10:28 UTC
+#> ℹ Data updated: 2026-12-22 06:29:33 UTC
 #> # A tibble: 0 × 0
 # }
 ```

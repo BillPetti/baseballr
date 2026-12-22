@@ -132,11 +132,11 @@ Saiem Gilani
 ``` r
 # \donttest{
   try(espn_college_baseball_game_official_detail(event_id = "401778093", order = 1))
-#> ✖ 2026-12-22 06:09:34.87569: espn_college_baseball_game_official_detail(): Failed to retrieve ESPN college-baseball event official detail for event_id=401778093, order=1
+#> ✖ 2026-12-22 06:28:30.159752: espn_college_baseball_game_official_detail(): Failed to retrieve ESPN college-baseball event official detail for event_id=401778093, order=1
 #> ✖ Args: league = "college-baseball", event_id = "401778093", order = 1
 #> ✖ Error: HTTP 500 Internal Server Error from https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/events/401778093/competitions/401778093/officials/1
 #> ── ESPN COLLEGE-BASEBALL Event Official Detail ────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-22 06:09:34 UTC
+#> ℹ Data updated: 2026-12-22 06:28:30 UTC
 #> # A tibble: 0 × 0
 # }
 ```

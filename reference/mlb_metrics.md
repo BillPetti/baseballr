@@ -26,7 +26,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_metrics())
 #> ── MLB Metrics data from MLB.com ──────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-22 06:12:30 UTC
+#> ℹ Data updated: 2026-12-22 06:31:25 UTC
 #> # A tibble: 22 × 4
 #>    metric_name        metric_id stat_group        metric_unit
 #>    <chr>                  <int> <chr>             <chr>      

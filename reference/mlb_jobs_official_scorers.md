@@ -39,7 +39,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_jobs_official_scorers(sport_id=1))
 #> ── MLB Jobs Official Scorers data from MLB.com ────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-22 06:12:29 UTC
+#> ℹ Data updated: 2026-12-22 06:31:24 UTC
 #> # A tibble: 235 × 8
 #>    jersey_number job           job_code title person_id person_full_name
 #>    <chr>         <chr>         <chr>    <chr>     <int> <chr>           
