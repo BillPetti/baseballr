@@ -1,12 +1,12 @@
 {
- "sdvpy_commit": "582aefe4727",
- "recorded_at": "2026-12-11",
+ "sdvpy_commit": "1eccd5a8cae",
+ "recorded_at": "2026-12-22",
  "loaders": [
   {
    "r": "load_mlb_expected_stats",
    "py": "load_mlb_expected_stats",
    "season": 2020,
-   "n_rows": 1470,
+   "n_rows": 581,
    "columns": [
     [
      "batter",
@@ -35,36 +35,52 @@
     [
      "xslg",
      "Float64"
+    ],
+    [
+     "woba",
+     "Float64"
+    ],
+    [
+     "ba",
+     "Float64"
     ]
    ],
    "values": {
     "batter": {
      "nulls": 0,
-     "sum": 918404067.0
+     "sum": 344692285.0
     },
     "season": {
      "nulls": 0,
-     "sum": 2969400.0
+     "sum": 1173620.0
     },
     "pa": {
      "nulls": 0,
-     "sum": 336648.0
+     "sum": 66602.0
     },
     "ab": {
      "nulls": 0,
-     "sum": 326659.0
+     "sum": 59126.0
     },
     "xwoba": {
-     "nulls": 659,
-     "sum": 1038.78944708779
+     "nulls": 0,
+     "sum": 179.45264205608424
     },
     "xba": {
-     "nulls": 2,
-     "sum": 34.17876489326377
+     "nulls": 1,
+     "sum": 130.668699549253
     },
     "xslg": {
-     "nulls": 2,
-     "sum": 56.006037199854404
+     "nulls": 1,
+     "sum": 217.17389041785506
+    },
+    "woba": {
+     "nulls": 0,
+     "sum": 176.42932941622934
+    },
+    "ba": {
+     "nulls": 1,
+     "sum": 129.10605790766022
     }
    }
   },
@@ -72,7 +88,7 @@
    "r": "load_mlb_expected_hr",
    "py": "load_mlb_expected_hr",
    "season": 2020,
-   "n_rows": 806,
+   "n_rows": 576,
    "columns": [
     [
      "batter",
@@ -102,27 +118,27 @@
    "values": {
     "batter": {
      "nulls": 0,
-     "sum": 486834126.0
+     "sum": 341581973.0
     },
     "season": {
      "nulls": 0,
-     "sum": 1628120.0
+     "sum": 1163520.0
     },
     "hr": {
      "nulls": 0,
-     "sum": 2578.0
+     "sum": 2271.0
     },
     "xhr_neutral": {
      "nulls": 0,
-     "sum": 2542.5815968306247
+     "sum": 2235.2850995945264
     },
     "xhr_park_adj": {
      "nulls": 0,
-     "sum": 2555.299318323149
+     "sum": 2239.3450157397347
     },
     "hr_above_expected": {
      "nulls": 0,
-     "sum": 35.41840316937539
+     "sum": 35.71490040547366
     }
    }
   },
@@ -130,7 +146,7 @@
    "r": "load_mlb_batter_projection",
    "py": "load_mlb_batter_projection",
    "season": 2020,
-   "n_rows": 3342,
+   "n_rows": 990,
    "columns": [
     [
      "batter",
@@ -152,19 +168,19 @@
    "values": {
     "batter": {
      "nulls": 0,
-     "sum": 2016783736.0
+     "sum": 574871769.0
     },
     "age": {
      "nulls": 0,
-     "sum": 89753.0
+     "sum": 28357.0
     },
     "proj_xwoba": {
      "nulls": 0,
-     "sum": 1628.0642712941758
+     "sum": 329.32075300969115
     },
     "proj_pa": {
      "nulls": 0,
-     "sum": 2461012.0
+     "sum": 186778.0
     }
    }
   },
@@ -172,7 +188,7 @@
    "r": "load_mlb_stuff_plus",
    "py": "load_mlb_stuff_plus",
    "season": 2020,
-   "n_rows": 3944,
+   "n_rows": 2968,
    "columns": [
     [
      "pitcher",
@@ -198,23 +214,23 @@
    "values": {
     "pitcher": {
      "nulls": 0,
-     "sum": 2380079834.0
+     "sum": 1767420864.0
     },
     "pitch_type": {
-     "nulls": 447,
-     "n_unique": 16
+     "nulls": 0,
+     "n_unique": 15
     },
     "stuff_rv_hat": {
      "nulls": 0,
-     "sum": 39.05877127113464
+     "sum": 32.81400101927991
     },
     "stuff_plus": {
      "nulls": 0,
-     "sum": 378279.08477394376
+     "sum": 283130.4495233772
     },
     "season": {
      "nulls": 0,
-     "sum": 7966880.0
+     "sum": 5995360.0
     }
    }
   },
@@ -222,7 +238,7 @@
    "r": "load_mlb_command_plus",
    "py": "load_mlb_command_plus",
    "season": 2020,
-   "n_rows": 869,
+   "n_rows": 735,
    "columns": [
     [
      "pitcher",
@@ -244,19 +260,19 @@
    "values": {
     "pitcher": {
      "nulls": 0,
-     "sum": 523570527.0
+     "sum": 439613501.0
     },
     "location_rv_hat": {
      "nulls": 0,
-     "sum": 3.259360486292162
+     "sum": 2.709852558933819
     },
     "command_plus": {
      "nulls": 0,
-     "sum": 85896.50324123476
+     "sum": 72662.87181335755
     },
     "season": {
      "nulls": 0,
-     "sum": 1755380.0
+     "sum": 1484700.0
     }
    }
   },
@@ -264,7 +280,7 @@
    "r": "load_mlb_xera",
    "py": "load_mlb_xera",
    "season": 2020,
-   "n_rows": 737,
+   "n_rows": 735,
    "columns": [
     [
      "pitcher",
@@ -286,19 +302,19 @@
    "values": {
     "pitcher": {
      "nulls": 0,
-     "sum": 440955017.0
+     "sum": 439613501.0
     },
     "season": {
      "nulls": 0,
-     "sum": 1488740.0
+     "sum": 1484700.0
     },
     "x_woba": {
      "nulls": 0,
-     "sum": 255.7050207844149
+     "sum": 253.53177824224957
     },
     "x_era": {
      "nulls": 0,
-     "sum": 3922.7550318462127
+     "sum": 3867.1380585643865
     }
    }
   },
@@ -306,7 +322,7 @@
    "r": "load_mlb_oaa",
    "py": "load_mlb_oaa",
    "season": 2020,
-   "n_rows": 1343,
+   "n_rows": 1047,
    "columns": [
     [
      "fielder_id",
@@ -332,23 +348,23 @@
    "values": {
     "fielder_id": {
      "nulls": 0,
-     "n_unique": 732
+     "n_unique": 550
     },
     "position": {
      "nulls": 0,
-     "sum": 7909.0
+     "sum": 6082.0
     },
     "opportunities": {
      "nulls": 0,
-     "sum": 44547.0
+     "sum": 39506.0
     },
     "oaa": {
      "nulls": 0,
-     "sum": 2.0266172236321154
+     "sum": -0.03154617407813021
     },
     "season": {
      "nulls": 0,
-     "sum": 2712860.0
+     "sum": 2114940.0
     }
    }
   },
@@ -356,11 +372,15 @@
    "r": "load_mlb_catcher_framing",
    "py": "load_mlb_catcher_framing",
    "season": 2020,
-   "n_rows": 140,
+   "n_rows": 101,
    "columns": [
     [
      "catcher_id",
      "String"
+    ],
+    [
+     "abs_era",
+     "Boolean"
     ],
     [
      "takes",
@@ -382,31 +402,35 @@
    "values": {
     "catcher_id": {
      "nulls": 0,
-     "n_unique": 140
+     "n_unique": 101
+    },
+    "abs_era": {
+     "nulls": 0,
+     "sum": 0
     },
     "takes": {
      "nulls": 0,
-     "sum": 151704.0
+     "sum": 134242.0
     },
     "framing_runs": {
      "nulls": 0,
-     "sum": -155.3145589193452
+     "sum": -132.46991883284701
     },
     "strikes_gained": {
      "nulls": 0,
-     "sum": -404.3327060413712
+     "sum": -371.07241521231396
     },
     "season": {
      "nulls": 0,
-     "sum": 282800.0
+     "sum": 204020.0
     }
    }
   },
   {
    "r": "load_mlb_oaa_direction",
    "py": "load_mlb_oaa_direction",
-   "season": 2026,
-   "n_rows": 7163,
+   "season": 2020,
+   "n_rows": 2638,
    "columns": [
     [
      "fielder_id",
@@ -436,11 +460,11 @@
    "values": {
     "fielder_id": {
      "nulls": 0,
-     "n_unique": 1656
+     "n_unique": 550
     },
     "position": {
      "nulls": 0,
-     "sum": 44189.0
+     "sum": 15897.0
     },
     "direction": {
      "nulls": 0,
@@ -448,15 +472,15 @@
     },
     "opportunities": {
      "nulls": 0,
-     "sum": 137215.0
+     "sum": 39506.0
     },
     "oaa": {
      "nulls": 0,
-     "sum": 9.80056465722032
+     "sum": -0.031546174078243894
     },
     "season": {
      "nulls": 0,
-     "sum": 14512238.0
+     "sum": 5328760.0
     }
    }
   },

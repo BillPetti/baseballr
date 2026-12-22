@@ -109,9 +109,7 @@ rather than silently ignored.}
 \item{season_type}{\code{"regular"} (default) or \code{"postseason"}. Every table
 except \code{load_mlb_batter_projection()} and the game-state references is
 published per season type: \code{"regular"} reads \verb{\{stem\}_\{season\}} (regular
-season games only from the next rebuild; the assets published before it
-also count spring training, exhibitions and the postseason) and
-\code{"postseason"} reads \verb{\{stem\}_postseason_\{season\}}
+season games only) and \code{"postseason"} reads \verb{\{stem\}_postseason_\{season\}}
 (wild card, division series, LCS and World Series), scored against the
 regular-season fit. Spring training, exhibitions and the All-Star Game are
 in neither. A season whose asset is not published yet is skipped with a
@@ -133,7 +131,8 @@ target season.
 \code{load_mlb_stuff_plus()}: one row per (pitcher, pitch type, season).
 \code{load_mlb_command_plus()}: one row per pitcher-season.
 \item \code{load_mlb_oaa()}: one row per (fielder, position, season).
-\code{load_mlb_catcher_framing()}: one row per catcher-season.
+\code{load_mlb_catcher_framing()}: one row per catcher-season, with \code{abs_era}
+(logical) \code{TRUE} from 2026, when ball-strike challenges began.
 \item \code{load_mlb_re24_matrix()}: one row per base-out state.
 \code{load_mlb_we_table()}: one row per game-state bucket.
 \code{load_mlb_wpa()}: one row per plate appearance.
