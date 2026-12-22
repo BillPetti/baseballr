@@ -45,7 +45,7 @@ A `baseballr_data` tibble:
 | col_name | types | description |
 | league | character | League key (`mlb`). |
 | season | integer | Season (calendar year, 2001 on). |
-| venue_id | character | MLB Stats API venue id (`venue.id` in MLB game feeds and schedules). |
+| venue_id | integer | MLB Stats API venue id (`venue.id` in MLB game feeds and schedules). |
 | venue_name | character | Venue name as of that season (e.g. PacBell Park 2001-03, Oracle Park 2019-). |
 | retro_park_id | character | Retrosheet park id (e.g. `BOS07`); `NA` for most spring-training parks. |
 | left_line_ft | integer | Feet from home plate to the fence at the left-field pole. |
@@ -70,20 +70,20 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_mlb_park_dimensions())
 #> ── MLB park dimensions from the SportsDataverse data repo ──────────────
-#> ℹ Data updated: 2026-12-22 06:30:26 UTC
+#> ℹ Data updated: 2026-12-22 14:15:55 UTC
 #> # A tibble: 1,503 × 20
 #>    league season venue_id venue_name  retro_park_id left_line_ft left_ft
-#>    <chr>   <int> <chr>    <chr>       <chr>                <int>   <int>
-#>  1 mlb      2001 1        Edison Int… ANA01                  330     365
-#>  2 mlb      2001 10       Network As… OAK01                  330     367
-#>  3 mlb      2001 12       Tropicana … STP01                  315     370
-#>  4 mlb      2001 13       The Ballpa… ARL02                  332      NA
-#>  5 mlb      2001 14       SkyDome     TOR02                  328      NA
-#>  6 mlb      2001 15       Bank One B… PHO01                  328     376
-#>  7 mlb      2001 16       Turner Fie… ATL02                  335      NA
-#>  8 mlb      2001 17       Wrigley Fi… CHI11                  355      NA
-#>  9 mlb      2001 18       Cinergy Fi… CIN08                   NA      NA
-#> 10 mlb      2001 19       Coors Field DEN02                  347     390
+#>    <chr>   <int>    <int> <chr>       <chr>                <int>   <int>
+#>  1 mlb      2001        1 Edison Int… ANA01                  330     365
+#>  2 mlb      2001        2 Oriole Par… BAL12                  333     364
+#>  3 mlb      2001        3 Fenway Park BOS07                  310     379
+#>  4 mlb      2001        4 Comiskey P… CHI12                  330      NA
+#>  5 mlb      2001        5 Jacobs Fie… CLE08                  325     370
+#>  6 mlb      2001        7 Kauffman S… KAN06                  330      NA
+#>  7 mlb      2001        8 Hubert H. … MIN03                  343      NA
+#>  8 mlb      2001        9 Yankee Sta… NYC16                  318      NA
+#>  9 mlb      2001       10 Network As… OAK01                  330     367
+#> 10 mlb      2001       12 Tropicana … STP01                  315     370
 #> # ℹ 1,493 more rows
 #> # ℹ 13 more variables: left_center_ft <int>, center_ft <int>,
 #> #   right_center_ft <int>, right_ft <int>, right_line_ft <int>,

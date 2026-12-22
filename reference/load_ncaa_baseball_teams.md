@@ -98,7 +98,7 @@ With `seasons` given:
 #> # ℹ 2 more variables: season_id <dbl>, season_team_id <dbl>
   try(load_ncaa_baseball_teams(seasons = 2024))
 #> ── NCAA baseball teams from the SportsDataverse data repo ──────────────
-#> ℹ Data updated: 2026-12-22 06:30:58 UTC
+#> ℹ Data updated: 2026-12-22 14:16:28 UTC
 #> # A tibble: 946 × 4
 #>    team_id team_name          division season
 #>    <chr>   <chr>                 <int>  <int>

@@ -50,7 +50,7 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_ncaa_baseball_groups())
 #> ── NCAA baseball groups from the SportsDataverse data repo ─────────────
-#> ℹ Data updated: 2026-12-22 06:30:37 UTC
+#> ℹ Data updated: 2026-12-22 14:16:06 UTC
 #> # A tibble: 107 × 6
 #>    league        group_id           level first_season last_season notes
 #>    <chr>         <chr>              <chr>        <int>       <int> <chr>

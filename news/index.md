@@ -44,7 +44,8 @@
   capacity, turf, roof, azimuth, elevation and location by season,
   2001+, from the `mlb_parks` sportsdataverse-data release. Built from
   the MLB Stats API with cited corrections for fence moves the API lags
-  or misses; `venue_id` stays character.
+  or misses. `venue_id` is an integer, as in
+  [`load_mlb_schedule()`](https://billpetti.github.io/baseballr/reference/load_mlb_schedule.md).
 - Release loaders, all but
   [`load_mlb_oaa_direction()`](https://billpetti.github.io/baseballr/reference/load_mlb_oaa_direction.md)
   already in sportsdataverse-py, reading the `.rds` of the same

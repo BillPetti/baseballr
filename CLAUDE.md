@@ -71,8 +71,8 @@ There are 16 `load_mlb_*` loaders, all mirroring sportsdataverse-py’s
   [`mlb_teams()`](https://billpetti.github.io/baseballr/reference/mlb_teams.md)
   and the Stats API.
 - [`load_mlb_park_dimensions()`](https://billpetti.github.io/baseballr/reference/load_mlb_park_dimensions.md)
-  (`R/load_parks.R`) reads the `mlb_parks` release; `venue_id` stays
-  character.
+  (`R/load_parks.R`) reads the `mlb_parks` release; `venue_id` is
+  integer.
 
 Other NCAA loaders cover ncaa_baseball_pbp (2015-2026) / \_schedules
 (2012-2026). Every release read goes through `.read_release_asset()`
