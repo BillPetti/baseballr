@@ -67,7 +67,9 @@
   the `mlb_pbp` and `mlb_schedules` sportsdataverse-data releases with
   `load_mlb_wpa()` and `load_mlb_re24_matrix()`, and returns the same frames
   as sportsdataverse-py's `mlb_game_story()`; a parity test replays that
-  function's output on real games.
+  function's output on real games. It reads `mlb_wpa` files from before and
+  after the win probability added fix of December 2026, which moved each value
+  onto the plate appearance that made it.
 
 ## Bug fixes
 

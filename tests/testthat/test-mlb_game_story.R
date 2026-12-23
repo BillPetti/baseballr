@@ -93,6 +93,25 @@ test_that("the release's wpa is moved back to the plate appearance that made it"
   }
 })
 
+test_that("wpa already on its own plate appearance is read as it is", {
+  fx <- gs_fixture()
+  i <- fx$inputs
+  pbp <- gs_case(i$pbp, "as_released")
+  sched <- gs_case(i$schedule, "as_released")
+  w <- gs_case(i$wpa, "as_released")
+  # the same values, each on the plate appearance that made it and no closing row
+  own <- w
+  own$at_bat_index <- own$at_bat_index - 1L
+  own <- own[own$at_bat_index >= 0 & !is.na(own$wpa), ]
+  story <- mlb_game_story(pbp, sched, own, i$re24)
+  expect_identical(story, mlb_game_story(pbp, sched, w, i$re24))
+  expect_true("max_abs_wpa" %in% story$moment$rule)
+  # both layouts in one call: each game is read by its own closing row
+  first <- w$game_id == w$game_id[1]
+  mixed <- rbind(w[first, ], own[own$game_id != w$game_id[1], ])
+  expect_identical(mlb_game_story(pbp, sched, mixed, i$re24), story)
+})
+
 test_that("an extra half's automatic runner starts on second only past the 9th", {
   fx <- gs_fixture()
   i <- fx$inputs

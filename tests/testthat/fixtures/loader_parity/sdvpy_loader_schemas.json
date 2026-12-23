@@ -1,5 +1,5 @@
 {
- "sdvpy_commit": "afe0745e7ec",
+ "sdvpy_commit": "afe1e4f46ac",
  "recorded_at": "2026-12-22",
  "loaders": [
   {
@@ -600,7 +600,7 @@
     },
     "home_win_exp": {
      "nulls": 0,
-     "sum": 2243.2314764458847
+     "sum": 2243.2314764458843
     },
     "n": {
      "nulls": 0,
@@ -620,7 +620,7 @@
    "r": "load_mlb_wpa",
    "py": "load_mlb_wpa",
    "season": 2020,
-   "n_rows": 67545,
+   "n_rows": 66647,
    "columns": [
     [
      "game_id",
@@ -646,15 +646,15 @@
     },
     "at_bat_index": {
      "nulls": 0,
-     "sum": 2543874.0
+     "sum": 2477227.0
     },
     "wpa": {
      "nulls": 0,
-     "sum": 45.0
+     "sum": 44.9999999999994
     },
     "season": {
      "nulls": 0,
-     "sum": 136440900.0
+     "sum": 134626940.0
     }
    }
   },
@@ -724,7 +724,7 @@
     },
     "leverage_index": {
      "nulls": 0,
-     "sum": 6060.443842383443
+     "sum": 6059.862874788296
     },
     "n": {
      "nulls": 0,
