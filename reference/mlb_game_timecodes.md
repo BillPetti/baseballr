@@ -29,7 +29,7 @@ Returns a tibble that includes time codes from the game_pk requested
 # \donttest{
   try(mlb_game_timecodes(game_pk = 632970))
 #> ── MLB Game Timecodes data from MLB.com ───────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-23 04:42:37 UTC
+#> ℹ Data updated: 2026-12-23 20:46:55 UTC
 #> # A tibble: 473 × 1
 #>    timecodes      
 #>    <chr>          

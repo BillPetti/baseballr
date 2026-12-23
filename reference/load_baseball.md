@@ -1,8 +1,7 @@
 # **baseballr Data Loader Overview**
 
 - [`load_umpire_ids()`](https://billpetti.github.io/baseballr/reference/load_umpire_ids.md):
-  Download a data frame of all umpires and their mlbamids for games
-  since 2008.
+  Load every MLB game's umpires and their MLBAM ids, 1988 onward.
 
 - [`load_game_info_sup()`](https://billpetti.github.io/baseballr/reference/load_game_info_sup.md):
   Download a data frame of supplemental data about MLB games since 2008.

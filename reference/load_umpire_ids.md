@@ -1,48 +1,96 @@
-# **Download a data frame of all umpires and their mlbamids for games since 2008**
+# **Load every MLB game's umpires and their MLBAM ids**
 
-**Download a data frame of all umpires and their mlbamids for games
-since 2008**
+Who umpired each MLB game, and at which position: one row per umpire per
+game, for regular-season and postseason games. It reads the
+`mlb_officials` release of sportsdataverse-data, which is updated
+through the season. sportsdataverse-py's `load_mlb_officials()` reads
+the same files.
 
 ## Usage
 
 ``` r
-load_umpire_ids()
+load_umpire_ids(
+  seasons = 2008:most_recent_mlb_season(),
+  ...,
+  dbConnection = NULL,
+  tablename = NULL
+)
 ```
+
+## Arguments
+
+- seasons:
+
+  A vector of 4-digit seasons, or `TRUE` for every published season. The
+  default is every season since 2008. (Min: 1988) From March 1 until the
+  first games are published, the new season has no file yet: the call
+  warns about it and returns the other seasons.
+
+- ...:
+
+  Must be empty: a misspelled or positional argument is an error rather
+  than silently ignored.
+
+- dbConnection:
+
+  A `DBIConnection` object, as returned by
+  [`DBI::dbConnect()`](https://dbi.r-dbi.org/reference/dbConnect.html)
+
+- tablename:
+
+  The name of the data table within the database
 
 ## Value
 
-Function returns a tibble with the following columns:
+Returns a `baseballr_data` tibble, newest game first:
 
-- id
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| id | integer | MLBAM id of the umpire. |
+| position | character | `HP`, `1B`, `2B`, `3B`, plus `LF` and `RF` in games with six umpires (most of the postseason, and tiebreakers). |
+| name | character | Umpire name. |
+| game_pk | integer | MLB game id. |
+| game_date | IDate | Official date of the game. |
+| season | integer | MLB season. |
+| game_type | character | `R` regular season, `F` wild card, `D` division series, `L` league championship series, `W` World Series. |
 
-- position
+## Details
 
-- name
+- Join on `id`, not `name`: MLB sometimes changes how it spells a name.
 
-- game_pk
+- `game_date` is the official date of the game. To add the home-plate
+  umpire to Statcast pitches, whose own `umpire` column is empty, keep
+  the rows with `position == "HP"` and join them on `game_pk`.
 
-- game_date
+- Each game has one crew. A postponed game lists the crew that worked
+  it.
+
+- Spring training, exhibition and All-Star games are not included.
+
+- Before 2000, MLB often lists only part of a crew, and games it lists
+  no umpires for have no rows.
 
 ## Examples
 
 ``` r
 # \donttest{
-  try(load_umpire_ids())
-#> ── MLB Umpire IDs data from baseballr-data repository ──────────────────
-#> ℹ Data updated: 2026-12-23 04:42:23 UTC
-#> # A tibble: 140,609 × 5
-#>        id position name           game_pk game_date 
-#>     <int> <chr>    <chr>            <int> <IDate>   
-#>  1 644760 3B       Adam Beck       662601 2022-09-07
-#>  2 427533 2B       Mark Wegner     662601 2022-09-07
-#>  3 429805 1B       Todd Tichenor   662601 2022-09-07
-#>  4 427128 HP       Rob Drake       662601 2022-09-07
-#>  5 573769 3B       Jeremy Riggs    662138 2022-09-07
-#>  6 596809 2B       Ryan Additon    662138 2022-09-07
-#>  7 484198 1B       Alan Porter     662138 2022-09-07
-#>  8 511890 HP       Quinn Wolcott   662138 2022-09-07
-#>  9 605670 3B       Dan Merzel      662313 2022-09-07
-#> 10 594151 2B       Ramon De Jesus  662313 2022-09-07
-#> # ℹ 140,599 more rows
+  try(load_umpire_ids(2024))
+#> ── MLB umpires from the SportsDataverse data repo ─── baseballr 2.1.0 ──
+#> ℹ Data updated: 2026-12-23 20:46:35 UTC
+#> # A tibble: 9,973 × 7
+#>        id position name           game_pk game_date  season game_type
+#>     <int> <chr>    <chr>            <int> <IDate>     <int> <chr>    
+#>  1 483919 HP       Mark Ripperger  775296 2024-10-30   2024 W        
+#>  2 429805 1B       Todd Tichenor   775296 2024-10-30   2024 W        
+#>  3 547380 2B       Carlos Torres   775296 2024-10-30   2024 W        
+#>  4 427164 3B       Andy Fletcher   775296 2024-10-30   2024 W        
+#>  5 427053 LF       Mark Carlson    775296 2024-10-30   2024 W        
+#>  6 427139 RF       Doug Eddings    775296 2024-10-30   2024 W        
+#>  7 427139 HP       Doug Eddings    775297 2024-10-29   2024 W        
+#>  8 431232 1B       Chad Fairchild  775297 2024-10-29   2024 W        
+#>  9 429805 2B       Todd Tichenor   775297 2024-10-29   2024 W        
+#> 10 547380 3B       Carlos Torres   775297 2024-10-29   2024 W        
+#> # ℹ 9,963 more rows
 # }
 ```

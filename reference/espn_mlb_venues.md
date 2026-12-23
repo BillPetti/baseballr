@@ -161,7 +161,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_venues()
 #> ── ESPN MLB Venues from ESPN.com ──────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-23 04:41:26 UTC
+#> ℹ Data updated: 2026-12-23 20:45:29 UTC
 #> # A tibble: 174 × 9
 #>    venue_id name  full_name address_city address_state capacity indoor
 #>    <chr>    <chr> <chr>     <chr>        <chr>            <int> <lgl> 

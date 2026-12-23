@@ -113,6 +113,39 @@
 
 ### Bug fixes
 
+- [`load_umpire_ids()`](https://billpetti.github.io/baseballr/reference/load_umpire_ids.md)
+  (and its old name
+  [`get_umpire_ids_petti()`](https://billpetti.github.io/baseballr/reference/get_umpire_ids_petti.md))
+  no longer stops at 2022-09-07. It read a file that was last updated
+  that day; it now reads the `mlb_officials` sportsdataverse-data
+  release, which is updated through the season
+  ([\#300](https://github.com/billpetti/baseballr/issues/300),
+  [\#329](https://github.com/billpetti/baseballr/issues/329),
+  [\#345](https://github.com/billpetti/baseballr/issues/345)). It gains
+  a `seasons` argument (default 2008 onward, back to 1988) and
+  `dbConnection` / `tablename`. The five columns keep their names, types
+  and position codes, and `season` and `game_type` follow them. In the
+  33,983 games both sources have, 99.6% of umpire assignments are the
+  same. What changes in the rows:
+
+  - The postseason is there for every season (the old file had it only
+    for 2018 and 2019), and so are 616 regular-season games the old file
+    missed.
+  - Spring training, exhibition and All-Star games are gone, and so are
+    eight more games that were never played or are not in MLB’s
+    schedule.
+  - A postponed game lists only the crew that worked it, not also the
+    crew of the first date.
+  - `game_date` is the official date. The old file dated 668 games in
+    2020 to 2022 a day late.
+  - A few names are spelled as MLB spells them now (“Alfonso Márquez”),
+    so join on `id`.
+  - When nothing can be read, the function warns and returns no rows. It
+    used to return `NULL`, so check
+    [`nrow()`](https://rdrr.io/r/base/nrow.html), not
+    [`is.null()`](https://rdrr.io/r/base/NULL.html). A season that
+    cannot be read is named in the warning, and the others are returned.
+
 - [`fg_batter_leaders()`](https://billpetti.github.io/baseballr/reference/fg_batter_leaders.md),
   [`fg_pitcher_leaders()`](https://billpetti.github.io/baseballr/reference/fg_pitcher_leaders.md),
   [`fg_fielder_leaders()`](https://billpetti.github.io/baseballr/reference/fg_fielder_leaders.md)
@@ -384,10 +417,9 @@
   college twin), also when the function is called through
   [`lapply()`](https://rdrr.io/r/base/lapply.html) or
   [`purrr::map()`](https://purrr.tidyverse.org/reference/map.html).
-- Error messages now carry the cause. 108 error handlers (in most of the
+- Error messages now carry the cause. 107 error handlers (in most of the
   `mlb_*()` and `fg_*()` wrappers, both `sptrc_*()` wrappers,
   [`load_game_info_sup()`](https://billpetti.github.io/baseballr/reference/load_game_info_sup.md),
-  [`load_umpire_ids()`](https://billpetti.github.io/baseballr/reference/load_umpire_ids.md),
   [`ncaa_roster()`](https://billpetti.github.io/baseballr/reference/ncaa_roster.md),
   [`ncaa_schedule_info()`](https://billpetti.github.io/baseballr/reference/ncaa_schedule_info.md)
   and

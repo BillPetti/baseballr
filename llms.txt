@@ -736,8 +736,7 @@ data repository
 - [`load_umpire_ids()`](https://billpetti.github.io/baseballr/reference/load_umpire_ids.md)
   :
 
-  **Download a data frame of all umpires and their mlbamids for games
-  since 2008**
+  **Load every MLB game's umpires and their MLBAM ids**
 
 - [`load_mlb_expected_stats()`](https://billpetti.github.io/baseballr/reference/mlb_model_loaders.md)
   [`load_mlb_expected_hr()`](https://billpetti.github.io/baseballr/reference/mlb_model_loaders.md)
@@ -2831,8 +2830,7 @@ Functions superseded by new naming convention
 - [`get_umpire_ids_petti()`](https://billpetti.github.io/baseballr/reference/get_umpire_ids_petti.md)
   :
 
-  **(legacy) Download a data frame of all umpires and their MLBAM IDs
-  for games since 2008**
+  **(legacy) Load every MLB game's umpires and their MLBAM ids**
 
 - [`milb_batter_game_logs_fg()`](https://billpetti.github.io/baseballr/reference/milb_batter_game_logs_fg.md)
   :
