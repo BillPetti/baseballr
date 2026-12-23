@@ -81,7 +81,7 @@ based on the school’s name:
 
 ncaa_school_id_lu("Vand")
 #> ── NCAA Baseball Teams Information from baseballr data repository ──────
-#> ℹ Data updated: 2026-05-30 01:50:36 UTC
+#> ℹ Data updated: 2026-12-22 17:48:48 UTC
 #> # A tibble: 17 × 9
 #>    team_id team_name  team_url   conference_id conference division  year
 #>      <dbl> <chr>      <chr>              <dbl> <chr>         <dbl> <dbl>

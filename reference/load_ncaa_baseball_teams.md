@@ -80,7 +80,7 @@ With `seasons` given:
 # \donttest{
   try(load_ncaa_baseball_teams())
 #> ── NCAA Baseball Teams Information from baseballr data repository ──────
-#> ℹ Data updated: 2026-05-30 01:50:36 UTC
+#> ℹ Data updated: 2026-12-22 17:48:48 UTC
 #> # A tibble: 15,928 × 9
 #>    team_id team_name    team_url conference_id conference division  year
 #>      <dbl> <chr>        <chr>            <dbl> <chr>         <dbl> <dbl>
@@ -98,7 +98,7 @@ With `seasons` given:
 #> # ℹ 2 more variables: season_id <dbl>, season_team_id <dbl>
   try(load_ncaa_baseball_teams(seasons = 2024))
 #> ── NCAA baseball teams from the SportsDataverse data repo ──────────────
-#> ℹ Data updated: 2026-12-22 14:16:28 UTC
+#> ℹ Data updated: 2026-12-23 04:42:22 UTC
 #> # A tibble: 946 × 4
 #>    team_id team_name          division season
 #>    <chr>   <chr>                 <int>  <int>

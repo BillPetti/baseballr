@@ -124,7 +124,7 @@ Saiem Gilani
 # \donttest{
 try(espn_college_baseball_teams())
 #> ── ESPN College Baseball Teams Information from ESPN.com ───────────────
-#> ℹ Data updated: 2026-12-22 14:14:25 UTC
+#> ℹ Data updated: 2026-12-23 04:40:42 UTC
 #> # A tibble: 441 × 22
 #>    abbreviation color  display_name        team_id team  logo  logo_dark
 #>    <chr>        <chr>  <chr>                 <int> <chr> <chr> <chr>    

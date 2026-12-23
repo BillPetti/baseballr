@@ -242,7 +242,7 @@ Saiem Gilani
 # \donttest{
 try(espn_mlb_team_current_roster(team_id = 13))
 #> ── ESPN MLB Team Current Roster Information from ESPN.com ──────────────
-#> ℹ Data updated: 2026-12-22 14:15:09 UTC
+#> ℹ Data updated: 2026-12-23 04:41:16 UTC
 #> # A tibble: 41 × 70
 #>    team_abbreviation team_alternate_color team_color team_display_name
 #>    <chr>             <chr>                <chr>      <chr>            

@@ -217,7 +217,7 @@ Saiem Gilani
 # \donttest{
 try(espn_mlb_team_box(game_id = 401569780))
 #> ── ESPN MLB Team Box Information from ESPN.com ────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-22 14:15:04 UTC
+#> ℹ Data updated: 2026-12-23 04:41:16 UTC
 #> # A tibble: 2 × 199
 #>     game_id season season_type game_date  game_date_time      team_id
 #>       <int>  <int>       <int> <date>     <dttm>                <int>

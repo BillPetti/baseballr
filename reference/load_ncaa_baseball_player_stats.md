@@ -112,7 +112,7 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_ncaa_baseball_player_stats(2020))
 #> ── NCAA baseball player box scores from the SportsDataverse data repo ──
-#> ℹ Data updated: 2026-12-22 14:16:18 UTC
+#> ℹ Data updated: 2026-12-23 04:42:13 UTC
 #> # A tibble: 138,833 × 13
 #>    contest_id team_id number name  position category source espn_game_id
 #>    <chr>      <chr>   <chr>  <chr> <chr>    <chr>    <chr>  <chr>       

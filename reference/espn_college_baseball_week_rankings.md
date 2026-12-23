@@ -129,7 +129,7 @@ Saiem Gilani
 # \donttest{
   try(espn_college_baseball_week_rankings(week = 5, season = 2025))
 #> ── ESPN COLLEGE-BASEBALL Week Rankings Index ──────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-22 14:14:28 UTC
+#> ℹ Data updated: 2026-12-23 04:40:45 UTC
 #> # A tibble: 1 × 6
 #>   league           season season_type  week ranking_id ref              
 #>   <chr>             <int>       <int> <int> <chr>      <chr>            

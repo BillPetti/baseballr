@@ -64,7 +64,7 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_ncaa_baseball_games(2020))
 #> ── NCAA baseball games from the SportsDataverse data repo ──────────────
-#> ℹ Data updated: 2026-12-22 14:16:05 UTC
+#> ℹ Data updated: 2026-12-23 04:42:02 UTC
 #> # A tibble: 6,603 × 10
 #>    game_key contest_id game_pbp_id season source  espn_game_id away_team
 #>    <chr>    <chr>            <int>  <int> <chr>   <chr>        <chr>    

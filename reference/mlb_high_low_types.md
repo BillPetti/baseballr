@@ -29,7 +29,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_high_low_types())
 #> ── MLB High Low Types data from MLB.com ───────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-22 14:16:49 UTC
+#> ℹ Data updated: 2026-12-23 04:42:38 UTC
 #> # A tibble: 43 × 7
 #>    stat_name        stat_lookup_param is_counting stat_label stat_groups
 #>    <chr>            <chr>             <lgl>       <chr>      <list<chr>>

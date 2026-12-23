@@ -106,7 +106,10 @@
   [`load_mlb_re24_matrix()`](https://billpetti.github.io/baseballr/reference/mlb_model_loaders.md),
   and returns the same frames as sportsdataverse-py’s
   [`mlb_game_story()`](https://billpetti.github.io/baseballr/reference/mlb_game_story.md);
-  a parity test replays that function’s output on real games.
+  a parity test replays that function’s output on real games. It reads
+  `mlb_wpa` files from before and after the win probability added fix of
+  December 2026, which recomputed the values and put each on the plate
+  appearance that made it.
 
 ### Bug fixes
 

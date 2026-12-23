@@ -142,7 +142,7 @@ Saiem Gilani
 # \donttest{
   try(espn_college_baseball_player_career_stats(athlete_id = "83667"))
 #> ── ESPN COLLEGE-BASEBALL Athlete Career Stats ─────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-22 14:14:06 UTC
+#> ℹ Data updated: 2026-12-23 04:40:27 UTC
 #> # A tibble: 0 × 17
 #> # ℹ 17 variables: league <chr>, athlete_id <chr>, stat_type_id <chr>,
 #> #   split_id <chr>, split_name <chr>, split_type <chr>,
@@ -152,7 +152,7 @@ Saiem Gilani
 #> #   value <dbl>, display_value <chr>
   try(espn_college_baseball_player_career_stats(athlete_id = "83667", stat_type = 2L))
 #> ── ESPN COLLEGE-BASEBALL Athlete Career Stats ─────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-22 14:14:06 UTC
+#> ℹ Data updated: 2026-12-23 04:40:28 UTC
 #> # A tibble: 0 × 17
 #> # ℹ 17 variables: league <chr>, athlete_id <chr>, stat_type_id <chr>,
 #> #   split_id <chr>, split_name <chr>, split_type <chr>,

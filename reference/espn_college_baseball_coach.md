@@ -129,11 +129,11 @@ Saiem Gilani
 ``` r
 # \donttest{
   try(espn_college_baseball_coach(coach_id = 52120))
-#> ✖ 2026-12-22 14:13:54.294501: espn_college_baseball_coach(): Failed to retrieve ESPN college-baseball coach 52120
+#> ✖ 2026-12-23 04:40:17.181324: espn_college_baseball_coach(): Failed to retrieve ESPN college-baseball coach 52120
 #> ✖ Args: league = "college-baseball", coach_id = 52120
 #> ✖ Error: HTTP 404 Not Found from https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/coaches/52120
 #> ── ESPN COLLEGE-BASEBALL Coach Detail ─────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-22 14:13:54 UTC
+#> ℹ Data updated: 2026-12-23 04:40:17 UTC
 #> # A tibble: 0 × 0
 # }
 ```
