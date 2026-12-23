@@ -2571,39 +2571,39 @@
      "sum": 3342795.0
     },
     "batter": {
-     "nulls": 104071,
-     "n_unique": 9676
+     "nulls": 105130,
+     "n_unique": 9494
     },
     "play_type": {
      "nulls": 0,
-     "n_unique": 23
+     "n_unique": 28
     },
     "hit_trajectory": {
-     "nulls": 596903,
+     "nulls": 589401,
      "n_unique": 5
     },
     "fielded_position": {
-     "nulls": 451244,
-     "n_unique": 91
+     "nulls": 451360,
+     "n_unique": 88
     },
     "is_hit": {
      "nulls": 0,
-     "sum": 160084
+     "sum": 160363
     },
     "is_out": {
      "nulls": 0,
-     "sum": 406284
+     "sum": 407547
     },
     "strikeout_type": {
-     "nulls": 709954,
+     "nulls": 709715,
      "n_unique": 2
     },
     "is_sacrifice": {
      "nulls": 0,
-     "sum": 8574
+     "sum": 14341
     },
     "sac_type": {
-     "nulls": 837083,
+     "nulls": 829199,
      "n_unique": 2
     },
     "is_double_play": {
@@ -2615,11 +2615,11 @@
      "sum": 105367.0
     },
     "count_balls": {
-     "nulls": 299373,
-     "sum": 739328.0
+     "nulls": 299376,
+     "sum": 739324.0
     },
     "count_strikes": {
-     "nulls": 299373,
+     "nulls": 299376,
      "sum": 681631.0
     },
     "pitch_sequence": {
@@ -2627,16 +2627,16 @@
      "n_unique": 6738
     },
     "error_position": {
-     "nulls": 825558,
+     "nulls": 825569,
      "n_unique": 20
     },
     "unearned": {
      "nulls": 0,
-     "sum": 12663
+     "sum": 12662
     },
     "runs_scored": {
      "nulls": 0,
-     "sum": 115058.0
+     "sum": 115095.0
     },
     "scoring_runners": {
      "nulls": 0
@@ -2646,11 +2646,11 @@
     },
     "outs_on_play": {
      "nulls": 0,
-     "sum": 435940.0
+     "sum": 438170.0
     },
     "is_scoring_play": {
      "nulls": 0,
-     "sum": 88897
+     "sum": 88919
     },
     "description": {
      "nulls": 0,
