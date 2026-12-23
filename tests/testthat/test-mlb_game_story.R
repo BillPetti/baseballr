@@ -110,6 +110,13 @@ test_that("wpa already on its own plate appearance is read as it is", {
   first <- w$game_id == w$game_id[1]
   mixed <- rbind(w[first, ], own[own$game_id != w$game_id[1], ])
   expect_identical(mlb_game_story(pbp, sched, mixed, i$re24), story)
+  # a pbp row without an index does not hide a game's closing row
+  blank <- pbp[!duplicated(pbp$game_pk), ]
+  blank$at_bat_index <- NA_integer_
+  expect_identical(
+    mlb_game_story(rbind(pbp, blank), sched, w, i$re24)$moment[, c("game_id", "order", "wpa")],
+    story$moment[, c("game_id", "order", "wpa")]
+  )
 })
 
 test_that("an extra half's automatic runner starts on second only past the 9th", {

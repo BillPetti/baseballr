@@ -15,7 +15,8 @@ or \code{.parquet}). Needs \code{game_pk}, \code{at_bat_index}, \code{inning},
 \code{away_score} (after it), \code{post_on_first_id}, \code{post_on_second_id},
 \code{post_on_third_id}, \code{batter_id}, \code{pitcher_id}, \code{event} and
 \code{description}. A plate appearance listed twice under the same \code{game_pk}
-and \code{at_bat_index} counts once.}
+and \code{at_bat_index} counts once. Pass complete games: \code{wpa} is lined up by
+each game's last plate appearance.}
 
 \item{schedule}{The games' schedule rows, from the \code{mlb_schedules} release
 (\verb{.../releases/download/mlb_schedules/mlb_schedule_<season>.rds}). Needs

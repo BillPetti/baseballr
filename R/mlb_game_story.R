@@ -54,7 +54,8 @@
 #'   `away_score` (after it), `post_on_first_id`, `post_on_second_id`,
 #'   `post_on_third_id`, `batter_id`, `pitcher_id`, `event` and
 #'   `description`. A plate appearance listed twice under the same `game_pk`
-#'   and `at_bat_index` counts once.
+#'   and `at_bat_index` counts once. Pass complete games: `wpa` is lined up by
+#'   each game's last plate appearance.
 #' @param schedule The games' schedule rows, from the `mlb_schedules` release
 #'   (`.../releases/download/mlb_schedules/mlb_schedule_<season>.rds`). Needs
 #'   `game_pk`, `season`, `home_team_id`, `away_team_id`, `home_score` and
@@ -205,7 +206,8 @@ mlb_game_story <- function(pbp, schedule, wpa, re24) {
   gid <- .gs_int(w$game_id)
   idx <- .gs_int(w$at_bat_index)
   val <- as.double(w$wpa)
-  last <- tapply(st$at_bat_index, st$game_id, max)
+  known <- !is.na(st$at_bat_index)
+  last <- tapply(st$at_bat_index[known], st$game_id[known], max)
   closing <- (idx > last[as.character(gid)] & !is.na(val)) %in% TRUE
   idx <- idx - as.integer(gid %in% gid[closing])
   val[match(paste(st$game_id, st$at_bat_index), paste(gid, idx))]
