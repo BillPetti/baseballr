@@ -20,4 +20,8 @@ one wpa row without a `game_id`); `no_wpa` (`wpa` null); `tie` (744795's finals 
 `pbp_twice` (716356's pbp and schedule rows passed twice). The test also checks that `re24` without the 2023
 matrix, or without the `1__` / 0 outs state, aborts (sportsdataverse-py raises on both; the generator checks it).
 
+The `wpa` input is the release as it was before December 2026: each value keyed to the next `at_bat_index`, the last
+one on a closing row. The tests of that older layout read it, so a re-capture from today's releases must keep it as a
+case of its own.
+
 Captured 2026-11-30 from sportsdataverse-py 1d406cafb81 (the generator prints the commit and the date).
