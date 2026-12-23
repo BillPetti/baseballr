@@ -62,6 +62,11 @@ There are 16 `load_mlb_*` loaders, all mirroring sportsdataverse-py's
 - `load_mlb_park_dimensions()` (`R/load_parks.R`) reads the `mlb_parks` release;
   `venue_id` is integer.
 
+`load_umpire_ids()` (and its legacy alias `get_umpire_ids_petti()`) reads the
+`mlb_officials` release, the one sportsdataverse-py's `load_mlb_officials()`
+returns as it is, and renames it to the columns the function has always
+returned (`id`, `position`, `name`, `game_pk`, `game_date`).
+
 Other NCAA loaders cover ncaa_baseball_pbp (2015-2026) / _schedules
 (2012-2026). Every release read goes through `.read_release_asset()`
 (`R/utils.R`): timeout raised to at least 150 s, two retries, no retry on 404,

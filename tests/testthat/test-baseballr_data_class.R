@@ -16,7 +16,12 @@ test_that("make_baseballr_data() output supports head()/tail()/print()", {
 test_that("every exported load_*() and chadwick_player_lu() result supports head()/tail() (offline)", {
   skip_on_cran()
   fake <- function(...) data.table::data.table(a = 1:10, b = letters[1:10])
-  local_mocked_bindings(rds_from_url = fake, csv_from_url = fake)
+  # load_umpire_ids() renames its source's columns, so it gets real rows
+  officials <- readRDS(test_path("fixtures", "umpires", "mlb_officials.rds"))
+  fake_rds <- function(url, ...) {
+    if (grepl("/mlb_officials/", url)) data.table::as.data.table(officials) else fake()
+  }
+  local_mocked_bindings(rds_from_url = fake_rds, csv_from_url = fake)
 
   fns <- c(grep("^load_", getNamespaceExports("baseballr"), value = TRUE),
            "chadwick_player_lu")

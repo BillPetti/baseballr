@@ -54,6 +54,11 @@ renamed.
     change: `date` is now an ISO 8601 timestamp, `injury_id` and `detail` are
     new, and `type`, `side` and `returns_at` now hold data (they were always
     `NA`).
+  - `load_umpire_ids()` reads a maintained release instead of a file last
+    updated on 2022-09-07. Its five columns keep their names, types and codes,
+    with `season` and `game_type` added. It now includes the postseason and no
+    longer includes spring training, exhibition and All-Star games. When
+    nothing can be read it warns and returns no rows, where it returned `NULL`.
   - `chadwick_player_lu()` raises an error when no register file downloads
     (it returned an empty frame).
   - stats.ncaa.org now sends its data pages to a Terms and Conditions page
@@ -68,7 +73,7 @@ renamed.
     empty result whenever a harmless warning was raised while parsing. The 124
     affected calls (ESPN wrappers, `bref_daily_batter()`, `fg_projections()`)
     now report the warning and keep the result.
-  - 108 error handlers now include the underlying error instead of only
+  - 107 error handlers now include the underlying error instead of only
     "Invalid arguments provided".
   - `ncaa_pbp()`, `ncaa_roster()` and `ncaa_schedule_info()` return `NULL`
     with a message when the request fails, instead of erroring with "object
