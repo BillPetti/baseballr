@@ -5,7 +5,7 @@
 #' **baseballr Data Loader Overview**
 #' @description
 #'
-#' * `load_umpire_ids()`: Download a data frame of all umpires and their mlbamids for games since 2008.
+#' * `load_umpire_ids()`: Load every MLB game's umpires and their MLBAM ids, 1988 onward.
 #' * `load_game_info_sup()`: Download a data frame of supplemental data about MLB games since 2008.
 #' * `load_ncaa_baseball_pbp()`: Load cleaned NCAA baseball play-by-play data from the baseballr data repo.
 #' * `load_ncaa_baseball_schedule()`: Load cleaned NCAA baseball schedule from the baseballr data repo.

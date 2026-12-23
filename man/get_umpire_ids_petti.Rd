@@ -2,21 +2,41 @@
 % Please edit documentation in R/load_umpire_ids.R
 \name{get_umpire_ids_petti}
 \alias{get_umpire_ids_petti}
-\title{\strong{(legacy) Download a data frame of all umpires and their MLBAM IDs for games since 2008}}
+\title{\strong{(legacy) Load every MLB game's umpires and their MLBAM ids}}
 \usage{
-get_umpire_ids_petti()
+get_umpire_ids_petti(
+  seasons = 2008:most_recent_mlb_season(),
+  ...,
+  dbConnection = NULL,
+  tablename = NULL
+)
+}
+\arguments{
+\item{seasons}{A vector of 4-digit seasons, or \code{TRUE} for every published
+season. The default is every season since 2008. (Min: 1988) From March 1
+until the first games are published, the new season has no file yet: the
+call warns about it and returns the other seasons.}
+
+\item{...}{Must be empty: a misspelled or positional argument is an error
+rather than silently ignored.}
+
+\item{dbConnection}{A \code{DBIConnection} object, as returned by \code{\link[DBI:dbConnect]{DBI::dbConnect()}}}
+
+\item{tablename}{The name of the data table within the database}
 }
 \value{
-Function returns a tibble with the following columns:
-\itemize{
-\item id
-\item position,
-\item name
-\item game_pk
-\item game_date
+Returns a \code{baseballr_data} tibble, newest game first:\tabular{lll}{
+   col_name \tab types \tab description \cr
+   id \tab integer \tab MLBAM id of the umpire. \cr
+   position \tab character \tab \code{HP}, \verb{1B}, \verb{2B}, \verb{3B}, plus \code{LF} and \code{RF} in games with six umpires (most of the postseason, and tiebreakers). \cr
+   name \tab character \tab Umpire name. \cr
+   game_pk \tab integer \tab MLB game id. \cr
+   game_date \tab IDate \tab Official date of the game. \cr
+   season \tab integer \tab MLB season. \cr
+   game_type \tab character \tab \code{R} regular season, \code{F} wild card, \code{D} division series, \code{L} league championship series, \code{W} World Series. \cr
 }
 }
 \description{
-\strong{(legacy) Download a data frame of all umpires and their MLBAM IDs for games since 2008}
+The old name of \code{\link[=load_umpire_ids]{load_umpire_ids()}}; use that instead.
 }
 \keyword{legacy}

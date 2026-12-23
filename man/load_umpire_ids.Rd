@@ -2,25 +2,61 @@
 % Please edit documentation in R/load_umpire_ids.R
 \name{load_umpire_ids}
 \alias{load_umpire_ids}
-\title{\strong{Download a data frame of all umpires and their mlbamids for games since 2008}}
+\title{\strong{Load every MLB game's umpires and their MLBAM ids}}
 \usage{
-load_umpire_ids()
+load_umpire_ids(
+  seasons = 2008:most_recent_mlb_season(),
+  ...,
+  dbConnection = NULL,
+  tablename = NULL
+)
+}
+\arguments{
+\item{seasons}{A vector of 4-digit seasons, or \code{TRUE} for every published
+season. The default is every season since 2008. (Min: 1988) From March 1
+until the first games are published, the new season has no file yet: the
+call warns about it and returns the other seasons.}
+
+\item{...}{Must be empty: a misspelled or positional argument is an error
+rather than silently ignored.}
+
+\item{dbConnection}{A \code{DBIConnection} object, as returned by \code{\link[DBI:dbConnect]{DBI::dbConnect()}}}
+
+\item{tablename}{The name of the data table within the database}
 }
 \value{
-Function returns a tibble with the following columns:
-\itemize{
-\item id
-\item position
-\item name
-\item game_pk
-\item game_date
+Returns a \code{baseballr_data} tibble, newest game first:\tabular{lll}{
+   col_name \tab types \tab description \cr
+   id \tab integer \tab MLBAM id of the umpire. \cr
+   position \tab character \tab \code{HP}, \verb{1B}, \verb{2B}, \verb{3B}, plus \code{LF} and \code{RF} in games with six umpires (most of the postseason, and tiebreakers). \cr
+   name \tab character \tab Umpire name. \cr
+   game_pk \tab integer \tab MLB game id. \cr
+   game_date \tab IDate \tab Official date of the game. \cr
+   season \tab integer \tab MLB season. \cr
+   game_type \tab character \tab \code{R} regular season, \code{F} wild card, \code{D} division series, \code{L} league championship series, \code{W} World Series. \cr
 }
 }
 \description{
-\strong{Download a data frame of all umpires and their mlbamids for games since 2008}
+Who umpired each MLB game, and at which position: one row per
+umpire per game, for regular-season and postseason games. It reads the
+\code{mlb_officials} release of sportsdataverse-data, which is updated through
+the season. sportsdataverse-py's \code{load_mlb_officials()} reads the same
+files.
+}
+\details{
+\itemize{
+\item Join on \code{id}, not \code{name}: MLB sometimes changes how it spells a name.
+\item \code{game_date} is the official date of the game. To add the home-plate umpire
+to Statcast pitches, whose own \code{umpire} column is empty, keep the rows with
+\code{position == "HP"} and join them on \code{game_pk}.
+\item Each game has one crew. A postponed game lists the crew that worked it.
+\item Spring training, exhibition and All-Star games are not included.
+\item Before 2000, MLB often lists only part of a crew, and games it lists no
+umpires for have no rows.
+}
 }
 \examples{
 \donttest{
-  try(load_umpire_ids())
+  try(load_umpire_ids(2024))
 }
 }

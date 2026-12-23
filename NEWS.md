@@ -73,6 +73,27 @@
 
 ## Bug fixes
 
+- `load_umpire_ids()` (and its old name `get_umpire_ids_petti()`) no longer
+  stops at 2022-09-07. It read a file that was last updated that day; it now
+  reads the `mlb_officials` sportsdataverse-data release, which is updated
+  through the season (#300, #329, #345). It gains a `seasons` argument
+  (default 2008 onward, back to 1988) and `dbConnection` / `tablename`. The
+  five columns keep their names, types and position codes, and `season` and
+  `game_type` follow them. In the 33,983 games both sources have, 99.6% of
+  umpire assignments are the same. What changes in the rows:
+  - The postseason is there for every season (the old file had it only for
+    2018 and 2019), and so are 616 regular-season games the old file missed.
+  - Spring training, exhibition and All-Star games are gone, and so are eight
+    more games that were never played or are not in MLB's schedule.
+  - A postponed game lists only the crew that worked it, not also the crew of
+    the first date.
+  - `game_date` is the official date. The old file dated 668 games in 2020 to
+    2022 a day late.
+  - A few names are spelled as MLB spells them now ("Alfonso Márquez"), so
+    join on `id`.
+  - When nothing can be read, the function warns and returns no rows. It used
+    to return `NULL`, so check `nrow()`, not `is.null()`. A season that cannot
+    be read is named in the warning, and the others are returned.
 - `fg_batter_leaders()`, `fg_pitcher_leaders()`, `fg_fielder_leaders()` and
   the three `fg_team_*()` functions keep a documented column that is empty for
   every row in the request, as `NA`. Such a column was lost while the response
@@ -235,9 +256,9 @@
   messages named no function; they now read `espn_mlb_player_seasons(): ...`
   (or the college twin), also when the function is called through `lapply()`
   or `purrr::map()`.
-- Error messages now carry the cause. 108 error handlers (in most of the
+- Error messages now carry the cause. 107 error handlers (in most of the
   `mlb_*()` and `fg_*()` wrappers, both `sptrc_*()` wrappers,
-  `load_game_info_sup()`, `load_umpire_ids()`, `ncaa_roster()`,
+  `load_game_info_sup()`, `ncaa_roster()`,
   `ncaa_schedule_info()` and `ncaa_teams()`) printed only "Invalid arguments
   provided" or "Invalid arguments or no ... data available!", so an HTTP 429,
   a 403 and a parse failure all read like an empty result; they now add the
