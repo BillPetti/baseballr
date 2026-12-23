@@ -32,12 +32,14 @@
 #'
 #' The moment is the plate appearance with the largest absolute WPA (earliest
 #' on ties); with no WPA, the winner's first score after the last plate
-#' appearance it was level or behind after. The `mlb_wpa` release keys a plate
-#' appearance's WPA to the next one's `at_bat_index`, so it is moved back to
-#' the plate appearance that made it. The top performer is the player with the
-#' most WPA as batter (his side's view) and as pitcher (the other side's WPA,
-#' negated); ties go to the player with more plate appearances. The releases
-#' carry ids, not names, so `player_name` is `NA`.
+#' appearance it was level or behind after. `mlb_wpa` files published before
+#' the win probability added fix of December 2026 key a plate appearance's WPA
+#' to the next one's `at_bat_index`, with the last one's on a closing row past
+#' the game's end: such a game is recognized by that row and its values are
+#' moved back to the plate appearances that made them. The top performer is the
+#' player with the most WPA as batter (his side's view) and as pitcher (the
+#' other side's WPA, negated); ties go to the player with more plate
+#' appearances. The releases carry ids, not names, so `player_name` is `NA`.
 #'
 #' The periods are innings rebuilt from the running score, so `periods_agree`
 #' is `FALSE` when the plate appearances end on another score than the
@@ -52,7 +54,8 @@
 #'   `away_score` (after it), `post_on_first_id`, `post_on_second_id`,
 #'   `post_on_third_id`, `batter_id`, `pitcher_id`, `event` and
 #'   `description`. A plate appearance listed twice under the same `game_pk`
-#'   and `at_bat_index` counts once.
+#'   and `at_bat_index` counts once. Pass complete games: `wpa` is lined up by
+#'   each game's last plate appearance.
 #' @param schedule The games' schedule rows, from the `mlb_schedules` release
 #'   (`.../releases/download/mlb_schedules/mlb_schedule_<season>.rds`). Needs
 #'   `game_pk`, `season`, `home_team_id`, `away_team_id`, `home_score` and
@@ -191,14 +194,24 @@ mlb_game_story <- function(pbp, schedule, wpa, re24) {
   games <- .mlb_gs_games(keyed$schedule, keyed$pbp)
   if (!nrow(games)) return(.gs_empty())
   st <- .mlb_gs_states(keyed$pbp, inputs$re24, games, call = rlang::current_env())
-  w <- keyed$wpa
-  # the release keys a PA's effect to the next index: move it back to the PA that made it
-  wk <- paste(.gs_int(w$game_id), .gs_int(w$at_bat_index) - 1L)
-  st$wpa <- as.double(w$wpa)[match(paste(st$game_id, st$at_bat_index), wk)]
+  st$wpa <- .mlb_gs_wpa(keyed$wpa, st)
   .gs_core(games, .mlb_gs_edges(st, games), .mlb_gs_plays(st), .mlb_gs_players(st))
 }
 
 # ---- the baseball adapter: plate appearances onto the core's four inputs ----
+
+# `wpa` on the plate appearance that made it, one value per row of `st`. A value past
+# the game's last PA marks a file that keys each PA's WPA to the next index.
+.mlb_gs_wpa <- function(w, st) {
+  gid <- .gs_int(w$game_id)
+  idx <- .gs_int(w$at_bat_index)
+  val <- as.double(w$wpa)
+  known <- !is.na(st$at_bat_index)
+  last <- tapply(st$at_bat_index[known], st$game_id[known], max)
+  closing <- (idx > last[as.character(gid)] & !is.na(val)) %in% TRUE
+  idx <- idx - as.integer(gid %in% gid[closing])
+  val[match(paste(st$game_id, st$at_bat_index), paste(gid, idx))]
+}
 
 .MLB_GS_REQUIRED <- list(
   pbp = c(

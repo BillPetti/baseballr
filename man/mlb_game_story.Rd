@@ -15,7 +15,8 @@ or \code{.parquet}). Needs \code{game_pk}, \code{at_bat_index}, \code{inning},
 \code{away_score} (after it), \code{post_on_first_id}, \code{post_on_second_id},
 \code{post_on_third_id}, \code{batter_id}, \code{pitcher_id}, \code{event} and
 \code{description}. A plate appearance listed twice under the same \code{game_pk}
-and \code{at_bat_index} counts once.}
+and \code{at_bat_index} counts once. Pass complete games: \code{wpa} is lined up by
+each game's last plate appearance.}
 
 \item{schedule}{The games' schedule rows, from the \code{mlb_schedules} release
 (\verb{.../releases/download/mlb_schedules/mlb_schedule_<season>.rds}). Needs
@@ -156,12 +157,14 @@ runs scored on those plate appearances).
 
 The moment is the plate appearance with the largest absolute WPA (earliest
 on ties); with no WPA, the winner's first score after the last plate
-appearance it was level or behind after. The \code{mlb_wpa} release keys a plate
-appearance's WPA to the next one's \code{at_bat_index}, so it is moved back to
-the plate appearance that made it. The top performer is the player with the
-most WPA as batter (his side's view) and as pitcher (the other side's WPA,
-negated); ties go to the player with more plate appearances. The releases
-carry ids, not names, so \code{player_name} is \code{NA}.
+appearance it was level or behind after. \code{mlb_wpa} files published before
+the win probability added fix of December 2026 key a plate appearance's WPA
+to the next one's \code{at_bat_index}, with the last one's on a closing row past
+the game's end: such a game is recognized by that row and its values are
+moved back to the plate appearances that made them. The top performer is the
+player with the most WPA as batter (his side's view) and as pitcher (the
+other side's WPA, negated); ties go to the player with more plate
+appearances. The releases carry ids, not names, so \code{player_name} is \code{NA}.
 
 The periods are innings rebuilt from the running score, so \code{periods_agree}
 is \code{FALSE} when the plate appearances end on another score than the
