@@ -73,6 +73,13 @@
 
 ## Bug fixes
 
+- `mlb_pbp()` and `mlb_pbp_diff()` mark the last pitch of every at-bat in
+  `last.pitch.of.ab`. The column was `NA` for a whole at-bat when a
+  substitution, pickoff or other event without a pitch number came up in it,
+  about one at-bat in four. It also marked automatic balls and strikes, so an
+  intentional walk without a pitch had four "last" pitches. Now exactly one
+  pitch per at-bat is `"true"`, the other pitches are `"false"`, and events
+  that are not pitches are `NA`.
 - `load_umpire_ids()` (and its old name `get_umpire_ids_petti()`) no longer
   stops at 2022-09-07. It read a file that was last updated that day; it now
   reads the `mlb_officials` sportsdataverse-data release, which is updated

@@ -113,7 +113,7 @@ by the MLB Stats API at a pitch level between the start_timecode and end_timecod
    away_league_name \tab character \tab Away team league name. \cr
    batting_team \tab character \tab Team batting on the play (factor). \cr
    fielding_team \tab character \tab Team fielding on the play (factor). \cr
-   last.pitch.of.ab \tab character \tab Whether the pitch was the last of the at-bat (factor). \cr
+   last.pitch.of.ab \tab character \tab 'true' on the last pitch of the at-bat, 'false' on the others, NA on events that are not pitches. \cr
    pfxId \tab character \tab Pitch f/x tracking identifier. \cr
    details.trailColor \tab character \tab Gameday pitch trail color rgba string. \cr
    details.type.code \tab character \tab Pitch type code (e.g. 'SI', 'CH'). \cr
