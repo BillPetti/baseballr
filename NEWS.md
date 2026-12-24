@@ -44,6 +44,7 @@
     plate appearances, pitches, runner movements, schedules and Statcast
     pitches by season. `load_mlb_statcast()` returns the runner ids `on_1b`,
     `on_2b` and `on_3b` as integers (the release stores doubles).
+    `load_mlb_pbp()` has each play's `game_type` (`R` for the regular season).
   - `load_mlb_team_aliases()`: every CBS, Fox, MLB and Yahoo id and name for
     each MLB team, keyed on the ESPN team id (`team_id` stays character).
   - `load_mlb_leverage_index()` (2020+) and `load_mlb_oaa_direction()` (2015+,

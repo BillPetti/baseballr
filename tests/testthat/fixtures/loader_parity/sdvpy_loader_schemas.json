@@ -821,6 +821,10 @@
     [
      "post_on_third_id",
      "Int64"
+    ],
+    [
+     "game_type",
+     "String"
     ]
    ],
    "values": {
@@ -899,6 +903,10 @@
     "post_on_third_id": {
      "nulls": 63871,
      "sum": 3997659394.0
+    },
+    "game_type": {
+     "nulls": 0,
+     "n_unique": 5
     }
    }
   },
