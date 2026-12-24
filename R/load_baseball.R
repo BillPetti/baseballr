@@ -21,6 +21,7 @@
 #'   by season.
 #' * `load_mlb_team_aliases()`: every other source's ids and names for each
 #'   MLB team, keyed on the ESPN team id.
+#' * `load_lahman()`: any table of the Lahman Baseball Database, 1871 to 2025.
 #' * `load_mlb_leverage_index()`, `load_mlb_oaa_direction()` and the other
 #'   pre-computed model tables in [mlb_model_loaders].
 #'

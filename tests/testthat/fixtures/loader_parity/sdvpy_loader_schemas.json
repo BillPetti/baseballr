@@ -1,6 +1,6 @@
 {
- "sdvpy_commit": "afe1e4f46ac",
- "recorded_at": "2026-12-22",
+ "sdvpy_commit": "9df5a0f80fa",
+ "recorded_at": "2026-12-24",
  "loaders": [
   {
    "r": "load_mlb_expected_stats",
@@ -2571,31 +2571,31 @@
      "sum": 3342795.0
     },
     "batter": {
-     "nulls": 105130,
-     "n_unique": 9494
+     "nulls": 105705,
+     "n_unique": 9373
     },
     "play_type": {
      "nulls": 0,
      "n_unique": 28
     },
     "hit_trajectory": {
-     "nulls": 589401,
+     "nulls": 589165,
      "n_unique": 5
     },
     "fielded_position": {
-     "nulls": 451360,
-     "n_unique": 88
+     "nulls": 442136,
+     "n_unique": 114
     },
     "is_hit": {
      "nulls": 0,
-     "sum": 160363
+     "sum": 160500
     },
     "is_out": {
      "nulls": 0,
-     "sum": 407547
+     "sum": 407070
     },
     "strikeout_type": {
-     "nulls": 709715,
+     "nulls": 709510,
      "n_unique": 2
     },
     "is_sacrifice": {
@@ -2608,35 +2608,35 @@
     },
     "is_double_play": {
      "nulls": 0,
-     "sum": 11239
+     "sum": 11237
     },
     "rbi": {
      "nulls": 0,
-     "sum": 105367.0
+     "sum": 105368.0
     },
     "count_balls": {
-     "nulls": 299376,
-     "sum": 739324.0
+     "nulls": 299378,
+     "sum": 739315.0
     },
     "count_strikes": {
-     "nulls": 299376,
-     "sum": 681631.0
+     "nulls": 299378,
+     "sum": 681626.0
     },
     "pitch_sequence": {
      "nulls": 449464,
      "n_unique": 6738
     },
     "error_position": {
-     "nulls": 825569,
-     "n_unique": 20
+     "nulls": 825558,
+     "n_unique": 11
     },
     "unearned": {
      "nulls": 0,
-     "sum": 12662
+     "sum": 12663
     },
     "runs_scored": {
      "nulls": 0,
-     "sum": 115095.0
+     "sum": 115138.0
     },
     "scoring_runners": {
      "nulls": 0
@@ -2646,11 +2646,11 @@
     },
     "outs_on_play": {
      "nulls": 0,
-     "sum": 438170.0
+     "sum": 437692.0
     },
     "is_scoring_play": {
      "nulls": 0,
-     "sum": 88919
+     "sum": 88939
     },
     "description": {
      "nulls": 0,

@@ -22,12 +22,16 @@ test_that("every exported load_*() and chadwick_player_lu() result supports head
     if (grepl("/mlb_officials/", url)) data.table::as.data.table(officials) else fake()
   }
   local_mocked_bindings(rds_from_url = fake_rds, csv_from_url = fake)
+  # load_lahman() has no default table, and reads parquet instead of .rds
+  local_mocked_bindings(.read_parquet_url = fake)
+  local_mocked_bindings(check_installed = function(...) invisible(NULL), .package = "rlang")
+  args <- list(load_lahman = list("batting"))
 
   fns <- c(grep("^load_", getNamespaceExports("baseballr"), value = TRUE),
            "chadwick_player_lu")
   expect_gt(length(fns), 20)
   for (f in fns) {
-    x <- suppressMessages(suppressWarnings(getExportedValue("baseballr", f)()))
+    x <- suppressMessages(suppressWarnings(do.call(getExportedValue("baseballr", f), as.list(args[[f]]))))
     expect_s3_class(x, "baseballr_data")
     expect_false(inherits(x, "data.table"), label = f)
     expect_equal(nrow(tail(x)), 6L, label = f)
