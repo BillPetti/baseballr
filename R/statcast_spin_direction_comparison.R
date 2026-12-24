@@ -25,9 +25,9 @@
 #'   in 2026), so a low number changes nothing.
 #' @param pitcher_view (logical) `TRUE` (the default) gives the directions as
 #'   the pitcher sees them, `FALSE` as the batter does.
-#' @param board (data frame) A season of the `spin_direction` board already
-#'   loaded with [load_mlb_savant_leaderboard()], to compare several pairs
-#'   without reading it again. `NULL` (the default) loads it.
+#' @param board (data frame) The `spin_direction` board already loaded with
+#'   [load_mlb_savant_leaderboard()], to compare several pairs without reading
+#'   it again. Only the rows of `season` are used. `NULL` (the default) loads it.
 #' @return A `baseballr_data` tibble, the closest pairs first:
 #'
 #'    |col_name             |types     |description                                                                                  |
@@ -126,9 +126,13 @@ statcast_spin_direction_comparison <- function(season, pitch_a = "FF",
       check.names = FALSE
     )
   }
+  board <- as.data.frame(board)
+  # The board on the website has a year column where the release has season.
+  board_season <- board[["season"]] %||% board[["year"]] %||%
+    rep(season, nrow(board))
   sign <- if (isTRUE(pitcher_view)) 1 else -1
   one_pitch <- function(code) {
-    keep <- board$season == season & board$api_pitch_type == code &
+    keep <- board_season == season & board$api_pitch_type == code &
       board$n_pitches >= min_pitches
     board[which(keep), , drop = FALSE]
   }
