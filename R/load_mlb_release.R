@@ -41,7 +41,7 @@
 #'    |post_on_first_id  |integer   |Person id on first base after the plate appearance; null when unoccupied. |
 #'    |post_on_second_id |integer   |Person id on second base after the plate appearance; null when unoccupied. |
 #'    |post_on_third_id  |integer   |Person id on third base after the plate appearance; null when unoccupied. |
-#'    |game_type         |character |`R` regular season; `F`, `D`, `L` and `W` are the postseason rounds. |
+#'    |game_type         |character |`R` regular season; `F` wild card, `D` division series, `L` league championship series, `W` World Series. |
 #'
 #' @export
 #' @examples
