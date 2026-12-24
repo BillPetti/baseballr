@@ -44,6 +44,7 @@ A \code{baseballr_data} tibble:\tabular{lll}{
    post_on_first_id \tab integer \tab Person id on first base after the plate appearance; null when unoccupied. \cr
    post_on_second_id \tab integer \tab Person id on second base after the plate appearance; null when unoccupied. \cr
    post_on_third_id \tab integer \tab Person id on third base after the plate appearance; null when unoccupied. \cr
+   game_type \tab character \tab \code{R} regular season; \code{F} wild card, \code{D} division series, \code{L} league championship series, \code{W} World Series. \cr
 }
 }
 \description{

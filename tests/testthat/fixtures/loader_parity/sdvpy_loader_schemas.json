@@ -1,5 +1,5 @@
 {
- "sdvpy_commit": "9df5a0f80fa",
+ "sdvpy_commit": "e07f39e69c7",
  "recorded_at": "2026-12-24",
  "loaders": [
   {
@@ -821,6 +821,10 @@
     [
      "post_on_third_id",
      "Int64"
+    ],
+    [
+     "game_type",
+     "String"
     ]
    ],
    "values": {
@@ -899,6 +903,10 @@
     "post_on_third_id": {
      "nulls": 63871,
      "sum": 3997659394.0
+    },
+    "game_type": {
+     "nulls": 0,
+     "n_unique": 5
     }
    }
   },
@@ -1007,6 +1015,10 @@
     [
      "hardness",
      "String"
+    ],
+    [
+     "is_placeholder",
+     "Boolean"
     ]
    ],
    "values": {
@@ -1109,6 +1121,10 @@
     "hardness": {
      "nulls": 233137,
      "n_unique": 3
+    },
+    "is_placeholder": {
+     "nulls": 0,
+     "sum": 0
     }
    }
   },

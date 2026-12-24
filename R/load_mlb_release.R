@@ -41,6 +41,7 @@
 #'    |post_on_first_id  |integer   |Person id on first base after the plate appearance; null when unoccupied. |
 #'    |post_on_second_id |integer   |Person id on second base after the plate appearance; null when unoccupied. |
 #'    |post_on_third_id  |integer   |Person id on third base after the plate appearance; null when unoccupied. |
+#'    |game_type         |character |`R` regular season; `F` wild card, `D` division series, `L` league championship series, `W` World Series. |
 #'
 #' @export
 #' @examples
@@ -95,6 +96,7 @@ load_mlb_pbp <- function(seasons = most_recent_mlb_season(), ...,
 #'    |total_distance   |numeric   |Batted-ball distance travelled in feet. statsapi `hitData`, Statcast-era and batted balls only: null before 2015 and ~17% populated after, which is the share of pitches put in play rather than a coverage gap. |
 #'    |trajectory       |character |Batted-ball trajectory (`ground_ball`, `line_drive`, `fly_ball`, `popup`). Legacy scorer field, batted balls only: ~20% populated in every season back to 1988, and present long before Statcast. |
 #'    |hardness         |character |Scorer's contact-quality grade (`soft`, `medium`, `hard`). Legacy scorer field, batted balls only: ~20% populated in every season back to 1988, and present long before Statcast. |
+#'    |is_placeholder   |logical   |`TRUE` for each pitch of a plate appearance whose pitches look made up in MLB's own feed (1988 to 1999 only): one for a ball in play, three swinging strikes for a strikeout, four balls for a walk, in a long run of such plate appearances or through a 1999 game's extra innings. Intentional walks and hit batters among them are marked too. This is a SportsDataverse rule, not an MLB field; `FALSE` means the rule did not find it. Leave these rows out of pitch counts. |
 #'
 #' @export
 #' @examples
