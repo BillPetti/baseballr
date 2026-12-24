@@ -40,6 +40,10 @@ renamed.
     run-expectancy table; it scored that state 0. An event with no next state
     in its half-inning still scores 0, and `linear_weights_savant()` leaves
     the `NA` events out of its means.
+  - `mlb_pbp()` and `mlb_pbp_diff()` fill `last.pitch.of.ab` for every at-bat
+    that has a pitch; about one at-bat in four was `NA`. `mlb_pbp_diff()` keeps
+    each event in its own at-bat and returns the count before the pitch, as
+    documented.
   - Warnings raised while a wrapper parses are now passed on as a
     `baseballr_warning` that names the function, and the function still
     returns its data. 29 wrappers used to drop these warnings with no
