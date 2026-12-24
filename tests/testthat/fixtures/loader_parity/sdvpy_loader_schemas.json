@@ -1015,6 +1015,10 @@
     [
      "hardness",
      "String"
+    ],
+    [
+     "is_placeholder",
+     "Boolean"
     ]
    ],
    "values": {
@@ -1117,6 +1121,10 @@
     "hardness": {
      "nulls": 233137,
      "n_unique": 3
+    },
+    "is_placeholder": {
+     "nulls": 0,
+     "sum": 0
     }
    }
   },

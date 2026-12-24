@@ -96,6 +96,7 @@ load_mlb_pbp <- function(seasons = most_recent_mlb_season(), ...,
 #'    |total_distance   |numeric   |Batted-ball distance travelled in feet. statsapi `hitData`, Statcast-era and batted balls only: null before 2015 and ~17% populated after, which is the share of pitches put in play rather than a coverage gap. |
 #'    |trajectory       |character |Batted-ball trajectory (`ground_ball`, `line_drive`, `fly_ball`, `popup`). Legacy scorer field, batted balls only: ~20% populated in every season back to 1988, and present long before Statcast. |
 #'    |hardness         |character |Scorer's contact-quality grade (`soft`, `medium`, `hard`). Legacy scorer field, batted balls only: ~20% populated in every season back to 1988, and present long before Statcast. |
+#'    |is_placeholder   |logical   |`TRUE` for each pitch of a plate appearance whose pitches look made up in MLB's own feed (1988 to 1999 only): one for a ball in play, three swinging strikes for a strikeout, four balls for a walk, many in a row. This is a SportsDataverse rule, not an MLB field; `FALSE` means the rule did not find it. Leave these rows out of pitch counts. |
 #'
 #' @export
 #' @examples
