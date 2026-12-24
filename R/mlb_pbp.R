@@ -119,7 +119,7 @@
 #'  |away_league_name               |character |Away team league name.                                            |
 #'  |batting_team                   |character |Team batting on the play (factor).                               |
 #'  |fielding_team                  |character |Team fielding on the play (factor).                              |
-#'  |last.pitch.of.ab               |character |'true' on the last pitch of the at-bat, 'false' on the others, NA on events that are not pitches. |
+#'  |last.pitch.of.ab               |character |'true' on the last pitch of the at-bat so far, 'false' on its other pitches, NA on events that are not pitches (including automatic balls and strikes). An at-bat without a pitch has no 'true'. |
 #'  |pfxId                          |character |Pitch f/x tracking identifier.                                    |
 #'  |details.trailColor             |character |Gameday pitch trail color rgba string.                            |
 #'  |details.type.code              |character |Pitch type code (e.g. 'CU', 'SI').                              |

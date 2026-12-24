@@ -1,7 +1,7 @@
-# last.pitch.of.ab on a real game, cut to five at-bats (fixtures/mlb_pbp/README.md).
+# last.pitch.of.ab on two real games, cut to five at-bats each (fixtures/mlb_pbp/README.md).
 
-last_pitch_payload <- function() {
-  path <- testthat::test_path("fixtures", "mlb_pbp", "feed_live_778035.json.gz")
+last_pitch_payload <- function(game_pk = 778035) {
+  path <- testthat::test_path("fixtures", "mlb_pbp", paste0("feed_live_", game_pk, ".json.gz"))
   function(url, ...) {
     jsonlite::fromJSON(readLines(gzfile(path), warn = FALSE, encoding = "UTF-8"))
   }
@@ -37,4 +37,37 @@ test_that("mlb_pbp_diff() marks the last pitch the same way", {
     x <- mlb_pbp_diff(778035, start_timecode = "20250601_000000", end_timecode = "20250601_010000")
   )
   expect_last_pitch(x)
+})
+
+test_that("mlb_pbp_diff() keeps each event in its own at-bat", {
+  skip_on_cran()
+  # In this game the last pitch of an at-bat has no endTime.
+  local_mocked_bindings(mlb_api_call = last_pitch_payload(317873))
+  expect_no_warning(
+    x <- mlb_pbp_diff(317873, start_timecode = "20120417_000000", end_timecode = "20120417_010000")
+  )
+  expect_true(any(is.na(x$endTime)))
+
+  ab <- as.integer(as.character(x$atBatIndex))
+  expect_equal(as.vector(table(ab)), c(4, 1, 1, 6, 5))
+  expect_equal(sort(ab[x$last.pitch.of.ab %in% "true"]), 15:19)
+
+  # Base runners, counts and row order too.
+  expect_equal(x, mlb_pbp(game_pk = 317873), ignore_attr = c("baseballr_timestamp", "baseballr_type"))
+})
+
+test_that("mlb_pbp_diff() reads a feed without end times", {
+  skip_on_cran()
+  payload <- last_pitch_payload(317873)
+  no_end_times <- function(url, ...) {
+    out <- payload(url)
+    plays <- out$liveData$plays$allPlays
+    plays$playEndTime <- NULL
+    plays$playEvents <- lapply(plays$playEvents, function(e) e[setdiff(names(e), "endTime")])
+    out$liveData$plays$allPlays <- plays
+    out
+  }
+  local_mocked_bindings(mlb_api_call = no_end_times)
+  x <- mlb_pbp_diff(317873, start_timecode = "20120417_000000", end_timecode = "20120417_010000")
+  expect_equal(sort(as.integer(as.character(x$atBatIndex[x$last.pitch.of.ab %in% "true"]))), 15:19)
 })
