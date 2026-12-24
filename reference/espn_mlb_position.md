@@ -159,7 +159,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_position(position_id = 1)
 #> ── ESPN MLB Position from ESPN.com ────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-23 20:45:07 UTC
+#> ℹ Data updated: 2026-12-24 00:42:20 UTC
 #> # A tibble: 1 × 7
 #>   position_id name    display_name abbreviation leaf  parent_ref league
 #>   <chr>       <chr>   <chr>        <chr>        <lgl> <chr>      <chr> 

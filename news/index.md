@@ -113,6 +113,33 @@
 
 ### Bug fixes
 
+- [`mlb_pbp()`](https://billpetti.github.io/baseballr/reference/mlb_pbp.md)
+  and
+  [`mlb_pbp_diff()`](https://billpetti.github.io/baseballr/reference/mlb_pbp_diff.md)
+  mark the last pitch of every at-bat in `last.pitch.of.ab`. The column
+  was `NA` for a whole at-bat when a substitution, pickoff or other
+  event without a pitch number came up in it, about one at-bat in five
+  (two in five since 2023). It also marked automatic balls and strikes,
+  so an intentional walk without a pitch had four “last” pitches. Now
+  every at-bat that has a pitch has exactly one `"true"`, its other
+  pitches are `"false"`, and events that are not pitches are `NA`.
+
+- [`mlb_pbp_diff()`](https://billpetti.github.io/baseballr/reference/mlb_pbp_diff.md)
+  ties each event to its own at-bat by position, as
+  [`mlb_pbp()`](https://billpetti.github.io/baseballr/reference/mlb_pbp.md)
+  does. It matched them on end times, so a pitch without one was put in
+  the next at-bat (mostly in 2010-2014 games), and two at-bats that
+  ended at the same time had their rows doubled. It also left base
+  runners off most events of an at-bat and, in some games, copied them
+  from a later at-bat onto plays with the bases empty. Games whose feed
+  has no end times (before
+
+  2010. now work too. Its `count.balls.start` and `count.strikes.start`
+        are the count before the pitch, as documented, not after it, and
+        events without a pitch number are sorted in their place in the
+        at-bat instead of last. Both functions now return the same rows,
+        in the same order, for the same game.
+
 - [`load_umpire_ids()`](https://billpetti.github.io/baseballr/reference/load_umpire_ids.md)
   (and its old name
   [`get_umpire_ids_petti()`](https://billpetti.github.io/baseballr/reference/get_umpire_ids_petti.md))

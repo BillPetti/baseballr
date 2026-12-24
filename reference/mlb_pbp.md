@@ -137,7 +137,7 @@ function.
 | away_league_name | character | Away team league name. |
 | batting_team | character | Team batting on the play (factor). |
 | fielding_team | character | Team fielding on the play (factor). |
-| last.pitch.of.ab | character | Whether the pitch was the last of the at-bat (factor). |
+| last.pitch.of.ab | character | 'true' on the last pitch of the at-bat so far, 'false' on its other pitches, NA on events that are not pitches (including automatic balls and strikes). An at-bat without a pitch has no 'true'. |
 | pfxId | character | Pitch f/x tracking identifier. |
 | details.trailColor | character | Gameday pitch trail color rgba string. |
 | details.type.code | character | Pitch type code (e.g. 'CU', 'SI'). |
@@ -199,7 +199,7 @@ function.
 # \donttest{
   try(mlb_pbp(game_pk = 632970))
 #> ── MLB Play-by-Play data from MLB.com ─────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-23 20:47:07 UTC
+#> ℹ Data updated: 2026-12-24 00:43:54 UTC
 #> # A tibble: 336 × 156
 #>    game_pk game_date  index startTime       endTime isPitch type  playId
 #>      <dbl> <chr>      <int> <chr>           <chr>   <lgl>   <chr> <chr> 

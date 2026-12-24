@@ -171,11 +171,11 @@ Saiem Gilani
 ``` r
 # \donttest{
   espn_mlb_season_draft(season = 2024)
-#> ✖ 2026-12-23 20:45:08.855988: espn_mlb_season_draft(): Failed to retrieve ESPN mlb season draft top-level for season=2024
+#> ✖ 2026-12-24 00:42:21.930366: espn_mlb_season_draft(): Failed to retrieve ESPN mlb season draft top-level for season=2024
 #> ✖ Args: league = "mlb", season = 2024
 #> ✖ Error: HTTP 404 Not Found from https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/draft
 #> ── ESPN MLB Season Draft (top-level) ──────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-23 20:45:08 UTC
+#> ℹ Data updated: 2026-12-24 00:42:21 UTC
 #> # A tibble: 0 × 0
 # }
 ```

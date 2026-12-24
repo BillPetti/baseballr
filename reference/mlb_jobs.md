@@ -44,7 +44,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_jobs(job_type='UMPR'))
 #> ── MLB Jobs data from MLB.com ─────────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-23 20:47:02 UTC
+#> ℹ Data updated: 2026-12-24 00:43:49 UTC
 #> # A tibble: 98 × 8
 #>    jersey_number job    job_code title  person_id person_full_name
 #>    <chr>         <chr>  <chr>    <chr>      <int> <chr>           
