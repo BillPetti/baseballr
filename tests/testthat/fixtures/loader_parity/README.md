@@ -19,12 +19,14 @@ export SDV_PY_ROOT=<sportsdataverse-py checkout>
 uv run --project "$SDV_PY_ROOT" python data-raw/parity_loader_schemas.py
 ```
 
-Captured 2026-12-22 from sportsdataverse-py `afe1e4f46ac` (origin/main; the commit and date are in the file).
+Captured 2026-12-24 from sportsdataverse-py `9df5a0f80fa` (origin/main; the commit and date are in the file).
 Pinned seasons: 2020 for the per-season MLB tables (the short season, so the smallest files) and 2024 for the NCAA
-tables and the team-group tables. The entries that changed since the capture earlier that day are the tables
-republished that evening: `load_mlb_wpa` (recomputed, each value on the plate appearance that made it, so each
-of the 898 games lost its closing row), `load_mlb_leverage_index` (`leverage_index` values), `load_mlb_we_table` (a column
-sum's last digits) and `load_ncaa_baseball_pbp` (corrected play types and the columns built from them; same rows).
+tables and the team-group tables. The one entry that changed since the capture of 2026-12-22 is
+`load_ncaa_baseball_pbp`: its release was rebuilt on 2026-12-23 (US Eastern) with a corrected reading of the play
+text, so batter names, fielders, outs and the columns built from them moved; same rows and columns.
+
+sportsdataverse-py's `load_mlb_pbp` also returns `game_type`, which it joins from the `mlb_schedules` release. That
+column is not in the `mlb_pbp` files, so the script leaves it out.
 
 | Loaders | Release tags | What baseballr reads |
 |---|---|---|

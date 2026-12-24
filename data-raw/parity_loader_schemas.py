@@ -95,6 +95,10 @@ LOADERS = [
     ("load_mlb_park_dimensions", "load_mlb_park_dimensions", None),
 ]
 
+# Columns the sdv-py loader adds from another release after the read. They are not in the release file, which is what
+# this fixture pins, so they are left out of the entry.
+ADDED_BY_LOADER = {"load_mlb_pbp": ["game_type"]}  # joined from the season's mlb_schedules
+
 
 def _commit() -> str:
     if os.environ.get("SDV_PY_COMMIT"):
@@ -124,6 +128,7 @@ def main() -> None:
     for r_name, py_name, season in LOADERS:
         fn = getattr(mlb, py_name)
         df = fn() if season is None else fn(seasons=season)
+        df = df.drop(ADDED_BY_LOADER.get(py_name, []))
         if df.height == 0:
             raise RuntimeError(
                 f"{py_name}({season}) returned no rows; pick another season"
