@@ -106,7 +106,7 @@
 #'  |away_league_name               |character |Away team league name.                                            |
 #'  |batting_team                   |character |Team batting on the play (factor).                               |
 #'  |fielding_team                  |character |Team fielding on the play (factor).                              |
-#'  |last.pitch.of.ab               |character |Whether the pitch was the last of the at-bat (factor).            |
+#'  |last.pitch.of.ab               |character |'true' on the last pitch of the at-bat so far, 'false' on its other pitches, NA on events that are not pitches (including automatic balls and strikes). An at-bat without a pitch has no 'true'. |
 #'  |pfxId                          |character |Pitch f/x tracking identifier.                                    |
 #'  |details.trailColor             |character |Gameday pitch trail color rgba string.                            |
 #'  |details.type.code              |character |Pitch type code (e.g. 'SI', 'CH').                              |
@@ -178,10 +178,16 @@ mlb_pbp_diff <- function(
         jsonlite::toJSON() |> 
         jsonlite::fromJSON(flatten = TRUE)
       
-      plays <- payload$liveData$plays$allPlays$playEvents |> 
-        dplyr::bind_rows()
-      
+      # Keep each event tied to its at-bat by POSITION, as mlb_pbp() does.
+      # Joining on endTime == playEndTime put events in a neighboring at-bat
+      # when no event ended at the at-bat's own end time.
+      play_events <- payload$liveData$plays$allPlays$playEvents
+      names(play_events) <- as.character(seq_along(play_events))
+      plays <- play_events |>
+        dplyr::bind_rows(.id = "ab_row")
+
       at_bats <- payload$liveData$plays$allPlays
+      at_bats$ab_row <- as.character(seq_len(nrow(at_bats)))
       
       current <- payload$liveData$plays$currentPlay
       
@@ -213,10 +219,10 @@ mlb_pbp_diff <- function(
         dplyr::select(-c(tidyr::one_of(list_columns)))
       
       pbp <- plays |>
-        dplyr::left_join(at_bats, by = c("endTime" = "playEndTime"))
+        dplyr::left_join(at_bats, by = "ab_row") |>
+        dplyr::select(-dplyr::any_of(c("ab_row", "playEndTime")))
       
       pbp <- pbp |>
-        tidyr::fill("atBatIndex":"matchup.splits.menOnBase", .direction = "up") |>
         dplyr::mutate(
           game_pk = game_pk,
           game_date = substr(payload$gameData$datetime$dateTime, 1, 10)) |>
@@ -260,8 +266,7 @@ mlb_pbp_diff <- function(
       pbp <- pbp |>
         dplyr::group_by(.data$atBatIndex) |>
         dplyr::mutate(
-          last.pitch.of.ab =  ifelse(.data$pitchNumber == max(.data$pitchNumber), "true", "false"),
-          last.pitch.of.ab = factor(.data$last.pitch.of.ab)) |>
+          last.pitch.of.ab = .last_pitch_of_ab(.data$isPitch, .data$pitchNumber)) |>
         dplyr::ungroup()
       
       pbp <- dplyr::bind_rows(baseballr::stats_api_live_empty_df, pbp)
@@ -294,7 +299,19 @@ mlb_pbp_diff <- function(
           "count.outs.start" = "count.outs.x",
           "count.balls.end" = "count.balls.y",
           "count.strikes.end" = "count.strikes.y",
-          "count.outs.end" = "count.outs.y") |>
+          "count.outs.end" = "count.outs.y")
+
+      # The event counts are POST-event; the count before a pitch is the previous
+      # event's, 0-0 at the start of the at-bat, as in mlb_pbp() (#131, #252).
+      pbp <- pbp |>
+        dplyr::group_by(.data$game_pk, .data$atBatIndex) |>
+        dplyr::arrange(.data$index, .by_group = TRUE) |>
+        dplyr::mutate(
+          count.balls.start = dplyr::lag(.data$count.balls.start, default = 0),
+          count.strikes.start = dplyr::lag(.data$count.strikes.start, default = 0)
+        ) |>
+        dplyr::ungroup() |>
+        dplyr::arrange(desc(.data$atBatIndex), desc(.data$index)) |>
         make_baseballr_data("MLB Play-by-Play diff data from MLB.com",Sys.time())
     },
     error = function(e) {

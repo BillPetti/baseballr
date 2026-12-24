@@ -119,7 +119,7 @@
 #'  |away_league_name               |character |Away team league name.                                            |
 #'  |batting_team                   |character |Team batting on the play (factor).                               |
 #'  |fielding_team                  |character |Team fielding on the play (factor).                              |
-#'  |last.pitch.of.ab               |character |Whether the pitch was the last of the at-bat (factor).            |
+#'  |last.pitch.of.ab               |character |'true' on the last pitch of the at-bat so far, 'false' on its other pitches, NA on events that are not pitches (including automatic balls and strikes). An at-bat without a pitch has no 'true'. |
 #'  |pfxId                          |character |Pitch f/x tracking identifier.                                    |
 #'  |details.trailColor             |character |Gameday pitch trail color rgba string.                            |
 #'  |details.type.code              |character |Pitch type code (e.g. 'CU', 'SI').                              |
@@ -289,8 +289,7 @@ mlb_pbp <- function(game_pk, add_base_state = FALSE) {
       pbp <- pbp |>
         dplyr::group_by(.data$atBatIndex) |>
         dplyr::mutate(
-          last.pitch.of.ab =  ifelse(.data$pitchNumber == max(.data$pitchNumber), "true", "false"),
-          last.pitch.of.ab = factor(.data$last.pitch.of.ab)) |>
+          last.pitch.of.ab = .last_pitch_of_ab(.data$isPitch, .data$pitchNumber)) |>
         dplyr::ungroup()
       
       pbp <- dplyr::bind_rows(baseballr::stats_api_live_empty_df, pbp)
@@ -369,3 +368,12 @@ mlb_pbp <- function(game_pk, add_base_state = FALSE) {
 #' @keywords legacy
 #' @export
 get_pbp_mlb <- mlb_pbp
+
+# One at-bat's `last.pitch.of.ab`: "true" on its last pitch, "false" on its other
+# pitches, NA on every other event. `pitchNumber` alone cannot say which is last:
+# substitutions and pickoffs have none, and an automatic ball or strike repeats
+# the number of the pitch before it (0 when there was none).
+.last_pitch_of_ab <- function(is_pitch, pitch_number) {
+  number <- ifelse(is_pitch %in% TRUE, pitch_number, NA)
+  ifelse(number == max(number, 0, na.rm = TRUE), "true", "false")
+}
