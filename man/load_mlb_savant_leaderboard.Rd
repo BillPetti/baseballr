@@ -31,7 +31,7 @@ are given, \code{NULL} after writing the table), with \code{season}, \code{varia
 then Baseball Savant's own columns for that board in snake case.\tabular{lll}{
    col_name \tab types \tab description \cr
    season \tab integer \tab Season (year). \cr
-   variant \tab character \tab Which view of the board the row comes from, such as \code{"batter"}, \code{"pitcher"}, \code{"all"} or a position. \cr
+   variant \tab character \tab Which view of the board the row comes from, in Baseball Savant's own words (see \emph{Details}). \cr
 }
 }
 \description{

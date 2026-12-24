@@ -82,6 +82,8 @@
 #'   account of the same game. Keep `stattype == "value"` before adding
 #'   anything up.
 #' * `NA` in a statistic means it is unknown, not zero.
+#' * Every season of `plays` is more than most computers can hold at once. Give
+#'   `dbConnection` and `tablename` to write them to a database a season at a time.
 #' * A player on an All-Star roster (`ALS`, `NLS`) is also on their own team's
 #'   in `rosters`.
 #' * Person ids are Retrosheet's. [chadwick_player_lu()] has them as

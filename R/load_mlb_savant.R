@@ -42,7 +42,7 @@
 #'    |col_name |types     |description                                                                                       |
 #'    |:--------|:---------|:-------------------------------------------------------------------------------------------------|
 #'    |season   |integer   |Season (year).                                                                                    |
-#'    |variant  |character |Which view of the board the row comes from, such as `"batter"`, `"pitcher"`, `"all"` or a position. |
+#'    |variant  |character |Which view of the board the row comes from, in Baseball Savant's own words (see *Details*).         |
 #'
 #' @details
 #' ## Boards

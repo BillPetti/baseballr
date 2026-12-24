@@ -87,6 +87,8 @@ column separates the regular season from All-Star and postseason games.
 account of the same game. Keep \code{stattype == "value"} before adding
 anything up.
 \item \code{NA} in a statistic means it is unknown, not zero.
+\item Every season of \code{plays} is more than most computers can hold at once. Give
+\code{dbConnection} and \code{tablename} to write them to a database a season at a time.
 \item A player on an All-Star roster (\code{ALS}, \code{NLS}) is also on their own team's
 in \code{rosters}.
 \item Person ids are Retrosheet's. \code{\link[=chadwick_player_lu]{chadwick_player_lu()}} has them as
