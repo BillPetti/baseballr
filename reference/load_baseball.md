@@ -41,6 +41,9 @@
   every other source's ids and names for each MLB team, keyed on the
   ESPN team id.
 
+- [`load_lahman()`](https://billpetti.github.io/baseballr/reference/load_lahman.md):
+  any table of the Lahman Baseball Database, 1871 to 2025.
+
 - [`load_mlb_leverage_index()`](https://billpetti.github.io/baseballr/reference/load_mlb_leverage_index.md),
   [`load_mlb_oaa_direction()`](https://billpetti.github.io/baseballr/reference/load_mlb_oaa_direction.md)
   and the other pre-computed model tables in

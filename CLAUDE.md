@@ -74,6 +74,12 @@ There are 16 `load_mlb_*` loaders, all mirroring sportsdataverse-py’s
   (`R/load_parks.R`) reads the `mlb_parks` release; `venue_id` is
   integer.
 
+`load_lahman(table)` (`R/load_lahman.R`) reads one of the 27 Lahman
+Baseball Database tables from the `mlb_lahman` release. That release has
+parquet files only, so it is the one loader that needs `arrow`
+(Suggests). The data is CC BY-SA 3.0 (credit SABR, share alike): never
+bundle it in this MIT package.
+
 [`load_umpire_ids()`](https://billpetti.github.io/baseballr/reference/load_umpire_ids.md)
 (and its legacy alias
 [`get_umpire_ids_petti()`](https://billpetti.github.io/baseballr/reference/get_umpire_ids_petti.md))

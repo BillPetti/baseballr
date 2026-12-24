@@ -147,6 +147,11 @@ data repository
   **Download a data frame of supplemental data about MLB games since
   2008.**
 
+- [`load_lahman()`](https://billpetti.github.io/baseballr/reference/load_lahman.md)
+  :
+
+  **Load a table of the Lahman Baseball Database**
+
 - [`load_mlb_group_aliases()`](https://billpetti.github.io/baseballr/reference/load_mlb_group_aliases.md)
   :
 

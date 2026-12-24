@@ -113,9 +113,11 @@ season-by-season league, division and conference memberships
 [`load_mlb_group_seasons()`](https://billpetti.github.io/baseballr/reference/load_mlb_group_seasons.md),
 [`load_mlb_group_aliases()`](https://billpetti.github.io/baseballr/reference/load_mlb_group_aliases.md),
 [`load_mlb_team_group_seasons()`](https://billpetti.github.io/baseballr/reference/load_mlb_team_group_seasons.md)
-and their `load_ncaa_baseball_*()` twins) and MLB park dimensions by
-season
-([`load_mlb_park_dimensions()`](https://billpetti.github.io/baseballr/reference/load_mlb_park_dimensions.md)).
+and their `load_ncaa_baseball_*()` twins), MLB park dimensions by season
+([`load_mlb_park_dimensions()`](https://billpetti.github.io/baseballr/reference/load_mlb_park_dimensions.md)),
+and any table of the Lahman Baseball Database, 1871 to 2025
+([`load_lahman()`](https://billpetti.github.io/baseballr/reference/load_lahman.md);
+data copyright SABR, CC BY-SA 3.0).
 
 For example, if you want to see the standings for a specific MLB
 division on a given date, you can use the
@@ -576,6 +578,11 @@ data repository
 
   **Download a data frame of supplemental data about MLB games since
   2008.**
+
+- [`load_lahman()`](https://billpetti.github.io/baseballr/reference/load_lahman.md)
+  :
+
+  **Load a table of the Lahman Baseball Database**
 
 - [`load_mlb_group_aliases()`](https://billpetti.github.io/baseballr/reference/load_mlb_group_aliases.md)
   :

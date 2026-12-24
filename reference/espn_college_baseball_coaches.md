@@ -132,7 +132,7 @@ Saiem Gilani
 # \donttest{
   try(espn_college_baseball_coaches(season = 2025))
 #> ── ESPN COLLEGE-BASEBALL Coaches from ESPN.com ────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-24 00:40:29 UTC
+#> ℹ Data updated: 2026-12-24 10:14:08 UTC
 #> # A tibble: 0 × 0
 # }
 ```

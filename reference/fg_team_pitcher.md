@@ -657,7 +657,7 @@ A data frame of pitcher data.
 # \donttest{
   try(fg_team_pitcher(startseason = 2015, endseason = 2015, qual = 150))
 #> ── MLB Team Pitching data from FanGraphs.com ──────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-24 00:42:44 UTC
+#> ℹ Data updated: 2026-12-24 10:15:47 UTC
 #> # A tibble: 30 × 535
 #>    Season team_name SeasonMin SeasonMax     W     L   ERA     G    GS
 #>     <int> <chr>         <int>     <int> <int> <int> <dbl> <int> <int>
