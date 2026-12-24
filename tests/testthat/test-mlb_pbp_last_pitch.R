@@ -37,6 +37,8 @@ test_that("mlb_pbp_diff() marks the last pitch the same way", {
     x <- mlb_pbp_diff(778035, start_timecode = "20250601_000000", end_timecode = "20250601_010000")
   )
   expect_last_pitch(x)
+  # Counts and row order too: this game has events without a pitch number.
+  expect_equal(x, mlb_pbp(game_pk = 778035), ignore_attr = c("baseballr_timestamp", "baseballr_type"))
 })
 
 test_that("mlb_pbp_diff() keeps each event in its own at-bat", {
@@ -49,10 +51,12 @@ test_that("mlb_pbp_diff() keeps each event in its own at-bat", {
   expect_true(any(is.na(x$endTime)))
 
   ab <- as.integer(as.character(x$atBatIndex))
-  expect_equal(as.vector(table(ab)), c(4, 1, 1, 6, 5))
-  expect_equal(sort(ab[x$last.pitch.of.ab %in% "true"]), 15:19)
+  expect_equal(as.vector(table(ab)), c(4, 1, 1, 5, 5))
+  expect_equal(sort(ab[x$last.pitch.of.ab %in% "true"]), c(15, 16, 17, 19, 23))
 
-  # Base runners, counts and row order too.
+  # At-bat 19 ends with the bases empty; the next one kept has a runner on first.
+  expect_true(all(is.na(x$matchup.postOnFirst.id[ab == 19])))
+  expect_false(anyNA(x$matchup.postOnFirst.id[ab != 19]))
   expect_equal(x, mlb_pbp(game_pk = 317873), ignore_attr = c("baseballr_timestamp", "baseballr_type"))
 })
 
@@ -69,5 +73,5 @@ test_that("mlb_pbp_diff() reads a feed without end times", {
   }
   local_mocked_bindings(mlb_api_call = no_end_times)
   x <- mlb_pbp_diff(317873, start_timecode = "20120417_000000", end_timecode = "20120417_010000")
-  expect_equal(sort(as.integer(as.character(x$atBatIndex[x$last.pitch.of.ab %in% "true"]))), 15:19)
+  expect_equal(sort(as.integer(as.character(x$atBatIndex[x$last.pitch.of.ab %in% "true"]))), c(15, 16, 17, 19, 23))
 })
