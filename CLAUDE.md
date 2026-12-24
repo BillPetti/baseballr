@@ -62,6 +62,11 @@ There are 16 `load_mlb_*` loaders, all mirroring sportsdataverse-py's
 - `load_mlb_park_dimensions()` (`R/load_parks.R`) reads the `mlb_parks` release;
   `venue_id` is integer.
 
+`load_lahman(table)` (`R/load_lahman.R`) reads one of the 27 Lahman Baseball
+Database tables from the `mlb_lahman` release. That release has parquet files
+only, so it is the one loader that needs `arrow` (Suggests). The data is CC BY-SA
+3.0 (credit SABR, share alike): never bundle it in this MIT package.
+
 `load_umpire_ids()` (and its legacy alias `get_umpire_ids_petti()`) reads the
 `mlb_officials` release, the one sportsdataverse-py's `load_mlb_officials()`
 returns as it is, and renames it to the columns the function has always

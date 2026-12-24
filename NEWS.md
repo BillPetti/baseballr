@@ -2,6 +2,14 @@
 
 ## New features
 
+- `load_lahman()`: any of the 27 tables of the Lahman Baseball Database, 2025
+  edition (season batting, pitching and fielding from 1871, with teams,
+  managers, awards, Hall of Fame voting and the postseason, Negro Leagues
+  included), e.g. `load_lahman("batting")`. It reads the `mlb_lahman`
+  sportsdataverse-data release, the files sportsdataverse-py's
+  `load_mlb_lahman_*()` functions read, and needs the arrow package. The data
+  is copyright SABR and licensed CC BY-SA 3.0, separately from the package:
+  credit SABR and share adaptations under the same license.
 - The MLB model-table loaders take `season_type = "regular"` (default) or
   `"postseason"`: `load_mlb_expected_stats()`, `load_mlb_expected_hr()`,
   `load_mlb_stuff_plus()`, `load_mlb_command_plus()`, `load_mlb_xera()`,

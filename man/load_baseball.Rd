@@ -23,6 +23,7 @@ appearances, pitches, runner movements), schedules and Statcast pitches
 by season.
 \item \code{load_mlb_team_aliases()}: every other source's ids and names for each
 MLB team, keyed on the ESPN team id.
+\item \code{load_lahman()}: any table of the Lahman Baseball Database, 1871 to 2025.
 \item \code{load_mlb_leverage_index()}, \code{load_mlb_oaa_direction()} and the other
 pre-computed model tables in \link{mlb_model_loaders}.
 }
