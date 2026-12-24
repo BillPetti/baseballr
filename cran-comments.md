@@ -7,7 +7,7 @@ renamed.
   Suggests/Enhances imported in NAMESPACE: 'stats'": `stats` moves from
   `Suggests` to `Imports`.
 
-* **New loaders (24).** All read public GitHub release assets.
+* **New loaders (27).** All read public GitHub release assets.
   - League, division and conference memberships by season:
     `load_mlb_groups()`, `load_mlb_group_seasons()`,
     `load_mlb_group_aliases()`, `load_mlb_team_group_seasons()` and their
@@ -23,6 +23,11 @@ renamed.
     `load_ncaa_baseball_team_stats()` and `load_ncaa_baseball_rosters()`.
   - `load_lahman()`: the tables of the Lahman Baseball Database. The data is
     downloaded, not bundled; its own license (CC BY-SA 3.0) is in the help page.
+  - `load_mlb_team_ids()`: team ids by season, adapted from the Lahman teams
+    table when it is called, under the same license.
+  - `load_mlb_retrosheet()`: Retrosheet tables, downloaded, not bundled.
+    Retrosheet's required notice is in the help page.
+  - `load_mlb_savant_leaderboard()`: Baseball Savant leaderboards by season.
   - `load_ncaa_baseball_teams()` gains a `seasons` argument; its default
     (`seasons = NULL`) returns the same all-years lookup as before.
 
@@ -30,6 +35,9 @@ renamed.
   `season_type = "regular"` (default) or `"postseason"`; the MLB model-table
   and release loaders now error on unused `...` arguments instead of
   ignoring them.
+
+* **New function.** `statcast_spin_direction_comparison()`: the spin directions
+  of two pitches compared for each pitcher, from a public release asset.
 
 * **New function.** `mlb_game_story()`: how the winner won an MLB game, in
   runs (starters' and bullpens' runs saved, the decisive plate appearance,
