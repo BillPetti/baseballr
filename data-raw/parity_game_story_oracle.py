@@ -23,7 +23,8 @@ test needs neither arrow nor sdv-py.
 
 Run: ``export SDV_PY_ROOT=<sdv-py checkout>; "$SDV_PY_ROOT/.venv/Scripts/python.exe" data-raw/parity_game_story_oracle.py``
 (``GAME_STORY_DATA=<dir>`` reads ``mlb_{pbp,schedule,wpa,re24}_<season>.parquet`` from a local copy of the
-releases instead of downloading them; ``GAME_STORY_RSCRIPT`` names the R binary, default ``Rscript``).
+releases instead of downloading them; ``GAME_STORY_STORED_INPUTS=1`` keeps the inputs already in the ``.rds`` and
+refreshes only the oracle; ``GAME_STORY_RSCRIPT`` names the R binary, default ``Rscript``).
 """
 
 import datetime
@@ -108,7 +109,28 @@ def _games(name: str) -> pl.DataFrame:
     return pl.concat(parts, how="vertical_relaxed")
 
 
-pbp, sched, wpa, re24 = (_games(k) for k in ("pbp", "schedule", "wpa", "re24"))
+def _rscript(code: str, tmp: str) -> None:
+    f = (
+        pathlib.Path(tmp) / "run.R"
+    )  # a script file: a multi-line -e crashes Rscript on Windows
+    f.write_text(code, encoding="utf-8")
+    subprocess.run(
+        [os.environ.get("GAME_STORY_RSCRIPT", "Rscript"), str(f)], check=True
+    )
+
+
+def _stored_inputs() -> dict[str, pl.DataFrame]:
+    """The fixture's own inputs, every case included."""
+    with tempfile.TemporaryDirectory() as tmp:
+        t = pathlib.Path(tmp).as_posix()
+        _rscript(
+            f"""
+            x <- readRDS("{(OUT / "game_story.rds").as_posix()}")$inputs
+            for (k in names(x)) arrow::write_parquet(x[[k]], file.path("{t}", paste0(k, ".parquet")))
+            """,
+            tmp,
+        )
+        return {k: pl.read_parquet(f"{t}/{k}.parquet", memory_map=False) for k in COLS}
 
 
 def _null_first(df: pl.DataFrame, key: str, n: int) -> pl.DataFrame:
@@ -117,40 +139,56 @@ def _null_first(df: pl.DataFrame, key: str, n: int) -> pl.DataFrame:
     )
 
 
-twice = pl.col("game_pk") == 716356
-cases = {
-    "as_released": (pbp, sched, wpa),
-    "null_game_key": (
-        _null_first(pbp, "game_pk", 3),
-        sched.with_columns(
-            pl.when(pl.col("game_pk") == 748542)
-            .then(None)
-            .otherwise(pl.col("game_pk"))
-            .alias("game_pk")
+def _new_cases(
+    pbp: pl.DataFrame, sched: pl.DataFrame, wpa: pl.DataFrame
+) -> dict[str, tuple]:
+    twice = pl.col("game_pk") == 716356
+    return {
+        "as_released": (pbp, sched, wpa),
+        "null_game_key": (
+            _null_first(pbp, "game_pk", 3),
+            sched.with_columns(
+                pl.when(pl.col("game_pk") == 748542)
+                .then(None)
+                .otherwise(pl.col("game_pk"))
+                .alias("game_pk")
+            ),
+            _null_first(wpa, "game_id", 1),
         ),
-        _null_first(wpa, "game_id", 1),
-    ),
-    "no_wpa": (
-        pbp,
-        sched,
-        wpa.with_columns(pl.lit(None, dtype=pl.Float64).alias("wpa")),
-    ),
-    "tie": (
-        pbp,
-        sched.with_columns(
-            pl.when(pl.col("game_pk") == 744795)
-            .then(pl.col("home_score"))
-            .otherwise(pl.col("away_score"))
-            .alias("away_score")
+        "no_wpa": (
+            pbp,
+            sched,
+            wpa.with_columns(pl.lit(None, dtype=pl.Float64).alias("wpa")),
         ),
-        wpa,
-    ),
-    "pbp_twice": (
-        pl.concat([pbp, pbp.filter(twice)]),
-        pl.concat([sched, sched.filter(twice)]),
-        wpa,
-    ),
-}
+        "tie": (
+            pbp,
+            sched.with_columns(
+                pl.when(pl.col("game_pk") == 744795)
+                .then(pl.col("home_score"))
+                .otherwise(pl.col("away_score"))
+                .alias("away_score")
+            ),
+            wpa,
+        ),
+        "pbp_twice": (
+            pl.concat([pbp, pbp.filter(twice)]),
+            pl.concat([sched, sched.filter(twice)]),
+            wpa,
+        ),
+    }
+
+
+if os.environ.get("GAME_STORY_STORED_INPUTS"):
+    stored = _stored_inputs()
+    re24 = stored.pop("re24")
+    cases = {
+        c: tuple(x.filter(pl.col("case") == c).drop("case") for x in stored.values())
+        for c in stored["pbp"]["case"].unique(maintain_order=True)
+    }
+else:
+    re24 = _games("re24")
+    cases = _new_cases(_games("pbp"), _games("schedule"), _games("wpa"))
+pbp, sched, wpa = cases["as_released"]
 
 frames: dict[str, list[pl.DataFrame]] = {}
 inputs: dict[str, list[pl.DataFrame]] = {"pbp": [], "schedule": [], "wpa": []}
@@ -207,13 +245,7 @@ with tempfile.TemporaryDirectory() as tmp:
     )
     saveRDS(x, "{(OUT / "game_story.rds").as_posix()}", version = 2)
     """
-    (t / "bundle.R").write_text(
-        r, encoding="utf-8"
-    )  # a script file: a multi-line -e crashes Rscript on Windows
-    subprocess.run(
-        [os.environ.get("GAME_STORY_RSCRIPT", "Rscript"), str(t / "bundle.R")],
-        check=True,
-    )
+    _rscript(r, tmp)
 rev = subprocess.check_output(
     ["git", "-C", SDV_PY, "rev-parse", "--short", "HEAD"], text=True
 ).strip()

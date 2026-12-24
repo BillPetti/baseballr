@@ -80,7 +80,10 @@
   as sportsdataverse-py's `mlb_game_story()`; a parity test replays that
   function's output on real games. It reads `mlb_wpa` files from before and
   after the win probability added fix of December 2026, which recomputed the
-  values and put each on the plate appearance that made it.
+  values and put each on the plate appearance that made it. `summary` carries
+  sportsdataverse-py's `pbp_partial`, always `FALSE` for MLB; `periods_agree`
+  is `FALSE` for a game whose plate appearances end on another score than its
+  final.
 
 ## Bug fixes
 

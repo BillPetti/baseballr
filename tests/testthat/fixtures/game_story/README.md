@@ -24,4 +24,6 @@ The `wpa` input is the release as it was before December 2026: each value keyed 
 one on a closing row. The tests of that older layout read it, so a re-capture from today's releases must keep it as a
 case of its own.
 
-Captured 2026-11-30 from sportsdataverse-py 1d406cafb81 (the generator prints the commit and the date).
+Inputs captured 2026-11-30 from sportsdataverse-py 1d406cafb81; oracle refreshed on those inputs 2026-12-24 from
+8b5d92890c9 with `GAME_STORY_STORED_INPUTS=1`, which adds `summary.pbp_partial` and changes nothing else (the generator
+prints the commit and the date).

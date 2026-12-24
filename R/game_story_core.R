@@ -13,7 +13,8 @@
     game_id = "integer", home_team_id = "integer", away_team_id = "integer",
     home_score = "integer", away_score = "integer", winner_team_id = "integer",
     loser_team_id = "integer", margin = "integer", decided = "logical",
-    periods_agree = "logical", n_periods = "integer", overtime = "logical"
+    periods_agree = "logical", n_periods = "integer", overtime = "logical",
+    pbp_partial = "logical"
   ),
   edges = c(
     game_id = "integer", winner_team_id = "integer", loser_team_id = "integer",
@@ -82,7 +83,9 @@
     decided = sides$decided,
     periods_agree = agree %in% TRUE,
     n_periods = .gs_agg(periods$period, gp, max, NA_integer_)[ix],
-    overtime = overtime %in% TRUE
+    overtime = overtime %in% TRUE,
+    # sportsdataverse-py sets it only for college football; baseball games are never cut
+    pbp_partial = FALSE
   )
   list(
     summary = .gs_frame(summary[order(summary$game_id), , drop = FALSE], "summary"),
