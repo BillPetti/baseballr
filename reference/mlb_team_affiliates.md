@@ -71,7 +71,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_team_affiliates(team_ids = 147))
 #> ── MLB Team Affiliates data from MLB.com ──────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-24 10:17:31 UTC
+#> ℹ Data updated: 2026-12-24 22:52:33 UTC
 #> # A tibble: 11 × 35
 #>    all_star_status team_id team_full_name         link  season team_code
 #>    <chr>             <int> <chr>                  <chr>  <int> <chr>    

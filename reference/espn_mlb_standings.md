@@ -183,7 +183,7 @@ Other ESPN MLB Functions:
 # \donttest{
 try(espn_mlb_standings(year = 2021))
 #> ── ESPN MLB Standings Information from ESPN.com ───── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-24 10:15:23 UTC
+#> ℹ Data updated: 2026-12-24 22:50:28 UTC
 #> # A tibble: 30 × 41
 #>    team_id team   otlosses otwins avgpointsagainst avgpointsfor clincher
 #>      <int> <chr>  <chr>    <chr>             <dbl>        <dbl>    <dbl>

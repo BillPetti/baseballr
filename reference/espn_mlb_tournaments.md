@@ -157,11 +157,11 @@ Saiem Gilani
 ``` r
 # \donttest{
   espn_mlb_tournaments()
-#> ✖ 2026-12-24 10:15:35.813804: espn_mlb_tournaments(): Failed to retrieve ESPN mlb tournaments
+#> ✖ 2026-12-24 22:50:37.520503: espn_mlb_tournaments(): Failed to retrieve ESPN mlb tournaments
 #> ✖ Args: league = "mlb"
 #> ✖ Error: HTTP 400 Bad Request from https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/tournaments
 #> ── ESPN MLB Tournaments Index ─────────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-24 10:15:35 UTC
+#> ℹ Data updated: 2026-12-24 22:50:37 UTC
 #> # A tibble: 0 × 0
 # }
 ```

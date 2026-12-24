@@ -66,7 +66,7 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_ncaa_baseball_rosters(2020))
 #> ── NCAA baseball rosters from the SportsDataverse data repo ────────────
-#> ℹ Data updated: 2026-12-24 10:16:33 UTC
+#> ℹ Data updated: 2026-12-24 22:51:53 UTC
 #> # A tibble: 10,432 × 15
 #>    team_id team_name        player_id player_name jersey statcrew_jersey
 #>    <chr>   <chr>            <chr>     <chr>       <chr>  <chr>          

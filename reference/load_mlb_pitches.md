@@ -71,6 +71,7 @@ A `baseballr_data` tibble:
 | total_distance | numeric | Batted-ball distance travelled in feet. statsapi `hitData`, Statcast-era and batted balls only: null before 2015 and ~17% populated after, which is the share of pitches put in play rather than a coverage gap. |
 | trajectory | character | Batted-ball trajectory (`ground_ball`, `line_drive`, `fly_ball`, `popup`). Legacy scorer field, batted balls only: ~20% populated in every season back to 1988, and present long before Statcast. |
 | hardness | character | Scorer's contact-quality grade (`soft`, `medium`, `hard`). Legacy scorer field, batted balls only: ~20% populated in every season back to 1988, and present long before Statcast. |
+| is_placeholder | logical | `TRUE` for each pitch of a plate appearance whose pitches look made up in MLB's own feed (1988 to 1999 only): one for a ball in play, three swinging strikes for a strikeout, four balls for a walk, in a long run of such plate appearances or through a 1999 game's extra innings. Intentional walks and hit batters among them are marked too. This is a SportsDataverse rule, not an MLB field; `FALSE` means the rule did not find it. Leave these rows out of pitch counts. |
 
 ## Examples
 
@@ -78,8 +79,8 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_mlb_pitches(2020))
 #> ── MLB pitches from the SportsDataverse data repo ─── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-24 10:16:10 UTC
-#> # A tibble: 279,660 × 25
+#> ℹ Data updated: 2026-12-24 22:51:34 UTC
+#> # A tibble: 279,660 × 26
 #>    game_pk at_bat_index pitch_number batter_id pitcher_id pitch_type
 #>      <int>        <int>        <int>     <int>      <int> <chr>     
 #>  1  630099            0            1    641658     592662 FF        
@@ -93,11 +94,11 @@ A `baseballr_data` tibble:
 #>  9  630099            1            2    596115     592662 SL        
 #> 10  630099            1            3    596115     592662 KC        
 #> # ℹ 279,650 more rows
-#> # ℹ 19 more variables: pitch_name <chr>, call_code <chr>,
+#> # ℹ 20 more variables: pitch_name <chr>, call_code <chr>,
 #> #   call_description <chr>, balls <int>, strikes <int>, outs <int>,
 #> #   start_speed <dbl>, end_speed <dbl>, spin_rate <dbl>,
 #> #   extension <dbl>, px <dbl>, pz <dbl>, sz_top <dbl>, sz_bot <dbl>,
 #> #   launch_speed <dbl>, launch_angle <dbl>, total_distance <dbl>,
-#> #   trajectory <chr>, hardness <chr>
+#> #   trajectory <chr>, hardness <chr>, is_placeholder <lgl>
 # }
 ```

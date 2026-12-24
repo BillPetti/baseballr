@@ -24,7 +24,7 @@ A `baseballr_data` tibble (long): `team_id`, `season_type`, `category`,
 ``` r
  try(fox_mlb_team_gamelog("1")) 
 #> ── Fox Sports MLB gamelog ─────────────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-24 10:15:55 UTC
+#> ℹ Data updated: 2026-12-24 22:50:56 UTC
 #> # A tibble: 95 × 8
 #>    team_id season_type   category game_id game_date opponent stat  value
 #>    <chr>   <chr>         <chr>    <chr>   <chr>     <chr>    <chr> <chr>

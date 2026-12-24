@@ -71,6 +71,11 @@
     [`load_mlb_statcast()`](https://billpetti.github.io/baseballr/reference/load_mlb_statcast.md)
     returns the runner ids `on_1b`, `on_2b` and `on_3b` as integers (the
     release stores doubles).
+    [`load_mlb_pbp()`](https://billpetti.github.io/baseballr/reference/load_mlb_pbp.md)
+    has each play’s `game_type` (`R` for the regular season).
+    [`load_mlb_pitches()`](https://billpetti.github.io/baseballr/reference/load_mlb_pitches.md)
+    marks pitches that look made up in MLB’s feed, in some games of 1988
+    to 1999 (`is_placeholder`): leave those rows out of pitch counts.
   - [`load_mlb_team_aliases()`](https://billpetti.github.io/baseballr/reference/load_mlb_team_aliases.md):
     every CBS, Fox, MLB and Yahoo id and name for each MLB team, keyed
     on the ESPN team id (`team_id` stays character).

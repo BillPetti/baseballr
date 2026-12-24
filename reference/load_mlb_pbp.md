@@ -69,6 +69,7 @@ A `baseballr_data` tibble:
 | post_on_first_id | integer | Person id on first base after the plate appearance; null when unoccupied. |
 | post_on_second_id | integer | Person id on second base after the plate appearance; null when unoccupied. |
 | post_on_third_id | integer | Person id on third base after the plate appearance; null when unoccupied. |
+| game_type | character | `R` regular season; `F` wild card, `D` division series, `L` league championship series, `W` World Series. |
 
 ## Examples
 
@@ -76,8 +77,8 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_mlb_pbp(2020))
 #> ── MLB play-by-play from the SportsDataverse data repo ─────────────────
-#> ℹ Data updated: 2026-12-24 10:16:09 UTC
-#> # A tibble: 70,667 × 19
+#> ℹ Data updated: 2026-12-24 22:51:33 UTC
+#> # A tibble: 70,667 × 20
 #>    game_pk at_bat_index inning half_inning batter_id pitcher_id
 #>      <int>        <int>  <int> <chr>           <int>      <int>
 #>  1  630099            0      1 top            641658     592662
@@ -91,10 +92,10 @@ A `baseballr_data` tibble:
 #>  9  630099            8      1 bottom         516782     592351
 #> 10  630099            9      2 top            663898     592662
 #> # ℹ 70,657 more rows
-#> # ℹ 13 more variables: event_type <chr>, event <chr>,
+#> # ℹ 14 more variables: event_type <chr>, event <chr>,
 #> #   description <chr>, rbi <int>, away_score <int>, home_score <int>,
 #> #   is_scoring_play <lgl>, outs <int>, start_time <chr>,
 #> #   end_time <chr>, post_on_first_id <int>, post_on_second_id <int>,
-#> #   post_on_third_id <int>
+#> #   post_on_third_id <int>, game_type <chr>
 # }
 ```

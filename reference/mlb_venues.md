@@ -42,7 +42,7 @@ Returns a tibble with the following columns:
 # \donttest{
   try(mlb_venues())
 #> ── MLB Venues data from MLB.com ───────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-24 10:17:36 UTC
+#> ℹ Data updated: 2026-12-24 22:52:37 UTC
 #> # A tibble: 1,678 × 5
 #>    venue_id venue_name                   venue_link        active season
 #>       <int> <chr>                        <chr>             <lgl>  <chr> 
@@ -59,14 +59,14 @@ Returns a tibble with the following columns:
 #> # ℹ 1,668 more rows
   try(mlb_venues(venue_ids = 4781))
 #> ── MLB Venues data from MLB.com ───────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-24 10:17:36 UTC
+#> ℹ Data updated: 2026-12-24 22:52:37 UTC
 #> # A tibble: 1 × 5
 #>   venue_id venue_name venue_link          active season
 #>      <int> <chr>      <chr>               <lgl>  <chr> 
 #> 1     4781 Bush Field /api/v1/venues/4781 FALSE  1995  
   try(mlb_venues(sport_ids = 1))
 #> ── MLB Venues data from MLB.com ───────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-24 10:17:36 UTC
+#> ℹ Data updated: 2026-12-24 22:52:38 UTC
 #> # A tibble: 59 × 5
 #>    venue_id venue_name                     venue_link      active season
 #>       <int> <chr>                          <chr>           <lgl>  <chr> 

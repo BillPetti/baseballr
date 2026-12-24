@@ -167,7 +167,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_game_team_records(event_id = 401701044, team_id = 10)
 #> ── ESPN MLB Competitor Records ────────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-24 10:15:03 UTC
+#> ℹ Data updated: 2026-12-24 22:50:13 UTC
 #> # A tibble: 3 × 11
 #>   league event_id  team_id record_id name    abbreviation display_name  
 #>   <chr>  <chr>     <chr>   <chr>     <chr>   <chr>        <chr>         
