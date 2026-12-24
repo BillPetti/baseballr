@@ -97,6 +97,8 @@
 #'   variant and season.
 #' * `home_runs` counts the postseason.
 #' * `park_factors` covers the three years that end in `season`.
+#' * The names in `variant` are Baseball Savant's own and differ by board:
+#'   `"batter"`, `"Batter"` and `"Bat"` all occur.
 #' * `year_to_year` repeats earlier seasons in every file, so load one season
 #'   at a time. It has no file for the newest season until the next one starts.
 #'
