@@ -71,7 +71,7 @@ one row per player, with the following columns:
 #>   likely used in the baseballr package.  Please report the issue at
 #>   <https://github.com/BillPetti/baseballr/issues>.
 #> ── MLB Daily Batter data from baseball-reference.com ───────────────────
-#> ℹ Data updated: 2026-12-25 02:43:26 UTC
+#> ℹ Data updated: 2026-12-25 02:59:28 UTC
 #> # A tibble: 658 × 30
 #>    bbref_id season Name    Age Level Team      G    PA    AB     R     H
 #>    <chr>     <int> <chr> <dbl> <chr> <chr> <dbl> <dbl> <dbl> <dbl> <dbl>

@@ -44,6 +44,15 @@
 - [`load_lahman()`](https://billpetti.github.io/baseballr/reference/load_lahman.md):
   any table of the Lahman Baseball Database, 1871 to 2025.
 
+- [`load_mlb_retrosheet()`](https://billpetti.github.io/baseballr/reference/load_mlb_retrosheet.md):
+  Retrosheet's games, box scores and play-by-play.
+
+- [`load_mlb_savant_leaderboard()`](https://billpetti.github.io/baseballr/reference/load_mlb_savant_leaderboard.md):
+  any of 36 Baseball Savant leaderboards by season.
+
+- [`load_mlb_team_ids()`](https://billpetti.github.io/baseballr/reference/load_mlb_team_ids.md):
+  the ids each data source uses for a team, by season since 1871.
+
 - [`load_mlb_leverage_index()`](https://billpetti.github.io/baseballr/reference/load_mlb_leverage_index.md),
   [`load_mlb_oaa_direction()`](https://billpetti.github.io/baseballr/reference/load_mlb_oaa_direction.md)
   and the other pre-computed model tables in

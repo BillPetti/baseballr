@@ -80,6 +80,11 @@ Data
 
   **Query Statcast by Date Range and Players**
 
+- [`statcast_spin_direction_comparison()`](https://billpetti.github.io/baseballr/reference/statcast_spin_direction_comparison.md)
+  :
+
+  **Compare the spin direction of two pitches a pitcher throws**
+
 ## Baseball Savant Helpers
 
 Functions exported by baseballr to process Baseball Savant MLB Data
@@ -199,10 +204,20 @@ data repository
   **Load MLB pitches (one row per pitch) from the SportsDataverse data
   repo**
 
+- [`load_mlb_retrosheet()`](https://billpetti.github.io/baseballr/reference/load_mlb_retrosheet.md)
+  :
+
+  **Load a Retrosheet table**
+
 - [`load_mlb_runners()`](https://billpetti.github.io/baseballr/reference/load_mlb_runners.md)
   :
 
   **Load MLB runner movements from the SportsDataverse data repo**
+
+- [`load_mlb_savant_leaderboard()`](https://billpetti.github.io/baseballr/reference/load_mlb_savant_leaderboard.md)
+  :
+
+  **Load a Baseball Savant leaderboard, season by season**
 
 - [`load_mlb_schedule()`](https://billpetti.github.io/baseballr/reference/load_mlb_schedule.md)
   :
@@ -225,6 +240,11 @@ data repository
 
   **Load MLB team league and division memberships by season from the
   SportsDataverse data repo**
+
+- [`load_mlb_team_ids()`](https://billpetti.github.io/baseballr/reference/load_mlb_team_ids.md)
+  :
+
+  **Load every major league team's id in each source**
 
 - [`load_ncaa_baseball_games()`](https://billpetti.github.io/baseballr/reference/load_ncaa_baseball_games.md)
   :

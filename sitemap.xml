@@ -281,11 +281,14 @@
 <url><loc>https://billpetti.github.io/baseballr/reference/load_mlb_park_dimensions.html</loc></url>
 <url><loc>https://billpetti.github.io/baseballr/reference/load_mlb_pbp.html</loc></url>
 <url><loc>https://billpetti.github.io/baseballr/reference/load_mlb_pitches.html</loc></url>
+<url><loc>https://billpetti.github.io/baseballr/reference/load_mlb_retrosheet.html</loc></url>
 <url><loc>https://billpetti.github.io/baseballr/reference/load_mlb_runners.html</loc></url>
+<url><loc>https://billpetti.github.io/baseballr/reference/load_mlb_savant_leaderboard.html</loc></url>
 <url><loc>https://billpetti.github.io/baseballr/reference/load_mlb_schedule.html</loc></url>
 <url><loc>https://billpetti.github.io/baseballr/reference/load_mlb_statcast.html</loc></url>
 <url><loc>https://billpetti.github.io/baseballr/reference/load_mlb_team_aliases.html</loc></url>
 <url><loc>https://billpetti.github.io/baseballr/reference/load_mlb_team_group_seasons.html</loc></url>
+<url><loc>https://billpetti.github.io/baseballr/reference/load_mlb_team_ids.html</loc></url>
 <url><loc>https://billpetti.github.io/baseballr/reference/load_ncaa_baseball_games.html</loc></url>
 <url><loc>https://billpetti.github.io/baseballr/reference/load_ncaa_baseball_group_aliases.html</loc></url>
 <url><loc>https://billpetti.github.io/baseballr/reference/load_ncaa_baseball_group_seasons.html</loc></url>
@@ -437,6 +440,7 @@
 <url><loc>https://billpetti.github.io/baseballr/reference/statcast_leaderboards.html</loc></url>
 <url><loc>https://billpetti.github.io/baseballr/reference/statcast_pitch_colors.html</loc></url>
 <url><loc>https://billpetti.github.io/baseballr/reference/statcast_search.html</loc></url>
+<url><loc>https://billpetti.github.io/baseballr/reference/statcast_spin_direction_comparison.html</loc></url>
 <url><loc>https://billpetti.github.io/baseballr/reference/statline_from_statcast.html</loc></url>
 <url><loc>https://billpetti.github.io/baseballr/reference/stats_api_live_empty_df.html</loc></url>
 <url><loc>https://billpetti.github.io/baseballr/reference/team_consistency.html</loc></url>

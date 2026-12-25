@@ -190,11 +190,11 @@ Saiem Gilani
 ``` r
 # \donttest{
   espn_mlb_draft_pick(season = 2024, round = 1, pick = 1)
-#> ✖ 2026-12-25 02:44:53.594111: espn_mlb_draft_pick(): Failed to retrieve ESPN mlb draft pick for season=2024, round=1, pick=1
+#> ✖ 2026-12-25 03:01:08.176767: espn_mlb_draft_pick(): Failed to retrieve ESPN mlb draft pick for season=2024, round=1, pick=1
 #> ✖ Args: league = "mlb", season = 2024, round = 1, pick = 1
 #> ✖ Error: HTTP 404 Not Found from https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/draft/rounds/1/picks/1
 #> ── ESPN MLB Draft Pick Detail ─────────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 02:44:53 UTC
+#> ℹ Data updated: 2026-12-25 03:01:08 UTC
 #> # A tibble: 0 × 0
 # }
 ```

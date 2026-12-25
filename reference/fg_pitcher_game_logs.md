@@ -402,7 +402,7 @@ columns:
 # \donttest{
   try(fg_pitcher_game_logs(playerid = "19755", year = 2023))
 #> ── MLB Pitcher Game Log data from FanGraphs.com ───── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 02:45:47 UTC
+#> ℹ Data updated: 2026-12-25 03:01:57 UTC
 #> # A tibble: 23 × 369
 #>    PlayerName    playerid Date      hometeamid Opp   teamid season Team 
 #>    <chr>            <int> <chr>          <int> <chr>  <int>  <int> <chr>

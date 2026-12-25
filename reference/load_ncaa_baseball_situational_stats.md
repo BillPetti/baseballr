@@ -86,7 +86,7 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_ncaa_baseball_situational_stats(2020))
 #> ── NCAA baseball situational stats from the SportsDataverse data repo ──
-#> ℹ Data updated: 2026-12-25 02:46:29 UTC
+#> ℹ Data updated: 2026-12-25 03:02:54 UTC
 #> # A tibble: 171,367 × 33
 #>    contest_id team_seq player   position with_runrs hits_scorepos vs_lhp
 #>    <chr>         <int> <chr>    <chr>    <chr>      <chr>         <chr> 

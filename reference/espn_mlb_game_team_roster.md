@@ -168,7 +168,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_game_team_roster(event_id = 401701044, team_id = 10)
 #> ── ESPN MLB Competitor Roster ─────────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 02:45:08 UTC
+#> ℹ Data updated: 2026-12-25 03:01:20 UTC
 #> # A tibble: 14 × 15
 #>    league event_id team_id athlete_id ref   role  display_name bat_order
 #>    <chr>  <chr>    <chr>   <chr>      <chr> <chr> <chr>            <int>

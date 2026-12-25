@@ -159,7 +159,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_season_types(season = 2025)
 #> ── ESPN MLB Season Types Index ────────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 02:45:31 UTC
+#> ℹ Data updated: 2026-12-25 03:01:37 UTC
 #> # A tibble: 4 × 4
 #>   league season season_type ref                                         
 #>   <chr>   <int>       <int> <chr>                                       

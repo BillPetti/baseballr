@@ -77,7 +77,7 @@ Returns a `baseballr_data` tibble, newest game first:
 # \donttest{
   try(load_umpire_ids(2024))
 #> ── MLB umpires from the SportsDataverse data repo ─── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 02:46:33 UTC
+#> ℹ Data updated: 2026-12-25 03:03:00 UTC
 #> # A tibble: 9,973 × 7
 #>        id position name           game_pk game_date  season game_type
 #>     <int> <chr>    <chr>            <int> <IDate>     <int> <chr>    

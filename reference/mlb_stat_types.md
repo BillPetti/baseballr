@@ -23,7 +23,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_stat_types())
 #> ── MLB Stat Types data from MLB.com ───────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 02:47:08 UTC
+#> ℹ Data updated: 2026-12-25 03:03:46 UTC
 #> # A tibble: 61 × 1
 #>    stat_type_name     
 #>    <chr>              

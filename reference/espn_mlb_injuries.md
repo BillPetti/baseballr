@@ -176,7 +176,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_injuries()
 #> ── ESPN MLB Injury Information from ESPN.com ──────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 02:45:09 UTC
+#> ℹ Data updated: 2026-12-25 03:01:22 UTC
 #> # A tibble: 147 × 14
 #>    team_id athlete_id athlete_name     position status date  type  side 
 #>    <chr>   <chr>      <chr>            <chr>    <chr>  <chr> <chr> <chr>

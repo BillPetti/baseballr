@@ -163,7 +163,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_news(limit = 5)
 #> ── ESPN MLB News from ESPN.com ────────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 02:45:10 UTC
+#> ℹ Data updated: 2026-12-25 03:01:22 UTC
 #> # A tibble: 5 × 9
 #>         id type   headline description published premium byline link_web
 #>      <int> <chr>  <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>   
