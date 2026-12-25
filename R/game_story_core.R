@@ -1,7 +1,8 @@
 # The game-story core behind mlb_game_story(): four normalized inputs onto the
 # six frames (a port of sportsdataverse-py's sportsdataverse._common.game_story;
 # the same core as hoopR's and wehoop's, with the play id an integer as in
-# sportsdataverse-py and a period's own label taken from the plays).
+# sportsdataverse-py, a period's own label taken from the plays, and pbp_partial
+# in the summary).
 
 .GS_PLAY_COLS <- c(
   "game_id", "play_id", "order", "period", "clock", "team_id", "text",
@@ -13,7 +14,8 @@
     game_id = "integer", home_team_id = "integer", away_team_id = "integer",
     home_score = "integer", away_score = "integer", winner_team_id = "integer",
     loser_team_id = "integer", margin = "integer", decided = "logical",
-    periods_agree = "logical", n_periods = "integer", overtime = "logical"
+    periods_agree = "logical", n_periods = "integer", overtime = "logical",
+    pbp_partial = "logical"
   ),
   edges = c(
     game_id = "integer", winner_team_id = "integer", loser_team_id = "integer",
@@ -82,7 +84,9 @@
     decided = sides$decided,
     periods_agree = agree %in% TRUE,
     n_periods = .gs_agg(periods$period, gp, max, NA_integer_)[ix],
-    overtime = overtime %in% TRUE
+    overtime = overtime %in% TRUE,
+    # only sportsdataverse-py's college football adapter sets it
+    pbp_partial = FALSE
   )
   list(
     summary = .gs_frame(summary[order(summary$game_id), , drop = FALSE], "summary"),

@@ -82,7 +82,8 @@ and a warning naming the URL of a file that still fails.
 `mlb_game_story()` (`R/mlb_game_story.R`, the adapter) maps the `mlb_pbp` /
 `mlb_schedules` release frames, `load_mlb_wpa()` and `load_mlb_re24_matrix()`
 onto the shared core in `R/game_story_core.R` (the same core as hoopR's and
-wehoop's). It is a port of sportsdataverse-py's `mlb_game_story()`:
+wehoop's, plus `pbp_partial` in the summary). It is a port of
+sportsdataverse-py's `mlb_game_story()`:
 `tests/testthat/test-mlb_game_story.R` asserts every frame, row and column
 against that function's output on real games
 (`tests/testthat/fixtures/game_story/`, re-captured by

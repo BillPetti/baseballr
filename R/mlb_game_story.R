@@ -90,6 +90,7 @@
 #'    |periods_agree  |logical   |`TRUE` when the inning sums (from the running score) equal the schedule's final; `FALSE` flags plate appearances that end on another score. |
 #'    |n_periods      |integer   |Innings played, extra innings included. |
 #'    |overtime       |logical   |`TRUE` when the game went past the 9th. |
+#'    |pbp_partial    |logical   |Always `FALSE` for MLB; kept so the frame matches sportsdataverse-py's, where it marks games told on plays that stop short of the final. It does not mean the plate appearances are complete: `periods_agree` is `FALSE` when they end on another score, but a game missing only scoreless ones still reads `TRUE` there. |
 #'
 #'   `edges`: one row per game and edge, ranked.
 #'
