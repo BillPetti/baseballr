@@ -47,6 +47,9 @@
     `load_mlb_pbp()` has each play's `game_type` (`R` for the regular season).
     `load_mlb_pitches()` marks pitches that look made up in MLB's feed, in some
     games of 1988 to 1999 (`is_placeholder`): leave those rows out of pitch counts.
+    It also has each ball-strike (ABS) challenge from 2026 on: the team
+    (`abs_challenge_team_id`), the player (`abs_challenge_player_id`) and whether
+    the call changed (`abs_challenge_overturned`).
   - `load_mlb_team_aliases()`: every CBS, Fox, MLB and Yahoo id and name for
     each MLB team, keyed on the ESPN team id (`team_id` stays character).
   - `load_mlb_leverage_index()` (2020+) and `load_mlb_oaa_direction()` (2015+,

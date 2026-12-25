@@ -1017,6 +1017,18 @@
      "String"
     ],
     [
+     "abs_challenge_team_id",
+     "Int64"
+    ],
+    [
+     "abs_challenge_player_id",
+     "Int64"
+    ],
+    [
+     "abs_challenge_overturned",
+     "Boolean"
+    ],
+    [
      "is_placeholder",
      "Boolean"
     ]
@@ -1121,6 +1133,18 @@
     "hardness": {
      "nulls": 233137,
      "n_unique": 3
+    },
+    "abs_challenge_team_id": {
+     "nulls": 279660,
+     "sum": 0.0
+    },
+    "abs_challenge_player_id": {
+     "nulls": 279660,
+     "sum": 0.0
+    },
+    "abs_challenge_overturned": {
+     "nulls": 279660,
+     "sum": 0
     },
     "is_placeholder": {
      "nulls": 0,
