@@ -24,16 +24,16 @@ A single tibble with one row per athlete.\tabular{lll}{
    athlete_id \tab character \tab Unique athlete identifier (ESPN). \cr
    full_name \tab character \tab Player's full name. \cr
    jersey \tab character \tab Jersey number worn by the player. \cr
-   position_abbrev \tab character \tab  \cr
+   position_abbrev \tab character \tab Abbreviation of the position, such as 'RP'. \cr
    position_name \tab character \tab Listed roster position (e.g. 'Pitcher', 'Shortstop', 'Catcher'). \cr
-   height \tab character \tab Player height (string e.g. '6-2' or inches). \cr
-   weight \tab character \tab Player weight in pounds. \cr
+   height \tab character \tab Player's height, such as 6' 2". \cr
+   weight \tab character \tab Player's weight, such as '218 lbs'. \cr
    age \tab character \tab Player age (in years). \cr
-   birth_date \tab character \tab Date of birth (YYYY-MM-DD). \cr
-   birth_place \tab character \tab Place of birth. \cr
-   headshot \tab character \tab Headshot image URL. \cr
-   link_web \tab character \tab Web link / URL. \cr
-   status \tab character \tab Status label. \cr
+   birth_date \tab character \tab Date of birth (ISO 8601). \cr
+   birth_place \tab character \tab City of birth, with the state when ESPN sends one. \cr
+   headshot \tab character \tab Headshot image URL; empty when ESPN has none. \cr
+   link_web \tab character \tab Address of the player's page on ESPN.com. \cr
+   status \tab character \tab Roster status, such as 'active'. \cr
    team_id \tab character \tab Unique team identifier. \cr
    season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
 }

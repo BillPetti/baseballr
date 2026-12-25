@@ -14,14 +14,18 @@ espn_mlb_player_splits(athlete_id, season = most_recent_mlb_season(), ...)
 \item{...}{Additional arguments; currently unused.}
 }
 \value{
-A single long-format tibble. When data are present, columns include
-at minimum \code{category} and \code{split_name}, plus per-stat columns driven by
-ESPN labels.\tabular{lll}{
+A single tibble with one row per split.\tabular{lll}{
    col_name \tab types \tab description \cr
-   name \tab character \tab Name. \cr
-   display_name \tab character \tab Display name. \cr
-   splits \tab list \tab Splits. \cr
+   category \tab character \tab Kind of split, such as 'Overall' or 'Breakdown'. \cr
+   split_name \tab character \tab Name of the split, such as 'vs. Left'. \cr
+   split_abbreviation \tab character \tab Short name of the split. \cr
 }
+
+
+plus one numeric column per statistic ESPN lists for the player, such as
+\code{at_bats}, \code{hits}, \code{home_runs}, \code{rbi} and \code{ops} for a hitter, or \code{innings},
+\code{strikeouts} and \code{era} for a pitcher. \code{innings} keeps baseball's notation:
+\code{6.2} is six innings and two outs.
 }
 \description{
 \strong{Get ESPN MLB Athlete Splits}

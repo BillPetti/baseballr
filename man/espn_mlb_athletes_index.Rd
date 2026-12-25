@@ -31,11 +31,11 @@ A single \code{baseballr_data} tibble with one row per athlete.\tabular{lll}{
    athlete_id \tab character \tab Unique athlete identifier (ESPN). \cr
    full_name \tab character \tab Player's full name. \cr
    jersey \tab character \tab Jersey number worn by the player. \cr
-   position \tab character \tab Listed roster position (G, F, C, etc.). \cr
+   position \tab character \tab Player's position. \cr
    team_id \tab character \tab Unique team identifier. \cr
    headshot \tab character \tab Headshot image URL. \cr
    status \tab character \tab Status label. \cr
-   link \tab character \tab  \cr
+   link \tab character \tab Address of the player's record in ESPN's API. \cr
 }
 }
 \description{

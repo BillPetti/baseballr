@@ -14,24 +14,23 @@ espn_mlb_player_stats_v3(athlete_id, season = most_recent_mlb_season(), ...)
 \item{...}{Additional arguments; currently unused.}
 }
 \value{
-A named list of per-category tibbles. Default category names are
-\code{General}, \code{Offensive}, \code{Defensive}, \code{Rebounding}, \code{Shooting}, \code{Misc}.
-Actual names are driven by the ESPN response; additional categories may
-appear. Each tibble has columns depending on the category returned by
-ESPN.
-
-Note: ESPN's web-v3 athlete-statistics feed is sparsely populated for
-MLB and frequently returns an empty tibble; use \code{\link[=espn_mlb_player_stats]{espn_mlb_player_stats()}}
-or \code{\link[=espn_mlb_player_splits]{espn_mlb_player_splits()}} for season statistics. When populated:\tabular{lll}{
+A named list of tibbles, one per category ESPN sends, named as
+ESPN names it: \verb{Career Batting}, \verb{Postseason Batting}, \verb{Expanded Batting}
+and \verb{Advanced Batting} for a hitter, for example. Each has one row per
+season and team, for the player's whole career whichever \code{season} is asked
+for. \code{General}, \code{Offensive}, \code{Defensive}, \code{Rebounding}, \code{Shooting} and
+\code{Misc} are always in the list too, as empty tibbles: ESPN has no such
+categories for baseball.\tabular{lll}{
    col_name \tab types \tab description \cr
-   athlete_id \tab character \tab Unique ESPN athlete identifier. \cr
    season \tab integer \tab Season (4-digit year). \cr
-   category \tab character \tab Statistic category (e.g. 'batting', 'pitching'). \cr
-   stat_name \tab character \tab Statistic name. \cr
-   abbreviation \tab character \tab Statistic abbreviation. \cr
-   value \tab numeric \tab Numeric statistic value. \cr
-   display_value \tab character \tab Human-readable statistic value. \cr
+   team_id \tab character \tab ESPN identifier of the team. \cr
+   team_slug \tab character \tab Name of the team as in ESPN's web addresses, such as 'new-york-yankees'. \cr
+   position \tab character \tab Abbreviation of the player's position. \cr
 }
+
+
+plus one numeric column per statistic of the category, such as
+\code{games_played} and \code{home_runs}.
 }
 \description{
 \strong{Get ESPN MLB Athlete Stats}

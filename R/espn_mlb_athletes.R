@@ -67,11 +67,11 @@ NULL
 #'
 #'    **Draft**
 #'
-#'    |col_name  |types     |description                 |
-#'    |:---------|:---------|:---------------------------|
-#'    |year      |character |4-digit year.               |
-#'    |round     |character |Tournament / playoff round. |
-#'    |selection |character |                            |
+#'    |col_name  |types     |description                            |
+#'    |:---------|:---------|:--------------------------------------|
+#'    |year      |character |Year of the draft.                     |
+#'    |round     |character |Round in which the player was drafted. |
+#'    |selection |character |Pick at which the player was drafted.  |
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble select any_of
@@ -102,45 +102,82 @@ NULL
 #' @rdname espn_mlb_player_overview
 #' @author Saiem Gilani
 #' @param athlete_id ESPN athlete identifier (character or numeric).
-#' @param season Season year (numeric). Defaults to the most recent MLB season.
+#' @param season Season year (numeric). ESPN's overview shows the player as of
+#'   today whichever season is asked for; [espn_mlb_player_gamelog()] has past
+#'   seasons. Defaults to the most recent MLB season.
 #' @param ... Additional arguments; currently unused.
 #' @return A named list of data frames: `Statistics`, `NextGame`,
-#'   `Last5Games`, `Headlines`, `FantasyOutlook`.
+#'   `Last5Games`, `Headlines`, `FantasyOutlook`. A part ESPN sends nothing for
+#'   (all of them, for many college players) is an empty data frame.
 #'
-#'    **Statistics**
+#'    **Statistics**, one row per split (the season and the career)
 #'
-#'    |col_name |types     |description |
-#'    |:--------|:---------|:-----------|
-#'    |(varies) |character |            |
+#'    |col_name   |types     |description                                              |
+#'    |:----------|:---------|:--------------------------------------------------------|
+#'    |split_name |character |Name of the split, such as 'Regular Season' or 'Career'. |
 #'
-#'    **NextGame**
+#'    plus one numeric column per statistic ESPN lists for the player, such as
+#'    `at_bats`, `hits`, `home_runs`, `rbi` and `ops` for a hitter, or `innings`,
+#'    `strikeouts` and `era` for a pitcher. `innings` keeps baseball's notation:
+#'    `6.2` is six innings and two outs.
 #'
-#'    |col_name   |types     |description                |
-#'    |:----------|:---------|:--------------------------|
-#'    |id         |character |Id.                        |
-#'    |date       |character |Date in YYYY-MM-DD format. |
-#'    |name       |character |Display name.              |
-#'    |short_name |character |Short display name.        |
+#'    **NextGame**, the last game played when the season is over
 #'
-#'    **Last5Games**
+#'    |col_name   |types     |description                                                     |
+#'    |:----------|:---------|:---------------------------------------------------------------|
+#'    |id         |character |ESPN event identifier of the game.                              |
+#'    |date       |character |Start of the game (ISO 8601, UTC).                              |
+#'    |name       |character |Name of the game, such as 'Tampa Bay Rays at New York Yankees'. |
+#'    |short_name |character |Short name of the game, such as 'TB @ NYY'.                     |
 #'
-#'    |col_name |types     |description |
-#'    |:--------|:---------|:-----------|
-#'    |(varies) |character |            |
+#'    **Last5Games**, newest first
+#'
+#'    |col_name              |types     |description                                           |
+#'    |:---------------------|:---------|:-----------------------------------------------------|
+#'    |id                    |character |ESPN event identifier of the game.                    |
+#'    |at_vs                 |character |'vs' for a home game, '@' for a road game.            |
+#'    |game_date             |character |Start of the game (ISO 8601, UTC).                    |
+#'    |score                 |character |Final score, the winner's runs first.                 |
+#'    |home_team_id          |character |ESPN identifier of the home team.                     |
+#'    |away_team_id          |character |ESPN identifier of the away team.                     |
+#'    |home_team_score       |character |Runs scored by the home team.                         |
+#'    |away_team_score       |character |Runs scored by the away team.                         |
+#'    |game_result           |character |Result for the player's team ('W' or 'L').            |
+#'    |league_name           |character |Name of the league.                                   |
+#'    |league_abbreviation   |character |Abbreviation of the league.                           |
+#'    |league_short_name     |character |Short name of the league.                             |
+#'    |team_id               |character |ESPN identifier of the player's team.                 |
+#'    |team_uid              |character |ESPN universal identifier (UID) of the player's team. |
+#'    |team_abbreviation     |character |Abbreviation of the player's team (e.g. 'NYY').       |
+#'    |team_logo             |character |Logo URL of the player's team.                        |
+#'    |team_is_all_star      |character |Whether the player's team is an All-Star team.        |
+#'    |opponent_id           |character |ESPN identifier of the opponent.                      |
+#'    |opponent_uid          |character |ESPN universal identifier (UID) of the opponent.      |
+#'    |opponent_display_name |character |Name of the opponent.                                 |
+#'    |opponent_abbreviation |character |Abbreviation of the opponent.                         |
+#'    |opponent_logo         |character |Logo URL of the opponent.                             |
+#'    |opponent_logo_dark    |character |Logo URL of the opponent, for dark backgrounds.       |
+#'    |event_id              |character |ESPN event identifier of the game, the same as `id`.  |
+#'
+#'    plus the player's statistics in the game, one numeric column each.
 #'
 #'    **Headlines**
 #'
-#'    |col_name    |types     |description                       |
-#'    |:-----------|:---------|:---------------------------------|
-#'    |headline    |character |News headline.                    |
-#'    |description |character |Long-form description text.       |
-#'    |published   |character |Publication timestamp (ISO 8601). |
+#'    |col_name    |types     |description                                         |
+#'    |:-----------|:---------|:---------------------------------------------------|
+#'    |headline    |character |News headline.                                      |
+#'    |description |character |Summary of the article.                             |
+#'    |published   |character |Publication timestamp (ISO 8601).                   |
+#'    |byline      |character |Author of the article.                              |
+#'    |type        |character |Kind of article, such as 'HeadlineNews' or 'Media'. |
 #'
-#'    **FantasyOutlook**
+#'    **FantasyOutlook**, the latest RotoWire note on the player
 #'
-#'    |col_name |types     |description |
-#'    |:--------|:---------|:-----------|
-#'    |(varies) |character |            |
+#'    |col_name  |types     |description                                                                           |
+#'    |:---------|:---------|:-------------------------------------------------------------------------------------|
+#'    |outlook   |character |Text of the note.                                                                     |
+#'    |headline  |character |The news the note is about.                                                           |
+#'    |published |character |Time the note was published, as ESPN writes it (e.g. 'Wed Oct 21 08:25:32 PDT 2026'). |
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble select any_of
@@ -176,26 +213,23 @@ NULL
 #' @param athlete_id ESPN athlete identifier (character or numeric).
 #' @param season Season year (numeric). Defaults to the most recent MLB season.
 #' @param ... Additional arguments; currently unused.
-#' @return A named list of per-category tibbles. Default category names are
-#'   `General`, `Offensive`, `Defensive`, `Rebounding`, `Shooting`, `Misc`.
-#'   Actual names are driven by the ESPN response; additional categories may
-#'   appear. Each tibble has columns depending on the category returned by
-#'   ESPN.
+#' @return A named list of tibbles, one per category ESPN sends, named as
+#'   ESPN names it: `Career Batting`, `Postseason Batting`, `Expanded Batting`
+#'   and `Advanced Batting` for a hitter, for example. Each has one row per
+#'   season and team, for the player's whole career whichever `season` is asked
+#'   for. `General`, `Offensive`, `Defensive`, `Rebounding`, `Shooting` and
+#'   `Misc` are always in the list too, as empty tibbles: ESPN has no such
+#'   categories for baseball.
 #'
+#'    |col_name  |types     |description                                                              |
+#'    |:---------|:---------|:------------------------------------------------------------------------|
+#'    |season    |integer   |Season (4-digit year).                                                   |
+#'    |team_id   |character |ESPN identifier of the team.                                             |
+#'    |team_slug |character |Name of the team as in ESPN's web addresses, such as 'new-york-yankees'. |
+#'    |position  |character |Abbreviation of the player's position.                                   |
 #'
-#'    Note: ESPN's web-v3 athlete-statistics feed is sparsely populated for
-#'    MLB and frequently returns an empty tibble; use [espn_mlb_player_stats()]
-#'    or [espn_mlb_player_splits()] for season statistics. When populated:
-#'
-#'    |col_name |types |description |
-#'    |:--------|:-----|:-----------|
-#'    |athlete_id |character |Unique ESPN athlete identifier. |
-#'    |season |integer |Season (4-digit year). |
-#'    |category |character |Statistic category (e.g. 'batting', 'pitching'). |
-#'    |stat_name |character |Statistic name. |
-#'    |abbreviation |character |Statistic abbreviation. |
-#'    |value |numeric |Numeric statistic value. |
-#'    |display_value |character |Human-readable statistic value. |
+#'    plus one numeric column per statistic of the category, such as
+#'    `games_played` and `home_runs`.
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble select any_of bind_rows
@@ -231,37 +265,46 @@ NULL
 #' @param athlete_id ESPN athlete identifier (character or numeric).
 #' @param season Season year (numeric). Defaults to the most recent MLB season.
 #' @param ... Additional arguments; currently unused.
-#' @return A single tibble with one row per game. Column names reflect the
-#'   stat labels returned by ESPN and will vary by season and player.
+#' @return A single tibble with one row per game, newest first.
 #'
+#'    |col_name              |types     |description                                           |
+#'    |:---------------------|:---------|:-----------------------------------------------------|
+#'    |id                    |character |ESPN event identifier of the game.                    |
+#'    |at_vs                 |character |'vs' for a home game, '@' for a road game.            |
+#'    |game_date             |character |Start of the game (ISO 8601, UTC).                    |
+#'    |score                 |character |Final score, the winner's runs first.                 |
+#'    |home_team_id          |character |ESPN identifier of the home team.                     |
+#'    |away_team_id          |character |ESPN identifier of the away team.                     |
+#'    |home_team_score       |character |Runs scored by the home team.                         |
+#'    |away_team_score       |character |Runs scored by the away team.                         |
+#'    |game_result           |character |Result for the player's team ('W' or 'L').            |
+#'    |league_name           |character |Name of the league.                                   |
+#'    |league_abbreviation   |character |Abbreviation of the league.                           |
+#'    |league_short_name     |character |Short name of the league.                             |
+#'    |event_note            |character |Note on the game, such as 'World Series - Game 5'.    |
+#'    |team_id               |character |ESPN identifier of the player's team.                 |
+#'    |team_uid              |character |ESPN universal identifier (UID) of the player's team. |
+#'    |team_abbreviation     |character |Abbreviation of the player's team (e.g. 'NYY').       |
+#'    |team_logo             |character |Logo URL of the player's team.                        |
+#'    |team_is_all_star      |character |Whether the player's team is an All-Star team.        |
+#'    |opponent_id           |character |ESPN identifier of the opponent.                      |
+#'    |opponent_uid          |character |ESPN universal identifier (UID) of the opponent.      |
+#'    |opponent_display_name |character |Name of the opponent.                                 |
+#'    |opponent_abbreviation |character |Abbreviation of the opponent.                         |
+#'    |opponent_logo         |character |Logo URL of the opponent.                             |
+#'    |opponent_logo_dark    |character |Logo URL of the opponent, for dark backgrounds.       |
+#'    |event_id              |character |ESPN event identifier of the game, the same as `id`.  |
+#'    |week                  |character |Week of the season; empty for baseball.               |
+#'    |season_type_name      |character |Part of the season, such as '2024 Regular Season'.    |
 #'
-#'    |col_name |types |description |
-#'    |:--------|:-----|:-----------|
-#'    |id |character |Identifier. |
-#'    |at_vs |character |At vs. |
-#'    |game_date |character |Game date (YYYY-MM-DD). |
-#'    |score |character |Score. |
-#'    |home_team_id |character |Unique ESPN team identifier. |
-#'    |away_team_id |character |Unique ESPN team identifier. |
-#'    |home_team_score |character |Home team score. |
-#'    |away_team_score |character |Away team score. |
-#'    |game_result |character |Game result (W/L). |
-#'    |league_name |character |League name. |
-#'    |league_abbreviation |character |League abbreviation. |
-#'    |league_short_name |character |League short name. |
-#'    |event_note |character |Event note. |
-#'    |team_id |character |Unique ESPN team identifier. |
-#'    |team_uid |character |ESPN universal team identifier (UID). |
-#'    |team_abbreviation |character |Short team abbreviation (e.g. 'NYY'). |
-#'    |team_logo |character |Team logo. |
-#'    |team_is_all_star |character |Team is all star. |
-#'    |opponent_id |character |Opponent team identifier. |
-#'    |opponent_uid |character |ESPN UID. |
-#'    |opponent_display_name |character |Display name. |
-#'    |opponent_abbreviation |character |Opponent abbreviation. |
-#'    |opponent_logo |character |Opponent logo. |
-#'    |event_id |character |Unique ESPN event/game identifier. |
-#'    |week |character |Week. |
+#'    plus one numeric column per statistic ESPN lists for the player, such as
+#'    `at_bats`, `hits`, `home_runs`, `rbi` and `ops` for a hitter, or `innings`,
+#'    `strikeouts` and `era` for a pitcher. `innings` keeps baseball's notation:
+#'    `6.2` is six innings and two outs.
+#'    A pitcher's decisions are text: `wins_losses` ('W(1-0)') and
+#'    `saves_blown_saves_holds` ('HLD(2)').
+#'    Rates such as `avg` and `ops` are the player's season to date, not the
+#'    game's.
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble bind_rows any_of
@@ -297,16 +340,18 @@ NULL
 #' @param athlete_id ESPN athlete identifier (character or numeric).
 #' @param season Season year (numeric). Defaults to the most recent MLB season.
 #' @param ... Additional arguments; currently unused.
-#' @return A single long-format tibble. When data are present, columns include
-#'   at minimum `category` and `split_name`, plus per-stat columns driven by
-#'   ESPN labels.
+#' @return A single tibble with one row per split.
 #'
+#'    |col_name           |types     |description                                      |
+#'    |:------------------|:---------|:------------------------------------------------|
+#'    |category           |character |Kind of split, such as 'Overall' or 'Breakdown'. |
+#'    |split_name         |character |Name of the split, such as 'vs. Left'.           |
+#'    |split_abbreviation |character |Short name of the split.                         |
 #'
-#'    |col_name |types |description |
-#'    |:--------|:-----|:-----------|
-#'    |name |character |Name. |
-#'    |display_name |character |Display name. |
-#'    |splits |list |Splits. |
+#'    plus one numeric column per statistic ESPN lists for the player, such as
+#'    `at_bats`, `hits`, `home_runs`, `rbi` and `ops` for a hitter, or `innings`,
+#'    `strikeouts` and `era` for a pitcher. `innings` keeps baseball's notation:
+#'    `6.2` is six innings and two outs.
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble bind_rows select any_of
@@ -342,17 +387,17 @@ NULL
 #' @param athlete_id ESPN athlete identifier (character or numeric).
 #' @param season Season year (numeric). Defaults to the most recent MLB season.
 #' @param ... Additional arguments; currently unused.
-#' @return A single tibble. Per-event `statistics.$ref` URLs from the ESPN
-#'   core-v2 API are returned as the character column `statistics_ref` and
-#'   are NOT resolved. Similarly, `event_ref`, `competition_ref`, and
-#'   `team_ref` are returned as character columns.
+#' @return A single tibble with one row per game of the player's team. The
+#'   links lead to ESPN's core-v2 API and are NOT followed.
 #'
-#'    |col_name        |types     |description                              |
-#'    |:---------------|:---------|:----------------------------------------|
-#'    |event_ref       |character |Reference link to the originating event. |
-#'    |competition_ref |character |                                         |
-#'    |team_ref        |character |                                         |
-#'    |statistics_ref  |character |                                         |
+#'    |col_name        |types     |description                                  |
+#'    |:---------------|:---------|:--------------------------------------------|
+#'    |event_ref       |character |Link to the game.                            |
+#'    |competition_ref |character |Link to the competition.                     |
+#'    |team_ref        |character |Link to the team the player played for.      |
+#'    |statistics_ref  |character |Link to the player's statistics in the game. |
+#'    |team_id         |character |ESPN identifier of the team.                 |
+#'    |played          |logical   |Whether the player played in the game.       |
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble bind_rows any_of
@@ -387,18 +432,18 @@ NULL
 #' @author Saiem Gilani
 #' @param athlete_id ESPN athlete identifier (character or numeric).
 #' @param ... Additional arguments; currently unused.
-#' @return A single tibble. This endpoint is sparse; many athletes have no
-#'   award data, in which case an empty tibble with canonical columns is
-#'   returned.
+#' @return A single tibble with one row per award and season, empty for a
+#'   player without awards.
 #'
-#'    |col_name    |types     |description                                           |
-#'    |:-----------|:---------|:-----------------------------------------------------|
-#'    |season      |character |Season identifier (4-digit year or 'YYYY-YY' string). |
-#'    |award_id    |character |                                                      |
-#'    |name        |character |Display name.                                         |
-#'    |description |character |Long-form description text.                           |
-#'    |date        |character |Date in YYYY-MM-DD format.                            |
-#'    |type        |character |Record type / category.                               |
+#'    |col_name    |types     |description                                                 |
+#'    |:-----------|:---------|:-----------------------------------------------------------|
+#'    |season      |character |Season the award is for (4-digit year).                     |
+#'    |award_id    |character |ESPN award identifier.                                      |
+#'    |name        |character |Name of the award, such as 'Silver Slugger'.                |
+#'    |description |character |Description of the award; empty when ESPN does not send it. |
+#'    |date        |character |Always empty: ESPN does not date awards.                    |
+#'    |type        |character |Always empty: ESPN does not sort awards by type.            |
+#'    |ref_url     |character |Link to the award.                                          |
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble select any_of
@@ -431,14 +476,17 @@ NULL
 #' @param athlete_id ESPN athlete identifier (character or numeric).
 #' @param season Season year (numeric). Defaults to the most recent MLB season.
 #' @param ... Additional arguments; currently unused.
-#' @return A single tibble. When resolved, each row corresponds to one
-#'   statistical entry in the core-v2 statistics log, with `event_ref` and
-#'   `statistics_ref` character columns pointing to resolvable ESPN endpoints.
+#' @return A single tibble for the player's whole career, whichever `season`
+#'   is asked for: a total for each part of a season and one row per team the
+#'   player had in it.
 #'
-#'    |col_name       |types     |description                              |
-#'    |:--------------|:---------|:----------------------------------------|
-#'    |event_ref      |character |Reference link to the originating event. |
-#'    |statistics_ref |character |                                         |
+#'    |col_name       |types     |description                                                             |
+#'    |:--------------|:---------|:-----------------------------------------------------------------------|
+#'    |season         |integer   |Season (4-digit year).                                                  |
+#'    |season_type    |integer   |Part of the season (1 = preseason, 2 = regular season, 3 = postseason). |
+#'    |type           |character |'total' for the whole part of the season, 'team' for one team.          |
+#'    |team_id        |character |ESPN identifier of the team; empty on a total.                          |
+#'    |statistics_ref |character |Link to the statistics.                                                 |
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble bind_rows any_of

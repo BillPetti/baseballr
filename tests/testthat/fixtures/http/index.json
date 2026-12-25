@@ -254,6 +254,41 @@
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/athletes/33192/awards?limit=1000": {
+    "file": "0201.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes/33192/eventlog?lang=en&region=us&limit=1000": {
+    "file": "0207.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes/33192/eventlog?limit=1000": {
+    "file": "0206.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2025/awards/397?lang=en&region=us": {
+    "file": "0205.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2025/awards/61?lang=en&region=us": {
+    "file": "0202.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2025/awards/63?lang=en&region=us": {
+    "file": "0203.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2025/awards/70?lang=en&region=us": {
+    "file": "0204.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
   "http://statsapi.mlb.com/api/v1/league/103/allStarBallot?season=2021": {
     "file": "0149.gz",
     "status": 200,
@@ -664,11 +699,6 @@
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
-  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/athletes/33192/awards": {
-    "file": "0105.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8"
-  },
   "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/athletes/33192/contracts?lang=en&region=us": {
     "file": "0107.gz",
     "status": 200,
@@ -811,16 +841,6 @@
   },
   "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024": {
     "file": "0123.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8"
-  },
-  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes/33192/eventlog": {
-    "file": "0108.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8"
-  },
-  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes/33192/eventlog?lang=en&region=us": {
-    "file": "0109.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },

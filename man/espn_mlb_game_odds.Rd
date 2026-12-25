@@ -19,15 +19,15 @@ A tibble with one row per odds provider.\tabular{lll}{
    event_id \tab character \tab Unique event / game identifier (ESPN). \cr
    provider_id \tab character \tab Unique identifier for provider. \cr
    provider_name \tab character \tab Provider name. \cr
-   details \tab character \tab Details. \cr
-   over_under \tab numeric \tab Over under. \cr
-   spread \tab numeric \tab Spread. \cr
-   home_money_line \tab integer \tab  \cr
-   away_money_line \tab integer \tab  \cr
-   home_team_odds_open \tab numeric \tab  \cr
-   home_team_odds_close \tab numeric \tab  \cr
-   away_team_odds_open \tab numeric \tab  \cr
-   away_team_odds_close \tab numeric \tab  \cr
+   details \tab character \tab The betting line as text, such as 'NYM -115'. \cr
+   over_under \tab numeric \tab Total runs line. \cr
+   spread \tab numeric \tab Run line, from the home team's side. \cr
+   home_money_line \tab integer \tab Home team's money line (American odds). \cr
+   away_money_line \tab integer \tab Away team's money line (American odds). \cr
+   home_team_odds_open \tab numeric \tab Home team's opening money line (American odds). \cr
+   home_team_odds_close \tab numeric \tab Home team's closing money line (American odds). \cr
+   away_team_odds_open \tab numeric \tab Away team's opening money line (American odds). \cr
+   away_team_odds_close \tab numeric \tab Away team's closing money line (American odds). \cr
 }
 }
 \description{

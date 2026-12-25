@@ -43,9 +43,9 @@ A named list of data frames: \code{Info}, \code{Record}, \code{NextEvent},
 
 \strong{Record}\tabular{lll}{
    col_name \tab types \tab description \cr
-   type \tab character \tab Record type / category. \cr
-   summary \tab character \tab  \cr
-   stats \tab list \tab  \cr
+   type \tab character \tab Kind of record ('total', 'home' or 'road'). \cr
+   summary \tab character \tab Win-loss record as text, such as '94-68'. \cr
+   stats \tab list \tab List of the statistics behind the record, each with a name and a value. \cr
 }
 
 
@@ -60,7 +60,7 @@ A named list of data frames: \code{Info}, \code{Record}, \code{NextEvent},
 
 \strong{StandingSummary}\tabular{lll}{
    col_name \tab types \tab description \cr
-   standing_summary \tab character \tab  \cr
+   standing_summary \tab character \tab Standing as text, such as '1st in AL East'. \cr
 }
 
 

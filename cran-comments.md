@@ -131,6 +131,11 @@ renamed.
     listed athletes; `espn_mlb_wp()` returns an empty data frame instead of a
     raw list when a game has no win probability; `season_type` is matched in
     any case; the coach, venue and season catalogs return ids again.
+  - The ESPN player game log, splits, overview, season statistics, statistics
+    log and award functions, the team roster and schedule, and the game odds,
+    officials and broadcasts return values where they returned blank columns.
+    Splits, season statistics and the statistics log have new column names,
+    listed in `NEWS.md`; the event logs return the whole season.
 
 * **Documentation.** Examples on 45 ESPN help pages use ids ESPN still
   serves. 47 ESPN help pages and `mlb_player_game_stats_current()` gain an

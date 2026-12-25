@@ -20,13 +20,13 @@ A \code{baseballr_data} tibble with one row per free agent:\tabular{lll}{
    season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
    athlete_id \tab character \tab Unique athlete identifier (ESPN). \cr
    athlete_name \tab character \tab Athlete display name (ESPN). \cr
-   position \tab character \tab Listed roster position (G, F, C, etc.). \cr
-   prior_team_id \tab character \tab  \cr
+   position \tab character \tab Player's position. \cr
+   prior_team_id \tab character \tab ESPN identifier of the team the player leaves. \cr
    status \tab character \tab Status label. \cr
-   signed_team_id \tab character \tab  \cr
-   signed_date \tab character \tab  \cr
-   contract_value \tab character \tab  \cr
-   contract_term_years \tab character \tab  \cr
+   signed_team_id \tab character \tab ESPN identifier of the team the player signed with. \cr
+   signed_date \tab character \tab Date the player signed. \cr
+   contract_value \tab character \tab Value of the new contract, as ESPN sends it. \cr
+   contract_term_years \tab character \tab Length of the new contract, in years. \cr
 }
 }
 \description{
