@@ -31,16 +31,16 @@ A `baseballr_data` tibble with one row per draft pick:
 |----|----|----|
 | col_name | types | description |
 | season | integer | Season identifier (4-digit year or 'YYYY-YY' string). |
-| round | integer | Tournament / playoff round. |
-| pick | integer |  |
-| overall | integer | Overall. |
-| traded | logical |  |
-| trade_note | character |  |
+| round | integer | Round of the draft. |
+| pick | integer | Pick within the round. |
+| overall | integer | Pick within the whole draft. |
+| traded | logical | Whether the pick was traded. |
+| trade_note | character | Teams the pick came through, as text. |
 | status | character | Status label. |
 | athlete_id | character | Unique athlete identifier (ESPN). |
-| athlete_ref | character |  |
+| athlete_ref | character | Address of the player's draft record in ESPN's API. |
 | team_id | character | Unique team identifier. |
-| team_ref | character |  |
+| team_ref | character | Address of the team in ESPN's API. |
 
 Athlete and team details (name, position, college, abbreviation) are not
 inlined in the draft response; resolve them via
@@ -191,7 +191,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_draft(season = 2024)
 #> ── ESPN MLB Draft Picks from ESPN.com ─────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:13 UTC
+#> ℹ Data updated: 2026-12-25 11:52:07 UTC
 #> # A tibble: 0 × 0
 # }
 ```

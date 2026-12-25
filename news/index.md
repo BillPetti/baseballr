@@ -441,6 +441,50 @@
   empty `pickcenter` once a game is over, and parsing it raised an error
   that emptied all three tables.
 
+- ESPN player functions, with their college baseball twins, return
+  values where they returned blank columns. ESPN nests these responses,
+  and the parsers read only their outer level:
+
+  - [`espn_mlb_player_gamelog()`](https://billpetti.github.io/baseballr/reference/espn_mlb_player_gamelog.md)
+    adds each game’s `season_type_name` and one column per statistic.
+  - [`espn_mlb_player_splits()`](https://billpetti.github.io/baseballr/reference/espn_mlb_player_splits.md)
+    returns one row per split with its statistics as columns
+    (`category`, `split_name`, `split_abbreviation`, …). They replace
+    `name`, `display_name` and `splits`, one row per split category.
+  - [`espn_mlb_player_overview()`](https://billpetti.github.io/baseballr/reference/espn_mlb_player_overview.md)
+    fills `Statistics`, `Last5Games` and `FantasyOutlook`, which were
+    always empty.
+  - [`espn_mlb_player_stats_v3()`](https://billpetti.github.io/baseballr/reference/espn_mlb_player_stats_v3.md)
+    names every statistic and returns it as a number. The columns
+    replace `stats`, an unnamed list.
+  - [`espn_mlb_player_statisticslog()`](https://billpetti.github.io/baseballr/reference/espn_mlb_player_statisticslog.md)
+    returns one row per season, season type and total or team, with a
+    link to the statistics (`statistics_ref`). `statistics`, which held
+    no values, is gone.
+  - [`espn_mlb_player_eventlog()`](https://billpetti.github.io/baseballr/reference/espn_mlb_player_eventlog.md)
+    and
+    [`espn_mlb_player_eventlog_v2()`](https://billpetti.github.io/baseballr/reference/espn_mlb_player_eventlog_v2.md)
+    return the whole season. They stopped at ESPN’s first page of 25
+    games.
+  - [`espn_mlb_player_awards()`](https://billpetti.github.io/baseballr/reference/espn_mlb_player_awards.md)
+    names each award and lists all of them, not the first 25. ESPN sends
+    links only, so it makes one more request for each different award.
+
+- [`espn_mlb_team_roster()`](https://billpetti.github.io/baseballr/reference/espn_mlb_team_roster.md)
+  returns every player of the team’s current roster. It returned a blank
+  row instead.
+
+- [`espn_mlb_team_schedule()`](https://billpetti.github.io/baseballr/reference/espn_mlb_team_schedule.md)
+  fills the opponent, scores, result, broadcast and season type,
+  [`espn_mlb_game_odds()`](https://billpetti.github.io/baseballr/reference/espn_mlb_game_odds.md)
+  the opening and closing money lines,
+  [`espn_mlb_game_probabilities()`](https://billpetti.github.io/baseballr/reference/espn_mlb_game_probabilities.md)
+  `play_id`,
+  [`espn_mlb_game_officials()`](https://billpetti.github.io/baseballr/reference/espn_mlb_game_officials.md)
+  `full_name` and
+  [`espn_mlb_game_broadcasts()`](https://billpetti.github.io/baseballr/reference/espn_mlb_game_broadcasts.md)
+  `names`.
+
 - [`edge_code()`](https://billpetti.github.io/baseballr/reference/edge_code.md)
   accepts Statcast data: `plate_x` / `plate_z` / `description` are used
   when the PITCHf/x `px` / `pz` / `des2` columns are absent, and pitch
@@ -630,6 +674,9 @@
   game officials routes). They still return the documented empty frame;
   [`mlb_player_game_stats_current()`](https://billpetti.github.io/baseballr/reference/mlb_player_game_stats_current.md)
   returns `NULL`.
+- 103 blank column descriptions on the ESPN help pages are filled in,
+  and the player pages say what does not follow `season`: a roster is
+  always the current one, and the player overview is as of today.
 - The `load_mlb_*()` model loaders’ return value now gives each
   dataset’s row grain (for example
   [`load_mlb_wpa()`](https://billpetti.github.io/baseballr/reference/mlb_model_loaders.md)

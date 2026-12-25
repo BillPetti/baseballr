@@ -152,7 +152,7 @@ forward compatibility. Proxy configuration should use
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A <code>baseballr_data</code> tibble with one row per free agent:</p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>season</td><td>integer</td><td>Season identifier (4-digit year or 'YYYY-YY' string).</td></tr><tr><td>athlete_id</td><td>character</td><td>Unique athlete identifier (ESPN).</td></tr><tr><td>athlete_name</td><td>character</td><td>Athlete display name (ESPN).</td></tr><tr><td>position</td><td>character</td><td>Listed roster position (G, F, C, etc.).</td></tr><tr><td>prior_team_id</td><td>character</td><td></td></tr><tr><td>status</td><td>character</td><td>Status label.</td></tr><tr><td>signed_team_id</td><td>character</td><td></td></tr><tr><td>signed_date</td><td>character</td><td></td></tr><tr><td>contract_value</td><td>character</td><td></td></tr><tr><td>contract_term_years</td><td>character</td><td></td></tr></table></div>
+    <p>A <code>baseballr_data</code> tibble with one row per free agent:</p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>season</td><td>integer</td><td>Season identifier (4-digit year or 'YYYY-YY' string).</td></tr><tr><td>athlete_id</td><td>character</td><td>Unique athlete identifier (ESPN).</td></tr><tr><td>athlete_name</td><td>character</td><td>Athlete display name (ESPN).</td></tr><tr><td>position</td><td>character</td><td>Player's position.</td></tr><tr><td>prior_team_id</td><td>character</td><td>ESPN identifier of the team the player leaves.</td></tr><tr><td>status</td><td>character</td><td>Status label.</td></tr><tr><td>signed_team_id</td><td>character</td><td>ESPN identifier of the team the player signed with.</td></tr><tr><td>signed_date</td><td>character</td><td>Date the player signed.</td></tr><tr><td>contract_value</td><td>character</td><td>Value of the new contract, as ESPN sends it.</td></tr><tr><td>contract_term_years</td><td>character</td><td>Length of the new contract, in years.</td></tr></table></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Calls the ESPN core-v2 endpoint
@@ -295,7 +295,7 @@ tibble. It is kept in case ESPN serves the route again.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="fu">espn_mlb_freeagents</span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2025</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ESPN MLB Free Agents from ESPN.com ─────────────── <span style="font-style: italic;">baseballr 2.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 07:29:14 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 11:52:09 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 0 × 0</span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>

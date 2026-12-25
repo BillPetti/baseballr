@@ -147,20 +147,20 @@ Saiem Gilani
 # \donttest{
   espn_college_baseball_team_schedule(team_id = "59", season = 2025)
 #> ── ESPN COLLEGE-BASEBALL Team Schedule from ESPN.com ───────────────────
-#> ℹ Data updated: 2026-12-25 07:29:06 UTC
+#> ℹ Data updated: 2026-12-25 11:51:57 UTC
 #> # A tibble: 57 × 21
 #>    event_id  season season_type  week date  name  short_name opponent_id
 #>    <chr>      <int>       <int> <int> <chr> <chr> <chr>      <chr>      
-#>  1 401750605   2025          NA    NA 2025… Ohio… OSU @ ASU  NA         
-#>  2 401750606   2025          NA    NA 2025… Ohio… OSU @ ASU  NA         
-#>  3 401750607   2025          NA    NA 2025… Ohio… OSU @ ASU  NA         
-#>  4 401750608   2025          NA    NA 2025… Aust… APSU @ ASU NA         
-#>  5 401750609   2025          NA    NA 2025… Oral… ORU @ ASU  NA         
-#>  6 401750610   2025          NA    NA 2025… Oral… ORU @ ASU  NA         
-#>  7 401750611   2025          NA    NA 2025… Oral… ORU @ ASU  NA         
-#>  8 401750612   2025          NA    NA 2025… Ariz… ASU @ UCLA NA         
-#>  9 401750613   2025          NA    NA 2025… Ariz… ASU @ UCLA NA         
-#> 10 401751014   2025          NA    NA 2025… Minn… MINN @ ASU NA         
+#>  1 401750605   2025           2    NA 2025… Ohio… OSU @ ASU  108        
+#>  2 401750606   2025           2    NA 2025… Ohio… OSU @ ASU  108        
+#>  3 401750607   2025           2    NA 2025… Ohio… OSU @ ASU  108        
+#>  4 401750608   2025           2    NA 2025… Aust… APSU @ ASU 156        
+#>  5 401750609   2025           2    NA 2025… Oral… ORU @ ASU  111        
+#>  6 401750610   2025           2    NA 2025… Oral… ORU @ ASU  111        
+#>  7 401750611   2025           2    NA 2025… Oral… ORU @ ASU  111        
+#>  8 401750612   2025           2    NA 2025… Ariz… ASU @ UCLA 66         
+#>  9 401750613   2025           2    NA 2025… Ariz… ASU @ UCLA 66         
+#> 10 401751014   2025           2    NA 2025… Minn… MINN @ ASU 90         
 #> # ℹ 47 more rows
 #> # ℹ 13 more variables: opponent_abbrev <chr>, home_away <chr>,
 #> #   neutral_site <lgl>, conference_competition <lgl>, venue_id <chr>,

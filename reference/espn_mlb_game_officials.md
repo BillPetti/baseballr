@@ -28,12 +28,12 @@ A tibble with one row per official assigned to the game.
 |----|----|----|
 | col_name | types | description |
 | event_id | character | Unique event / game identifier (ESPN). |
-| official_id | character | Unique official / referee identifier. |
-| full_name | character | Player's full name. |
+| official_id | character | ESPN identifier of the official; empty when ESPN does not send it. |
+| full_name | character | Official's full name. |
 | display_name | character | Display name. |
 | position_id | character | Unique position identifier. |
-| position_name | character | Listed roster position (e.g. 'Pitcher', 'Shortstop', 'Catcher'). |
-| position_type | character |  |
+| position_name | character | Official's position, such as 'Home Plate Umpire'. |
+| position_type | character | Type of the official's position; empty when ESPN does not send it. |
 | order | integer | Display order within the result set. |
 
 ## See also
@@ -160,16 +160,16 @@ Saiem Gilani
 # \donttest{
   espn_mlb_game_officials(event_id = "401701044")
 #> ── ESPN MLB Event Officials (event_id=401701044) from ESPN.com ─────────
-#> ℹ Data updated: 2026-12-25 07:29:17 UTC
+#> ℹ Data updated: 2026-12-25 11:52:13 UTC
 #> # A tibble: 6 × 8
 #>   event_id  official_id full_name display_name position_id position_name
 #>   <chr>     <chr>       <chr>     <chr>        <chr>       <chr>        
-#> 1 401701044 NA          NA        Mark Ripper… 206         Home Plate U…
-#> 2 401701044 NA          NA        Todd Tichen… 207         First Base U…
-#> 3 401701044 NA          NA        Carlos Torr… 208         Second Base …
-#> 4 401701044 NA          NA        Andy Fletch… 209         Third Base U…
-#> 5 401701044 NA          NA        Mark Carlson 210         Left Field U…
-#> 6 401701044 NA          NA        Doug Eddings 211         Right Field …
+#> 1 401701044 NA          Mark Rip… Mark Ripper… 206         Home Plate U…
+#> 2 401701044 NA          Todd Tic… Todd Tichen… 207         First Base U…
+#> 3 401701044 NA          Carlos T… Carlos Torr… 208         Second Base …
+#> 4 401701044 NA          Andy Fle… Andy Fletch… 209         Third Base U…
+#> 5 401701044 NA          Mark Car… Mark Carlson 210         Left Field U…
+#> 6 401701044 NA          Doug Edd… Doug Eddings 211         Right Field …
 #> # ℹ 2 more variables: position_type <chr>, order <int>
 # }
 ```

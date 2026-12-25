@@ -54,12 +54,12 @@ A named list of data frames: `Info`, `Record`, `NextEvent`,
 
 **Record**
 
-|          |           |                         |
-|----------|-----------|-------------------------|
-| col_name | types     | description             |
-| type     | character | Record type / category. |
-| summary  | character |                         |
-| stats    | list      |                         |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| type | character | Kind of record ('total', 'home' or 'road'). |
+| summary | character | Win-loss record as text, such as '94-68'. |
+| stats | list | List of the statistics behind the record, each with a name and a value. |
 
 **NextEvent**
 
@@ -73,10 +73,10 @@ A named list of data frames: `Info`, `Record`, `NextEvent`,
 
 **StandingSummary**
 
-|                  |           |             |
-|------------------|-----------|-------------|
-| col_name         | types     | description |
-| standing_summary | character |             |
+|                  |           |                                             |
+|------------------|-----------|---------------------------------------------|
+| col_name         | types     | description                                 |
+| standing_summary | character | Standing as text, such as '1st in AL East'. |
 
 **Coaches**
 
@@ -213,7 +213,7 @@ Saiem Gilani
   espn_mlb_team(team_id = "13", season = 2025)
 #> $Info
 #> ── ESPN MLB Team Info from ESPN.com ───────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:38 UTC
+#> ℹ Data updated: 2026-12-25 11:52:40 UTC
 #> # A tibble: 1 × 12
 #>   id    uid     slug  abbreviation display_name short_display_name name 
 #>   <chr> <chr>   <chr> <chr>        <chr>        <chr>              <chr>
@@ -223,7 +223,7 @@ Saiem Gilani
 #> 
 #> $Record
 #> ── ESPN MLB Team Record from ESPN.com ─────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:38 UTC
+#> ℹ Data updated: 2026-12-25 11:52:40 UTC
 #> # A tibble: 3 × 4
 #>   description    stats         summary type 
 #>   <chr>          <list>        <chr>   <chr>
@@ -236,7 +236,7 @@ Saiem Gilani
 #> 
 #> $StandingSummary
 #> ── ESPN MLB Team Standing Summary from ESPN.com ───── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:38 UTC
+#> ℹ Data updated: 2026-12-25 11:52:40 UTC
 #> # A tibble: 1 × 1
 #>   standing_summary
 #>   <chr>           

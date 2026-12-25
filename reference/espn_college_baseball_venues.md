@@ -24,19 +24,19 @@ espn_college_baseball_venues(...)
 
 A single `baseballr_data` tibble with one row per venue.
 
-|               |           |                          |
-|---------------|-----------|--------------------------|
-| col_name      | types     | description              |
-| venue_id      | character | Unique venue identifier. |
-| name          | character | Display name.            |
-| full_name     | character | Full venue name.         |
-| address_city  | character |                          |
-| address_state | character |                          |
-| capacity      | integer   |                          |
-| indoor        | logical   |                          |
-| grass         | logical   |                          |
-| images_url    | character |                          |
-| ref_url       | character | ESPN link to the venue.  |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| venue_id | character | Unique venue identifier. |
+| name | character | Display name. |
+| full_name | character | Full venue name. |
+| address_city | character | City of the venue; empty when ESPN sends the venue as a link only. |
+| address_state | character | State of the venue; empty when ESPN sends the venue as a link only. |
+| capacity | integer | Seats in the venue; empty when ESPN sends the venue as a link only. |
+| indoor | logical | Whether the venue is indoors; empty when ESPN sends the venue as a link only. |
+| grass | logical | Whether the playing surface is grass; empty when ESPN sends the venue as a link only. |
+| images_url | character | Address of the first image of the venue; empty when ESPN sends the venue as a link only. |
+| ref_url | character | ESPN link to the venue. |
 
 ESPN lists venues as links only, so `venue_id` and `ref_url` are filled
 and the other columns are `NA`; the record at `ref_url` has the details.
@@ -124,7 +124,7 @@ Saiem Gilani
 # \donttest{
   try(espn_college_baseball_venues())
 #> ── ESPN COLLEGE-BASEBALL Venues from ESPN.com ─────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:08 UTC
+#> ℹ Data updated: 2026-12-25 11:52:01 UTC
 #> # A tibble: 964 × 10
 #>    venue_id name  full_name address_city address_state capacity indoor
 #>    <chr>    <chr> <chr>     <chr>        <chr>            <int> <lgl> 

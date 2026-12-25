@@ -124,7 +124,7 @@ column, and is an error for the others:
 # \donttest{
   try(load_mlb_retrosheet("batting", seasons = 2024))
 #> ── Retrosheet data (copyrighted by Retrosheet, www.retrosheet.org) from 
-#> ℹ Data updated: 2026-12-25 07:30:46 UTC
+#> ℹ Data updated: 2026-12-25 11:53:26 UTC
 #> # A tibble: 72,711 × 40
 #>    gid    id    team   b_lp b_seq stattype  b_pa  b_ab   b_r   b_h   b_d
 #>    <chr>  <chr> <chr> <int> <int> <chr>    <int> <int> <int> <int> <int>
@@ -147,7 +147,7 @@ column, and is an error for the others:
 #> #   tie <int>, gametype <chr>, box <chr>, pbp <chr>, season <int>
   try(load_mlb_retrosheet("ejections"))
 #> ── Retrosheet data (copyrighted by Retrosheet, www.retrosheet.org) from 
-#> ℹ Data updated: 2026-12-25 07:30:46 UTC
+#> ℹ Data updated: 2026-12-25 11:53:26 UTC
 #> # A tibble: 19,931 × 11
 #>    gameid       date          dh ejectee  ejecteename team  job   umpire
 #>    <chr>        <date>     <int> <chr>    <chr>       <chr> <chr> <chr> 

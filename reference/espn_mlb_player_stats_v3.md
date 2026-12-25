@@ -26,29 +26,24 @@ espn_mlb_player_stats_v3(athlete_id, season = most_recent_mlb_season(), ...)
 
 ## Value
 
-A named list of per-category tibbles. Default category names are
-`General`, `Offensive`, `Defensive`, `Rebounding`, `Shooting`, `Misc`.
-Actual names are driven by the ESPN response; additional categories may
-appear. Each tibble has columns depending on the category returned by
-ESPN.
+A named list of tibbles, one per category ESPN sends, named as ESPN
+names it: `Career Batting`, `Postseason Batting`, `Expanded Batting` and
+`Advanced Batting` for a hitter, for example. Each has one row per
+season and team, for the player's whole career whichever `season` is
+asked for. `General`, `Offensive`, `Defensive`, `Rebounding`, `Shooting`
+and `Misc` are always in the list too, as empty tibbles: ESPN has no
+such categories for baseball.
 
-Note: ESPN's web-v3 athlete-statistics feed is sparsely populated for
-MLB and frequently returns an empty tibble; use
-[`espn_mlb_player_stats()`](https://billpetti.github.io/baseballr/reference/espn_mlb_player_stats.md)
-or
-[`espn_mlb_player_splits()`](https://billpetti.github.io/baseballr/reference/espn_mlb_player_splits.md)
-for season statistics. When populated:
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| season | integer | Season (4-digit year). |
+| team_id | character | ESPN identifier of the team. |
+| team_slug | character | Name of the team as in ESPN's web addresses, such as 'new-york-yankees'. |
+| position | character | Abbreviation of the player's position. |
 
-|               |           |                                                  |
-|---------------|-----------|--------------------------------------------------|
-| col_name      | types     | description                                      |
-| athlete_id    | character | Unique ESPN athlete identifier.                  |
-| season        | integer   | Season (4-digit year).                           |
-| category      | character | Statistic category (e.g. 'batting', 'pitching'). |
-| stat_name     | character | Statistic name.                                  |
-| abbreviation  | character | Statistic abbreviation.                          |
-| value         | numeric   | Numeric statistic value.                         |
-| display_value | character | Human-readable statistic value.                  |
+plus one numeric column per statistic of the category, such as
+`games_played` and `home_runs`.
 
 ## See also
 
@@ -175,101 +170,118 @@ Saiem Gilani
   espn_mlb_player_stats_v3(athlete_id = "33192", season = 2024)
 #> $`Career Batting`
 #> ── ESPN MLB Athlete Stats from ESPN.com ───────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:31 UTC
-#> # A tibble: 11 × 5
-#>    team_id team_slug        season$year $displayName stats      position
-#>    <chr>   <chr>                  <int> <chr>        <list>     <chr>   
-#>  1 10      new-york-yankees        2016 2016         <chr [18]> RF      
-#>  2 10      new-york-yankees        2017 2017         <chr [18]> RF      
-#>  3 10      new-york-yankees        2018 2018         <chr [18]> RF      
-#>  4 10      new-york-yankees        2019 2019         <chr [18]> RF      
-#>  5 10      new-york-yankees        2020 2020         <chr [18]> RF      
-#>  6 10      new-york-yankees        2021 2021         <chr [18]> RF      
-#>  7 10      new-york-yankees        2022 2022         <chr [18]> RF      
-#>  8 10      new-york-yankees        2023 2023         <chr [18]> RF      
-#>  9 10      new-york-yankees        2024 2024         <chr [18]> RF      
-#> 10 10      new-york-yankees        2025 2025         <chr [18]> RF      
-#> 11 10      new-york-yankees        2026 2026         <chr [18]> RF      
+#> ℹ Data updated: 2026-12-25 11:52:30 UTC
+#> # A tibble: 11 × 22
+#>    season team_id team_slug    position games_played at_bats  runs  hits
+#>     <int> <chr>   <chr>        <chr>           <dbl>   <dbl> <dbl> <dbl>
+#>  1   2016 10      new-york-ya… RF                 27      84    10    15
+#>  2   2017 10      new-york-ya… RF                155     542   128   154
+#>  3   2018 10      new-york-ya… RF                112     413    77   115
+#>  4   2019 10      new-york-ya… RF                102     378    75   103
+#>  5   2020 10      new-york-ya… RF                 28     101    23    26
+#>  6   2021 10      new-york-ya… RF                148     550    89   158
+#>  7   2022 10      new-york-ya… RF                157     570   133   177
+#>  8   2023 10      new-york-ya… RF                106     367    79    98
+#>  9   2024 10      new-york-ya… RF                158     559   122   180
+#> 10   2025 10      new-york-ya… RF                152     541   137   179
+#> 11   2026 10      new-york-ya… RF                 66     237    45    57
+#> # ℹ 14 more variables: doubles <dbl>, triples <dbl>, home_runs <dbl>,
+#> #   rbi <dbl>, walks <dbl>, hit_by_pitch <dbl>, strikeouts <dbl>,
+#> #   stolen_bases <dbl>, caught_stealing <dbl>, avg <dbl>,
+#> #   on_base_pct <dbl>, slug_avg <dbl>, ops <dbl>, warbr <dbl>
 #> 
 #> $`Postseason Batting`
 #> ── ESPN MLB Athlete Stats from ESPN.com ───────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:31 UTC
-#> # A tibble: 8 × 5
-#>   team_id team_slug        season$year $displayName stats      position
-#>   <chr>   <chr>                  <int> <chr>        <list>     <chr>   
-#> 1 10      new-york-yankees        2017 2017         <chr [17]> RF      
-#> 2 10      new-york-yankees        2018 2018         <chr [17]> RF      
-#> 3 10      new-york-yankees        2019 2019         <chr [17]> RF      
-#> 4 10      new-york-yankees        2020 2020         <chr [17]> RF      
-#> 5 10      new-york-yankees        2021 2021         <chr [17]> RF      
-#> 6 10      new-york-yankees        2022 2022         <chr [17]> RF      
-#> 7 10      new-york-yankees        2024 2024         <chr [17]> RF      
-#> 8 10      new-york-yankees        2025 2025         <chr [17]> RF      
+#> ℹ Data updated: 2026-12-25 11:52:30 UTC
+#> # A tibble: 8 × 21
+#>   season team_id team_slug     position games_played at_bats  runs  hits
+#>    <int> <chr>   <chr>         <chr>           <dbl>   <dbl> <dbl> <dbl>
+#> 1   2017 10      new-york-yan… RF                 13      48     9     9
+#> 2   2018 10      new-york-yan… RF                  5      19     6     8
+#> 3   2019 10      new-york-yan… RF                  9      34     6     9
+#> 4   2020 10      new-york-yan… RF                  7      30     3     4
+#> 5   2021 10      new-york-yan… RF                  1       4     0     1
+#> 6   2022 10      new-york-yan… RF                  9      36     5     5
+#> 7   2024 10      new-york-yan… RF                 14      49     8     9
+#> 8   2025 10      new-york-yan… RF                  7      26     5    13
+#> # ℹ 13 more variables: doubles <dbl>, triples <dbl>, home_runs <dbl>,
+#> #   rbi <dbl>, walks <dbl>, hit_by_pitch <dbl>, strikeouts <dbl>,
+#> #   stolen_bases <dbl>, caught_stealing <dbl>, avg <dbl>,
+#> #   on_base_pct <dbl>, slug_avg <dbl>, ops <dbl>
 #> 
 #> $`Expanded Batting`
 #> ── ESPN MLB Athlete Stats from ESPN.com ───────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:31 UTC
-#> # A tibble: 11 × 5
-#>    team_id team_slug        season$year $displayName stats      position
-#>    <chr>   <chr>                  <int> <chr>        <list>     <chr>   
-#>  1 10      new-york-yankees        2016 2016         <chr [13]> RF      
-#>  2 10      new-york-yankees        2017 2017         <chr [13]> RF      
-#>  3 10      new-york-yankees        2018 2018         <chr [13]> RF      
-#>  4 10      new-york-yankees        2019 2019         <chr [13]> RF      
-#>  5 10      new-york-yankees        2020 2020         <chr [13]> RF      
-#>  6 10      new-york-yankees        2021 2021         <chr [13]> RF      
-#>  7 10      new-york-yankees        2022 2022         <chr [13]> RF      
-#>  8 10      new-york-yankees        2023 2023         <chr [13]> RF      
-#>  9 10      new-york-yankees        2024 2024         <chr [13]> RF      
-#> 10 10      new-york-yankees        2025 2025         <chr [13]> RF      
-#> 11 10      new-york-yankees        2026 2026         <chr [13]> RF      
+#> ℹ Data updated: 2026-12-25 11:52:30 UTC
+#> # A tibble: 11 × 17
+#>    season team_id team_slug        position plate_appearances pitches
+#>     <int> <chr>   <chr>            <chr>                <dbl>   <dbl>
+#>  1   2016 10      new-york-yankees RF                      95     408
+#>  2   2017 10      new-york-yankees RF                     678    2989
+#>  3   2018 10      new-york-yankees RF                     498    2124
+#>  4   2019 10      new-york-yankees RF                     447    1914
+#>  5   2020 10      new-york-yankees RF                     114     487
+#>  6   2021 10      new-york-yankees RF                     633    2662
+#>  7   2022 10      new-york-yankees RF                     696    2906
+#>  8   2023 10      new-york-yankees RF                     458    1901
+#>  9   2024 10      new-york-yankees RF                     704    2885
+#> 10   2025 10      new-york-yankees RF                     679    2631
+#> 11   2026 10      new-york-yankees RF                     285    1217
+#> # ℹ 11 more variables: pitches_per_plate_appearance <dbl>,
+#> #   extra_base_hits <dbl>, total_bases <dbl>, intentional_walks <dbl>,
+#> #   hit_by_pitch <dbl>, gid_ps <dbl>, sac_hits <dbl>, sac_flies <dbl>,
+#> #   stolen_bases <dbl>, caught_stealing <dbl>, stolen_base_pct <dbl>
 #> 
 #> $`Advanced Batting`
 #> ── ESPN MLB Athlete Stats from ESPN.com ───────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:31 UTC
-#> # A tibble: 11 × 5
-#>    team_id team_slug        season$year $displayName stats      position
-#>    <chr>   <chr>                  <int> <chr>        <list>     <chr>   
-#>  1 10      new-york-yankees        2016 2016         <chr [12]> RF      
-#>  2 10      new-york-yankees        2017 2017         <chr [12]> RF      
-#>  3 10      new-york-yankees        2018 2018         <chr [12]> RF      
-#>  4 10      new-york-yankees        2019 2019         <chr [12]> RF      
-#>  5 10      new-york-yankees        2020 2020         <chr [12]> RF      
-#>  6 10      new-york-yankees        2021 2021         <chr [12]> RF      
-#>  7 10      new-york-yankees        2022 2022         <chr [12]> RF      
-#>  8 10      new-york-yankees        2023 2023         <chr [12]> RF      
-#>  9 10      new-york-yankees        2024 2024         <chr [12]> RF      
-#> 10 10      new-york-yankees        2025 2025         <chr [12]> RF      
-#> 11 10      new-york-yankees        2026 2026         <chr [12]> RF      
+#> ℹ Data updated: 2026-12-25 11:52:30 UTC
+#> # A tibble: 11 × 16
+#>    season team_id team_slug        position warbr off_warbr runs_created
+#>     <int> <chr>   <chr>            <chr>    <dbl>     <dbl>        <dbl>
+#>  1   2016 10      new-york-yankees RF        -0.4      -0.3          6.9
+#>  2   2017 10      new-york-yankees RF         8.1       7.2        138. 
+#>  3   2018 10      new-york-yankees RF         5.5       3.9         84.8
+#>  4   2019 10      new-york-yankees RF         5.4       3.4         74.9
+#>  5   2020 10      new-york-yankees RF         1         0.7         16.7
+#>  6   2021 10      new-york-yankees RF         5.9       5          108. 
+#>  7   2022 10      new-york-yankees RF        10.6      10.4        157. 
+#>  8   2023 10      new-york-yankees RF         4.5       4.8         91  
+#>  9   2024 10      new-york-yankees RF        10.8      11.7        165. 
+#> 10   2025 10      new-york-yankees RF         9.7       9.4        158  
+#> 11   2026 10      new-york-yankees RF         1.9       1.8         42.1
+#> # ℹ 9 more variables: runs_created_per27outs <dbl>,
+#> #   isolated_power <dbl>, secondary_avg <dbl>,
+#> #   at_bats_per_home_run <dbl>, walks_per_plate_appearance <dbl>,
+#> #   walk_to_strikeout_ratio <dbl>, ground_balls <dbl>, fly_balls <dbl>,
+#> #   ground_to_fly_ratio <dbl>
 #> 
 #> $General
 #> ── ESPN MLB Athlete Stats from ESPN.com ───────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:31 UTC
+#> ℹ Data updated: 2026-12-25 11:52:30 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Offensive
 #> ── ESPN MLB Athlete Stats from ESPN.com ───────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:31 UTC
+#> ℹ Data updated: 2026-12-25 11:52:30 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Defensive
 #> ── ESPN MLB Athlete Stats from ESPN.com ───────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:31 UTC
+#> ℹ Data updated: 2026-12-25 11:52:30 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Rebounding
 #> ── ESPN MLB Athlete Stats from ESPN.com ───────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:31 UTC
+#> ℹ Data updated: 2026-12-25 11:52:30 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Shooting
 #> ── ESPN MLB Athlete Stats from ESPN.com ───────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:31 UTC
+#> ℹ Data updated: 2026-12-25 11:52:30 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Misc
 #> ── ESPN MLB Athlete Stats from ESPN.com ───────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:31 UTC
+#> ℹ Data updated: 2026-12-25 11:52:30 UTC
 #> # A tibble: 0 × 0
 #> 
 # }

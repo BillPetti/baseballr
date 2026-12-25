@@ -26,18 +26,18 @@ espn_mlb_player_eventlog(athlete_id, season = most_recent_mlb_season(), ...)
 
 ## Value
 
-A single tibble. Per-event `statistics.$ref` URLs from the ESPN core-v2
-API are returned as the character column `statistics_ref` and are NOT
-resolved. Similarly, `event_ref`, `competition_ref`, and `team_ref` are
-returned as character columns.
+A single tibble with one row per game of the player's team. The links
+lead to ESPN's core-v2 API and are NOT followed.
 
-|                 |           |                                          |
-|-----------------|-----------|------------------------------------------|
-| col_name        | types     | description                              |
-| event_ref       | character | Reference link to the originating event. |
-| competition_ref | character |                                          |
-| team_ref        | character |                                          |
-| statistics_ref  | character |                                          |
+|                 |           |                                              |
+|-----------------|-----------|----------------------------------------------|
+| col_name        | types     | description                                  |
+| event_ref       | character | Link to the game.                            |
+| competition_ref | character | Link to the competition.                     |
+| team_ref        | character | Link to the team the player played for.      |
+| statistics_ref  | character | Link to the player's statistics in the game. |
+| team_id         | character | ESPN identifier of the team.                 |
+| played          | logical   | Whether the player played in the game.       |
 
 ## See also
 
@@ -163,20 +163,20 @@ Saiem Gilani
 # \donttest{
   espn_mlb_player_eventlog(athlete_id = "33192", season = 2024)
 #> ── ESPN MLB Athlete Eventlog from ESPN.com ────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:28 UTC
-#> # A tibble: 25 × 6
+#> ℹ Data updated: 2026-12-25 11:52:26 UTC
+#> # A tibble: 159 × 6
 #>    event_ref      competition_ref team_ref statistics_ref team_id played
 #>    <chr>          <chr>           <chr>    <chr>          <chr>   <lgl> 
-#>  1 http://sports… http://sports.… NA       http://sports… 10      TRUE  
-#>  2 http://sports… http://sports.… NA       http://sports… 10      TRUE  
-#>  3 http://sports… http://sports.… NA       http://sports… 10      TRUE  
-#>  4 http://sports… http://sports.… NA       http://sports… 10      TRUE  
-#>  5 http://sports… http://sports.… NA       http://sports… 10      TRUE  
-#>  6 http://sports… http://sports.… NA       http://sports… 10      TRUE  
-#>  7 http://sports… http://sports.… NA       http://sports… 10      TRUE  
-#>  8 http://sports… http://sports.… NA       http://sports… 10      TRUE  
-#>  9 http://sports… http://sports.… NA       http://sports… 10      TRUE  
-#> 10 http://sports… http://sports.… NA       http://sports… 10      TRUE  
-#> # ℹ 15 more rows
+#>  1 http://sports… http://sports.… http://… http://sports… 10      TRUE  
+#>  2 http://sports… http://sports.… http://… http://sports… 10      TRUE  
+#>  3 http://sports… http://sports.… http://… http://sports… 10      TRUE  
+#>  4 http://sports… http://sports.… http://… http://sports… 10      TRUE  
+#>  5 http://sports… http://sports.… http://… http://sports… 10      TRUE  
+#>  6 http://sports… http://sports.… http://… http://sports… 10      TRUE  
+#>  7 http://sports… http://sports.… http://… http://sports… 10      TRUE  
+#>  8 http://sports… http://sports.… http://… http://sports… 10      TRUE  
+#>  9 http://sports… http://sports.… http://… http://sports… 10      TRUE  
+#> 10 http://sports… http://sports.… http://… http://sports… 10      TRUE  
+#> # ℹ 149 more rows
 # }
 ```

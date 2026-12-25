@@ -44,17 +44,17 @@ espn_college_baseball_athletes_index(
 
 A single `baseballr_data` tibble with one row per athlete.
 
-|            |           |                                         |
-|------------|-----------|-----------------------------------------|
-| col_name   | types     | description                             |
-| athlete_id | character | Unique athlete identifier (ESPN).       |
-| full_name  | character | Player's full name.                     |
-| jersey     | character | Jersey number worn by the player.       |
-| position   | character | Listed roster position (G, F, C, etc.). |
-| team_id    | character | Unique team identifier.                 |
-| headshot   | character | Headshot image URL.                     |
-| status     | character | Status label.                           |
-| link       | character |                                         |
+|            |           |                                               |
+|------------|-----------|-----------------------------------------------|
+| col_name   | types     | description                                   |
+| athlete_id | character | Unique athlete identifier (ESPN).             |
+| full_name  | character | Player's full name.                           |
+| jersey     | character | Jersey number worn by the player.             |
+| position   | character | Player's position.                            |
+| team_id    | character | Unique team identifier.                       |
+| headshot   | character | Headshot image URL.                           |
+| status     | character | Status label.                                 |
+| link       | character | Address of the player's record in ESPN's API. |
 
 ## Endpoint status
 
@@ -146,7 +146,7 @@ Saiem Gilani
   try(espn_college_baseball_athletes_index(season = 2025, limit = 50))
 #> Fetching page 1 of 1 for college-baseball athletes (season=2025)...
 #> ── ESPN COLLEGE-BASEBALL Athletes Index from ESPN.com ──────────────────
-#> ℹ Data updated: 2026-12-25 07:28:45 UTC
+#> ℹ Data updated: 2026-12-25 11:51:29 UTC
 #> # A tibble: 0 × 0
 # }
 ```

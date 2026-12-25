@@ -33,13 +33,13 @@ A `baseballr_data` tibble with one row per free agent:
 | season | integer | Season identifier (4-digit year or 'YYYY-YY' string). |
 | athlete_id | character | Unique athlete identifier (ESPN). |
 | athlete_name | character | Athlete display name (ESPN). |
-| position | character | Listed roster position (G, F, C, etc.). |
-| prior_team_id | character |  |
+| position | character | Player's position. |
+| prior_team_id | character | ESPN identifier of the team the player leaves. |
 | status | character | Status label. |
-| signed_team_id | character |  |
-| signed_date | character |  |
-| contract_value | character |  |
-| contract_term_years | character |  |
+| signed_team_id | character | ESPN identifier of the team the player signed with. |
+| signed_date | character | Date the player signed. |
+| contract_value | character | Value of the new contract, as ESPN sends it. |
+| contract_term_years | character | Length of the new contract, in years. |
 
 ## Details
 
@@ -181,7 +181,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_freeagents(season = 2025)
 #> ── ESPN MLB Free Agents from ESPN.com ─────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:14 UTC
+#> ℹ Data updated: 2026-12-25 11:52:09 UTC
 #> # A tibble: 0 × 0
 # }
 ```

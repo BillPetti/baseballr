@@ -28,12 +28,12 @@ A tibble with one row per official assigned to the game.
 |----|----|----|
 | col_name | types | description |
 | event_id | character | Unique event / game identifier (ESPN). |
-| official_id | character | Unique official / referee identifier. |
-| full_name | character | Player's full name. |
+| official_id | character | ESPN identifier of the official; empty when ESPN does not send it. |
+| full_name | character | Official's full name. |
 | display_name | character | Display name. |
 | position_id | character | Unique position identifier. |
-| position_name | character | Listed roster position (e.g. 'Pitcher', 'Shortstop', 'Catcher'). |
-| position_type | character |  |
+| position_name | character | Official's position, such as 'Home Plate Umpire'. |
+| position_type | character | Type of the official's position; empty when ESPN does not send it. |
 | order | integer | Display order within the result set. |
 
 ## Endpoint status
@@ -125,11 +125,11 @@ Saiem Gilani
 ``` r
 # \donttest{
   try(espn_college_baseball_game_officials(event_id = "401778093"))
-#> ✖ 2026-12-25 07:28:48.911747: espn_college_baseball_game_officials(): Failed to retrieve ESPN college-baseball event officials for event_id=401778093
+#> ✖ 2026-12-25 11:51:34.66684: espn_college_baseball_game_officials(): Failed to retrieve ESPN college-baseball event officials for event_id=401778093
 #> ✖ Args: league = "college-baseball", event_id = "401778093"
 #> ✖ Error: HTTP 500 Internal Server Error from https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/events/401778093/competitions/401778093/officials
 #> ── ESPN COLLEGE-BASEBALL Event Officials (event_id=401778093) from ESPN.
-#> ℹ Data updated: 2026-12-25 07:28:48 UTC
+#> ℹ Data updated: 2026-12-25 11:51:34 UTC
 #> # A tibble: 0 × 0
 # }
 ```

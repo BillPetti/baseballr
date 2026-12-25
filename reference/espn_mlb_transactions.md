@@ -31,18 +31,18 @@ espn_mlb_transactions(season = most_recent_mlb_season(), limit = 100, ...)
 
 A `baseballr_data` tibble with one row per transaction:
 
-|                |           |                                   |
-|----------------|-----------|-----------------------------------|
-| col_name       | types     | description                       |
-| transaction_id | character |                                   |
-| date           | character | Date in YYYY-MM-DD format.        |
-| type           | character | Record type / category.           |
-| description    | character | Long-form description text.       |
-| team_id        | character | Unique team identifier.           |
-| athlete_id     | character | Unique athlete identifier (ESPN). |
-| athlete_name   | character | Athlete display name (ESPN).      |
-| from_team_id   | character |                                   |
-| to_team_id     | character |                                   |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| transaction_id | character | ESPN identifier of the transaction; empty when ESPN does not send it. |
+| date | character | Date of the transaction (ISO 8601). |
+| type | character | Kind of transaction; empty when ESPN does not send it. |
+| description | character | The transaction as text, such as 'Agreed to terms with RHP Trevor Williams on a two-year contract.' |
+| team_id | character | Unique team identifier. |
+| athlete_id | character | ESPN identifier of the player; empty when ESPN does not send it. |
+| athlete_name | character | Name of the player; empty when ESPN does not send it. |
+| from_team_id | character | ESPN identifier of the team the player leaves; empty when ESPN does not send it. |
+| to_team_id | character | ESPN identifier of the team the player joins; empty when ESPN does not send it. |
 
 ## Details
 
@@ -175,7 +175,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_transactions(season = 2025, limit = 10)
 #> ── ESPN MLB Transactions from ESPN.com ────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:48 UTC
+#> ℹ Data updated: 2026-12-25 11:52:51 UTC
 #> # A tibble: 10 × 9
 #>    transaction_id date              type  description team_id athlete_id
 #>    <chr>          <chr>             <chr> <chr>       <chr>   <chr>     

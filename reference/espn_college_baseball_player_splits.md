@@ -31,16 +31,19 @@ espn_college_baseball_player_splits(
 
 ## Value
 
-A single long-format tibble. When data are present, columns include at
-minimum `category` and `split_name`, plus per-stat columns driven by
-ESPN labels.
+A single tibble with one row per split.
 
-|              |           |               |
-|--------------|-----------|---------------|
-| col_name     | types     | description   |
-| name         | character | Name.         |
-| display_name | character | Display name. |
-| splits       | list      | Splits.       |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| category | character | Kind of split, such as 'Overall' or 'Breakdown'. |
+| split_name | character | Name of the split, such as 'vs. Left'. |
+| split_abbreviation | character | Short name of the split. |
+
+plus one numeric column per statistic ESPN lists for the player, such as
+`at_bats`, `hits`, `home_runs`, `rbi` and `ops` for a hitter, or
+`innings`, `strikeouts` and `era` for a pitcher. `innings` keeps
+baseball's notation: `6.2` is six innings and two outs.
 
 ## Endpoint status
 
@@ -131,11 +134,11 @@ Saiem Gilani
 ``` r
 # \donttest{
   try(espn_college_baseball_player_splits(athlete_id = "83667", season = 2025))
-#> ✖ 2026-12-25 07:28:55.785235: espn_college_baseball_player_splits(): Failed to retrieve ESPN college-baseball athlete splits for athlete_id=83667, season=2025
+#> ✖ 2026-12-25 11:51:45.274169: espn_college_baseball_player_splits(): Failed to retrieve ESPN college-baseball athlete splits for athlete_id=83667, season=2025
 #> ✖ Args: league = "college-baseball", athlete_id = "83667", season = 2025
 #> ✖ Error: HTTP 404 Not Found from https://site.web.api.espn.com/apis/common/v3/sports/baseball/college-baseball/athletes/83667/splits: Statistics not found
 #> ── ESPN COLLEGE-BASEBALL Athlete Splits from ESPN.com ──────────────────
-#> ℹ Data updated: 2026-12-25 07:28:55 UTC
+#> ℹ Data updated: 2026-12-25 11:51:45 UTC
 #> # A tibble: 0 × 0
 # }
 ```

@@ -46,11 +46,11 @@ A single `baseballr_data` tibble with one row per category-athlete pair.
 | category | character | Category label. |
 | abbreviation | character | Short abbreviation. |
 | athlete_id | character | Unique athlete identifier (ESPN). |
-| athlete_name | character | Athlete display name (ESPN). |
+| athlete_name | character | Name of the player; empty when ESPN sends the player as a link only. |
 | team_id | character | Unique team identifier. |
-| team_abbrev | character |  |
-| value | numeric | Numeric or string value field. |
-| rank | integer | Rank. |
+| team_abbrev | character | Abbreviation of the team; empty when ESPN sends the team as a link only. |
+| value | numeric | Value of the statistic. |
+| rank | integer | Player's place in the category. |
 | display_value | character | Human-readable display value. |
 
 ## Endpoint status
@@ -141,11 +141,11 @@ Saiem Gilani
 ``` r
 # \donttest{
   try(espn_college_baseball_leaders(season = 2025, season_type = 2))
-#> ✖ 2026-12-25 07:28:52.641582: espn_college_baseball_leaders(): Failed to retrieve ESPN college-baseball leaders for season=2025
+#> ✖ 2026-12-25 11:51:40.097597: espn_college_baseball_leaders(): Failed to retrieve ESPN college-baseball leaders for season=2025
 #> ✖ Args: league = "college-baseball", season = 2025, season_type = 2
 #> ✖ Error: HTTP 404 Not Found from https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons/2025/types/2/leaders
 #> ── ESPN COLLEGE-BASEBALL Leaders from ESPN.com ────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:28:52 UTC
+#> ℹ Data updated: 2026-12-25 11:51:40 UTC
 #> # A tibble: 0 × 0
 # }
 ```

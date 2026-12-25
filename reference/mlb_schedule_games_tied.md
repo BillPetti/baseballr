@@ -113,7 +113,7 @@ for games scheduled or played
 # \donttest{
   try(mlb_schedule_games_tied(season = 2021))
 #> ── MLB Schedule - Games Tied data from MLB.com ────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:31:45 UTC
+#> ℹ Data updated: 2026-12-25 11:54:41 UTC
 #> # A tibble: 46 × 62
 #>    date      total_items total_events total_games total_games_in_progr…¹
 #>    <chr>           <int>        <int>       <int>                  <int>

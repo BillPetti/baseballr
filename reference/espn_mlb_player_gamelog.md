@@ -26,37 +26,46 @@ espn_mlb_player_gamelog(athlete_id, season = most_recent_mlb_season(), ...)
 
 ## Value
 
-A single tibble with one row per game. Column names reflect the stat
-labels returned by ESPN and will vary by season and player.
+A single tibble with one row per game, newest first.
 
-|                       |           |                                       |
-|-----------------------|-----------|---------------------------------------|
-| col_name              | types     | description                           |
-| id                    | character | Identifier.                           |
-| at_vs                 | character | At vs.                                |
-| game_date             | character | Game date (YYYY-MM-DD).               |
-| score                 | character | Score.                                |
-| home_team_id          | character | Unique ESPN team identifier.          |
-| away_team_id          | character | Unique ESPN team identifier.          |
-| home_team_score       | character | Home team score.                      |
-| away_team_score       | character | Away team score.                      |
-| game_result           | character | Game result (W/L).                    |
-| league_name           | character | League name.                          |
-| league_abbreviation   | character | League abbreviation.                  |
-| league_short_name     | character | League short name.                    |
-| event_note            | character | Event note.                           |
-| team_id               | character | Unique ESPN team identifier.          |
-| team_uid              | character | ESPN universal team identifier (UID). |
-| team_abbreviation     | character | Short team abbreviation (e.g. 'NYY'). |
-| team_logo             | character | Team logo.                            |
-| team_is_all_star      | character | Team is all star.                     |
-| opponent_id           | character | Opponent team identifier.             |
-| opponent_uid          | character | ESPN UID.                             |
-| opponent_display_name | character | Display name.                         |
-| opponent_abbreviation | character | Opponent abbreviation.                |
-| opponent_logo         | character | Opponent logo.                        |
-| event_id              | character | Unique ESPN event/game identifier.    |
-| week                  | character | Week.                                 |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| id | character | ESPN event identifier of the game. |
+| at_vs | character | 'vs' for a home game, '@' for a road game. |
+| game_date | character | Start of the game (ISO 8601, UTC). |
+| score | character | Final score, the winner's runs first. |
+| home_team_id | character | ESPN identifier of the home team. |
+| away_team_id | character | ESPN identifier of the away team. |
+| home_team_score | character | Runs scored by the home team. |
+| away_team_score | character | Runs scored by the away team. |
+| game_result | character | Result for the player's team ('W' or 'L'). |
+| league_name | character | Name of the league. |
+| league_abbreviation | character | Abbreviation of the league. |
+| league_short_name | character | Short name of the league. |
+| event_note | character | Note on the game, such as 'World Series - Game 5'. |
+| team_id | character | ESPN identifier of the player's team. |
+| team_uid | character | ESPN universal identifier (UID) of the player's team. |
+| team_abbreviation | character | Abbreviation of the player's team (e.g. 'NYY'). |
+| team_logo | character | Logo URL of the player's team. |
+| team_is_all_star | character | Whether the player's team is an All-Star team. |
+| opponent_id | character | ESPN identifier of the opponent. |
+| opponent_uid | character | ESPN universal identifier (UID) of the opponent. |
+| opponent_display_name | character | Name of the opponent. |
+| opponent_abbreviation | character | Abbreviation of the opponent. |
+| opponent_logo | character | Logo URL of the opponent. |
+| opponent_logo_dark | character | Logo URL of the opponent, for dark backgrounds. |
+| event_id | character | ESPN event identifier of the game, the same as `id`. |
+| week | character | Week of the season; empty for baseball. |
+| season_type_name | character | Part of the season, such as '2024 Regular Season'. |
+
+plus one numeric column per statistic ESPN lists for the player, such as
+`at_bats`, `hits`, `home_runs`, `rbi` and `ops` for a hitter, or
+`innings`, `strikeouts` and `era` for a pitcher. `innings` keeps
+baseball's notation: `6.2` is six innings and two outs. A pitcher's
+decisions are text: `wins_losses` ('W(1-0)') and
+`saves_blown_saves_holds` ('HLD(2)'). Rates such as `avg` and `ops` are
+the player's season to date, not the game's.
 
 ## See also
 
@@ -182,8 +191,8 @@ Saiem Gilani
 # \donttest{
   espn_mlb_player_gamelog(athlete_id = "33192", season = 2024)
 #> ── ESPN MLB Athlete Gamelog from ESPN.com ─────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:29 UTC
-#> # A tibble: 173 × 26
+#> ℹ Data updated: 2026-12-25 11:52:27 UTC
+#> # A tibble: 173 × 43
 #>    id    at_vs game_date score home_team_id away_team_id home_team_score
 #>    <chr> <chr> <chr>     <chr> <chr>        <chr>        <chr>          
 #>  1 4017… vs    2024-10-… 7-6   10           19           6              
@@ -197,7 +206,7 @@ Saiem Gilani
 #>  9 4017… vs    2024-10-… 6-3   10           5            6              
 #> 10 4017… vs    2024-10-… 5-2   10           5            5              
 #> # ℹ 163 more rows
-#> # ℹ 19 more variables: away_team_score <chr>, game_result <chr>,
+#> # ℹ 36 more variables: away_team_score <chr>, game_result <chr>,
 #> #   league_name <chr>, league_abbreviation <chr>,
 #> #   league_short_name <chr>, event_note <chr>, team_id <chr>,
 #> #   team_uid <chr>, team_abbreviation <chr>, team_logo <chr>,

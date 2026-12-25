@@ -30,16 +30,18 @@ espn_mlb_player_statisticslog(
 
 ## Value
 
-A single tibble. When resolved, each row corresponds to one statistical
-entry in the core-v2 statistics log, with `event_ref` and
-`statistics_ref` character columns pointing to resolvable ESPN
-endpoints.
+A single tibble for the player's whole career, whichever `season` is
+asked for: a total for each part of a season and one row per team the
+player had in it.
 
-|                |           |                                          |
-|----------------|-----------|------------------------------------------|
-| col_name       | types     | description                              |
-| event_ref      | character | Reference link to the originating event. |
-| statistics_ref | character |                                          |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| season | integer | Season (4-digit year). |
+| season_type | integer | Part of the season (1 = preseason, 2 = regular season, 3 = postseason). |
+| type | character | 'total' for the whole part of the season, 'team' for one team. |
+| team_id | character | ESPN identifier of the team; empty on a total. |
+| statistics_ref | character | Link to the statistics. |
 
 ## See also
 
@@ -165,20 +167,20 @@ Saiem Gilani
 # \donttest{
   espn_mlb_player_statisticslog(athlete_id = "33192", season = 2024)
 #> ── ESPN MLB Athlete Statisticslog from ESPN.com ───── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:30 UTC
-#> # A tibble: 11 × 2
-#>    season$`$ref`                                              statistics
-#>    <chr>                                                      <list>    
-#>  1 http://sports.core.api.espn.com/v2/sports/baseball/league… <df>      
-#>  2 http://sports.core.api.espn.com/v2/sports/baseball/league… <df>      
-#>  3 http://sports.core.api.espn.com/v2/sports/baseball/league… <df>      
-#>  4 http://sports.core.api.espn.com/v2/sports/baseball/league… <df>      
-#>  5 http://sports.core.api.espn.com/v2/sports/baseball/league… <df>      
-#>  6 http://sports.core.api.espn.com/v2/sports/baseball/league… <df>      
-#>  7 http://sports.core.api.espn.com/v2/sports/baseball/league… <df>      
-#>  8 http://sports.core.api.espn.com/v2/sports/baseball/league… <df>      
-#>  9 http://sports.core.api.espn.com/v2/sports/baseball/league… <df>      
-#> 10 http://sports.core.api.espn.com/v2/sports/baseball/league… <df>      
-#> 11 http://sports.core.api.espn.com/v2/sports/baseball/league… <df>      
+#> ℹ Data updated: 2026-12-25 11:52:29 UTC
+#> # A tibble: 58 × 5
+#>    season season_type type  team_id statistics_ref                      
+#>     <int>       <int> <chr> <chr>   <chr>                               
+#>  1   2026           2 total NA      http://sports.core.api.espn.com/v2/…
+#>  2   2026           2 team  10      http://sports.core.api.espn.com/v2/…
+#>  3   2026           1 total NA      http://sports.core.api.espn.com/v2/…
+#>  4   2026           1 team  10      http://sports.core.api.espn.com/v2/…
+#>  5   2025           3 total NA      http://sports.core.api.espn.com/v2/…
+#>  6   2025           3 team  10      http://sports.core.api.espn.com/v2/…
+#>  7   2025           2 total NA      http://sports.core.api.espn.com/v2/…
+#>  8   2025           2 team  10      http://sports.core.api.espn.com/v2/…
+#>  9   2025           1 total NA      http://sports.core.api.espn.com/v2/…
+#> 10   2025           1 team  10      http://sports.core.api.espn.com/v2/…
+#> # ℹ 48 more rows
 # }
 ```

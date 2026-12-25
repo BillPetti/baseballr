@@ -34,23 +34,23 @@ functions for details.
 
 **Info**
 
-|              |           |                            |
-|--------------|-----------|----------------------------|
-| col_name     | types     | description                |
-| year         | integer   | 4-digit year.              |
-| start_date   | character | Start date (YYYY-MM-DD).   |
-| end_date     | character | End date (YYYY-MM-DD).     |
-| display_name | character | Display name.              |
-| type_id      | character | Type identifier (numeric). |
-| type_name    | character |                            |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| year | integer | 4-digit year. |
+| start_date | character | Start date (YYYY-MM-DD). |
+| end_date | character | End date (YYYY-MM-DD). |
+| display_name | character | Display name. |
+| type_id | character | Type identifier (numeric). |
+| type_name | character | Name of the part of the season, such as 'Regular Season'. |
 
 **Types / Athletes / Coaches / Teams / Awards**
 
-|          |           |                 |
-|----------|-----------|-----------------|
-| col_name | types     | description     |
-| count    | integer   | Count of count. |
-| ref      | character |                 |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| count | integer | Number of entries in the list; empty when ESPN does not send it. |
+| ref | character | Address of the list in ESPN's API. |
 
 ## See also
 
@@ -177,7 +177,7 @@ Saiem Gilani
   espn_mlb_season_info(season = 2025)
 #> $Info
 #> ── ESPN MLB Season Info from ESPN.com ─────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:34 UTC
+#> ℹ Data updated: 2026-12-25 11:52:35 UTC
 #> # A tibble: 1 × 6
 #>    year start_date        end_date        display_name type_id type_name
 #>   <int> <chr>             <chr>           <chr>        <chr>   <chr>    
@@ -185,7 +185,7 @@ Saiem Gilani
 #> 
 #> $Types
 #> ── ESPN MLB Season Types from ESPN.com ────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:34 UTC
+#> ℹ Data updated: 2026-12-25 11:52:35 UTC
 #> # A tibble: 1 × 2
 #>   count ref                                                             
 #>   <int> <chr>                                                           
@@ -193,22 +193,22 @@ Saiem Gilani
 #> 
 #> $Athletes
 #> ── ESPN MLB Season Athletes from ESPN.com ─────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:34 UTC
+#> ℹ Data updated: 2026-12-25 11:52:35 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Coaches
 #> ── ESPN MLB Season Coaches from ESPN.com ──────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:34 UTC
+#> ℹ Data updated: 2026-12-25 11:52:35 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Teams
 #> ── ESPN MLB Season Teams from ESPN.com ────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:34 UTC
+#> ℹ Data updated: 2026-12-25 11:52:35 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Awards
 #> ── ESPN MLB Season Awards from ESPN.com ───────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:34 UTC
+#> ℹ Data updated: 2026-12-25 11:52:35 UTC
 #> # A tibble: 1 × 2
 #>   count ref                                                             
 #>   <int> <chr>                                                           

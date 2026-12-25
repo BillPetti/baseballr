@@ -28,21 +28,21 @@ espn_mlb_game_odds(event_id, ...)
 
 A tibble with one row per odds provider.
 
-|                      |           |                                        |
-|----------------------|-----------|----------------------------------------|
-| col_name             | types     | description                            |
-| event_id             | character | Unique event / game identifier (ESPN). |
-| provider_id          | character | Unique identifier for provider.        |
-| provider_name        | character | Provider name.                         |
-| details              | character | Details.                               |
-| over_under           | numeric   | Over under.                            |
-| spread               | numeric   | Spread.                                |
-| home_money_line      | integer   |                                        |
-| away_money_line      | integer   |                                        |
-| home_team_odds_open  | numeric   |                                        |
-| home_team_odds_close | numeric   |                                        |
-| away_team_odds_open  | numeric   |                                        |
-| away_team_odds_close | numeric   |                                        |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| event_id | character | Unique event / game identifier (ESPN). |
+| provider_id | character | Unique identifier for provider. |
+| provider_name | character | Provider name. |
+| details | character | The betting line as text, such as 'NYM -115'. |
+| over_under | numeric | Total runs line. |
+| spread | numeric | Run line, from the home team's side. |
+| home_money_line | integer | Home team's money line (American odds). |
+| away_money_line | integer | Away team's money line (American odds). |
+| home_team_odds_open | numeric | Home team's opening money line (American odds). |
+| home_team_odds_close | numeric | Home team's closing money line (American odds). |
+| away_team_odds_open | numeric | Away team's opening money line (American odds). |
+| away_team_odds_close | numeric | Away team's closing money line (American odds). |
 
 ## See also
 
@@ -168,7 +168,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_game_odds(event_id = "401701044")
 #> ── ESPN MLB Event Odds (event_id=401701044) from ESPN.com ──────────────
-#> ℹ Data updated: 2026-12-25 07:29:17 UTC
+#> ℹ Data updated: 2026-12-25 11:52:13 UTC
 #> # A tibble: 2 × 12
 #>   event_id  provider_id provider_name        details   over_under spread
 #>   <chr>     <chr>       <chr>                <chr>          <dbl>  <dbl>

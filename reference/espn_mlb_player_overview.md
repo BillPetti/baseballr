@@ -18,7 +18,10 @@ espn_mlb_player_overview(athlete_id, season = most_recent_mlb_season(), ...)
 
 - season:
 
-  Season year (numeric). Defaults to the most recent MLB season.
+  Season year (numeric). ESPN's overview shows the player as of today
+  whichever season is asked for;
+  [`espn_mlb_player_gamelog()`](https://billpetti.github.io/baseballr/reference/espn_mlb_player_gamelog.md)
+  has past seasons. Defaults to the most recent MLB season.
 
 - ...:
 
@@ -27,47 +30,82 @@ espn_mlb_player_overview(athlete_id, season = most_recent_mlb_season(), ...)
 ## Value
 
 A named list of data frames: `Statistics`, `NextGame`, `Last5Games`,
-`Headlines`, `FantasyOutlook`.
+`Headlines`, `FantasyOutlook`. A part ESPN sends nothing for (all of
+them, for many college players) is an empty data frame.
 
-**Statistics**
+**Statistics**, one row per split (the season and the career)
 
-|          |           |             |
-|----------|-----------|-------------|
-| col_name | types     | description |
-| (varies) | character |             |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| split_name | character | Name of the split, such as 'Regular Season' or 'Career'. |
 
-**NextGame**
+plus one numeric column per statistic ESPN lists for the player, such as
+`at_bats`, `hits`, `home_runs`, `rbi` and `ops` for a hitter, or
+`innings`, `strikeouts` and `era` for a pitcher. `innings` keeps
+baseball's notation: `6.2` is six innings and two outs.
 
-|            |           |                            |
-|------------|-----------|----------------------------|
-| col_name   | types     | description                |
-| id         | character | Id.                        |
-| date       | character | Date in YYYY-MM-DD format. |
-| name       | character | Display name.              |
-| short_name | character | Short display name.        |
+**NextGame**, the last game played when the season is over
 
-**Last5Games**
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| id | character | ESPN event identifier of the game. |
+| date | character | Start of the game (ISO 8601, UTC). |
+| name | character | Name of the game, such as 'Tampa Bay Rays at New York Yankees'. |
+| short_name | character | Short name of the game, such as 'TB @ NYY'. |
 
-|          |           |             |
-|----------|-----------|-------------|
-| col_name | types     | description |
-| (varies) | character |             |
+**Last5Games**, newest first
+
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| id | character | ESPN event identifier of the game. |
+| at_vs | character | 'vs' for a home game, '@' for a road game. |
+| game_date | character | Start of the game (ISO 8601, UTC). |
+| score | character | Final score, the winner's runs first. |
+| home_team_id | character | ESPN identifier of the home team. |
+| away_team_id | character | ESPN identifier of the away team. |
+| home_team_score | character | Runs scored by the home team. |
+| away_team_score | character | Runs scored by the away team. |
+| game_result | character | Result for the player's team ('W' or 'L'). |
+| league_name | character | Name of the league. |
+| league_abbreviation | character | Abbreviation of the league. |
+| league_short_name | character | Short name of the league. |
+| team_id | character | ESPN identifier of the player's team. |
+| team_uid | character | ESPN universal identifier (UID) of the player's team. |
+| team_abbreviation | character | Abbreviation of the player's team (e.g. 'NYY'). |
+| team_logo | character | Logo URL of the player's team. |
+| team_is_all_star | character | Whether the player's team is an All-Star team. |
+| opponent_id | character | ESPN identifier of the opponent. |
+| opponent_uid | character | ESPN universal identifier (UID) of the opponent. |
+| opponent_display_name | character | Name of the opponent. |
+| opponent_abbreviation | character | Abbreviation of the opponent. |
+| opponent_logo | character | Logo URL of the opponent. |
+| opponent_logo_dark | character | Logo URL of the opponent, for dark backgrounds. |
+| event_id | character | ESPN event identifier of the game, the same as `id`. |
+
+plus the player's statistics in the game, one numeric column each.
 
 **Headlines**
 
-|             |           |                                   |
-|-------------|-----------|-----------------------------------|
-| col_name    | types     | description                       |
-| headline    | character | News headline.                    |
-| description | character | Long-form description text.       |
-| published   | character | Publication timestamp (ISO 8601). |
+|             |           |                                                     |
+|-------------|-----------|-----------------------------------------------------|
+| col_name    | types     | description                                         |
+| headline    | character | News headline.                                      |
+| description | character | Summary of the article.                             |
+| published   | character | Publication timestamp (ISO 8601).                   |
+| byline      | character | Author of the article.                              |
+| type        | character | Kind of article, such as 'HeadlineNews' or 'Media'. |
 
-**FantasyOutlook**
+**FantasyOutlook**, the latest RotoWire note on the player
 
-|          |           |             |
-|----------|-----------|-------------|
-| col_name | types     | description |
-| (varies) | character |             |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| outlook | character | Text of the note. |
+| headline | character | The news the note is about. |
+| published | character | Time the note was published, as ESPN writes it (e.g. 'Wed Oct 21 08:25:32 PDT 2026'). |
 
 ## See also
 
@@ -194,25 +232,44 @@ Saiem Gilani
   espn_mlb_player_overview(athlete_id = "33192", season = 2024)
 #> $Statistics
 #> ── ESPN MLB Athlete Overview Statistics from ESPN.com ──────────────────
-#> ℹ Data updated: 2026-12-25 07:29:29 UTC
-#> # A tibble: 0 × 0
+#> ℹ Data updated: 2026-12-25 11:52:28 UTC
+#> # A tibble: 2 × 11
+#>   split_name  games_played at_bats  runs  hits doubles triples home_runs
+#>   <chr>              <dbl>   <dbl> <dbl> <dbl>   <dbl>   <dbl>     <dbl>
+#> 1 Regular Se…           66     237    45    57      10       0        18
+#> 2 Career              1211    4342   918  1262     213       7       386
+#> # ℹ 3 more variables: rbi <dbl>, walks <dbl>, strikeouts <dbl>
 #> 
 #> $NextGame
 #> ── ESPN MLB Athlete Overview NextGame from ESPN.com ────────────────────
-#> ℹ Data updated: 2026-12-25 07:29:29 UTC
+#> ℹ Data updated: 2026-12-25 11:52:28 UTC
 #> # A tibble: 1 × 4
-#>   id    date  name  short_name
-#>   <chr> <chr> <chr> <chr>     
-#> 1 NA    NA    NA    NA        
+#>   id        date                          name                short_name
+#>   <chr>     <chr>                         <chr>               <chr>     
+#> 1 401907987 2026-10-08T00:00:00.000+00:00 Tampa Bay Rays at … TB @ NYY  
 #> 
 #> $Last5Games
 #> ── ESPN MLB Athlete Overview Last5Games from ESPN.com ──────────────────
-#> ℹ Data updated: 2026-12-25 07:29:29 UTC
-#> # A tibble: 0 × 0
+#> ℹ Data updated: 2026-12-25 11:52:28 UTC
+#> # A tibble: 5 × 33
+#>   id     at_vs game_date score home_team_id away_team_id home_team_score
+#>   <chr>  <chr> <chr>     <chr> <chr>        <chr>        <chr>          
+#> 1 40181… @     2026-09-… 5-4 … 9            10           5              
+#> 2 40181… @     2026-09-… 8-3   9            10           3              
+#> 3 40181… vs    2026-09-… 2-0   10           21           2              
+#> 4 40181… vs    2026-09-… 12-2  10           21           2              
+#> 5 40181… vs    2026-09-… 6-4   10           21           6              
+#> # ℹ 26 more variables: away_team_score <chr>, game_result <chr>,
+#> #   league_name <chr>, league_abbreviation <chr>,
+#> #   league_short_name <chr>, team_id <chr>, team_uid <chr>,
+#> #   team_abbreviation <chr>, team_logo <chr>, team_is_all_star <chr>,
+#> #   opponent_id <chr>, opponent_uid <chr>, opponent_display_name <chr>,
+#> #   opponent_abbreviation <chr>, opponent_logo <chr>,
+#> #   opponent_logo_dark <chr>, event_id <chr>, at_bats <dbl>, …
 #> 
 #> $Headlines
 #> ── ESPN MLB Athlete Overview Headlines from ESPN.com ───────────────────
-#> ℹ Data updated: 2026-12-25 07:29:29 UTC
+#> ℹ Data updated: 2026-12-25 11:52:28 UTC
 #> # A tibble: 13 × 5
 #>    headline                           description published byline type 
 #>    <chr>                              <chr>       <chr>     <chr>  <chr>
@@ -232,8 +289,11 @@ Saiem Gilani
 #> 
 #> $FantasyOutlook
 #> ── ESPN MLB Athlete Overview FantasyOutlook from ESPN.com ──────────────
-#> ℹ Data updated: 2026-12-25 07:29:29 UTC
-#> # A tibble: 0 × 0
+#> ℹ Data updated: 2026-12-25 11:52:28 UTC
+#> # A tibble: 1 × 3
+#>   outlook                                             headline published
+#>   <chr>                                               <chr>    <chr>    
+#> 1 Judge missed more than three months during the sea… "Yankee… Wed Nov …
 #> 
 # }
 ```

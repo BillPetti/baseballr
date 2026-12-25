@@ -188,7 +188,7 @@ Saiem Gilani
 # \donttest{
 try(espn_college_baseball_pbp(game_id = "401778093"))
 #> ── ESPN MLB Play-by-Play Information from ESPN.com ── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:28:53 UTC
+#> ℹ Data updated: 2026-12-25 11:51:41 UTC
 #> # A tibble: 581 × 74
 #>    id           sequence_number text  away_score home_score scoring_play
 #>    <chr>        <chr>           <chr>      <int>      <int> <lgl>       

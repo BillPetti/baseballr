@@ -31,16 +31,18 @@ espn_college_baseball_player_statisticslog(
 
 ## Value
 
-A single tibble. When resolved, each row corresponds to one statistical
-entry in the core-v2 statistics log, with `event_ref` and
-`statistics_ref` character columns pointing to resolvable ESPN
-endpoints.
+A single tibble for the player's whole career, whichever `season` is
+asked for: a total for each part of a season and one row per team the
+player had in it.
 
-|                |           |                                          |
-|----------------|-----------|------------------------------------------|
-| col_name       | types     | description                              |
-| event_ref      | character | Reference link to the originating event. |
-| statistics_ref | character |                                          |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| season | integer | Season (4-digit year). |
+| season_type | integer | Part of the season (1 = preseason, 2 = regular season, 3 = postseason). |
+| type | character | 'total' for the whole part of the season, 'team' for one team. |
+| team_id | character | ESPN identifier of the team; empty on a total. |
+| statistics_ref | character | Link to the statistics. |
 
 ## Endpoint status
 
@@ -131,11 +133,11 @@ Saiem Gilani
 ``` r
 # \donttest{
   try(espn_college_baseball_player_statisticslog(athlete_id = "83667", season = 2025))
-#> ✖ 2026-12-25 07:28:55.961467: espn_college_baseball_player_statisticslog(): Failed to retrieve ESPN college-baseball athlete statisticslog for athlete_id=83667, season=2025
+#> ✖ 2026-12-25 11:51:45.532082: espn_college_baseball_player_statisticslog(): Failed to retrieve ESPN college-baseball athlete statisticslog for athlete_id=83667, season=2025
 #> ✖ Args: league = "college-baseball", athlete_id = "83667", season = 2025
 #> ✖ Error: HTTP 404 Not Found from https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/athletes/83667/statisticslog
 #> ── ESPN COLLEGE-BASEBALL Athlete Statisticslog from ESPN.com ───────────
-#> ℹ Data updated: 2026-12-25 07:28:55 UTC
+#> ℹ Data updated: 2026-12-25 11:51:45 UTC
 #> # A tibble: 0 × 0
 # }
 ```

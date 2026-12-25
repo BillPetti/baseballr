@@ -20,18 +20,18 @@ espn_college_baseball_news(limit = 50)
 
 Returns a tibble of news articles.
 
-|             |           |                                   |
-|-------------|-----------|-----------------------------------|
-| col_name    | types     | description                       |
-| id          | character | Id.                               |
-| type        | character | Record type / category.           |
-| headline    | character | News headline.                    |
-| description | character | Long-form description text.       |
-| published   | character | Publication timestamp (ISO 8601). |
-| premium     | logical   |                                   |
-| byline      | character | News article byline / author.     |
-| link_web    | character | Web link / URL.                   |
-| league_id   | character | ESPN league identifier.           |
+|             |           |                                               |
+|-------------|-----------|-----------------------------------------------|
+| col_name    | types     | description                                   |
+| id          | character | Id.                                           |
+| type        | character | Record type / category.                       |
+| headline    | character | News headline.                                |
+| description | character | Long-form description text.                   |
+| published   | character | Publication timestamp (ISO 8601).             |
+| premium     | logical   | Whether the article is for ESPN+ subscribers. |
+| byline      | character | News article byline / author.                 |
+| link_web    | character | Web link / URL.                               |
+| league_id   | character | ESPN league identifier.                       |
 
 ## See also
 
@@ -116,7 +116,7 @@ Saiem Gilani
 # \donttest{
   try(espn_college_baseball_news(limit = 5))
 #> ── ESPN COLLEGE-BASEBALL News from ESPN.com ───────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:28:52 UTC
+#> ℹ Data updated: 2026-12-25 11:51:40 UTC
 #> # A tibble: 5 × 9
 #>         id type   headline description published premium byline link_web
 #>      <int> <chr>  <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>   

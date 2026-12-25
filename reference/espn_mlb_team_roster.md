@@ -18,7 +18,9 @@ espn_mlb_team_roster(team_id, season = most_recent_mlb_season(), ...)
 
 - season:
 
-  Season year (numeric). Defaults to the most recent MLB season.
+  Season year (numeric) written to the `season` column. ESPN sends the
+  current roster only, so it does not select a past one. Defaults to the
+  most recent MLB season.
 
 - ...:
 
@@ -34,16 +36,16 @@ A single tibble with one row per athlete.
 | athlete_id | character | Unique athlete identifier (ESPN). |
 | full_name | character | Player's full name. |
 | jersey | character | Jersey number worn by the player. |
-| position_abbrev | character |  |
+| position_abbrev | character | Abbreviation of the position, such as 'RP'. |
 | position_name | character | Listed roster position (e.g. 'Pitcher', 'Shortstop', 'Catcher'). |
-| height | character | Player height (string e.g. '6-2' or inches). |
-| weight | character | Player weight in pounds. |
+| height | character | Player's height, such as 6' 2". |
+| weight | character | Player's weight, such as '218 lbs'. |
 | age | character | Player age (in years). |
-| birth_date | character | Date of birth (YYYY-MM-DD). |
-| birth_place | character | Place of birth. |
-| headshot | character | Headshot image URL. |
-| link_web | character | Web link / URL. |
-| status | character | Status label. |
+| birth_date | character | Date of birth (ISO 8601). |
+| birth_place | character | City of birth, with the state when ESPN sends one. |
+| headshot | character | Headshot image URL; empty when ESPN has none. |
+| link_web | character | Address of the player's page on ESPN.com. |
+| status | character | Roster status, such as 'active'. |
 | team_id | character | Unique team identifier. |
 | season | integer | Season identifier (4-digit year or 'YYYY-YY' string). |
 
@@ -171,11 +173,21 @@ Saiem Gilani
 # \donttest{
   espn_mlb_team_roster(team_id = "13", season = 2025)
 #> ── ESPN MLB Team Roster from ESPN.com ─────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:45 UTC
-#> # A tibble: 1 × 15
-#>   athlete_id full_name jersey position_abbrev position_name height
-#>   <chr>      <chr>     <chr>  <chr>           <chr>         <chr> 
-#> 1 NA         NA        NA     NA              NA            NA    
+#> ℹ Data updated: 2026-12-25 11:52:46 UTC
+#> # A tibble: 41 × 15
+#>    athlete_id full_name      jersey position_abbrev position_name height
+#>    <chr>      <chr>          <chr>  <chr>           <chr>         <chr> 
+#>  1 4832142    Robby Ahlstrom 54     RP              Relief Pitch… "6' 3…
+#>  2 4686505    Carter Baumler 45     RP              Relief Pitch… "6' 2…
+#>  3 4142539    Cody Bradford  61     SP              Starting Pit… "6' 4…
+#>  4 5205875    Gavin Collyer  65     RP              Relief Pitch… "6' 1…
+#>  5 4710478    Jose Corniell  59     RP              Relief Pitch… "6' 2…
+#>  6 5016591    Aidan Curry    37     RP              Relief Pitch… "6' 5…
+#>  7 5332997    David Davalil… 72     SP              Starting Pit… "6' 1…
+#>  8 32796      Jacob deGrom   48     SP              Starting Pit… "6' 4…
+#>  9 31174      Nathan Eovaldi 17     SP              Starting Pit… "6' 2…
+#> 10 5125167    Robert Garcia  62     RP              Relief Pitch… "6' 4…
+#> # ℹ 31 more rows
 #> # ℹ 9 more variables: weight <chr>, age <chr>, birth_date <chr>,
 #> #   birth_place <chr>, headshot <chr>, link_web <chr>, status <chr>,
 #> #   team_id <chr>, season <int>

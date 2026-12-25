@@ -31,18 +31,18 @@ espn_college_baseball_player_eventlog(
 
 ## Value
 
-A single tibble. Per-event `statistics.$ref` URLs from the ESPN core-v2
-API are returned as the character column `statistics_ref` and are NOT
-resolved. Similarly, `event_ref`, `competition_ref`, and `team_ref` are
-returned as character columns.
+A single tibble with one row per game of the player's team. The links
+lead to ESPN's core-v2 API and are NOT followed.
 
-|                 |           |                                          |
-|-----------------|-----------|------------------------------------------|
-| col_name        | types     | description                              |
-| event_ref       | character | Reference link to the originating event. |
-| competition_ref | character |                                          |
-| team_ref        | character |                                          |
-| statistics_ref  | character |                                          |
+|                 |           |                                              |
+|-----------------|-----------|----------------------------------------------|
+| col_name        | types     | description                                  |
+| event_ref       | character | Link to the game.                            |
+| competition_ref | character | Link to the competition.                     |
+| team_ref        | character | Link to the team the player played for.      |
+| statistics_ref  | character | Link to the player's statistics in the game. |
+| team_id         | character | ESPN identifier of the team.                 |
+| played          | logical   | Whether the player played in the game.       |
 
 ## Endpoint status
 
@@ -133,6 +133,8 @@ Saiem Gilani
 ``` r
 # \donttest{
   try(espn_college_baseball_player_eventlog(athlete_id = "83667", season = 2025))
+#> ── ESPN COLLEGE-BASEBALL Athlete Eventlog from ESPN.com ────────────────
+#> ℹ Data updated: 2026-12-25 11:51:43 UTC
 #> # A tibble: 0 × 0
 # }
 ```

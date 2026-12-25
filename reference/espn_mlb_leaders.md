@@ -42,11 +42,11 @@ A single `baseballr_data` tibble with one row per category-athlete pair.
 | category | character | Category label. |
 | abbreviation | character | Short abbreviation. |
 | athlete_id | character | Unique athlete identifier (ESPN). |
-| athlete_name | character | Athlete display name (ESPN). |
+| athlete_name | character | Name of the player; empty when ESPN sends the player as a link only. |
 | team_id | character | Unique team identifier. |
-| team_abbrev | character |  |
-| value | numeric | Numeric or string value field. |
-| rank | integer | Rank. |
+| team_abbrev | character | Abbreviation of the team; empty when ESPN sends the team as a link only. |
+| value | numeric | Value of the statistic. |
+| rank | integer | Player's place in the category. |
 | display_value | character | Human-readable display value. |
 
 ## See also
@@ -173,7 +173,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_leaders(season = 2024, season_type = 2)
 #> ── ESPN MLB Leaders from ESPN.com ─────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:25 UTC
+#> ℹ Data updated: 2026-12-25 11:52:22 UTC
 #> # A tibble: 500 × 11
 #>    season season_type category abbreviation athlete_id athlete_name
 #>     <int>       <int> <chr>    <chr>        <chr>      <chr>       

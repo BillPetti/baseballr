@@ -26,16 +26,19 @@ espn_mlb_player_splits(athlete_id, season = most_recent_mlb_season(), ...)
 
 ## Value
 
-A single long-format tibble. When data are present, columns include at
-minimum `category` and `split_name`, plus per-stat columns driven by
-ESPN labels.
+A single tibble with one row per split.
 
-|              |           |               |
-|--------------|-----------|---------------|
-| col_name     | types     | description   |
-| name         | character | Name.         |
-| display_name | character | Display name. |
-| splits       | list      | Splits.       |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| category | character | Kind of split, such as 'Overall' or 'Breakdown'. |
+| split_name | character | Name of the split, such as 'vs. Left'. |
+| split_abbreviation | character | Short name of the split. |
+
+plus one numeric column per statistic ESPN lists for the player, such as
+`at_bats`, `hits`, `home_runs`, `rbi` and `ops` for a hitter, or
+`innings`, `strikeouts` and `era` for a pitcher. `innings` keeps
+baseball's notation: `6.2` is six innings and two outs.
 
 ## See also
 
@@ -161,18 +164,24 @@ Saiem Gilani
 # \donttest{
   espn_mlb_player_splits(athlete_id = "33192", season = 2024)
 #> ── ESPN MLB Athlete Splits from ESPN.com ──────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:30 UTC
-#> # A tibble: 9 × 3
-#>   name           display_name  splits       
-#>   <chr>          <chr>         <list>       
-#> 1 split          Overall       <df [1 × 3]> 
-#> 2 byBreakdown    Breakdown     <df [6 × 3]> 
-#> 3 byDayMonth     Day / Month   <df [10 × 3]>
-#> 4 byOpponent     Opponent      <df [29 × 3]>
-#> 5 byArena        Stadium       <df [22 × 3]>
-#> 6 byPosition     Position      <df [4 × 3]> 
-#> 7 byCount        Count         <df [12 × 3]>
-#> 8 byBattingOrder Batting Order <df [1 × 3]> 
-#> 9 bySituation    Situation     <df [6 × 3]> 
+#> ℹ Data updated: 2026-12-25 11:52:29 UTC
+#> # A tibble: 91 × 19
+#>    category    split_name split_abbreviation at_bats  runs  hits doubles
+#>    <chr>       <chr>      <chr>                <dbl> <dbl> <dbl>   <dbl>
+#>  1 Overall     All Splits Total                  559   122   180      36
+#>  2 Breakdown   vs. Left   vs. Left               132    28    41       8
+#>  3 Breakdown   vs. Right  vs. Right              427    94   139      28
+#>  4 Breakdown   Home       Home                   265    65    87      14
+#>  5 Breakdown   Away       Away                   294    57    93      22
+#>  6 Breakdown   Day        Day                    193    41    64      14
+#>  7 Breakdown   Night      Night                  366    81   116      22
+#>  8 Day / Month March      March                   16     1     2       1
+#>  9 Day / Month April      April                  100    11    22       5
+#> 10 Day / Month May        May                     97    28    35      12
+#> # ℹ 81 more rows
+#> # ℹ 12 more variables: triples <dbl>, home_runs <dbl>, rbi <dbl>,
+#> #   walks <dbl>, hit_by_pitch <dbl>, strikeouts <dbl>,
+#> #   stolen_bases <dbl>, caught_stealing <dbl>, avg <dbl>,
+#> #   on_base_pct <dbl>, slug_avg <dbl>, ops <dbl>
 # }
 ```

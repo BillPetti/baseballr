@@ -153,14 +153,15 @@ Get ESPN MLB Athlete Stats"><meta property="og:image" content="https://raw.githu
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A named list of per-category tibbles. Default category names are
-<code>General</code>, <code>Offensive</code>, <code>Defensive</code>, <code>Rebounding</code>, <code>Shooting</code>, <code>Misc</code>.
-Actual names are driven by the ESPN response; additional categories may
-appear. Each tibble has columns depending on the category returned by
-ESPN.</p>
-<p>Note: ESPN's web-v3 athlete-statistics feed is sparsely populated for
-MLB and frequently returns an empty tibble; use <code><a href="espn_mlb_player_stats.html">espn_mlb_player_stats()</a></code>
-or <code><a href="espn_mlb_player_splits.html">espn_mlb_player_splits()</a></code> for season statistics. When populated:</p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>athlete_id</td><td>character</td><td>Unique ESPN athlete identifier.</td></tr><tr><td>season</td><td>integer</td><td>Season (4-digit year).</td></tr><tr><td>category</td><td>character</td><td>Statistic category (e.g. 'batting', 'pitching').</td></tr><tr><td>stat_name</td><td>character</td><td>Statistic name.</td></tr><tr><td>abbreviation</td><td>character</td><td>Statistic abbreviation.</td></tr><tr><td>value</td><td>numeric</td><td>Numeric statistic value.</td></tr><tr><td>display_value</td><td>character</td><td>Human-readable statistic value.</td></tr></table></div>
+    <p>A named list of tibbles, one per category ESPN sends, named as
+ESPN names it: <code>Career Batting</code>, <code>Postseason Batting</code>, <code>Expanded Batting</code>
+and <code>Advanced Batting</code> for a hitter, for example. Each has one row per
+season and team, for the player's whole career whichever <code>season</code> is asked
+for. <code>General</code>, <code>Offensive</code>, <code>Defensive</code>, <code>Rebounding</code>, <code>Shooting</code> and
+<code>Misc</code> are always in the list too, as empty tibbles: ESPN has no such
+categories for baseball.</p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>season</td><td>integer</td><td>Season (4-digit year).</td></tr><tr><td>team_id</td><td>character</td><td>ESPN identifier of the team.</td></tr><tr><td>team_slug</td><td>character</td><td>Name of the team as in ESPN's web addresses, such as 'new-york-yankees'.</td></tr><tr><td>position</td><td>character</td><td>Abbreviation of the player's position.</td></tr></table><p>plus one numeric column per statistic of the category, such as
+<code>games_played</code> and <code>home_runs</code>.</p>
+    </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other ESPN MLB Functions:
@@ -286,101 +287,118 @@ or <code><a href="espn_mlb_player_splits.html">espn_mlb_player_splits()</a></cod
 <span class="r-in"><span>  <span class="fu">espn_mlb_player_stats_v3</span><span class="op">(</span>athlete_id <span class="op">=</span> <span class="st">"33192"</span>, season <span class="op">=</span> <span class="fl">2024</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $`Career Batting`</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ESPN MLB Athlete Stats from ESPN.com ───────────── <span style="font-style: italic;">baseballr 2.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 07:29:31 UTC</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 11 × 5</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    team_id team_slug        season$year $displayName stats      position</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>016 2016         <span style="color: #949494;">&lt;chr [18]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>017 2017         <span style="color: #949494;">&lt;chr [18]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>018 2018         <span style="color: #949494;">&lt;chr [18]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>019 2019         <span style="color: #949494;">&lt;chr [18]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>020 2020         <span style="color: #949494;">&lt;chr [18]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>021 2021         <span style="color: #949494;">&lt;chr [18]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>022 2022         <span style="color: #949494;">&lt;chr [18]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>023 2023         <span style="color: #949494;">&lt;chr [18]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>024 2024         <span style="color: #949494;">&lt;chr [18]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>025 2025         <span style="color: #949494;">&lt;chr [18]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">11</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>026 2026         <span style="color: #949494;">&lt;chr [18]&gt;</span> RF      </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 11:52:30 UTC</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 11 × 22</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    season team_id team_slug    position games_played at_bats  runs  hits</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>   <span style="text-decoration: underline;">2</span>016 10      new-york-ya… RF                 27      84    10    15</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>   <span style="text-decoration: underline;">2</span>017 10      new-york-ya… RF                155     542   128   154</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span>   <span style="text-decoration: underline;">2</span>018 10      new-york-ya… RF                112     413    77   115</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span>   <span style="text-decoration: underline;">2</span>019 10      new-york-ya… RF                102     378    75   103</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>   <span style="text-decoration: underline;">2</span>020 10      new-york-ya… RF                 28     101    23    26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span>   <span style="text-decoration: underline;">2</span>021 10      new-york-ya… RF                148     550    89   158</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span>   <span style="text-decoration: underline;">2</span>022 10      new-york-ya… RF                157     570   133   177</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>   <span style="text-decoration: underline;">2</span>023 10      new-york-ya… RF                106     367    79    98</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>   <span style="text-decoration: underline;">2</span>024 10      new-york-ya… RF                158     559   122   180</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>   <span style="text-decoration: underline;">2</span>025 10      new-york-ya… RF                152     541   137   179</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">11</span>   <span style="text-decoration: underline;">2</span>026 10      new-york-ya… RF                 66     237    45    57</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 14 more variables: doubles &lt;dbl&gt;, triples &lt;dbl&gt;, home_runs &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   rbi &lt;dbl&gt;, walks &lt;dbl&gt;, hit_by_pitch &lt;dbl&gt;, strikeouts &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   stolen_bases &lt;dbl&gt;, caught_stealing &lt;dbl&gt;, avg &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   on_base_pct &lt;dbl&gt;, slug_avg &lt;dbl&gt;, ops &lt;dbl&gt;, warbr &lt;dbl&gt;</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $`Postseason Batting`</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ESPN MLB Athlete Stats from ESPN.com ───────────── <span style="font-style: italic;">baseballr 2.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 07:29:31 UTC</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 8 × 5</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   team_id team_slug        season$year $displayName stats      position</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>017 2017         <span style="color: #949494;">&lt;chr [17]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>018 2018         <span style="color: #949494;">&lt;chr [17]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>019 2019         <span style="color: #949494;">&lt;chr [17]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>020 2020         <span style="color: #949494;">&lt;chr [17]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>021 2021         <span style="color: #949494;">&lt;chr [17]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>022 2022         <span style="color: #949494;">&lt;chr [17]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">7</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>024 2024         <span style="color: #949494;">&lt;chr [17]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">8</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>025 2025         <span style="color: #949494;">&lt;chr [17]&gt;</span> RF      </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 11:52:30 UTC</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 8 × 21</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   season team_id team_slug     position games_played at_bats  runs  hits</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>   <span style="text-decoration: underline;">2</span>017 10      new-york-yan… RF                 13      48     9     9</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span>   <span style="text-decoration: underline;">2</span>018 10      new-york-yan… RF                  5      19     6     8</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span>   <span style="text-decoration: underline;">2</span>019 10      new-york-yan… RF                  9      34     6     9</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span>   <span style="text-decoration: underline;">2</span>020 10      new-york-yan… RF                  7      30     3     4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span>   <span style="text-decoration: underline;">2</span>021 10      new-york-yan… RF                  1       4     0     1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span>   <span style="text-decoration: underline;">2</span>022 10      new-york-yan… RF                  9      36     5     5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">7</span>   <span style="text-decoration: underline;">2</span>024 10      new-york-yan… RF                 14      49     8     9</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">8</span>   <span style="text-decoration: underline;">2</span>025 10      new-york-yan… RF                  7      26     5    13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 13 more variables: doubles &lt;dbl&gt;, triples &lt;dbl&gt;, home_runs &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   rbi &lt;dbl&gt;, walks &lt;dbl&gt;, hit_by_pitch &lt;dbl&gt;, strikeouts &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   stolen_bases &lt;dbl&gt;, caught_stealing &lt;dbl&gt;, avg &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   on_base_pct &lt;dbl&gt;, slug_avg &lt;dbl&gt;, ops &lt;dbl&gt;</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $`Expanded Batting`</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ESPN MLB Athlete Stats from ESPN.com ───────────── <span style="font-style: italic;">baseballr 2.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 07:29:31 UTC</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 11 × 5</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    team_id team_slug        season$year $displayName stats      position</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>016 2016         <span style="color: #949494;">&lt;chr [13]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>017 2017         <span style="color: #949494;">&lt;chr [13]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>018 2018         <span style="color: #949494;">&lt;chr [13]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>019 2019         <span style="color: #949494;">&lt;chr [13]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>020 2020         <span style="color: #949494;">&lt;chr [13]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>021 2021         <span style="color: #949494;">&lt;chr [13]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>022 2022         <span style="color: #949494;">&lt;chr [13]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>023 2023         <span style="color: #949494;">&lt;chr [13]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>024 2024         <span style="color: #949494;">&lt;chr [13]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>025 2025         <span style="color: #949494;">&lt;chr [13]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">11</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>026 2026         <span style="color: #949494;">&lt;chr [13]&gt;</span> RF      </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 11:52:30 UTC</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 11 × 17</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    season team_id team_slug        position plate_appearances pitches</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>   <span style="text-decoration: underline;">2</span>016 10      new-york-yankees RF                      95     408</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>   <span style="text-decoration: underline;">2</span>017 10      new-york-yankees RF                     678    <span style="text-decoration: underline;">2</span>989</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span>   <span style="text-decoration: underline;">2</span>018 10      new-york-yankees RF                     498    <span style="text-decoration: underline;">2</span>124</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span>   <span style="text-decoration: underline;">2</span>019 10      new-york-yankees RF                     447    <span style="text-decoration: underline;">1</span>914</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>   <span style="text-decoration: underline;">2</span>020 10      new-york-yankees RF                     114     487</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span>   <span style="text-decoration: underline;">2</span>021 10      new-york-yankees RF                     633    <span style="text-decoration: underline;">2</span>662</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span>   <span style="text-decoration: underline;">2</span>022 10      new-york-yankees RF                     696    <span style="text-decoration: underline;">2</span>906</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>   <span style="text-decoration: underline;">2</span>023 10      new-york-yankees RF                     458    <span style="text-decoration: underline;">1</span>901</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>   <span style="text-decoration: underline;">2</span>024 10      new-york-yankees RF                     704    <span style="text-decoration: underline;">2</span>885</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>   <span style="text-decoration: underline;">2</span>025 10      new-york-yankees RF                     679    <span style="text-decoration: underline;">2</span>631</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">11</span>   <span style="text-decoration: underline;">2</span>026 10      new-york-yankees RF                     285    <span style="text-decoration: underline;">1</span>217</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 11 more variables: pitches_per_plate_appearance &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   extra_base_hits &lt;dbl&gt;, total_bases &lt;dbl&gt;, intentional_walks &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   hit_by_pitch &lt;dbl&gt;, gid_ps &lt;dbl&gt;, sac_hits &lt;dbl&gt;, sac_flies &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   stolen_bases &lt;dbl&gt;, caught_stealing &lt;dbl&gt;, stolen_base_pct &lt;dbl&gt;</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $`Advanced Batting`</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ESPN MLB Athlete Stats from ESPN.com ───────────── <span style="font-style: italic;">baseballr 2.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 07:29:31 UTC</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 11 × 5</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    team_id team_slug        season$year $displayName stats      position</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>016 2016         <span style="color: #949494;">&lt;chr [12]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>017 2017         <span style="color: #949494;">&lt;chr [12]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>018 2018         <span style="color: #949494;">&lt;chr [12]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>019 2019         <span style="color: #949494;">&lt;chr [12]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>020 2020         <span style="color: #949494;">&lt;chr [12]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>021 2021         <span style="color: #949494;">&lt;chr [12]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>022 2022         <span style="color: #949494;">&lt;chr [12]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>023 2023         <span style="color: #949494;">&lt;chr [12]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>024 2024         <span style="color: #949494;">&lt;chr [12]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>025 2025         <span style="color: #949494;">&lt;chr [12]&gt;</span> RF      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">11</span> 10      new-york-yankees        <span style="text-decoration: underline;">2</span>026 2026         <span style="color: #949494;">&lt;chr [12]&gt;</span> RF      </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 11:52:30 UTC</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 11 × 16</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    season team_id team_slug        position warbr off_warbr runs_created</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>   <span style="text-decoration: underline;">2</span>016 10      new-york-yankees RF        -<span style="color: #BB0000;">0.4</span>      -<span style="color: #BB0000;">0.3</span>          6.9</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>   <span style="text-decoration: underline;">2</span>017 10      new-york-yankees RF         8.1       7.2        138. </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span>   <span style="text-decoration: underline;">2</span>018 10      new-york-yankees RF         5.5       3.9         84.8</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span>   <span style="text-decoration: underline;">2</span>019 10      new-york-yankees RF         5.4       3.4         74.9</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>   <span style="text-decoration: underline;">2</span>020 10      new-york-yankees RF         1         0.7         16.7</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span>   <span style="text-decoration: underline;">2</span>021 10      new-york-yankees RF         5.9       5          108. </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span>   <span style="text-decoration: underline;">2</span>022 10      new-york-yankees RF        10.6      10.4        157. </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>   <span style="text-decoration: underline;">2</span>023 10      new-york-yankees RF         4.5       4.8         91  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>   <span style="text-decoration: underline;">2</span>024 10      new-york-yankees RF        10.8      11.7        165. </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>   <span style="text-decoration: underline;">2</span>025 10      new-york-yankees RF         9.7       9.4        158  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">11</span>   <span style="text-decoration: underline;">2</span>026 10      new-york-yankees RF         1.9       1.8         42.1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 9 more variables: runs_created_per27outs &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   isolated_power &lt;dbl&gt;, secondary_avg &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   at_bats_per_home_run &lt;dbl&gt;, walks_per_plate_appearance &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   walk_to_strikeout_ratio &lt;dbl&gt;, ground_balls &lt;dbl&gt;, fly_balls &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   ground_to_fly_ratio &lt;dbl&gt;</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $General</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ESPN MLB Athlete Stats from ESPN.com ───────────── <span style="font-style: italic;">baseballr 2.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 07:29:31 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 11:52:30 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 0 × 0</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $Offensive</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ESPN MLB Athlete Stats from ESPN.com ───────────── <span style="font-style: italic;">baseballr 2.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 07:29:31 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 11:52:30 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 0 × 0</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $Defensive</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ESPN MLB Athlete Stats from ESPN.com ───────────── <span style="font-style: italic;">baseballr 2.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 07:29:31 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 11:52:30 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 0 × 0</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $Rebounding</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ESPN MLB Athlete Stats from ESPN.com ───────────── <span style="font-style: italic;">baseballr 2.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 07:29:31 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 11:52:30 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 0 × 0</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $Shooting</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ESPN MLB Athlete Stats from ESPN.com ───────────── <span style="font-style: italic;">baseballr 2.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 07:29:31 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 11:52:30 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 0 × 0</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $Misc</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ESPN MLB Athlete Stats from ESPN.com ───────────── <span style="font-style: italic;">baseballr 2.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 07:29:31 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 11:52:30 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 0 × 0</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="co"># }</span></span></span>

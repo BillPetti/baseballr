@@ -41,7 +41,7 @@ and may change as Spotrac updates its layout.
 ``` r
 # \donttest{
   try(sptrc_league_payrolls(year = most_recent_mlb_season()))
-#> ✖ 2026-12-25 07:31:58.794789: Invalid arguments or no contract data available!
+#> ✖ 2026-12-25 11:54:57.046785: Invalid arguments or no contract data available!
 #> ✖ Error: no applicable method for 'xml_find_all' applied to an object of class "xml_document"
 #> data frame with 0 columns and 0 rows
 # }

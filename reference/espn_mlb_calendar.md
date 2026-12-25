@@ -27,12 +27,12 @@ Returns a tibble of calendar entries.
 | col_name | types | description |
 | season | character | Season identifier (4-digit year or 'YYYY-YY' string). |
 | season_type | character | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN). |
-| season_type_label | character |  |
+| season_type_label | character | Name of the part of the season, such as 'Regular Season'; empty when ESPN sends the calendar as plain dates. |
 | season_start_date | character | Date in YYYY-MM-DD format. |
 | season_end_date | character | Date in YYYY-MM-DD format. |
-| label | character |  |
-| alternate_label | character |  |
-| detail | character |  |
+| label | character | Name of the calendar entry, such as a week; empty when ESPN sends the calendar as plain dates. |
+| alternate_label | character | Second name of the calendar entry; empty when ESPN sends the calendar as plain dates. |
+| detail | character | Dates the calendar entry covers, as text; empty when ESPN sends the calendar as plain dates. |
 | value | character | Numeric or string value field. |
 | start_date | character | Start date (YYYY-MM-DD). |
 | end_date | character | End date (YYYY-MM-DD). |
@@ -170,7 +170,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_calendar(season = 2025)
 #> ── ESPN MLB Calendar from ESPN.com ────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:11 UTC
+#> ℹ Data updated: 2026-12-25 11:52:05 UTC
 #> # A tibble: 56 × 12
 #>    season season_type season_type_label season_start_date
 #>    <chr>  <chr>       <chr>             <chr>            

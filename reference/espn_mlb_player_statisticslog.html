@@ -157,9 +157,9 @@ Get ESPN MLB Athlete Statisticslog"><meta property="og:image" content="https://r
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A single tibble. When resolved, each row corresponds to one
-statistical entry in the core-v2 statistics log, with <code>event_ref</code> and
-<code>statistics_ref</code> character columns pointing to resolvable ESPN endpoints.</p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>event_ref</td><td>character</td><td>Reference link to the originating event.</td></tr><tr><td>statistics_ref</td><td>character</td><td></td></tr></table></div>
+    <p>A single tibble for the player's whole career, whichever <code>season</code>
+is asked for: a total for each part of a season and one row per team the
+player had in it.</p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>season</td><td>integer</td><td>Season (4-digit year).</td></tr><tr><td>season_type</td><td>integer</td><td>Part of the season (1 = preseason, 2 = regular season, 3 = postseason).</td></tr><tr><td>type</td><td>character</td><td>'total' for the whole part of the season, 'team' for one team.</td></tr><tr><td>team_id</td><td>character</td><td>ESPN identifier of the team; empty on a total.</td></tr><tr><td>statistics_ref</td><td>character</td><td>Link to the statistics.</td></tr></table></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other ESPN MLB Functions:
@@ -284,21 +284,21 @@ statistical entry in the core-v2 statistics log, with <code>event_ref</code> and
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="fu">espn_mlb_player_statisticslog</span><span class="op">(</span>athlete_id <span class="op">=</span> <span class="st">"33192"</span>, season <span class="op">=</span> <span class="fl">2024</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ESPN MLB Athlete Statisticslog from ESPN.com ───── <span style="font-style: italic;">baseballr 2.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 07:29:30 UTC</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 11 × 2</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    season$`$ref`                                              statistics</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                                      <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> http://sports.core.api.espn.com/v2/sports/baseball/league… <span style="color: #949494;">&lt;df&gt;</span>      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> http://sports.core.api.espn.com/v2/sports/baseball/league… <span style="color: #949494;">&lt;df&gt;</span>      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> http://sports.core.api.espn.com/v2/sports/baseball/league… <span style="color: #949494;">&lt;df&gt;</span>      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> http://sports.core.api.espn.com/v2/sports/baseball/league… <span style="color: #949494;">&lt;df&gt;</span>      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> http://sports.core.api.espn.com/v2/sports/baseball/league… <span style="color: #949494;">&lt;df&gt;</span>      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> http://sports.core.api.espn.com/v2/sports/baseball/league… <span style="color: #949494;">&lt;df&gt;</span>      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> http://sports.core.api.espn.com/v2/sports/baseball/league… <span style="color: #949494;">&lt;df&gt;</span>      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> http://sports.core.api.espn.com/v2/sports/baseball/league… <span style="color: #949494;">&lt;df&gt;</span>      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> http://sports.core.api.espn.com/v2/sports/baseball/league… <span style="color: #949494;">&lt;df&gt;</span>      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> http://sports.core.api.espn.com/v2/sports/baseball/league… <span style="color: #949494;">&lt;df&gt;</span>      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">11</span> http://sports.core.api.espn.com/v2/sports/baseball/league… <span style="color: #949494;">&lt;df&gt;</span>      </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 11:52:29 UTC</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 58 × 5</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    season season_type type  team_id statistics_ref                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>   <span style="text-decoration: underline;">2</span>026           2 total <span style="color: #BB0000;">NA</span>      http://sports.core.api.espn.com/v2/…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>   <span style="text-decoration: underline;">2</span>026           2 team  10      http://sports.core.api.espn.com/v2/…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span>   <span style="text-decoration: underline;">2</span>026           1 total <span style="color: #BB0000;">NA</span>      http://sports.core.api.espn.com/v2/…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span>   <span style="text-decoration: underline;">2</span>026           1 team  10      http://sports.core.api.espn.com/v2/…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>   <span style="text-decoration: underline;">2</span>025           3 total <span style="color: #BB0000;">NA</span>      http://sports.core.api.espn.com/v2/…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span>   <span style="text-decoration: underline;">2</span>025           3 team  10      http://sports.core.api.espn.com/v2/…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span>   <span style="text-decoration: underline;">2</span>025           2 total <span style="color: #BB0000;">NA</span>      http://sports.core.api.espn.com/v2/…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>   <span style="text-decoration: underline;">2</span>025           2 team  10      http://sports.core.api.espn.com/v2/…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>   <span style="text-decoration: underline;">2</span>025           1 total <span style="color: #BB0000;">NA</span>      http://sports.core.api.espn.com/v2/…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>   <span style="text-decoration: underline;">2</span>025           1 team  10      http://sports.core.api.espn.com/v2/…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 48 more rows</span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

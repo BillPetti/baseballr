@@ -35,13 +35,13 @@ A tibble with one row per play-level win-probability entry.
 | event_id | character | Unique event / game identifier (ESPN). |
 | sequence_number | character | Sequence number of the play within the game. |
 | play_id | character | Unique play identifier within a game. |
-| period | integer | Inning number. |
+| period | integer | Inning number; empty when ESPN does not send it. |
 | clock | character | Game clock value (typically empty for baseball). |
 | home_win_percentage | numeric | Home win percentage (0-1 decimal). |
 | away_win_percentage | numeric | Away win percentage (0-1 decimal). |
 | tie_percentage | numeric | Tie percentage (0-1 decimal). |
-| secs_to_end_of_period | numeric |  |
-| secs_to_end_of_game | numeric |  |
+| secs_to_end_of_period | numeric | Seconds left in the period; empty for baseball. |
+| secs_to_end_of_game | numeric | Seconds left in the game; empty for baseball. |
 
 ## See also
 
@@ -167,20 +167,20 @@ Saiem Gilani
 # \donttest{
   espn_mlb_game_probabilities(event_id = "401701044", limit = 50)
 #> ── ESPN MLB Event Probabilities (event_id=401701044) from ESPN.com ─────
-#> ℹ Data updated: 2026-12-25 07:29:18 UTC
+#> ℹ Data updated: 2026-12-25 11:52:15 UTC
 #> # A tibble: 50 × 10
-#>    event_id  sequence_number play_id period clock home_win_percentage
-#>    <chr>     <chr>           <chr>    <int> <chr>               <dbl>
-#>  1 401701044 138432406       NA          NA NA                  0.585
-#>  2 401701044 138432412       NA          NA NA                  0.599
-#>  3 401701044 138432414       NA          NA NA                  0.607
-#>  4 401701044 138432415       NA          NA NA                  0.586
-#>  5 401701044 138432418       NA          NA NA                  0.613
-#>  6 401701044 138432419       NA          NA NA                  0.77 
-#>  7 401701044 138432421       NA          NA NA                  0.836
-#>  8 401701044 138432422       NA          NA NA                  0.828
-#>  9 401701044 138432423       NA          NA NA                  0.828
-#> 10 401701044 138432424       NA          NA NA                  0.841
+#>    event_id  sequence_number play_id    period clock home_win_percentage
+#>    <chr>     <chr>           <chr>       <int> <chr>               <dbl>
+#>  1 401701044 138432406       401701044…     NA NA                  0.585
+#>  2 401701044 138432412       401701044…     NA NA                  0.599
+#>  3 401701044 138432414       401701044…     NA NA                  0.607
+#>  4 401701044 138432415       401701044…     NA NA                  0.586
+#>  5 401701044 138432418       401701044…     NA NA                  0.613
+#>  6 401701044 138432419       401701044…     NA NA                  0.77 
+#>  7 401701044 138432421       401701044…     NA NA                  0.836
+#>  8 401701044 138432422       401701044…     NA NA                  0.828
+#>  9 401701044 138432423       401701044…     NA NA                  0.828
+#> 10 401701044 138432424       401701044…     NA NA                  0.841
 #> # ℹ 40 more rows
 #> # ℹ 4 more variables: away_win_percentage <dbl>, tie_percentage <dbl>,
 #> #   secs_to_end_of_period <dbl>, secs_to_end_of_game <dbl>

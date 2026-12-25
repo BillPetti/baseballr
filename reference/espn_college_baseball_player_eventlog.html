@@ -158,10 +158,8 @@ baseball season.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A single tibble. Per-event <code>statistics.$ref</code> URLs from the ESPN
-core-v2 API are returned as the character column <code>statistics_ref</code> and
-are NOT resolved. Similarly, <code>event_ref</code>, <code>competition_ref</code>, and
-<code>team_ref</code> are returned as character columns.</p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>event_ref</td><td>character</td><td>Reference link to the originating event.</td></tr><tr><td>competition_ref</td><td>character</td><td></td></tr><tr><td>team_ref</td><td>character</td><td></td></tr><tr><td>statistics_ref</td><td>character</td><td></td></tr></table></div>
+    <p>A single tibble with one row per game of the player's team. The
+links lead to ESPN's core-v2 API and are NOT followed.</p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>event_ref</td><td>character</td><td>Link to the game.</td></tr><tr><td>competition_ref</td><td>character</td><td>Link to the competition.</td></tr><tr><td>team_ref</td><td>character</td><td>Link to the team the player played for.</td></tr><tr><td>statistics_ref</td><td>character</td><td>Link to the player's statistics in the game.</td></tr><tr><td>team_id</td><td>character</td><td>ESPN identifier of the team.</td></tr><tr><td>played</td><td>logical</td><td>Whether the player played in the game.</td></tr></table></div>
     <div class="section level2">
     <h2 id="endpoint-status">Endpoint status<a class="anchor" aria-label="anchor" href="#endpoint-status"></a></h2>
 
@@ -253,6 +251,8 @@ ESPN serves the route again.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">espn_college_baseball_player_eventlog</span><span class="op">(</span>athlete_id <span class="op">=</span> <span class="st">"83667"</span>, season <span class="op">=</span> <span class="fl">2025</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ── ESPN COLLEGE-BASEBALL Athlete Eventlog from ESPN.com ────────────────</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 11:51:43 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 0 × 0</span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>

@@ -39,16 +39,16 @@ A single tibble with one row per athlete.
 | athlete_id | character | Unique athlete identifier (ESPN). |
 | full_name | character | Player's full name. |
 | jersey | character | Jersey number worn by the player. |
-| position_abbrev | character |  |
+| position_abbrev | character | Abbreviation of the position, such as 'RP'. |
 | position_name | character | Listed roster position (e.g. 'Pitcher', 'Shortstop', 'Catcher'). |
-| height | character | Player height (string e.g. '6-2' or inches). |
-| weight | character | Player weight in pounds. |
+| height | character | Player's height, such as 6' 2". |
+| weight | character | Player's weight, such as '218 lbs'. |
 | age | character | Player age (in years). |
-| birth_date | character | Date of birth (YYYY-MM-DD). |
-| birth_place | character | Place of birth. |
-| headshot | character | Headshot image URL. |
-| link_web | character | Web link / URL. |
-| status | character | Status label. |
+| birth_date | character | Date of birth (ISO 8601). |
+| birth_place | character | City of birth, with the state when ESPN sends one. |
+| headshot | character | Headshot image URL; empty when ESPN has none. |
+| link_web | character | Address of the player's page on ESPN.com. |
+| status | character | Roster status, such as 'active'. |
 | team_id | character | Unique team identifier. |
 | season | integer | Season identifier (4-digit year or 'YYYY-YY' string). |
 
@@ -135,7 +135,7 @@ Saiem Gilani
 # \donttest{
   espn_college_baseball_team_roster(team_id = "59", season = 2025)
 #> ── ESPN COLLEGE-BASEBALL Team Roster from ESPN.com ── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:05 UTC
+#> ℹ Data updated: 2026-12-25 11:51:57 UTC
 #> # A tibble: 100 × 15
 #>    athlete_id full_name      jersey position_abbrev position_name height
 #>    <chr>      <chr>          <chr>  <chr>           <chr>         <chr> 

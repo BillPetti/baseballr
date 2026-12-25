@@ -80,12 +80,12 @@ A named list of data frames: `Bio`, `Team`, `Position`, `Status`,
 
 **Draft**
 
-|           |           |                             |
-|-----------|-----------|-----------------------------|
-| col_name  | types     | description                 |
-| year      | character | 4-digit year.               |
-| round     | character | Tournament / playoff round. |
-| selection | character |                             |
+|           |           |                                        |
+|-----------|-----------|----------------------------------------|
+| col_name  | types     | description                            |
+| year      | character | Year of the draft.                     |
+| round     | character | Round in which the player was drafted. |
+| selection | character | Pick at which the player was drafted.  |
 
 ## See also
 
@@ -171,7 +171,7 @@ Saiem Gilani
   try(espn_college_baseball_player_info(athlete_id = "83667"))
 #> $Bio
 #> ── ESPN COLLEGE-BASEBALL Athlete Bio from ESPN.com ── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:28:55 UTC
+#> ℹ Data updated: 2026-12-25 11:51:44 UTC
 #> # A tibble: 1 × 16
 #>   id    uid       first_name last_name full_name display_name short_name
 #>   <chr> <chr>     <chr>      <chr>     <chr>     <chr>        <chr>     
@@ -182,12 +182,12 @@ Saiem Gilani
 #> 
 #> $Team
 #> ── ESPN COLLEGE-BASEBALL Athlete Team from ESPN.com ────────────────────
-#> ℹ Data updated: 2026-12-25 07:28:55 UTC
+#> ℹ Data updated: 2026-12-25 11:51:44 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Position
 #> ── ESPN COLLEGE-BASEBALL Athlete Position from ESPN.com ────────────────
-#> ℹ Data updated: 2026-12-25 07:28:55 UTC
+#> ℹ Data updated: 2026-12-25 11:51:44 UTC
 #> # A tibble: 1 × 5
 #>   id    name                 display_name         abbreviation leaf 
 #>   <chr> <chr>                <chr>                <chr>        <lgl>
@@ -195,17 +195,17 @@ Saiem Gilani
 #> 
 #> $Status
 #> ── ESPN COLLEGE-BASEBALL Athlete Status from ESPN.com ──────────────────
-#> ℹ Data updated: 2026-12-25 07:28:55 UTC
+#> ℹ Data updated: 2026-12-25 11:51:44 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $College
 #> ── ESPN COLLEGE-BASEBALL Athlete College from ESPN.com ─────────────────
-#> ℹ Data updated: 2026-12-25 07:28:55 UTC
+#> ℹ Data updated: 2026-12-25 11:51:44 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Draft
 #> ── ESPN COLLEGE-BASEBALL Athlete Draft from ESPN.com ───────────────────
-#> ℹ Data updated: 2026-12-25 07:28:55 UTC
+#> ℹ Data updated: 2026-12-25 11:51:44 UTC
 #> # A tibble: 0 × 0
 #> 
 # }

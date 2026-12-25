@@ -24,19 +24,19 @@ espn_mlb_game_broadcasts(event_id, ...)
 
 A tibble with one row per broadcast outlet for the game.
 
-|                 |           |                                        |
-|-----------------|-----------|----------------------------------------|
-| col_name        | types     | description                            |
-| event_id        | character | Unique event / game identifier (ESPN). |
-| broadcast_id    | character |                                        |
-| type_id         | character | Type identifier (numeric).             |
-| type_short_name | character |                                        |
-| type_long_name  | character |                                        |
-| market_id       | character |                                        |
-| market_type     | character |                                        |
-| names           | character |                                        |
-| lang            | character |                                        |
-| region          | character | Region label.                          |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| event_id | character | Unique event / game identifier (ESPN). |
+| broadcast_id | character | ESPN identifier of the broadcast; empty when ESPN does not send it. |
+| type_id | character | Type identifier (numeric). |
+| type_short_name | character | Kind of broadcast, short form, such as 'TV'. |
+| type_long_name | character | Kind of broadcast, long form, such as 'Television'. |
+| market_id | character | ESPN identifier of the market the broadcast is for. |
+| market_type | character | Market the broadcast is for, such as 'National' or 'Home'. |
+| names | character | Channel or service that carries the broadcast, such as 'ESPN2'. |
+| lang | character | Language code of the broadcast, such as 'en'. |
+| region | character | Region label. |
 
 ## See also
 
@@ -162,7 +162,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_game_broadcasts(event_id = "401701044")
 #> ── ESPN MLB Event Broadcasts (event_id=401701044) from ESPN.com ────────
-#> ℹ Data updated: 2026-12-25 07:29:16 UTC
+#> ℹ Data updated: 2026-12-25 11:52:12 UTC
 #> # A tibble: 2 × 10
 #>   event_id broadcast_id type_id type_short_name type_long_name market_id
 #>   <chr>    <chr>        <chr>   <chr>           <chr>          <chr>    

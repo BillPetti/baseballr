@@ -31,7 +31,7 @@ A single `baseballr_data` tibble with one row per season.
 | start_date | character | Start date (YYYY-MM-DD). |
 | end_date | character | End date (YYYY-MM-DD). |
 | display_name | character | Display name. |
-| season_type_count | integer |  |
+| season_type_count | integer | Number of parts the season has, such as preseason and regular season; empty when ESPN sends the season as a link only. |
 | ref_url | character | ESPN link to the season. |
 
 ESPN lists seasons as links only, so `season` and `ref_url` are filled
@@ -122,7 +122,7 @@ Saiem Gilani
 # \donttest{
   try(espn_college_baseball_seasons())
 #> ── ESPN COLLEGE-BASEBALL Seasons from ESPN.com ────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:00 UTC
+#> ℹ Data updated: 2026-12-25 11:51:52 UTC
 #> # A tibble: 13 × 6
 #>    season start_date end_date display_name season_type_count ref_url    
 #>     <int> <chr>      <chr>    <chr>                    <int> <chr>      

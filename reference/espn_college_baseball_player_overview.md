@@ -32,47 +32,82 @@ espn_college_baseball_player_overview(
 ## Value
 
 A named list of data frames: `Statistics`, `NextGame`, `Last5Games`,
-`Headlines`, `FantasyOutlook`.
+`Headlines`, `FantasyOutlook`. A part ESPN sends nothing for (all of
+them, for many college players) is an empty data frame.
 
-**Statistics**
+**Statistics**, one row per split (the season and the career)
 
-|          |           |             |
-|----------|-----------|-------------|
-| col_name | types     | description |
-| (varies) | character |             |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| split_name | character | Name of the split, such as 'Regular Season' or 'Career'. |
 
-**NextGame**
+plus one numeric column per statistic ESPN lists for the player, such as
+`at_bats`, `hits`, `home_runs`, `rbi` and `ops` for a hitter, or
+`innings`, `strikeouts` and `era` for a pitcher. `innings` keeps
+baseball's notation: `6.2` is six innings and two outs.
 
-|            |           |                            |
-|------------|-----------|----------------------------|
-| col_name   | types     | description                |
-| id         | character | Id.                        |
-| date       | character | Date in YYYY-MM-DD format. |
-| name       | character | Display name.              |
-| short_name | character | Short display name.        |
+**NextGame**, the last game played when the season is over
 
-**Last5Games**
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| id | character | ESPN event identifier of the game. |
+| date | character | Start of the game (ISO 8601, UTC). |
+| name | character | Name of the game, such as 'Tampa Bay Rays at New York Yankees'. |
+| short_name | character | Short name of the game, such as 'TB @ NYY'. |
 
-|          |           |             |
-|----------|-----------|-------------|
-| col_name | types     | description |
-| (varies) | character |             |
+**Last5Games**, newest first
+
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| id | character | ESPN event identifier of the game. |
+| at_vs | character | 'vs' for a home game, '@' for a road game. |
+| game_date | character | Start of the game (ISO 8601, UTC). |
+| score | character | Final score, the winner's runs first. |
+| home_team_id | character | ESPN identifier of the home team. |
+| away_team_id | character | ESPN identifier of the away team. |
+| home_team_score | character | Runs scored by the home team. |
+| away_team_score | character | Runs scored by the away team. |
+| game_result | character | Result for the player's team ('W' or 'L'). |
+| league_name | character | Name of the league. |
+| league_abbreviation | character | Abbreviation of the league. |
+| league_short_name | character | Short name of the league. |
+| team_id | character | ESPN identifier of the player's team. |
+| team_uid | character | ESPN universal identifier (UID) of the player's team. |
+| team_abbreviation | character | Abbreviation of the player's team (e.g. 'NYY'). |
+| team_logo | character | Logo URL of the player's team. |
+| team_is_all_star | character | Whether the player's team is an All-Star team. |
+| opponent_id | character | ESPN identifier of the opponent. |
+| opponent_uid | character | ESPN universal identifier (UID) of the opponent. |
+| opponent_display_name | character | Name of the opponent. |
+| opponent_abbreviation | character | Abbreviation of the opponent. |
+| opponent_logo | character | Logo URL of the opponent. |
+| opponent_logo_dark | character | Logo URL of the opponent, for dark backgrounds. |
+| event_id | character | ESPN event identifier of the game, the same as `id`. |
+
+plus the player's statistics in the game, one numeric column each.
 
 **Headlines**
 
-|             |           |                                   |
-|-------------|-----------|-----------------------------------|
-| col_name    | types     | description                       |
-| headline    | character | News headline.                    |
-| description | character | Long-form description text.       |
-| published   | character | Publication timestamp (ISO 8601). |
+|             |           |                                                     |
+|-------------|-----------|-----------------------------------------------------|
+| col_name    | types     | description                                         |
+| headline    | character | News headline.                                      |
+| description | character | Summary of the article.                             |
+| published   | character | Publication timestamp (ISO 8601).                   |
+| byline      | character | Author of the article.                              |
+| type        | character | Kind of article, such as 'HeadlineNews' or 'Media'. |
 
-**FantasyOutlook**
+**FantasyOutlook**, the latest RotoWire note on the player
 
-|          |           |             |
-|----------|-----------|-------------|
-| col_name | types     | description |
-| (varies) | character |             |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| outlook | character | Text of the note. |
+| headline | character | The news the note is about. |
+| published | character | Time the note was published, as ESPN writes it (e.g. 'Wed Oct 21 08:25:32 PDT 2026'). |
 
 ## See also
 
@@ -158,30 +193,27 @@ Saiem Gilani
   try(espn_college_baseball_player_overview(athlete_id = "83667", season = 2025))
 #> $Statistics
 #> ── ESPN COLLEGE-BASEBALL Athlete Overview Statistics from ESPN.com ─────
-#> ℹ Data updated: 2026-12-25 07:28:55 UTC
+#> ℹ Data updated: 2026-12-25 11:51:44 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $NextGame
 #> ── ESPN COLLEGE-BASEBALL Athlete Overview NextGame from ESPN.com ───────
-#> ℹ Data updated: 2026-12-25 07:28:55 UTC
-#> # A tibble: 1 × 4
-#>   id    date  name  short_name
-#>   <chr> <chr> <chr> <chr>     
-#> 1 NA    NA    NA    NA        
+#> ℹ Data updated: 2026-12-25 11:51:44 UTC
+#> # A tibble: 0 × 0
 #> 
 #> $Last5Games
 #> ── ESPN COLLEGE-BASEBALL Athlete Overview Last5Games from ESPN.com ─────
-#> ℹ Data updated: 2026-12-25 07:28:55 UTC
+#> ℹ Data updated: 2026-12-25 11:51:44 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Headlines
 #> ── ESPN COLLEGE-BASEBALL Athlete Overview Headlines from ESPN.com ──────
-#> ℹ Data updated: 2026-12-25 07:28:55 UTC
+#> ℹ Data updated: 2026-12-25 11:51:44 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $FantasyOutlook
 #> ── ESPN COLLEGE-BASEBALL Athlete Overview FantasyOutlook from ESPN.com ─
-#> ℹ Data updated: 2026-12-25 07:28:55 UTC
+#> ℹ Data updated: 2026-12-25 11:51:44 UTC
 #> # A tibble: 0 × 0
 #> 
 # }

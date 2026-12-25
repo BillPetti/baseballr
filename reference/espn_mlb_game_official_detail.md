@@ -169,11 +169,11 @@ Saiem Gilani
 # \donttest{
   espn_mlb_game_official_detail(event_id = 401701044, order = 1)
 #> ── ESPN MLB Event Official Detail ─────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 07:29:17 UTC
+#> ℹ Data updated: 2026-12-25 11:52:13 UTC
 #> # A tibble: 1 × 10
-#>   league event_id  official_id first_name last_name    full_name
-#>   <chr>  <chr>     <chr>       <chr>      <chr>        <chr>    
-#> 1 mlb    401701044 NA          Mark       "Ripperger " NA       
+#>   league event_id  official_id first_name last_name    full_name     
+#>   <chr>  <chr>     <chr>       <chr>      <chr>        <chr>         
+#> 1 mlb    401701044 NA          Mark       "Ripperger " Mark Ripperger
 #> # ℹ 4 more variables: display_name <chr>, position_id <chr>,
 #> #   position_name <chr>, order <int>
 # }
