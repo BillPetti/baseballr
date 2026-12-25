@@ -29,13 +29,17 @@ A single `baseballr_data` tibble with one row per venue.
 | col_name      | types     | description              |
 | venue_id      | character | Unique venue identifier. |
 | name          | character | Display name.            |
-| full_name     | character | Player's full name.      |
+| full_name     | character | Full venue name.         |
 | address_city  | character |                          |
 | address_state | character |                          |
 | capacity      | integer   |                          |
 | indoor        | logical   |                          |
 | grass         | logical   |                          |
 | images_url    | character |                          |
+| ref_url       | character | ESPN link to the venue.  |
+
+ESPN lists venues as links only, so `venue_id` and `ref_url` are filled
+and the other columns are `NA`; the record at `ref_url` has the details.
 
 ## See also
 
@@ -120,21 +124,21 @@ Saiem Gilani
 # \donttest{
   try(espn_college_baseball_venues())
 #> ── ESPN COLLEGE-BASEBALL Venues from ESPN.com ─────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 03:01:02 UTC
-#> # A tibble: 964 × 9
+#> ℹ Data updated: 2026-12-25 06:43:30 UTC
+#> # A tibble: 964 × 10
 #>    venue_id name  full_name address_city address_state capacity indoor
 #>    <chr>    <chr> <chr>     <chr>        <chr>            <int> <lgl> 
-#>  1 NA       NA    NA        NA           NA                  NA NA    
-#>  2 NA       NA    NA        NA           NA                  NA NA    
-#>  3 NA       NA    NA        NA           NA                  NA NA    
-#>  4 NA       NA    NA        NA           NA                  NA NA    
-#>  5 NA       NA    NA        NA           NA                  NA NA    
-#>  6 NA       NA    NA        NA           NA                  NA NA    
-#>  7 NA       NA    NA        NA           NA                  NA NA    
-#>  8 NA       NA    NA        NA           NA                  NA NA    
-#>  9 NA       NA    NA        NA           NA                  NA NA    
-#> 10 NA       NA    NA        NA           NA                  NA NA    
+#>  1 247      NA    NA        NA           NA                  NA NA    
+#>  2 477      NA    NA        NA           NA                  NA NA    
+#>  3 496      NA    NA        NA           NA                  NA NA    
+#>  4 540      NA    NA        NA           NA                  NA NA    
+#>  5 557      NA    NA        NA           NA                  NA NA    
+#>  6 832      NA    NA        NA           NA                  NA NA    
+#>  7 1124     NA    NA        NA           NA                  NA NA    
+#>  8 1144     NA    NA        NA           NA                  NA NA    
+#>  9 1172     NA    NA        NA           NA                  NA NA    
+#> 10 1307     NA    NA        NA           NA                  NA NA    
 #> # ℹ 954 more rows
-#> # ℹ 2 more variables: grass <lgl>, images_url <chr>
+#> # ℹ 3 more variables: grass <lgl>, images_url <chr>, ref_url <chr>
 # }
 ```

@@ -70,7 +70,7 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_mlb_park_dimensions())
 #> ── MLB park dimensions from the SportsDataverse data repo ──────────────
-#> ℹ Data updated: 2026-12-25 03:02:23 UTC
+#> ℹ Data updated: 2026-12-25 06:44:55 UTC
 #> # A tibble: 1,503 × 20
 #>    league season venue_id venue_name  retro_park_id left_line_ft left_ft
 #>    <chr>   <int>    <int> <chr>       <chr>                <int>   <int>

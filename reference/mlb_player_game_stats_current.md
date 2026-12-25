@@ -135,7 +135,7 @@ with its `game_pk`.
 ``` r
 # \donttest{
   try(mlb_player_game_stats_current(person_id = 660271))
-#> ✖ 2026-12-25 03:03:34.94194: Invalid arguments provided
+#> ✖ 2026-12-25 06:46:07.289508: Invalid arguments provided
 #> ✖ Error: HTTP 400 Bad Request from http://statsapi.mlb.com/api/v1/people/660271/stats/game/current: Invalid Request with value: current
 #> NULL
 # }

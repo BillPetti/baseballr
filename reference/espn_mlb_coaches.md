@@ -29,15 +29,18 @@ espn_mlb_coaches(season = most_recent_mlb_season(), ...)
 
 A single `baseballr_data` tibble with one row per coach.
 
-|            |           |                                   |
-|------------|-----------|-----------------------------------|
-| col_name   | types     | description                       |
-| coach_id   | character |                                   |
-| first_name | character | Player's first name.              |
-| last_name  | character | Player's last name.               |
-| full_name  | character | Player's full name.               |
-| experience | integer   | Years of professional experience. |
-| team_id    | character | Unique team identifier.           |
+|            |           |                                                    |
+|------------|-----------|----------------------------------------------------|
+| col_name   | types     | description                                        |
+| coach_id   | character | Unique coach identifier (ESPN).                    |
+| first_name | character | Coach's first name.                                |
+| last_name  | character | Coach's last name.                                 |
+| full_name  | character | Coach's full name.                                 |
+| experience | integer   | Years of experience.                               |
+| team_id    | character | ESPN team id (NA if ESPN gives the coach no team). |
+
+ESPN lists coaches as links only, so this makes one request per coach
+(about 30).
 
 ## See also
 
@@ -163,20 +166,20 @@ Saiem Gilani
 # \donttest{
   espn_mlb_coaches(season = 2025)
 #> ── ESPN MLB Coaches from ESPN.com ─────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 03:01:06 UTC
+#> ℹ Data updated: 2026-12-25 06:43:35 UTC
 #> # A tibble: 30 × 6
-#>    coach_id first_name last_name full_name experience team_id
-#>    <chr>    <chr>      <chr>     <chr>          <int> <chr>  
-#>  1 NA       NA         NA        NA                NA NA     
-#>  2 NA       NA         NA        NA                NA NA     
-#>  3 NA       NA         NA        NA                NA NA     
-#>  4 NA       NA         NA        NA                NA NA     
-#>  5 NA       NA         NA        NA                NA NA     
-#>  6 NA       NA         NA        NA                NA NA     
-#>  7 NA       NA         NA        NA                NA NA     
-#>  8 NA       NA         NA        NA                NA NA     
-#>  9 NA       NA         NA        NA                NA NA     
-#> 10 NA       NA         NA        NA                NA NA     
+#>    coach_id first_name last_name full_name      experience team_id
+#>    <chr>    <chr>      <chr>     <chr>               <int> <chr>  
+#>  1 290      Craig      Albernaz  Craig Albernaz          2 5      
+#>  2 413      Chad       Tracy     Chad Tracy              1 NA     
+#>  3 346      Kurt       Suzuki    Kurt Suzuki             1 NA     
+#>  4 257      Will       Venable   Will Venable            2 4      
+#>  5 192      Stephen    Vogt      Stephen Vogt            3 5      
+#>  6 86       A.J.       Hinch     A.J. Hinch             15 6      
+#>  7 181      Matt       Quatraro  Matt Quatraro           4 7      
+#>  8 152      Pat        Murphy    Pat Murphy             15 8      
+#>  9 174      Derek      Shelton   Derek Shelton           6 23     
+#> 10 165      Aaron      Boone     Aaron Boone             9 10     
 #> # ℹ 20 more rows
 # }
 ```

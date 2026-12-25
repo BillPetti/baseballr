@@ -119,7 +119,7 @@ Saiem Gilani
 # \donttest{
   try(espn_college_baseball_season_types(season = 2025))
 #> ── ESPN COLLEGE-BASEBALL Season Types Index ───────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 03:00:51 UTC
+#> ℹ Data updated: 2026-12-25 06:43:19 UTC
 #> # A tibble: 6 × 4
 #>   league           season season_type ref                               
 #>   <chr>             <int>       <int> <chr>                             

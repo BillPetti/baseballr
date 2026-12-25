@@ -32,15 +32,18 @@ espn_college_baseball_coaches(
 
 A single `baseballr_data` tibble with one row per coach.
 
-|            |           |                                   |
-|------------|-----------|-----------------------------------|
-| col_name   | types     | description                       |
-| coach_id   | character |                                   |
-| first_name | character | Player's first name.              |
-| last_name  | character | Player's last name.               |
-| full_name  | character | Player's full name.               |
-| experience | integer   | Years of professional experience. |
-| team_id    | character | Unique team identifier.           |
+|            |           |                                                    |
+|------------|-----------|----------------------------------------------------|
+| col_name   | types     | description                                        |
+| coach_id   | character | Unique coach identifier (ESPN).                    |
+| first_name | character | Coach's first name.                                |
+| last_name  | character | Coach's last name.                                 |
+| full_name  | character | Coach's full name.                                 |
+| experience | integer   | Years of experience.                               |
+| team_id    | character | ESPN team id (NA if ESPN gives the coach no team). |
+
+ESPN lists coaches as links only, so this makes one request per coach
+(about 30).
 
 ## Endpoint status
 
@@ -132,7 +135,7 @@ Saiem Gilani
 # \donttest{
   try(espn_college_baseball_coaches(season = 2025))
 #> ── ESPN COLLEGE-BASEBALL Coaches from ESPN.com ────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 03:00:32 UTC
+#> ℹ Data updated: 2026-12-25 06:42:59 UTC
 #> # A tibble: 0 × 0
 # }
 ```

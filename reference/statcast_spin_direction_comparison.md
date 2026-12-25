@@ -98,7 +98,7 @@ the same way, and one near 180 (or -180) means they mirror each other.
 # \donttest{
   try(statcast_spin_direction_comparison(2025, "FF", "CU"))
 #> ── MLB spin direction comparison from the Baseball Savant spin direction
-#> ℹ Data updated: 2026-12-25 03:04:01 UTC
+#> ℹ Data updated: 2026-12-25 06:46:32 UTC
 #> # A tibble: 41 × 22
 #>    season player_id player_name   pitch_hand pitch_a pitch_b n_pitches_a
 #>     <int>     <int> <chr>         <chr>      <chr>   <chr>         <int>

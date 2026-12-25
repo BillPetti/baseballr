@@ -114,13 +114,10 @@ Saiem Gilani
 ``` r
 # \donttest{
 try(espn_college_baseball_game_all(game_id = "401778093"))
-#> New names:
-#> • `` -> `...45`
-#> • `` -> `...46`
 #> $Plays
 #> ── ESPN MLB Play-by-Play Information from ESPN.com ── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 03:00:34 UTC
-#> # A tibble: 581 × 72
+#> ℹ Data updated: 2026-12-25 06:43:01 UTC
+#> # A tibble: 581 × 74
 #>    id           sequence_number text  away_score home_score scoring_play
 #>    <chr>        <chr>           <chr>      <int>      <int> <lgl>       
 #>  1 40177809300… 1               "Top…          0          0 FALSE       
@@ -134,7 +131,7 @@ try(espn_college_baseball_game_all(game_id = "401778093"))
 #>  9 40177809300… 2               "C. …          1          0 FALSE       
 #> 10 40177809300… 3               "C. …          1          0 FALSE       
 #> # ℹ 571 more rows
-#> # ℹ 66 more variables: score_value <int>, wallclock <chr>,
+#> # ℹ 68 more variables: score_value <int>, wallclock <chr>,
 #> #   at_bat_id <chr>, summary_type <chr>, outs <int>, type <list<chr>>,
 #> #   bat_order <int>, at_bat_pitch_number <int>, alternative_play <chr>,
 #> #   type_id <int>, type_text <chr>, type_abbreviation <chr>,
@@ -143,7 +140,7 @@ try(espn_college_baseball_game_all(game_id = "401778093"))
 #> 
 #> $Team
 #> ── ESPN MLB Team Box Information from ESPN.com ────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 03:00:34 UTC
+#> ℹ Data updated: 2026-12-25 06:43:01 UTC
 #> # A tibble: 2 × 96
 #>     game_id season season_type game_date  game_date_time      team_id
 #>       <int>  <int>       <int> <date>     <dttm>                <int>
@@ -159,7 +156,7 @@ try(espn_college_baseball_game_all(game_id = "401778093"))
 #> 
 #> $Player
 #> ── ESPN MLB Player Box Information from ESPN.com ──── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 03:00:34 UTC
+#> ℹ Data updated: 2026-12-25 06:43:01 UTC
 #> # A tibble: 25 × 35
 #>     game_id season season_type game_date  game_date_time      stat_group
 #>       <int>  <int>       <int> <date>     <dttm>              <chr>     

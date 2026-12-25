@@ -154,7 +154,9 @@ forward compatibility. Proxy configuration should use
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A single <code>baseballr_data</code> tibble with one row per coach.</p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>coach_id</td><td>character</td><td></td></tr><tr><td>first_name</td><td>character</td><td>Player's first name.</td></tr><tr><td>last_name</td><td>character</td><td>Player's last name.</td></tr><tr><td>full_name</td><td>character</td><td>Player's full name.</td></tr><tr><td>experience</td><td>integer</td><td>Years of professional experience.</td></tr><tr><td>team_id</td><td>character</td><td>Unique team identifier.</td></tr></table></div>
+    <p>A single <code>baseballr_data</code> tibble with one row per coach.</p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>coach_id</td><td>character</td><td>Unique coach identifier (ESPN).</td></tr><tr><td>first_name</td><td>character</td><td>Coach's first name.</td></tr><tr><td>last_name</td><td>character</td><td>Coach's last name.</td></tr><tr><td>full_name</td><td>character</td><td>Coach's full name.</td></tr><tr><td>experience</td><td>integer</td><td>Years of experience.</td></tr><tr><td>team_id</td><td>character</td><td>ESPN team id (NA if ESPN gives the coach no team).</td></tr></table><p>ESPN lists coaches as links only, so this makes one request per coach
+(about 30).</p>
+    </div>
     <div class="section level2">
     <h2 id="endpoint-status">Endpoint status<a class="anchor" aria-label="anchor" href="#endpoint-status"></a></h2>
 
@@ -247,7 +249,7 @@ ESPN serves the route again.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">espn_college_baseball_coaches</span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2025</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ESPN COLLEGE-BASEBALL Coaches from ESPN.com ────── <span style="font-style: italic;">baseballr 2.1.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 03:00:32 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-25 06:42:59 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 0 × 0</span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>

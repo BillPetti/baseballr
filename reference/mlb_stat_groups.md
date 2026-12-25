@@ -23,7 +23,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_stat_groups())
 #> ── MLB Stat Groups data from MLB.com ──────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 03:03:45 UTC
+#> ℹ Data updated: 2026-12-25 06:46:17 UTC
 #> # A tibble: 8 × 1
 #>   stat_group_name
 #>   <chr>          

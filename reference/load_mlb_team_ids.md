@@ -93,7 +93,7 @@ package's own license does not cover this data.
 # \donttest{
   try(load_mlb_team_ids(2025))
 #> ── MLB team ids, from the Lahman Baseball Database (SABR, CC BY-SA 3.0) 
-#> ℹ Data updated: 2026-12-25 03:02:35 UTC
+#> ℹ Data updated: 2026-12-25 06:45:08 UTC
 #> # A tibble: 30 × 9
 #>    year_id lg_id team_id franch_id name         team_id_br team_id_retro
 #>      <int> <chr> <chr>   <chr>     <chr>        <chr>      <chr>        

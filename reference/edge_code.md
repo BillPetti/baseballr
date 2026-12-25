@@ -23,9 +23,11 @@ edge_code(df, height_var_name = "b_height")
 - height_var_name:
 
   The name of the variable in the data set that includes the batter's
-  height. Defaults to b_height which assumes an height + inch format. If
-  the variable name is "Height" it assumes the variable is already
-  converted to inches (as is the case in some databases)
+  height. Defaults to b_height, which holds feet and inches as text:
+  `"6-2"`, or `"6' 2\""` as
+  [`mlb_people()`](https://billpetti.github.io/baseballr/reference/mlb_people.md)
+  returns it. If the variable name is "Height" it assumes the variable
+  is already converted to inches (as is the case in some databases)
 
 ## Value
 

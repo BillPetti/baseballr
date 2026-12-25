@@ -152,6 +152,67 @@
 
 ### Bug fixes
 
+- [`espn_mlb_pbp()`](https://billpetti.github.io/baseballr/reference/espn_mlb_pbp.md),
+  [`espn_mlb_game_all()`](https://billpetti.github.io/baseballr/reference/espn_mlb_game_all.md)
+  and their college baseball twins:
+
+  - `away_team_record` is the away team’s overall record. It held the
+    home team’s home record.
+  - Each side’s columns follow ESPN’s home and away labels, so the light
+    and dark logos stay right if ESPN lists the away team first.
+  - `athlete_id_4` and `athlete_id_5` are new. ESPN lists the pitcher,
+    the batter and up to three runners, and the runners past the first
+    were lost. The help page called the pitcher the batter and is
+    corrected.
+
+- [`espn_mlb_wp()`](https://billpetti.github.io/baseballr/reference/espn_mlb_wp.md)
+  returns an empty data frame for a game without win probability. It
+  returned ESPN’s whole response as a list.
+
+- [`espn_mlb_team_stats()`](https://billpetti.github.io/baseballr/reference/espn_mlb_team_stats.md)
+  and
+  [`espn_mlb_player_stats()`](https://billpetti.github.io/baseballr/reference/espn_mlb_player_stats.md)
+  accept `season_type = "Postseason"` in any case. Only the lower-case
+  spelling reached the postseason; the others returned the regular
+  season.
+
+- [`espn_mlb_coaches()`](https://billpetti.github.io/baseballr/reference/espn_mlb_coaches.md),
+  [`espn_mlb_venues()`](https://billpetti.github.io/baseballr/reference/espn_mlb_venues.md)
+  and
+  [`espn_mlb_seasons()`](https://billpetti.github.io/baseballr/reference/espn_mlb_seasons.md),
+  with their college twins, no longer return only `NA`. ESPN now lists
+  these as links. Coaches are read one by one (about 30 requests).
+  Venues and seasons carry the id or year and a new `ref_url`, their
+  other columns stay `NA`, and seasons have a row each instead of one
+  row in all.
+
+- [`fg_batter_leaders()`](https://billpetti.github.io/baseballr/reference/fg_batter_leaders.md),
+  [`fg_fielder_leaders()`](https://billpetti.github.io/baseballr/reference/fg_fielder_leaders.md),
+  [`fg_team_batter()`](https://billpetti.github.io/baseballr/reference/fg_team_batter.md),
+  [`fg_team_pitcher()`](https://billpetti.github.io/baseballr/reference/fg_team_pitcher.md)
+  and
+  [`fg_team_fielder()`](https://billpetti.github.io/baseballr/reference/fg_team_fielder.md)
+  send a range of seasons to FanGraphs the right way round:
+  `startseason` and `endseason` were swapped in the request.
+  [`fg_pitcher_leaders()`](https://billpetti.github.io/baseballr/reference/fg_pitcher_leaders.md)
+  already had this fix, and a single season was never affected.
+
+- [`run_expectancy_code()`](https://billpetti.github.io/baseballr/reference/run_expectancy_code.md)
+  marks the right pitches in `final_pitch_game` and
+  `final_pitch_inning`. The first flagged the last pitch of a game’s
+  longest at-bat (every one of them, when several tied) instead of the
+  last pitch of the game. The second missed the end of a game that
+  finished in the top of an inning when another game followed it in the
+  data. The run expectancy columns do not use either flag and are
+  unchanged.
+
+- [`edge_code()`](https://billpetti.github.io/baseballr/reference/edge_code.md)
+  reads heights written as `6' 2"`, the form
+  [`mlb_people()`](https://billpetti.github.io/baseballr/reference/mlb_people.md)
+  returns, as well as `6-2`. It used to make them `NA`, and with them
+  the location of most pitches. It now warns about a height it can’t
+  read.
+
 - [`mlb_pbp()`](https://billpetti.github.io/baseballr/reference/mlb_pbp.md)
   and
   [`mlb_pbp_diff()`](https://billpetti.github.io/baseballr/reference/mlb_pbp_diff.md)

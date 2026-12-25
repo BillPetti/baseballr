@@ -154,13 +154,10 @@ Saiem Gilani
 ``` r
 # \donttest{
 try(espn_mlb_game_all(game_id = 401701044))
-#> New names:
-#> • `` -> `...54`
-#> • `` -> `...55`
 #> $Plays
 #> ── ESPN MLB Play-by-Play Information from ESPN.com ── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 03:01:11 UTC
-#> # A tibble: 662 × 81
+#> ℹ Data updated: 2026-12-25 06:43:40 UTC
+#> # A tibble: 662 × 83
 #>    id           sequence_number text  away_score home_score scoring_play
 #>    <chr>        <chr>           <chr>      <int>      <int> <lgl>       
 #>  1 40170104400… 1               Top …          0          0 FALSE       
@@ -174,7 +171,7 @@ try(espn_mlb_game_all(game_id = 401701044))
 #>  9 40170104400… 4               Pitc…          0          0 FALSE       
 #> 10 40170104400… 5               Bett…          0          0 FALSE       
 #> # ℹ 652 more rows
-#> # ℹ 75 more variables: score_value <int>, wallclock <chr>,
+#> # ℹ 77 more variables: score_value <int>, wallclock <chr>,
 #> #   at_bat_id <chr>, summary_type <chr>, outs <int>, type <list<chr>>,
 #> #   bat_order <int>, at_bat_pitch_number <int>, pitch_velocity <int>,
 #> #   trajectory <chr>, alternative_play <chr>, type_id <int>,
@@ -183,7 +180,7 @@ try(espn_mlb_game_all(game_id = 401701044))
 #> 
 #> $Team
 #> ── ESPN MLB Team Box Information from ESPN.com ────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 03:01:11 UTC
+#> ℹ Data updated: 2026-12-25 06:43:40 UTC
 #> # A tibble: 2 × 199
 #>     game_id season season_type game_date  game_date_time      team_id
 #>       <int>  <int>       <int> <date>     <dttm>                <int>
@@ -199,7 +196,7 @@ try(espn_mlb_game_all(game_id = 401701044))
 #> 
 #> $Player
 #> ── ESPN MLB Player Box Information from ESPN.com ──── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 03:01:11 UTC
+#> ℹ Data updated: 2026-12-25 06:43:40 UTC
 #> # A tibble: 32 × 35
 #>     game_id season season_type game_date  game_date_time      stat_group
 #>       <int>  <int>       <int> <date>     <dttm>              <chr>     

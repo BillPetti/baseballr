@@ -68,10 +68,13 @@ A play-by-play data frame.
 | alternative_type_type | character | Alternative type type. |
 | on_first_athlete_id | character | Athlete id of the runner on first base. |
 | on_second_athlete_id | character | Athlete id of the runner on second base. |
+| on_third_athlete_id | character | Athlete id of the runner on third base (column absent when no play had one). |
 | play_id | character | Play id. |
-| athlete_id_1 | integer | Primary participating athlete id (batter). |
-| athlete_id_2 | integer | Second participating athlete id (pitcher). |
-| athlete_id_3 | integer | Third participating athlete id (fielder). |
+| athlete_id_1 | integer | First athlete ESPN lists on the play: the pitcher. |
+| athlete_id_2 | integer | Second athlete listed: the batter, or a runner when the play has no batter. |
+| athlete_id_3 | integer | Third athlete listed: a runner on base (NA if none). |
+| athlete_id_4 | integer | Fourth athlete listed: a runner on base (NA if none). |
+| athlete_id_5 | integer | Fifth athlete listed: a runner on base (NA if none). |
 | home_team_id | integer | Home team id. |
 | home_team_mascot | character | Home team mascot. |
 | home_team_name | character | Home team name. |
@@ -184,12 +187,9 @@ Saiem Gilani
 ``` r
 # \donttest{
 try(espn_college_baseball_pbp(game_id = "401778093"))
-#> New names:
-#> • `` -> `...45`
-#> • `` -> `...46`
 #> ── ESPN MLB Play-by-Play Information from ESPN.com ── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 03:00:42 UTC
-#> # A tibble: 581 × 72
+#> ℹ Data updated: 2026-12-25 06:43:10 UTC
+#> # A tibble: 581 × 74
 #>    id           sequence_number text  away_score home_score scoring_play
 #>    <chr>        <chr>           <chr>      <int>      <int> <lgl>       
 #>  1 40177809300… 1               "Top…          0          0 FALSE       
@@ -203,7 +203,7 @@ try(espn_college_baseball_pbp(game_id = "401778093"))
 #>  9 40177809300… 2               "C. …          1          0 FALSE       
 #> 10 40177809300… 3               "C. …          1          0 FALSE       
 #> # ℹ 571 more rows
-#> # ℹ 66 more variables: score_value <int>, wallclock <chr>,
+#> # ℹ 68 more variables: score_value <int>, wallclock <chr>,
 #> #   at_bat_id <chr>, summary_type <chr>, outs <int>, type <list<chr>>,
 #> #   bat_order <int>, at_bat_pitch_number <int>, alternative_play <chr>,
 #> #   type_id <int>, type_text <chr>, type_abbreviation <chr>,

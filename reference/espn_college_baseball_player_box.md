@@ -140,7 +140,7 @@ Saiem Gilani
 # \donttest{
 try(espn_college_baseball_player_box(game_id = "401778093"))
 #> ── ESPN MLB Player Box Information from ESPN.com ──── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 03:00:43 UTC
+#> ℹ Data updated: 2026-12-25 06:43:10 UTC
 #> # A tibble: 25 × 35
 #>     game_id season season_type game_date  game_date_time      stat_group
 #>       <int>  <int>       <int> <date>     <dttm>              <chr>     
