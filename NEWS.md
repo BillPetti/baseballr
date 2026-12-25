@@ -105,6 +105,24 @@
 
 ## Bug fixes
 
+- `espn_mlb_pbp()`, `espn_mlb_game_all()` and their college baseball twins:
+  - `away_team_record` is the away team's overall record. It held the home
+    team's home record.
+  - Each side's columns follow ESPN's home and away labels, so the light and
+    dark logos stay right if ESPN lists the away team first.
+  - `athlete_id_4` and `athlete_id_5` are new. ESPN lists the pitcher, the
+    batter and up to three runners, and the runners past the first were lost.
+    The help page called the pitcher the batter and is corrected.
+- `espn_mlb_wp()` returns an empty data frame for a game without win
+  probability. It returned ESPN's whole response as a list.
+- `espn_mlb_team_stats()` and `espn_mlb_player_stats()` accept
+  `season_type = "Postseason"` in any case. Only the lower-case spelling
+  reached the postseason; the others returned the regular season.
+- `espn_mlb_coaches()`, `espn_mlb_venues()` and `espn_mlb_seasons()`, with their
+  college twins, no longer return only `NA`. ESPN now lists these as links.
+  Coaches are read one by one (about 30 requests). Venues and seasons carry
+  the id or year and a new `ref_url`, their other columns stay `NA`, and
+  seasons have a row each instead of one row in all.
 - `fg_batter_leaders()`, `fg_fielder_leaders()`, `fg_team_batter()`,
   `fg_team_pitcher()` and `fg_team_fielder()` send a range of seasons to
   FanGraphs the right way round: `startseason` and `endseason` were swapped in

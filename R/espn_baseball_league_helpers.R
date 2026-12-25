@@ -183,6 +183,18 @@
   return(result)
 }
 
+# The id in ESPN core `$ref` URLs: ".../venues/41?lang=en" with "venues" is "41".
+.espn_ref_id <- function(ref, resource) {
+  m <- regmatches(ref, regexec(paste0("/", resource, "/([0-9]+)"), ref))
+  vapply(m, function(x) if (length(x) >= 2) x[[2]] else NA_character_, character(1))
+}
+
+# ESPN's core catalogs list their items as bare `$ref` links (they once listed
+# the records themselves). The links as a character vector, NA where absent.
+.espn_item_refs <- function(items) {
+  as.character(items[["$ref"]] %||% rep(NA_character_, nrow(items)))
+}
+
 # ---------------------------------------------------------------------------
 # .espn_baseball_venues
 # ---------------------------------------------------------------------------
@@ -226,7 +238,8 @@
 
         if (!is.null(items) && is.data.frame(items) && nrow(items) > 0) {
           n_rows      <- nrow(items)
-          venue_id    <- as.character(items[["id"]] %||% NA_character_)
+          ref_url     <- .espn_item_refs(items)
+          venue_id    <- as.character(items[["id"]] %||% .espn_ref_id(ref_url, "venues"))
           name        <- as.character(items[["name"]] %||% NA_character_)
           full_name   <- as.character(items[["fullName"]] %||% NA_character_)
           capacity    <- as.integer(items[["capacity"]] %||% NA_integer_)
@@ -262,6 +275,7 @@
             indoor        = indoor,
             grass         = grass,
             images_url    = images_url,
+            ref_url       = ref_url,
             stringsAsFactors = FALSE
           )
           all_rows[[page_idx]] <- page_df
@@ -300,10 +314,51 @@
 # .espn_baseball_coaches
 # ---------------------------------------------------------------------------
 
+# The coaches of the catalog, each read from the record its `$ref` points at. A
+# coach whose record fails keeps the id; one warning counts them and says why.
+.espn_baseball_coach_rows <- function(ref_url) {
+  coach_id <- .espn_ref_id(ref_url, "coaches")
+  records <- lapply(ref_url, function(url) {
+    tryCatch(
+      {
+        res <- .retry_request(url)
+        check_status(res)
+        jsonlite::fromJSON(.resp_text(res), simplifyVector = FALSE)
+      },
+      error = identity
+    )
+  })
+  failed <- vapply(records, inherits, logical(1), what = "error")
+  if (any(failed)) {
+    causes <- unique(vapply(records[failed], conditionMessage, character(1)))
+    cli::cli_warn(c(
+      "ESPN's record failed for {sum(failed)} of {length(failed)} coaches: ids {coach_id[failed]}.",
+      "x" = "{causes}"
+    ))
+    records[failed] <- list(list())
+  }
+  field <- function(...) {
+    vapply(records, function(x) as.character(purrr::pluck(x, ..., .default = NA)), character(1))
+  }
+  first_name <- field("firstName")
+  last_name <- field("lastName")
+  full_name <- trimws(paste(dplyr::coalesce(first_name, ""), dplyr::coalesce(last_name, "")))
+  data.frame(
+    coach_id   = coach_id,
+    first_name = first_name,
+    last_name  = last_name,
+    full_name  = dplyr::na_if(full_name, ""),
+    experience = as.integer(field("experience")),
+    team_id    = .espn_ref_id(field("team", "$ref"), "teams"),
+    stringsAsFactors = FALSE
+  )
+}
+
 #' Internal: ESPN baseball coaches catalog
 #'
 #' Fetches `sports.core.api.espn.com/v2/sports/baseball/leagues/{league}/seasons/{year}/coaches`
-#' with standard core-v2 pagination and returns a flat tibble with one row per coach.
+#' with standard core-v2 pagination, reads each coach's record, and returns a flat
+#' tibble with one row per coach.
 #'
 #' @param league character. `"mlb"`.
 #' @param season numeric. Season year.
@@ -341,28 +396,7 @@
         items    <- raw[["items"]]
 
         if (!is.null(items) && is.data.frame(items) && nrow(items) > 0) {
-          n_rows     <- nrow(items)
-          coach_id   <- as.character(items[["id"]] %||% NA_character_)
-          first_name <- as.character(items[["firstName"]] %||% NA_character_)
-          last_name  <- as.character(items[["lastName"]] %||% NA_character_)
-          full_name  <- as.character(items[["fullName"]] %||% NA_character_)
-          experience <- as.integer(items[["experience"]] %||% NA_integer_)
-
-          team_id   <- rep(NA_character_, n_rows)
-          if (!is.null(items[["team"]]) && is.data.frame(items[["team"]])) {
-            team_id <- as.character(items[["team"]][["id"]] %||% NA_character_)
-          }
-
-          page_df <- data.frame(
-            coach_id   = coach_id,
-            first_name = first_name,
-            last_name  = last_name,
-            full_name  = full_name,
-            experience = experience,
-            team_id    = team_id,
-            stringsAsFactors = FALSE
-          )
-          all_rows[[page_idx]] <- page_df
+          all_rows[[page_idx]] <- .espn_baseball_coach_rows(.espn_item_refs(items))
         }
 
         page_idx <- page_idx + 1L
@@ -617,7 +651,8 @@
         return(result)
       }
 
-      season_year    <- as.integer(items[["year"]] %||% NA_integer_)
+      ref_url        <- .espn_item_refs(items)
+      season_year    <- as.integer(items[["year"]] %||% .espn_ref_id(ref_url, "seasons"))
       start_date     <- as.character(items[["startDate"]] %||% NA_character_)
       end_date       <- as.character(items[["endDate"]] %||% NA_character_)
       display_name   <- as.character(items[["displayName"]] %||% NA_character_)
@@ -632,6 +667,7 @@
         end_date           = end_date,
         display_name       = display_name,
         season_type_count  = season_type_ct,
+        ref_url            = ref_url,
         stringsAsFactors   = FALSE
       )
 

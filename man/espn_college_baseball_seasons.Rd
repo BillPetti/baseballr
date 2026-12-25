@@ -19,7 +19,12 @@ A single \code{baseballr_data} tibble with one row per season.\tabular{lll}{
    end_date \tab character \tab End date (YYYY-MM-DD). \cr
    display_name \tab character \tab Display name. \cr
    season_type_count \tab integer \tab  \cr
+   ref_url \tab character \tab ESPN link to the season. \cr
 }
+
+
+ESPN lists seasons as links only, so \code{season} and \code{ref_url} are filled and
+the other columns are \code{NA}; \code{espn_mlb_season_info()} has a season's dates.
 }
 \description{
 \strong{Get ESPN College Baseball Seasons}

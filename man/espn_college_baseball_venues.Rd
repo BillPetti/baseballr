@@ -16,14 +16,19 @@ A single \code{baseballr_data} tibble with one row per venue.\tabular{lll}{
    col_name \tab types \tab description \cr
    venue_id \tab character \tab Unique venue identifier. \cr
    name \tab character \tab Display name. \cr
-   full_name \tab character \tab Player's full name. \cr
+   full_name \tab character \tab Full venue name. \cr
    address_city \tab character \tab  \cr
    address_state \tab character \tab  \cr
    capacity \tab integer \tab  \cr
    indoor \tab logical \tab  \cr
    grass \tab logical \tab  \cr
    images_url \tab character \tab  \cr
+   ref_url \tab character \tab ESPN link to the venue. \cr
 }
+
+
+ESPN lists venues as links only, so \code{venue_id} and \code{ref_url} are filled
+and the other columns are \code{NA}; the record at \code{ref_url} has the details.
 }
 \description{
 \strong{Get ESPN College Baseball Venues}

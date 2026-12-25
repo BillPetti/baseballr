@@ -78,13 +78,17 @@ NULL
 #'    |:-------------|:---------|:------------------------|
 #'    |venue_id      |character |Unique venue identifier. |
 #'    |name          |character |Display name.            |
-#'    |full_name     |character |Player's full name.      |
+#'    |full_name     |character |Full venue name.         |
 #'    |address_city  |character |                         |
 #'    |address_state |character |                         |
 #'    |capacity      |integer   |                         |
 #'    |indoor        |logical   |                         |
 #'    |grass         |logical   |                         |
 #'    |images_url    |character |                         |
+#'    |ref_url       |character |ESPN link to the venue.  |
+#'
+#'    ESPN lists venues as links only, so `venue_id` and `ref_url` are filled
+#'    and the other columns are `NA`; the record at `ref_url` has the details.
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble bind_rows any_of
@@ -120,14 +124,17 @@ NULL
 #'   `options(baseballr.proxy = ...)` -- see `?baseballr` for details.
 #' @return A single `baseballr_data` tibble with one row per coach.
 #'
-#'    |col_name   |types     |description                       |
-#'    |:----------|:---------|:---------------------------------|
-#'    |coach_id   |character |                                  |
-#'    |first_name |character |Player's first name.              |
-#'    |last_name  |character |Player's last name.               |
-#'    |full_name  |character |Player's full name.               |
-#'    |experience |integer   |Years of professional experience. |
-#'    |team_id    |character |Unique team identifier.           |
+#'    |col_name   |types     |description                                         |
+#'    |:----------|:---------|:---------------------------------------------------|
+#'    |coach_id   |character |Unique coach identifier (ESPN).                     |
+#'    |first_name |character |Coach's first name.                                 |
+#'    |last_name  |character |Coach's last name.                                  |
+#'    |full_name  |character |Coach's full name.                                  |
+#'    |experience |integer   |Years of experience.                                |
+#'    |team_id    |character |ESPN team id (NA if ESPN gives the coach no team). |
+#'
+#'    ESPN lists coaches as links only, so this makes one request per coach
+#'    (about 30).
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble bind_rows any_of
@@ -225,6 +232,10 @@ NULL
 #'    |end_date          |character |End date (YYYY-MM-DD).                                |
 #'    |display_name      |character |Display name.                                         |
 #'    |season_type_count |integer   |                                                      |
+#'    |ref_url           |character |ESPN link to the season.                              |
+#'
+#'    ESPN lists seasons as links only, so `season` and `ref_url` are filled and
+#'    the other columns are `NA`; `espn_mlb_season_info()` has a season's dates.
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble any_of

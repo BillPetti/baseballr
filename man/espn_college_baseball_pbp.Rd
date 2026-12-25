@@ -59,10 +59,13 @@ A play-by-play data frame.\tabular{lll}{
    alternative_type_type \tab character \tab Alternative type type. \cr
    on_first_athlete_id \tab character \tab Athlete id of the runner on first base. \cr
    on_second_athlete_id \tab character \tab Athlete id of the runner on second base. \cr
+   on_third_athlete_id \tab character \tab Athlete id of the runner on third base (column absent when no play had one). \cr
    play_id \tab character \tab Play id. \cr
-   athlete_id_1 \tab integer \tab Primary participating athlete id (batter). \cr
-   athlete_id_2 \tab integer \tab Second participating athlete id (pitcher). \cr
-   athlete_id_3 \tab integer \tab Third participating athlete id (fielder). \cr
+   athlete_id_1 \tab integer \tab First athlete ESPN lists on the play: the pitcher. \cr
+   athlete_id_2 \tab integer \tab Second athlete listed: the batter, or a runner when the play has no batter. \cr
+   athlete_id_3 \tab integer \tab Third athlete listed: a runner on base (NA if none). \cr
+   athlete_id_4 \tab integer \tab Fourth athlete listed: a runner on base (NA if none). \cr
+   athlete_id_5 \tab integer \tab Fifth athlete listed: a runner on base (NA if none). \cr
    home_team_id \tab integer \tab Home team id. \cr
    home_team_mascot \tab character \tab Home team mascot. \cr
    home_team_name \tab character \tab Home team name. \cr
