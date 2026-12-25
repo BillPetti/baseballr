@@ -29,8 +29,8 @@ Two more entries gained a last column on 2026-12-24, when those releases were re
 `is_placeholder` in `load_mlb_pitches`. Their rows and other columns are the same.
 
 `load_mlb_pitches` then gained the three `abs_challenge_*` columns, before `is_placeholder`. That entry was recorded from
-the rebuilt 2020 parquet file of baseballr-data #43, before its upload, with `_fingerprint()` from the script below. They
-are all missing in 2020: challenges start in 2026.
+the rebuilt 2020 parquet file of baseballr-data #43, before its upload, with `_fingerprint()` from the script below. The
+three columns are all missing in 2020: challenges start in 2026.
 
 | Loaders | Release tags | What baseballr reads |
 |---|---|---|
