@@ -18,12 +18,15 @@ espn_mlb_player_statisticslog(
 \item{...}{Additional arguments; currently unused.}
 }
 \value{
-A single tibble. When resolved, each row corresponds to one
-statistical entry in the core-v2 statistics log, with \code{event_ref} and
-\code{statistics_ref} character columns pointing to resolvable ESPN endpoints.\tabular{lll}{
+A single tibble for the player's whole career, whichever \code{season}
+is asked for: a total for each part of a season and one row per team the
+player had in it.\tabular{lll}{
    col_name \tab types \tab description \cr
-   event_ref \tab character \tab Reference link to the originating event. \cr
-   statistics_ref \tab character \tab  \cr
+   season \tab integer \tab Season (4-digit year). \cr
+   season_type \tab integer \tab Part of the season (1 = preseason, 2 = regular season, 3 = postseason). \cr
+   type \tab character \tab 'total' for the whole part of the season, 'team' for one team. \cr
+   team_id \tab character \tab ESPN identifier of the team; empty on a total. \cr
+   statistics_ref \tab character \tab Link to the statistics. \cr
 }
 }
 \description{

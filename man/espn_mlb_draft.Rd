@@ -18,16 +18,16 @@ forward compatibility. Proxy configuration should use
 A \code{baseballr_data} tibble with one row per draft pick:\tabular{lll}{
    col_name \tab types \tab description \cr
    season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-   round \tab integer \tab Tournament / playoff round. \cr
-   pick \tab integer \tab  \cr
-   overall \tab integer \tab Overall. \cr
-   traded \tab logical \tab  \cr
-   trade_note \tab character \tab  \cr
+   round \tab integer \tab Round of the draft. \cr
+   pick \tab integer \tab Pick within the round. \cr
+   overall \tab integer \tab Pick within the whole draft. \cr
+   traded \tab logical \tab Whether the pick was traded. \cr
+   trade_note \tab character \tab Teams the pick came through, as text. \cr
    status \tab character \tab Status label. \cr
    athlete_id \tab character \tab Unique athlete identifier (ESPN). \cr
-   athlete_ref \tab character \tab  \cr
+   athlete_ref \tab character \tab Address of the player's draft record in ESPN's API. \cr
    team_id \tab character \tab Unique team identifier. \cr
-   team_ref \tab character \tab  \cr
+   team_ref \tab character \tab Address of the team in ESPN's API. \cr
 }
 
 

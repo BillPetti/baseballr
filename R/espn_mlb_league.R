@@ -24,19 +24,19 @@ NULL
 #' @return A single `baseballr_data` tibble with one row per category-athlete
 #'   pair.
 #'
-#'    |col_name      |types     |description                                                                                                        |
-#'    |:-------------|:---------|:------------------------------------------------------------------------------------------------------------------|
-#'    |season        |integer   |Season identifier (4-digit year or 'YYYY-YY' string).                                                              |
+#'    |col_name      |types     |description                                                                        |
+#'    |:-------------|:---------|:----------------------------------------------------------------------------------|
+#'    |season        |integer   |Season identifier (4-digit year or 'YYYY-YY' string).                              |
 #'    |season_type   |integer   |Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN). |
-#'    |category      |character |Category label.                                                                                                    |
-#'    |abbreviation  |character |Short abbreviation.                                                                                                |
-#'    |athlete_id    |character |Unique athlete identifier (ESPN).                                                                                  |
-#'    |athlete_name  |character |Athlete display name (ESPN).                                                                                       |
-#'    |team_id       |character |Unique team identifier.                                                                                            |
-#'    |team_abbrev   |character |                                                                                                                   |
-#'    |value         |numeric   |Numeric or string value field.                                                                                     |
-#'    |rank          |integer   |Rank.                                                                                                              |
-#'    |display_value |character |Human-readable display value.                                                                                      |
+#'    |category      |character |Category label.                                                                    |
+#'    |abbreviation  |character |Short abbreviation.                                                                |
+#'    |athlete_id    |character |Unique athlete identifier (ESPN).                                                  |
+#'    |athlete_name  |character |Name of the player; empty when ESPN sends the player as a link only.               |
+#'    |team_id       |character |Unique team identifier.                                                            |
+#'    |team_abbrev   |character |Abbreviation of the team; empty when ESPN sends the team as a link only.           |
+#'    |value         |numeric   |Value of the statistic.                                                            |
+#'    |rank          |integer   |Player's place in the category.                                                    |
+#'    |display_value |character |Human-readable display value.                                                      |
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble bind_rows any_of
@@ -74,18 +74,18 @@ NULL
 #'   `options(baseballr.proxy = ...)` -- see `?baseballr` for details.
 #' @return A single `baseballr_data` tibble with one row per venue.
 #'
-#'    |col_name      |types     |description              |
-#'    |:-------------|:---------|:------------------------|
-#'    |venue_id      |character |Unique venue identifier. |
-#'    |name          |character |Display name.            |
-#'    |full_name     |character |Full venue name.         |
-#'    |address_city  |character |                         |
-#'    |address_state |character |                         |
-#'    |capacity      |integer   |                         |
-#'    |indoor        |logical   |                         |
-#'    |grass         |logical   |                         |
-#'    |images_url    |character |                         |
-#'    |ref_url       |character |ESPN link to the venue.  |
+#'    |col_name      |types     |description                                                                              |
+#'    |:-------------|:---------|:----------------------------------------------------------------------------------------|
+#'    |venue_id      |character |Unique venue identifier.                                                                 |
+#'    |name          |character |Display name.                                                                            |
+#'    |full_name     |character |Full venue name.                                                                         |
+#'    |address_city  |character |City of the venue; empty when ESPN sends the venue as a link only.                       |
+#'    |address_state |character |State of the venue; empty when ESPN sends the venue as a link only.                      |
+#'    |capacity      |integer   |Seats in the venue; empty when ESPN sends the venue as a link only.                      |
+#'    |indoor        |logical   |Whether the venue is indoors; empty when ESPN sends the venue as a link only.            |
+#'    |grass         |logical   |Whether the playing surface is grass; empty when ESPN sends the venue as a link only.    |
+#'    |images_url    |character |Address of the first image of the venue; empty when ESPN sends the venue as a link only. |
+#'    |ref_url       |character |ESPN link to the venue.                                                                  |
 #'
 #'    ESPN lists venues as links only, so `venue_id` and `ref_url` are filled
 #'    and the other columns are `NA`; the record at `ref_url` has the details.
@@ -176,16 +176,16 @@ NULL
 #'   `options(baseballr.proxy = ...)` -- see `?baseballr` for details.
 #' @return A single `baseballr_data` tibble with one row per athlete.
 #'
-#'    |col_name   |types     |description                             |
-#'    |:----------|:---------|:---------------------------------------|
-#'    |athlete_id |character |Unique athlete identifier (ESPN).       |
-#'    |full_name  |character |Player's full name.                     |
-#'    |jersey     |character |Jersey number worn by the player.       |
-#'    |position   |character |Listed roster position (G, F, C, etc.). |
-#'    |team_id    |character |Unique team identifier.                 |
-#'    |headshot   |character |Headshot image URL.                     |
-#'    |status     |character |Status label.                           |
-#'    |link       |character |                                        |
+#'    |col_name   |types     |description                                   |
+#'    |:----------|:---------|:---------------------------------------------|
+#'    |athlete_id |character |Unique athlete identifier (ESPN).             |
+#'    |full_name  |character |Player's full name.                           |
+#'    |jersey     |character |Jersey number worn by the player.             |
+#'    |position   |character |Player's position.                            |
+#'    |team_id    |character |Unique team identifier.                       |
+#'    |headshot   |character |Headshot image URL.                           |
+#'    |status     |character |Status label.                                 |
+#'    |link       |character |Address of the player's record in ESPN's API. |
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble bind_rows any_of
@@ -225,14 +225,14 @@ NULL
 #'   `options(baseballr.proxy = ...)` -- see `?baseballr` for details.
 #' @return A single `baseballr_data` tibble with one row per season.
 #'
-#'    |col_name          |types     |description                                           |
-#'    |:-----------------|:---------|:-----------------------------------------------------|
-#'    |season            |integer   |Season identifier (4-digit year or 'YYYY-YY' string). |
-#'    |start_date        |character |Start date (YYYY-MM-DD).                              |
-#'    |end_date          |character |End date (YYYY-MM-DD).                                |
-#'    |display_name      |character |Display name.                                         |
-#'    |season_type_count |integer   |                                                      |
-#'    |ref_url           |character |ESPN link to the season.                              |
+#'    |col_name          |types     |description                                                                                                            |
+#'    |:-----------------|:---------|:----------------------------------------------------------------------------------------------------------------------|
+#'    |season            |integer   |Season identifier (4-digit year or 'YYYY-YY' string).                                                                  |
+#'    |start_date        |character |Start date (YYYY-MM-DD).                                                                                               |
+#'    |end_date          |character |End date (YYYY-MM-DD).                                                                                                 |
+#'    |display_name      |character |Display name.                                                                                                          |
+#'    |season_type_count |integer   |Number of parts the season has, such as preseason and regular season; empty when ESPN sends the season as a link only. |
+#'    |ref_url           |character |ESPN link to the season.                                                                                               |
 #'
 #'    ESPN lists seasons as links only, so `season` and `ref_url` are filled and
 #'    the other columns are `NA`; `espn_mlb_season_info()` has a season's dates.
@@ -276,21 +276,21 @@ NULL
 #'
 #'    **Info**
 #'
-#'    |col_name     |types     |description                |
-#'    |:------------|:---------|:--------------------------|
-#'    |year         |integer   |4-digit year.              |
-#'    |start_date   |character |Start date (YYYY-MM-DD).   |
-#'    |end_date     |character |End date (YYYY-MM-DD).     |
-#'    |display_name |character |Display name.              |
-#'    |type_id      |character |Type identifier (numeric). |
-#'    |type_name    |character |                           |
+#'    |col_name     |types     |description                                               |
+#'    |:------------|:---------|:---------------------------------------------------------|
+#'    |year         |integer   |4-digit year.                                             |
+#'    |start_date   |character |Start date (YYYY-MM-DD).                                  |
+#'    |end_date     |character |End date (YYYY-MM-DD).                                    |
+#'    |display_name |character |Display name.                                             |
+#'    |type_id      |character |Type identifier (numeric).                                |
+#'    |type_name    |character |Name of the part of the season, such as 'Regular Season'. |
 #'
 #'    **Types / Athletes / Coaches / Teams / Awards**
 #'
-#'    |col_name |types     |description     |
-#'    |:--------|:---------|:---------------|
-#'    |count    |integer   |Count of count. |
-#'    |ref      |character |                |
+#'    |col_name |types     |description                                                      |
+#'    |:--------|:---------|:----------------------------------------------------------------|
+#'    |count    |integer   |Number of entries in the list; empty when ESPN does not send it. |
+#'    |ref      |character |Address of the list in ESPN's API.                               |
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble any_of

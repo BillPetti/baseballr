@@ -21,7 +21,8 @@
   fg_projections = list(type = "steamer"),
   bref_standings_on_date = list(division = "AL East"),
   standings_on_date_bref = list(division = "AL East"),
-  mlb_high_low_stats = list(org_type = "Team")
+  mlb_high_low_stats = list(org_type = "Team"),
+  .espn_fetch_refs = list(refs = "https://example.com/awards/61", what = "award")
 )
 
 .handler_cause_args <- list(

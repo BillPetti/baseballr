@@ -275,6 +275,32 @@
 - `espn_mlb_betting()` keeps the against-the-spread table for a completed
   game. ESPN sends an empty `pickcenter` once a game is over, and parsing it
   raised an error that emptied all three tables.
+- ESPN player functions, with their college baseball twins, return values where
+  they returned blank columns. ESPN nests these responses, and the parsers read
+  only their outer level:
+  - `espn_mlb_player_gamelog()` adds each game's `season_type_name` and one
+    column per statistic.
+  - `espn_mlb_player_splits()` returns one row per split with its statistics
+    as columns (`category`, `split_name`, `split_abbreviation`, ...). They
+    replace `name`, `display_name` and `splits`, one row per split category.
+  - `espn_mlb_player_overview()` fills `Statistics`, `Last5Games` and
+    `FantasyOutlook`, which were always empty.
+  - `espn_mlb_player_stats_v3()` names every statistic and returns it as a
+    number. The columns replace `stats`, an unnamed list.
+  - `espn_mlb_player_statisticslog()` returns one row per season, season type
+    and total or team, with a link to the statistics (`statistics_ref`).
+    `statistics`, which held no values, is gone.
+  - `espn_mlb_player_eventlog()` and `espn_mlb_player_eventlog_v2()` return the
+    whole season. They stopped at ESPN's first page of 25 games.
+  - `espn_mlb_player_awards()` names each award and lists all of them, not the
+    first 25. ESPN sends links only, so it makes one more request for each
+    different award.
+- `espn_mlb_team_roster()` returns every player of the team's current roster. It
+  returned a blank row instead.
+- `espn_mlb_team_schedule()` fills the opponent, scores, result, broadcast and
+  season type, `espn_mlb_game_odds()` the opening and closing money lines,
+  `espn_mlb_game_probabilities()` `play_id`, `espn_mlb_game_officials()`
+  `full_name` and `espn_mlb_game_broadcasts()` `names`.
 - `edge_code()` accepts Statcast data: `plate_x` / `plate_z` / `description`
   are used when the PITCHf/x `px` / `pz` / `des2` columns are absent, and pitch
   descriptions are matched case-insensitively.
@@ -394,6 +420,9 @@
   rankings, and the college coach, player statistics and game officials
   routes). They still return the documented empty frame;
   `mlb_player_game_stats_current()` returns `NULL`.
+- 103 blank column descriptions on the ESPN help pages are filled in, and the
+  player pages say what does not follow `season`: a roster is always the current
+  one, and the player overview is as of today.
 - The `load_mlb_*()` model loaders' return value now gives each dataset's row
   grain (for example `load_mlb_wpa()` is one row per plate appearance and
   `load_mlb_oaa()` one row per fielder, position and season); it had said

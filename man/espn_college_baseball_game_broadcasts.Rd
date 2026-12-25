@@ -15,14 +15,14 @@ espn_college_baseball_game_broadcasts(event_id, ...)
 A tibble with one row per broadcast outlet for the game.\tabular{lll}{
    col_name \tab types \tab description \cr
    event_id \tab character \tab Unique event / game identifier (ESPN). \cr
-   broadcast_id \tab character \tab  \cr
+   broadcast_id \tab character \tab ESPN identifier of the broadcast; empty when ESPN does not send it. \cr
    type_id \tab character \tab Type identifier (numeric). \cr
-   type_short_name \tab character \tab  \cr
-   type_long_name \tab character \tab  \cr
-   market_id \tab character \tab  \cr
-   market_type \tab character \tab  \cr
-   names \tab character \tab  \cr
-   lang \tab character \tab  \cr
+   type_short_name \tab character \tab Kind of broadcast, short form, such as 'TV'. \cr
+   type_long_name \tab character \tab Kind of broadcast, long form, such as 'Television'. \cr
+   market_id \tab character \tab ESPN identifier of the market the broadcast is for. \cr
+   market_type \tab character \tab Market the broadcast is for, such as 'National' or 'Home'. \cr
+   names \tab character \tab Channel or service that carries the broadcast, such as 'ESPN2'. \cr
+   lang \tab character \tab Language code of the broadcast, such as 'en'. \cr
    region \tab character \tab Region label. \cr
 }
 }

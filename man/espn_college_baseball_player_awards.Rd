@@ -12,16 +12,16 @@ espn_college_baseball_player_awards(athlete_id, ...)
 \item{...}{Additional arguments; currently unused.}
 }
 \value{
-A single tibble. This endpoint is sparse; many athletes have no
-award data, in which case an empty tibble with canonical columns is
-returned.\tabular{lll}{
+A single tibble with one row per award and season, empty for a
+player without awards.\tabular{lll}{
    col_name \tab types \tab description \cr
-   season \tab character \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-   award_id \tab character \tab  \cr
-   name \tab character \tab Display name. \cr
-   description \tab character \tab Long-form description text. \cr
-   date \tab character \tab Date in YYYY-MM-DD format. \cr
-   type \tab character \tab Record type / category. \cr
+   season \tab character \tab Season the award is for (4-digit year). \cr
+   award_id \tab character \tab ESPN award identifier. \cr
+   name \tab character \tab Name of the award, such as 'Silver Slugger'. \cr
+   description \tab character \tab Description of the award; empty when ESPN does not send it. \cr
+   date \tab character \tab Always empty: ESPN does not date awards. \cr
+   type \tab character \tab Always empty: ESPN does not sort awards by type. \cr
+   ref_url \tab character \tab Link to the award. \cr
 }
 }
 \description{

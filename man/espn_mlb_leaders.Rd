@@ -26,11 +26,11 @@ pair.\tabular{lll}{
    category \tab character \tab Category label. \cr
    abbreviation \tab character \tab Short abbreviation. \cr
    athlete_id \tab character \tab Unique athlete identifier (ESPN). \cr
-   athlete_name \tab character \tab Athlete display name (ESPN). \cr
+   athlete_name \tab character \tab Name of the player; empty when ESPN sends the player as a link only. \cr
    team_id \tab character \tab Unique team identifier. \cr
-   team_abbrev \tab character \tab  \cr
-   value \tab numeric \tab Numeric or string value field. \cr
-   rank \tab integer \tab Rank. \cr
+   team_abbrev \tab character \tab Abbreviation of the team; empty when ESPN sends the team as a link only. \cr
+   value \tab numeric \tab Value of the statistic. \cr
+   rank \tab integer \tab Player's place in the category. \cr
    display_value \tab character \tab Human-readable display value. \cr
 }
 }

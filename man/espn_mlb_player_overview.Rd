@@ -9,46 +9,83 @@ espn_mlb_player_overview(athlete_id, season = most_recent_mlb_season(), ...)
 \arguments{
 \item{athlete_id}{ESPN athlete identifier (character or numeric).}
 
-\item{season}{Season year (numeric). Defaults to the most recent MLB season.}
+\item{season}{Season year (numeric). ESPN's overview shows the player as of
+today whichever season is asked for; \code{\link[=espn_mlb_player_gamelog]{espn_mlb_player_gamelog()}} has past
+seasons. Defaults to the most recent MLB season.}
 
 \item{...}{Additional arguments; currently unused.}
 }
 \value{
 A named list of data frames: \code{Statistics}, \code{NextGame},
-\code{Last5Games}, \code{Headlines}, \code{FantasyOutlook}.
+\code{Last5Games}, \code{Headlines}, \code{FantasyOutlook}. A part ESPN sends nothing for
+(all of them, for many college players) is an empty data frame.
 
-\strong{Statistics}\tabular{lll}{
+\strong{Statistics}, one row per split (the season and the career)\tabular{lll}{
    col_name \tab types \tab description \cr
-   (varies) \tab character \tab  \cr
+   split_name \tab character \tab Name of the split, such as 'Regular Season' or 'Career'. \cr
 }
 
 
-\strong{NextGame}\tabular{lll}{
+plus one numeric column per statistic ESPN lists for the player, such as
+\code{at_bats}, \code{hits}, \code{home_runs}, \code{rbi} and \code{ops} for a hitter, or \code{innings},
+\code{strikeouts} and \code{era} for a pitcher. \code{innings} keeps baseball's notation:
+\code{6.2} is six innings and two outs.
+
+\strong{NextGame}, the last game played when the season is over\tabular{lll}{
    col_name \tab types \tab description \cr
-   id \tab character \tab Id. \cr
-   date \tab character \tab Date in YYYY-MM-DD format. \cr
-   name \tab character \tab Display name. \cr
-   short_name \tab character \tab Short display name. \cr
+   id \tab character \tab ESPN event identifier of the game. \cr
+   date \tab character \tab Start of the game (ISO 8601, UTC). \cr
+   name \tab character \tab Name of the game, such as 'Tampa Bay Rays at New York Yankees'. \cr
+   short_name \tab character \tab Short name of the game, such as 'TB @ NYY'. \cr
 }
 
 
-\strong{Last5Games}\tabular{lll}{
+\strong{Last5Games}, newest first\tabular{lll}{
    col_name \tab types \tab description \cr
-   (varies) \tab character \tab  \cr
+   id \tab character \tab ESPN event identifier of the game. \cr
+   at_vs \tab character \tab 'vs' for a home game, '@' for a road game. \cr
+   game_date \tab character \tab Start of the game (ISO 8601, UTC). \cr
+   score \tab character \tab Final score, the winner's runs first. \cr
+   home_team_id \tab character \tab ESPN identifier of the home team. \cr
+   away_team_id \tab character \tab ESPN identifier of the away team. \cr
+   home_team_score \tab character \tab Runs scored by the home team. \cr
+   away_team_score \tab character \tab Runs scored by the away team. \cr
+   game_result \tab character \tab Result for the player's team ('W' or 'L'). \cr
+   league_name \tab character \tab Name of the league. \cr
+   league_abbreviation \tab character \tab Abbreviation of the league. \cr
+   league_short_name \tab character \tab Short name of the league. \cr
+   team_id \tab character \tab ESPN identifier of the player's team. \cr
+   team_uid \tab character \tab ESPN universal identifier (UID) of the player's team. \cr
+   team_abbreviation \tab character \tab Abbreviation of the player's team (e.g. 'NYY'). \cr
+   team_logo \tab character \tab Logo URL of the player's team. \cr
+   team_is_all_star \tab character \tab Whether the player's team is an All-Star team. \cr
+   opponent_id \tab character \tab ESPN identifier of the opponent. \cr
+   opponent_uid \tab character \tab ESPN universal identifier (UID) of the opponent. \cr
+   opponent_display_name \tab character \tab Name of the opponent. \cr
+   opponent_abbreviation \tab character \tab Abbreviation of the opponent. \cr
+   opponent_logo \tab character \tab Logo URL of the opponent. \cr
+   opponent_logo_dark \tab character \tab Logo URL of the opponent, for dark backgrounds. \cr
+   event_id \tab character \tab ESPN event identifier of the game, the same as \code{id}. \cr
 }
 
+
+plus the player's statistics in the game, one numeric column each.
 
 \strong{Headlines}\tabular{lll}{
    col_name \tab types \tab description \cr
    headline \tab character \tab News headline. \cr
-   description \tab character \tab Long-form description text. \cr
+   description \tab character \tab Summary of the article. \cr
    published \tab character \tab Publication timestamp (ISO 8601). \cr
+   byline \tab character \tab Author of the article. \cr
+   type \tab character \tab Kind of article, such as 'HeadlineNews' or 'Media'. \cr
 }
 
 
-\strong{FantasyOutlook}\tabular{lll}{
+\strong{FantasyOutlook}, the latest RotoWire note on the player\tabular{lll}{
    col_name \tab types \tab description \cr
-   (varies) \tab character \tab  \cr
+   outlook \tab character \tab Text of the note. \cr
+   headline \tab character \tab The news the note is about. \cr
+   published \tab character \tab Time the note was published, as ESPN writes it (e.g. 'Wed Oct 21 08:25:32 PDT 2026'). \cr
 }
 }
 \description{

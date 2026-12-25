@@ -190,16 +190,11 @@
         cli::cli_alert_warning("{(.baseballr_user_fn())}(): No athletes in roster response for team_id={team_id}.")
         result <- data.frame(stringsAsFactors = FALSE) %>% dplyr::as_tibble()
       } else {
-        # athletes can come back as a list of data frames (one per position group)
-        # or directly as a data frame
-        if (is.list(athletes_raw) && !is.data.frame(athletes_raw)) {
-          athletes_raw <- dplyr::bind_rows(
-            lapply(athletes_raw, function(g) {
-              if (!is.null(g[["items"]]) && is.data.frame(g[["items"]])) g[["items"]]
-              else if (is.data.frame(g)) g
-              else data.frame()
-            })
-          )
+        # athletes come as one table (college) or as one table per position
+        # group, "Pitchers" to "Designated Hitter" (MLB)
+        if (is.data.frame(athletes_raw) && is.list(athletes_raw[["items"]])) {
+          groups <- Filter(is.data.frame, athletes_raw[["items"]])
+          athletes_raw <- dplyr::bind_rows(groups)
         }
 
         if (!is.data.frame(athletes_raw) || nrow(athletes_raw) == 0) {
@@ -227,9 +222,11 @@
           # Nested: birthPlace
           birth_place <- NA_character_
           if (!is.null(ath[["birthPlace"]]) && is.data.frame(ath[["birthPlace"]])) {
-            bp_city  <- ath[["birthPlace"]][["city"]] %||% ""
-            bp_state <- ath[["birthPlace"]][["state"]] %||% ""
-            birth_place <- trimws(paste(bp_city, bp_state))
+            bp_city  <- ath[["birthPlace"]][["city"]] %||% NA_character_
+            # a player born abroad has no state
+            bp_state <- ath[["birthPlace"]][["state"]] %||% NA_character_
+            birth_place <- trimws(paste(dplyr::coalesce(bp_city, ""), dplyr::coalesce(bp_state, "")))
+            birth_place <- dplyr::na_if(birth_place, "")
           }
 
           # Nested: headshot
@@ -238,14 +235,12 @@
             headshot <- as.character(ath[["headshot"]][["href"]] %||% NA_character_)
           }
 
-          # Nested: links -- take first href
+          # Nested: links -- each player's first href, the player card
           link_web <- NA_character_
-          if (!is.null(ath[["links"]]) && is.list(ath[["links"]])) {
-            first_link <- tryCatch({
-              lnk <- ath[["links"]][[1]]
-              if (is.data.frame(lnk)) as.character(lnk[["href"]][[1]]) else NA_character_
-            }, error = function(...) NA_character_)
-            link_web <- first_link
+          if (is.list(ath[["links"]])) {
+            link_web <- vapply(ath[["links"]], function(link) {
+              as.character(if (is.data.frame(link)) link[["href"]][1] else NA_character_)
+            }, character(1))
           }
 
           # Nested: status
@@ -352,7 +347,7 @@
         seas_type <- NA_integer_
         if (!is.null(ev[["season"]]) && is.data.frame(ev[["season"]])) {
           seas_year <- as.integer(ev[["season"]][["year"]] %||% NA_integer_)
-          seas_type <- as.integer(ev[["season"]][["type"]] %||% NA_integer_)
+          seas_type <- as.integer(ev[["season"]][["type"]] %||% ev[["seasonType"]][["type"]] %||% NA_integer_)
         }
 
         # week
@@ -409,9 +404,11 @@
           }
 
           # broadcast
-          if (!is.null(comp1[["broadcasts"]]) && is.data.frame(comp1[["broadcasts"]])) {
-            bc <- comp1[["broadcasts"]]
-            if (!is.null(bc[["names"]]) && length(bc[["names"]]) > 0) {
+          bc <- .espn_first_frame(comp1[["broadcasts"]])
+          if (is.data.frame(bc) && nrow(bc) > 0) {
+            if (is.data.frame(bc[["media"]])) {
+              broadcast[i] <- paste(bc[["media"]][["shortName"]], collapse = ", ")
+            } else if (!is.null(bc[["names"]]) && length(bc[["names"]]) > 0) {
               broadcast[i] <- paste(unlist(bc[["names"]]), collapse = ", ")
             } else if ("market" %in% colnames(bc)) {
               broadcast[i] <- as.character(bc[["market"]][[1]] %||% NA_character_)
@@ -419,7 +416,7 @@
           }
 
           # competitors
-          competitors <- comp1[["competitors"]]
+          competitors <- .espn_first_frame(comp1[["competitors"]])
           if (is.null(competitors)) next
           if (is.data.frame(competitors) && nrow(competitors) >= 1) {
             # figure out which row is the focal team vs opponent
@@ -444,11 +441,14 @@
               home_away[i] <- as.character(competitors[["homeAway"]][[team_row]] %||% NA_character_)
             }
 
-            if (!is.na(team_row) && "score" %in% colnames(competitors)) {
-              team_score_col[i]     <- as.character(competitors[["score"]][[team_row]] %||% NA_character_)
+            # a played game's score is an object (value, displayValue)
+            score <- competitors[["score"]]
+            if (is.data.frame(score)) score <- score[["displayValue"]]
+            if (!is.na(team_row) && !is.null(score)) {
+              team_score_col[i]     <- as.character(score[[team_row]] %||% NA_character_)
             }
-            if (!is.na(opp_row) && "score" %in% colnames(competitors)) {
-              opponent_score_col[i] <- as.character(competitors[["score"]][[opp_row]] %||% NA_character_)
+            if (!is.na(opp_row) && !is.null(score)) {
+              opponent_score_col[i] <- as.character(score[[opp_row]] %||% NA_character_)
             }
 
             if (!is.na(team_row) && "winner" %in% colnames(competitors)) {

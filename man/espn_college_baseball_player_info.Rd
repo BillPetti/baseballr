@@ -63,9 +63,9 @@ A named list of data frames: \code{Bio}, \code{Team}, \code{Position},
 
 \strong{Draft}\tabular{lll}{
    col_name \tab types \tab description \cr
-   year \tab character \tab 4-digit year. \cr
-   round \tab character \tab Tournament / playoff round. \cr
-   selection \tab character \tab  \cr
+   year \tab character \tab Year of the draft. \cr
+   round \tab character \tab Round in which the player was drafted. \cr
+   selection \tab character \tab Pick at which the player was drafted. \cr
 }
 }
 \description{

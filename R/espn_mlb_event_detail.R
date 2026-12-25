@@ -20,20 +20,20 @@ NULL
 #'   `options(baseballr.proxy = ...)` -- see `?baseballr` for details.
 #' @return A tibble with one row per odds provider.
 #'
-#'    |col_name             |types     |description                            |
-#'    |:--------------------|:---------|:--------------------------------------|
-#'    |event_id             |character |Unique event / game identifier (ESPN). |
-#'    |provider_id          |character |Unique identifier for provider.        |
-#'    |provider_name        |character |Provider name.                         |
-#'    |details              |character |Details.                               |
-#'    |over_under           |numeric   |Over under.                            |
-#'    |spread               |numeric   |Spread.                                |
-#'    |home_money_line      |integer   |                                       |
-#'    |away_money_line      |integer   |                                       |
-#'    |home_team_odds_open  |numeric   |                                       |
-#'    |home_team_odds_close |numeric   |                                       |
-#'    |away_team_odds_open  |numeric   |                                       |
-#'    |away_team_odds_close |numeric   |                                       |
+#'    |col_name             |types     |description                                     |
+#'    |:--------------------|:---------|:-----------------------------------------------|
+#'    |event_id             |character |Unique event / game identifier (ESPN).          |
+#'    |provider_id          |character |Unique identifier for provider.                 |
+#'    |provider_name        |character |Provider name.                                  |
+#'    |details              |character |The betting line as text, such as 'NYM -115'.   |
+#'    |over_under           |numeric   |Total runs line.                                |
+#'    |spread               |numeric   |Run line, from the home team's side.            |
+#'    |home_money_line      |integer   |Home team's money line (American odds).         |
+#'    |away_money_line      |integer   |Away team's money line (American odds).         |
+#'    |home_team_odds_open  |numeric   |Home team's opening money line (American odds). |
+#'    |home_team_odds_close |numeric   |Home team's closing money line (American odds). |
+#'    |away_team_odds_open  |numeric   |Away team's opening money line (American odds). |
+#'    |away_team_odds_close |numeric   |Away team's closing money line (American odds). |
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble any_of bind_rows
@@ -69,18 +69,18 @@ NULL
 #' @param ... Additional arguments; currently unused.
 #' @return A tibble with one row per play-level win-probability entry.
 #'
-#'    |col_name              |types     |description                                              |
-#'    |:---------------------|:---------|:--------------------------------------------------------|
-#'    |event_id              |character |Unique event / game identifier (ESPN).                   |
-#'    |sequence_number       |character |Sequence number of the play within the game.             |
-#'    |play_id               |character |Unique play identifier within a game.                    |
-#'    |period                |integer   |Inning number.                                           |
-#'    |clock                 |character |Game clock value (typically empty for baseball).         |
-#'    |home_win_percentage   |numeric   |Home win percentage (0-1 decimal).                       |
-#'    |away_win_percentage   |numeric   |Away win percentage (0-1 decimal).                       |
-#'    |tie_percentage        |numeric   |Tie percentage (0-1 decimal).                            |
-#'    |secs_to_end_of_period |numeric   |                                                         |
-#'    |secs_to_end_of_game   |numeric   |                                                         |
+#'    |col_name              |types     |description                                      |
+#'    |:---------------------|:---------|:------------------------------------------------|
+#'    |event_id              |character |Unique event / game identifier (ESPN).           |
+#'    |sequence_number       |character |Sequence number of the play within the game.     |
+#'    |play_id               |character |Unique play identifier within a game.            |
+#'    |period                |integer   |Inning number; empty when ESPN does not send it. |
+#'    |clock                 |character |Game clock value (typically empty for baseball). |
+#'    |home_win_percentage   |numeric   |Home win percentage (0-1 decimal).               |
+#'    |away_win_percentage   |numeric   |Away win percentage (0-1 decimal).               |
+#'    |tie_percentage        |numeric   |Tie percentage (0-1 decimal).                    |
+#'    |secs_to_end_of_period |numeric   |Seconds left in the period; empty for baseball.  |
+#'    |secs_to_end_of_game   |numeric   |Seconds left in the game; empty for baseball.    |
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble any_of bind_rows
@@ -115,16 +115,16 @@ NULL
 #' @param ... Additional arguments; currently unused.
 #' @return A tibble with one row per official assigned to the game.
 #'
-#'    |col_name      |types     |description                                            |
-#'    |:-------------|:---------|:------------------------------------------------------|
-#'    |event_id      |character |Unique event / game identifier (ESPN).                 |
-#'    |official_id   |character |Unique official / referee identifier.                  |
-#'    |full_name     |character |Player's full name.                                    |
-#'    |display_name  |character |Display name.                                          |
-#'    |position_id   |character |Unique position identifier.                            |
-#'    |position_name |character |Listed roster position (e.g. 'Pitcher', 'Shortstop', 'Catcher'). |
-#'    |position_type |character |                                                       |
-#'    |order         |integer   |Display order within the result set.                   |
+#'    |col_name      |types     |description                                                        |
+#'    |:-------------|:---------|:------------------------------------------------------------------|
+#'    |event_id      |character |Unique event / game identifier (ESPN).                             |
+#'    |official_id   |character |ESPN identifier of the official; empty when ESPN does not send it. |
+#'    |full_name     |character |Official's full name.                                              |
+#'    |display_name  |character |Display name.                                                      |
+#'    |position_id   |character |Unique position identifier.                                        |
+#'    |position_name |character |Official's position, such as 'Home Plate Umpire'.                  |
+#'    |position_type |character |Type of the official's position; empty when ESPN does not send it. |
+#'    |order         |integer   |Display order within the result set.                               |
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble any_of bind_rows
@@ -158,18 +158,18 @@ NULL
 #' @param ... Additional arguments; currently unused.
 #' @return A tibble with one row per broadcast outlet for the game.
 #'
-#'    |col_name        |types     |description                            |
-#'    |:---------------|:---------|:--------------------------------------|
-#'    |event_id        |character |Unique event / game identifier (ESPN). |
-#'    |broadcast_id    |character |                                       |
-#'    |type_id         |character |Type identifier (numeric).             |
-#'    |type_short_name |character |                                       |
-#'    |type_long_name  |character |                                       |
-#'    |market_id       |character |                                       |
-#'    |market_type     |character |                                       |
-#'    |names           |character |                                       |
-#'    |lang            |character |                                       |
-#'    |region          |character |Region label.                          |
+#'    |col_name        |types     |description                                                         |
+#'    |:---------------|:---------|:-------------------------------------------------------------------|
+#'    |event_id        |character |Unique event / game identifier (ESPN).                              |
+#'    |broadcast_id    |character |ESPN identifier of the broadcast; empty when ESPN does not send it. |
+#'    |type_id         |character |Type identifier (numeric).                                          |
+#'    |type_short_name |character |Kind of broadcast, short form, such as 'TV'.                        |
+#'    |type_long_name  |character |Kind of broadcast, long form, such as 'Television'.                 |
+#'    |market_id       |character |ESPN identifier of the market the broadcast is for.                 |
+#'    |market_type     |character |Market the broadcast is for, such as 'National' or 'Home'.          |
+#'    |names           |character |Channel or service that carries the broadcast, such as 'ESPN2'.     |
+#'    |lang            |character |Language code of the broadcast, such as 'en'.                       |
+#'    |region          |character |Region label.                                                       |
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble any_of bind_rows

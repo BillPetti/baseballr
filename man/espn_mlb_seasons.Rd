@@ -18,7 +18,7 @@ A single \code{baseballr_data} tibble with one row per season.\tabular{lll}{
    start_date \tab character \tab Start date (YYYY-MM-DD). \cr
    end_date \tab character \tab End date (YYYY-MM-DD). \cr
    display_name \tab character \tab Display name. \cr
-   season_type_count \tab integer \tab  \cr
+   season_type_count \tab integer \tab Number of parts the season has, such as preseason and regular season; empty when ESPN sends the season as a link only. \cr
    ref_url \tab character \tab ESPN link to the season. \cr
 }
 
