@@ -56,12 +56,16 @@ test_that("load_mlb_team_ids() writes to a database", {
   skip_on_cran()
   skip_if_not_installed("arrow")
   skip_if_not_installed("DBI")
-  skip_if_not_installed("RSQLite")
+  written <- NULL
   local_mocked_bindings(.read_parquet_url = function(url) teams_rows())
-  con <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
-  on.exit(DBI::dbDisconnect(con), add = TRUE)
-  expect_null(load_mlb_team_ids(1957, dbConnection = con, tablename = "ids"))
-  expect_identical(DBI::dbReadTable(con, "ids")$mlb_team_id, 119L)
+  local_mocked_bindings(
+    dbWriteTable = function(conn, name, value, ..., append = FALSE) {
+      written <<- list(name = name, mlb_team_id = value$mlb_team_id, append = append)
+    },
+    .package = "DBI"
+  )
+  expect_null(load_mlb_team_ids(1957, dbConnection = "con", tablename = "ids"))
+  expect_identical(written, list(name = "ids", mlb_team_id = 119L, append = TRUE))
 })
 
 test_that("load_mlb_team_ids() live: today's 30 clubs, and the ids agree with load_mlb_team_aliases()", {

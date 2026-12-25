@@ -119,13 +119,20 @@ test_that("load_mlb_retrosheet() writes to a database season by season", {
   skip_on_cran()
   skip_if_not_installed("arrow")
   skip_if_not_installed("DBI")
-  skip_if_not_installed("RSQLite")
   seen <- character()
+  written <- list()
   local_retrosheet()
-  con <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
-  on.exit(DBI::dbDisconnect(con), add = TRUE)
-  expect_null(load_mlb_retrosheet("batting", c(1871, 2024), dbConnection = con, tablename = "b"))
-  expect_identical(DBI::dbReadTable(con, "b")$season, c(1871L, 1871L, 2024L, 2024L))
+  local_mocked_bindings(
+    dbWriteTable = function(conn, name, value, ..., append = FALSE) {
+      written[[length(written) + 1L]] <<- list(name = name, season = value$season, append = append)
+    },
+    .package = "DBI"
+  )
+  expect_null(load_mlb_retrosheet("batting", c(1871, 2024), dbConnection = "con", tablename = "b"))
+  expect_identical(written, list(
+    list(name = "b", season = c(1871L, 1871L), append = TRUE),
+    list(name = "b", season = c(2024L, 2024L), append = TRUE)
+  ))
 })
 
 test_that("every Retrosheet table is documented", {
