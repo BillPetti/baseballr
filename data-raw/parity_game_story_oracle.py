@@ -178,7 +178,7 @@ def _new_cases(
     }
 
 
-if os.environ.get("GAME_STORY_STORED_INPUTS"):
+if os.environ.get("GAME_STORY_STORED_INPUTS") == "1":
     stored = _stored_inputs()
     re24 = stored.pop("re24")
     cases = {

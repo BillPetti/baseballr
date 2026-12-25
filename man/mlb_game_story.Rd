@@ -53,7 +53,7 @@ or for a plate appearance's base-out state.
    periods_agree \tab logical \tab \code{TRUE} when the inning sums (from the running score) equal the schedule's final; \code{FALSE} flags plate appearances that end on another score. \cr
    n_periods \tab integer \tab Innings played, extra innings included. \cr
    overtime \tab logical \tab \code{TRUE} when the game went past the 9th. \cr
-   pbp_partial \tab logical \tab Always \code{FALSE} for MLB; kept so the frame matches sportsdataverse-py's, where it marks games told on plays that stop short of the final. Use \code{periods_agree} to find a game whose plate appearances miss the final. \cr
+   pbp_partial \tab logical \tab Always \code{FALSE} for MLB; kept so the frame matches sportsdataverse-py's, where it marks games told on plays that stop short of the final. It does not mean the plate appearances are complete: \code{periods_agree} is \code{FALSE} when they end on another score, but a game missing only scoreless ones still reads \code{TRUE} there. \cr
 }
 
 

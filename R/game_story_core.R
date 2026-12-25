@@ -85,8 +85,7 @@
     periods_agree = agree %in% TRUE,
     n_periods = .gs_agg(periods$period, gp, max, NA_integer_)[ix],
     overtime = overtime %in% TRUE,
-    # only sportsdataverse-py's college football adapter sets it; periods_agree
-    # flags an MLB game whose plays miss the final
+    # only sportsdataverse-py's college football adapter sets it
     pbp_partial = FALSE
   )
   list(
