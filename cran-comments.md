@@ -121,6 +121,9 @@ renamed.
     back shorter than its rows (one holding arrow vectors, read without the
     arrow package) is left out with one warning naming the file, instead of
     being returned as an empty frame.
+  - Five FanGraphs leaderboard functions send a range of seasons in the right
+    order, `run_expectancy_code()` marks the last pitch of each game and
+    half-inning correctly, and `edge_code()` reads heights such as `6' 2"`.
   - `tail()` works on returned tibbles: their class vector no longer lists
     `data.table`.
 

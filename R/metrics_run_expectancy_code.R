@@ -68,7 +68,7 @@ run_expectancy_code <- function(df, level = "plate appearance"){
     dplyr::arrange(.data$game_pk, .data$at_bat_number, .data$pitch_number) |>
     dplyr::group_by(.data$game_pk) |>
     dplyr::mutate(
-      final_pitch_game = ifelse(.data$pitch_number == max(.data$pitch_number), 1, 0)) |>
+      final_pitch_game = ifelse(dplyr::row_number() == dplyr::n(), 1, 0)) |>
     dplyr::ungroup() |>
     dplyr::group_by(.data$game_pk, .data$at_bat_number, .data$inning_topbot) |>
     dplyr::mutate(
@@ -82,9 +82,10 @@ run_expectancy_code <- function(df, level = "plate appearance"){
       runs_scored_on_pitch = ifelse(.data$events == "home_run", .data$runs_scored_on_pitch + 1, .data$runs_scored_on_pitch), 
       bat_score_after = .data$bat_score + .data$runs_scored_on_pitch) |>
     dplyr::arrange(.data$game_pk, .data$at_bat_number, .data$pitch_number) |>
+    dplyr::group_by(.data$game_pk, .data$inning, .data$inning_topbot) |>
     dplyr::mutate(
-      final_pitch_inning = ifelse(.data$final_pitch_at_bat == 1 & .data$inning_topbot != lead(.data$inning_topbot), 1, 0), 
-      final_pitch_inning = ifelse(is.na(.data$final_pitch_inning), 1, .data$final_pitch_inning))
+      final_pitch_inning = ifelse(dplyr::row_number() == dplyr::n(), 1, 0)) |>
+    dplyr::ungroup()
   
   if (level == "plate appearance") {
     

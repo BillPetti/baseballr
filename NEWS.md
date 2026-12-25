@@ -105,6 +105,20 @@
 
 ## Bug fixes
 
+- `fg_batter_leaders()`, `fg_fielder_leaders()`, `fg_team_batter()`,
+  `fg_team_pitcher()` and `fg_team_fielder()` send a range of seasons to
+  FanGraphs the right way round: `startseason` and `endseason` were swapped in
+  the request. `fg_pitcher_leaders()` already had this fix, and a single season
+  was never affected.
+- `run_expectancy_code()` marks the right pitches in `final_pitch_game` and
+  `final_pitch_inning`. The first flagged the last pitch of a game's longest
+  at-bat (every one of them, when several tied) instead of the last pitch of
+  the game. The second missed the end of a game that finished in the top of an
+  inning when another game followed it in the data. The run expectancy columns
+  do not use either flag and are unchanged.
+- `edge_code()` reads heights written as `6' 2"`, the form `mlb_people()`
+  returns, as well as `6-2`. It used to make them `NA`, and with them the
+  location of most pitches. It now warns about a height it can't read.
 - `mlb_pbp()` and `mlb_pbp_diff()` mark the last pitch of every at-bat in
   `last.pitch.of.ab`. The column was `NA` for a whole at-bat when a
   substitution, pickoff or other event without a pitch number came up in it,
