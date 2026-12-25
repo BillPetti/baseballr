@@ -49,7 +49,8 @@ renamed.
     `re24`) `NA` when the next base-out state has no row in the
     run-expectancy table; it scored that state 0. An event with no next state
     in its half-inning still scores 0, and `linear_weights_savant()` leaves
-    the `NA` events out of its means.
+    the `NA` events out of its means. It also counts the runs that score on a
+    half-inning's last play, which raises run expectancies by about 0.01.
   - `mlb_pbp()` and `mlb_pbp_diff()` fill `last.pitch.of.ab` for every at-bat
     that has a pitch; about one at-bat in five was `NA`. `mlb_pbp_diff()` keeps
     each event and base runner in its own at-bat, in order, and returns the

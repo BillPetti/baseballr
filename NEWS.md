@@ -134,6 +134,13 @@
   the game. The second missed the end of a game that finished in the top of an
   inning when another game followed it in the data. The run expectancy columns
   do not use either flag and are unchanged.
+- **Behavior change:** `run_expectancy_code()` counts the runs that score on the
+  last play of a half-inning. It took a half-inning's runs from the score
+  before each pitch, so `bat_score_end_inning` and `runs_to_end_inning` missed
+  them, and run expectancies were slightly low: by 0.007 to 0.011 runs on
+  average over the 24 base-out states in 2024, 2025 and 2026, and by 0.027 at
+  most. `avg_re`, `next_avg_re`, `change_re`, `re24` and
+  `linear_weights_savant()` move with it.
 - `edge_code()` reads heights written as `6' 2"`, the form `mlb_people()`
   returns, as well as `6-2`. It used to make them `NA`, and with them the
   location of most pitches. It now warns about a height it can't read.

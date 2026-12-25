@@ -76,6 +76,26 @@ test_that("run_expectancy_code() marks the last pitch of each game and half-inni
   expect_equal(sum(pa$final_pitch_inning), length(unique(half)))
 })
 
+test_that("run_expectancy_code() counts runs that score on a half-inning's last play", {
+  skip_on_cran()
+  # Built by data-raw/statcast_last_play_runs_fixture.R from the published pitches.
+  df <- readRDS(test_path("fixtures", "statcast_last_play_runs.rds"))
+  key <- function(d) paste(d$inning, d$inning_topbot)
+  scored <- tapply(df$post_bat_score, key(df), max) - tapply(df$bat_score, key(df), min)
+  before_last <- tapply(df$bat_score, key(df), max) - tapply(df$bat_score, key(df), min)
+  expect_setequal(names(which(scored > before_last)), c("6 Top", "6 Bot", "10 Bot"))
+
+  # without post_bat_score, the play descriptions give the same runs
+  for (input in list(df, df[setdiff(names(df), "post_bat_score")])) {
+    for (level in c("pitch", "plate appearance")) {
+      out <- run_expectancy_code(input, level = level)
+      runs <- tapply(out$bat_score_end_inning - out$bat_score_start_inning, key(out), max)
+      expect_equal(runs[names(scored)], scored)
+      expect_equal(out$runs_to_end_inning, out$bat_score_end_inning - out$bat_score)
+    }
+  }
+})
+
 test_that("run_expectancy_table() returns a base-out state table", {
   skip_on_cran()
   df <- run_expectancy_code(statcast_game(), level = "plate appearance")
