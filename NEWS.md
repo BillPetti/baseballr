@@ -10,6 +10,24 @@
   `load_mlb_lahman_*()` functions read, and needs the arrow package. The data
   is copyright SABR and licensed CC BY-SA 3.0, separately from the package:
   credit SABR and share adaptations under the same license.
+- `load_mlb_retrosheet()`: 21 Retrosheet tables, e.g.
+  `load_mlb_retrosheet("batting", seasons = 2024)`. Player and team game lines
+  and parsed play-by-play come one file per season; game logs, games, rosters,
+  schedules, parks, umpires, transactions and the rest are one file each. It
+  reads the `mlb_retrosheet` sportsdataverse-data release and needs the arrow
+  package. The information was obtained free of charge from and is copyrighted
+  by Retrosheet. Interested parties may contact Retrosheet at
+  "www.retrosheet.org".
+- `load_mlb_savant_leaderboard()`: 36 Baseball Savant leaderboards by season,
+  from the `mlb_savant_*` sportsdataverse-data releases, e.g.
+  `load_mlb_savant_leaderboard("bat_tracking", seasons = 2025)`.
+- `load_mlb_team_ids()`: the Lahman, Baseball Reference and Retrosheet ids of
+  every team since 1871, with the MLB and ESPN ids of today's 30 franchises. It
+  is adapted from the Lahman Baseball Database (copyright SABR, CC BY-SA 3.0)
+  and needs the arrow package.
+- `statcast_spin_direction_comparison()`: how far apart the spin directions of
+  two of a pitcher's pitches are, measured and inferred from movement, for each
+  pitcher of a season (2020+).
 - The MLB model-table loaders take `season_type = "regular"` (default) or
   `"postseason"`: `load_mlb_expected_stats()`, `load_mlb_expected_hr()`,
   `load_mlb_stuff_plus()`, `load_mlb_command_plus()`, `load_mlb_xera()`,

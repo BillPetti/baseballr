@@ -25,7 +25,7 @@ baseballr is an R package for acquiring and analyzing baseball data from online
 sources. It wraps the MLB Stats API, ESPN (MLB and NCAA college baseball), Fox
 Sports (Bifrost), FanGraphs, Baseball Reference, Baseball Savant / Statcast, the
 NCAA baseball stats site, Spotrac, the Chadwick Bureau register, and Retrosheet,
-exporting 401 functions across multiple data-source families: `mlb_*()`,
+exporting 420 functions across multiple data-source families: `mlb_*()`,
 `espn_mlb_*()`, `espn_college_baseball_*()`, `fox_mlb_*()`, `fg_*()`, `bref_*()`,
 `statcast_*()` / `scrape_statcast_savant*()`, `ncaa_*()`, `sptrc_*()`,
 `chadwick_*()`, `retrosheet_*()`, plus `load_*()` data loaders,
@@ -46,8 +46,8 @@ never renamed against it. Minors and WBC use separate Savant routes via
 
 ## Release-dataset loaders
 
-There are 16 `load_mlb_*` loaders, all mirroring sportsdataverse-py's
-`load_mlb_*` surface:
+There are 27 `load_mlb_*` loaders, mirroring sportsdataverse-py's `load_mlb_*`
+surface. Families with rules of their own:
 
 - 11 model-output loaders (`R/mlb_model_loaders.R`) share
   `.mlb_model_release_loader()` over the sportsdataverse-data tags
@@ -64,8 +64,20 @@ There are 16 `load_mlb_*` loaders, all mirroring sportsdataverse-py's
 
 `load_lahman(table)` (`R/load_lahman.R`) reads one of the 27 Lahman Baseball
 Database tables from the `mlb_lahman` release. That release has parquet files
-only, so it is the one loader that needs `arrow` (Suggests). The data is CC BY-SA
+only, so the loader needs `arrow` (Suggests). The data is CC BY-SA
 3.0 (credit SABR, share alike): never bundle it in this MIT package.
+`load_mlb_team_ids()` (`R/load_mlb_team_ids.R`) builds on its teams table, so the
+same applies; the MLB and ESPN ids it adds are in `.mlb_franchise_ids`.
+
+`load_mlb_retrosheet(table, seasons)` (`R/load_mlb_retrosheet.R`) reads the
+`mlb_retrosheet` release, parquet only too. Five tables have one file per season,
+the other 16 are one file each. Keep Retrosheet's notice in its help page, and in
+anything built from the data.
+
+`load_mlb_savant_leaderboard(board, seasons)` (`R/load_mlb_savant.R`) reads the
+`mlb_savant_*` releases; `.mlb_savant_boards` holds each board's first season.
+`statcast_spin_direction_comparison()` is computed from its `spin_direction`
+board, and is tested against sportsdataverse-py's output on the same rows.
 
 `load_umpire_ids()` (and its legacy alias `get_umpire_ids_petti()`) reads the
 `mlb_officials` release, the one sportsdataverse-py's `load_mlb_officials()`
