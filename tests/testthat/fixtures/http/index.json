@@ -973,5 +973,30 @@
     "file": "0195.gz",
     "status": 200,
     "type": "text/html; charset=utf-8"
+  },
+  "http://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/coaches/290?lang=en&region=us": {
+    "file": "0196.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "http://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/coaches/413?lang=en&region=us": {
+    "file": "0197.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "http://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/coaches/346?lang=en&region=us": {
+    "file": "0198.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "http://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/coaches/257?lang=en&region=us": {
+    "file": "0199.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "http://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/coaches/192?lang=en&region=us": {
+    "file": "0200.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
   }
 }

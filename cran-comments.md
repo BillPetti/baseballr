@@ -121,8 +121,15 @@ renamed.
     back shorter than its rows (one holding arrow vectors, read without the
     arrow package) is left out with one warning naming the file, instead of
     being returned as an empty frame.
+  - Five FanGraphs leaderboard functions send a range of seasons in the right
+    order, `run_expectancy_code()` marks the last pitch of each game and
+    half-inning correctly, and `edge_code()` reads heights such as `6' 2"`.
   - `tail()` works on returned tibbles: their class vector no longer lists
     `data.table`.
+  - ESPN play-by-play gives the away team its own record and keeps all five
+    listed athletes; `espn_mlb_wp()` returns an empty data frame instead of a
+    raw list when a game has no win probability; `season_type` is matched in
+    any case; the coach, venue and season catalogs return ids again.
 
 * **Documentation.** Examples on 45 ESPN help pages use ids ESPN still
   serves. 47 ESPN help pages and `mlb_player_game_stats_current()` gain an

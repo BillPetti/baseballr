@@ -90,14 +90,16 @@ espn_mlb_wp <- function(game_id) {
     expr = .baseballr_with_warnings("espn_mlb_wp", {
       res <- .retry_request(sprintf("http://site.api.espn.com/apis/site/v2/sports/baseball/mlb/summary?event=%s", espn_game_id))
       check_status(res)
-      espn_wp <- res %>%
+      # `espn_wp` is assigned once, from the finished table, so a payload that
+      # fails to parse leaves the empty data frame and not the raw list
+      game_json <- res %>%
         .resp_text() %>%
         jsonlite::fromJSON(flatten = TRUE)
 
-      espn_wp_vals <- espn_wp %>%
+      espn_wp_vals <- game_json %>%
         purrr::pluck("winprobability") %>%
         janitor::clean_names()
-      espn_plays <- espn_wp$plays %>%
+      espn_plays <- game_json$plays %>%
         jsonlite::toJSON() %>%
         jsonlite::fromJSON(flatten = TRUE) %>%
         janitor::clean_names() %>%
