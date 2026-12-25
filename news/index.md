@@ -206,6 +206,17 @@
   data. The run expectancy columns do not use either flag and are
   unchanged.
 
+- **Behavior change:**
+  [`run_expectancy_code()`](https://billpetti.github.io/baseballr/reference/run_expectancy_code.md)
+  counts the runs that score on the last play of a half-inning. It took
+  a half-inning’s runs from the score before each pitch, so
+  `bat_score_end_inning` and `runs_to_end_inning` missed them, and run
+  expectancies were slightly low: by 0.007 to 0.011 runs on average over
+  the 24 base-out states in 2024, 2025 and 2026, and by 0.027 at most.
+  `avg_re`, `next_avg_re`, `change_re`, `re24` and
+  [`linear_weights_savant()`](https://billpetti.github.io/baseballr/reference/linear_weights_savant.md)
+  move with it.
+
 - [`edge_code()`](https://billpetti.github.io/baseballr/reference/edge_code.md)
   reads heights written as `6' 2"`, the form
   [`mlb_people()`](https://billpetti.github.io/baseballr/reference/mlb_people.md)

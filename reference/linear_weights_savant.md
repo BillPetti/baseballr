@@ -54,10 +54,10 @@ An event type whose every `re24` is `NA` gets `NaN`.
 #> # A tibble: 5 × 3
 #>   events   linear_weights_above_average linear_weights_above_outs
 #>   <chr>                           <dbl>                     <dbl>
-#> 1 home_run                         1                         1   
-#> 2 double                           0.5                       0.5 
-#> 3 single                           0.17                      0.17
-#> 4 walk                             0                         0   
-#> 5 outs                             0                         0   
+#> 1 home_run                         0.88                      0.96
+#> 2 double                           0.28                      0.36
+#> 3 walk                            -0.04                      0.04
+#> 4 single                          -0.08                      0   
+#> 5 outs                            -0.08                      0   
 # }
 ```
