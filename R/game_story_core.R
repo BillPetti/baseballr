@@ -1,7 +1,8 @@
 # The game-story core behind mlb_game_story(): four normalized inputs onto the
 # six frames (a port of sportsdataverse-py's sportsdataverse._common.game_story;
 # the same core as hoopR's and wehoop's, with the play id an integer as in
-# sportsdataverse-py and a period's own label taken from the plays).
+# sportsdataverse-py, a period's own label taken from the plays, and pbp_partial
+# in the summary).
 
 .GS_PLAY_COLS <- c(
   "game_id", "play_id", "order", "period", "clock", "team_id", "text",
@@ -84,7 +85,8 @@
     periods_agree = agree %in% TRUE,
     n_periods = .gs_agg(periods$period, gp, max, NA_integer_)[ix],
     overtime = overtime %in% TRUE,
-    # sportsdataverse-py sets it only for college football; baseball games are never cut
+    # only sportsdataverse-py's college football adapter sets it; periods_agree
+    # flags an MLB game whose plays miss the final
     pbp_partial = FALSE
   )
   list(
