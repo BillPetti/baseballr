@@ -102,7 +102,8 @@ release frames,
 and
 [`load_mlb_re24_matrix()`](https://billpetti.github.io/baseballr/reference/mlb_model_loaders.md)
 onto the shared core in `R/game_story_core.R` (the same core as hoopR’s
-and wehoop’s). It is a port of sportsdataverse-py’s
+and wehoop’s, plus `pbp_partial` in the summary). It is a port of
+sportsdataverse-py’s
 [`mlb_game_story()`](https://billpetti.github.io/baseballr/reference/mlb_game_story.md):
 `tests/testthat/test-mlb_game_story.R` asserts every frame, row and
 column against that function’s output on real games

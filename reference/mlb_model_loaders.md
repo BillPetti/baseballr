@@ -179,7 +179,7 @@ A `baseballr_data` tibble. The row grain depends on the dataset:
 # \donttest{
   try(load_mlb_expected_stats(2024))
 #> ── MLB expected stats data from the SportsDataverse data repo ──────────
-#> ℹ Data updated: 2026-12-24 22:52:19 UTC
+#> ℹ Data updated: 2026-12-25 02:46:55 UTC
 #> # A tibble: 651 × 9
 #>    batter season    pa    ab xwoba   xba  xslg  woba     ba
 #>     <int>  <int> <int> <int> <dbl> <dbl> <dbl> <dbl>  <dbl>
@@ -196,7 +196,7 @@ A `baseballr_data` tibble. The row grain depends on the dataset:
 #> # ℹ 641 more rows
   try(load_mlb_expected_stats(2024, season_type = "postseason"))
 #> ── MLB postseason expected stats data from the SportsDataverse data repo
-#> ℹ Data updated: 2026-12-24 22:52:20 UTC
+#> ℹ Data updated: 2026-12-25 02:46:55 UTC
 #> # A tibble: 148 × 9
 #>    batter season    pa    ab  xwoba    xba   xslg  woba    ba
 #>     <int>  <int> <int> <int>  <dbl>  <dbl>  <dbl> <dbl> <dbl>

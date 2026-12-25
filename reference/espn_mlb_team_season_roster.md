@@ -168,7 +168,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_team_season_roster(team_id = 13, season = 2025)
 #> ── ESPN MLB Team Season Roster ────────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-24 22:50:35 UTC
+#> ℹ Data updated: 2026-12-25 02:45:40 UTC
 #> # A tibble: 200 × 5
 #>    league team_id season athlete_id ref                                 
 #>    <chr>  <chr>    <int> <chr>      <chr>                               

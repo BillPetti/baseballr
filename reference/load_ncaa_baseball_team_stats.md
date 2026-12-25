@@ -70,7 +70,7 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_ncaa_baseball_team_stats(2020))
 #> ── NCAA baseball team box scores from the SportsDataverse data repo ────
-#> ℹ Data updated: 2026-12-24 22:51:59 UTC
+#> ℹ Data updated: 2026-12-25 02:46:32 UTC
 #> # A tibble: 1,551,860 × 15
 #>    contest_id category stat  period     away_team   away_value home_team
 #>    <chr>      <chr>    <chr> <chr>      <chr>       <chr>      <chr>    
