@@ -96,6 +96,9 @@ load_mlb_pbp <- function(seasons = most_recent_mlb_season(), ...,
 #'    |total_distance   |numeric   |Batted-ball distance travelled in feet. statsapi `hitData`, Statcast-era and batted balls only: null before 2015 and ~17% populated after, which is the share of pitches put in play rather than a coverage gap. |
 #'    |trajectory       |character |Batted-ball trajectory (`ground_ball`, `line_drive`, `fly_ball`, `popup`). Legacy scorer field, batted balls only: ~20% populated in every season back to 1988, and present long before Statcast. |
 #'    |hardness         |character |Scorer's contact-quality grade (`soft`, `medium`, `hard`). Legacy scorer field, batted balls only: ~20% populated in every season back to 1988, and present long before Statcast. |
+#'    |abs_challenge_team_id |integer |MLB team id of the team that challenged this pitch's ball or strike call (the ABS challenge system). `NA` when the feed records no challenge. Regular-season and postseason games have challenges from 2026. |
+#'    |abs_challenge_player_id |integer |MLB player id of the player who challenged the call; `NA` when there was no challenge. |
+#'    |abs_challenge_overturned |logical |`TRUE` when the challenge changed the call, `FALSE` when the call stood, `NA` when there was no challenge. `call_code` is the call after the challenge. |
 #'    |is_placeholder   |logical   |`TRUE` for each pitch of a plate appearance whose pitches look made up in MLB's own feed (1988 to 1999 only): one for a ball in play, three swinging strikes for a strikeout, four balls for a walk, in a long run of such plate appearances or through a 1999 game's extra innings. Intentional walks and hit batters among them are marked too. This is a SportsDataverse rule, not an MLB field; `FALSE` means the rule did not find it. Leave these rows out of pitch counts. |
 #'
 #' @export

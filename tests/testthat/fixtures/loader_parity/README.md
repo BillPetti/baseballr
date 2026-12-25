@@ -28,6 +28,10 @@ text, so batter names, fielders, outs and the columns built from them moved; sam
 Two more entries gained a last column on 2026-12-24, when those releases were rebuilt: `game_type` in `load_mlb_pbp` and
 `is_placeholder` in `load_mlb_pitches`. Their rows and other columns are the same.
 
+`load_mlb_pitches` then gained the three `abs_challenge_*` columns, before `is_placeholder`. That entry was recorded from
+the rebuilt 2020 parquet file of baseballr-data #43, before its upload, with `_fingerprint()` from the script below. They
+are all missing in 2020: challenges start in 2026.
+
 | Loaders | Release tags | What baseballr reads |
 |---|---|---|
 | `load_mlb_{expected_stats,expected_hr,batter_projection,stuff_plus,command_plus,xera,oaa,oaa_direction,catcher_framing,re24_matrix,we_table,wpa,leverage_index}` | `mlb_{hitting,pitching,fielding}_models`, `mlb_game_state` | `.rds` |

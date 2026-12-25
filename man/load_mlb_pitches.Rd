@@ -50,6 +50,9 @@ A \code{baseballr_data} tibble:\tabular{lll}{
    total_distance \tab numeric \tab Batted-ball distance travelled in feet. statsapi \code{hitData}, Statcast-era and batted balls only: null before 2015 and ~17\% populated after, which is the share of pitches put in play rather than a coverage gap. \cr
    trajectory \tab character \tab Batted-ball trajectory (\code{ground_ball}, \code{line_drive}, \code{fly_ball}, \code{popup}). Legacy scorer field, batted balls only: ~20\% populated in every season back to 1988, and present long before Statcast. \cr
    hardness \tab character \tab Scorer's contact-quality grade (\code{soft}, \code{medium}, \code{hard}). Legacy scorer field, batted balls only: ~20\% populated in every season back to 1988, and present long before Statcast. \cr
+   abs_challenge_team_id \tab integer \tab MLB team id of the team that challenged this pitch's ball or strike call (the ABS challenge system). \code{NA} when the feed records no challenge. Regular-season and postseason games have challenges from 2026. \cr
+   abs_challenge_player_id \tab integer \tab MLB player id of the player who challenged the call; \code{NA} when there was no challenge. \cr
+   abs_challenge_overturned \tab logical \tab \code{TRUE} when the challenge changed the call, \code{FALSE} when the call stood, \code{NA} when there was no challenge. \code{call_code} is the call after the challenge. \cr
    is_placeholder \tab logical \tab \code{TRUE} for each pitch of a plate appearance whose pitches look made up in MLB's own feed (1988 to 1999 only): one for a ball in play, three swinging strikes for a strikeout, four balls for a walk, in a long run of such plate appearances or through a 1999 game's extra innings. Intentional walks and hit batters among them are marked too. This is a SportsDataverse rule, not an MLB field; \code{FALSE} means the rule did not find it. Leave these rows out of pitch counts. \cr
 }
 }
