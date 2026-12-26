@@ -585,7 +585,7 @@ A data frame of batter data.
 # \donttest{
   try(fg_team_batter(startseason = 2015, endseason = 2015, qual = 200))
 #> ── MLB Team Batting data from FanGraphs.com ───────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 11:53:01 UTC
+#> ℹ Data updated: 2026-12-26 09:51:46 UTC
 #> # A tibble: 30 × 466
 #>    Season team_name SeasonMin SeasonMax     G    AB    PA     H  `1B`
 #>     <int> <chr>         <int>     <int> <int> <int> <int> <int> <int>

@@ -232,7 +232,7 @@ Saiem Gilani
   espn_mlb_player_overview(athlete_id = "33192", season = 2024)
 #> $Statistics
 #> ── ESPN MLB Athlete Overview Statistics from ESPN.com ──────────────────
-#> ℹ Data updated: 2026-12-25 11:52:28 UTC
+#> ℹ Data updated: 2026-12-26 09:51:05 UTC
 #> # A tibble: 2 × 11
 #>   split_name  games_played at_bats  runs  hits doubles triples home_runs
 #>   <chr>              <dbl>   <dbl> <dbl> <dbl>   <dbl>   <dbl>     <dbl>
@@ -242,7 +242,7 @@ Saiem Gilani
 #> 
 #> $NextGame
 #> ── ESPN MLB Athlete Overview NextGame from ESPN.com ────────────────────
-#> ℹ Data updated: 2026-12-25 11:52:28 UTC
+#> ℹ Data updated: 2026-12-26 09:51:05 UTC
 #> # A tibble: 1 × 4
 #>   id        date                          name                short_name
 #>   <chr>     <chr>                         <chr>               <chr>     
@@ -250,7 +250,7 @@ Saiem Gilani
 #> 
 #> $Last5Games
 #> ── ESPN MLB Athlete Overview Last5Games from ESPN.com ──────────────────
-#> ℹ Data updated: 2026-12-25 11:52:28 UTC
+#> ℹ Data updated: 2026-12-26 09:51:06 UTC
 #> # A tibble: 5 × 33
 #>   id     at_vs game_date score home_team_id away_team_id home_team_score
 #>   <chr>  <chr> <chr>     <chr> <chr>        <chr>        <chr>          
@@ -269,7 +269,7 @@ Saiem Gilani
 #> 
 #> $Headlines
 #> ── ESPN MLB Athlete Overview Headlines from ESPN.com ───────────────────
-#> ℹ Data updated: 2026-12-25 11:52:28 UTC
+#> ℹ Data updated: 2026-12-26 09:51:06 UTC
 #> # A tibble: 13 × 5
 #>    headline                           description published byline type 
 #>    <chr>                              <chr>       <chr>     <chr>  <chr>
@@ -289,7 +289,7 @@ Saiem Gilani
 #> 
 #> $FantasyOutlook
 #> ── ESPN MLB Athlete Overview FantasyOutlook from ESPN.com ──────────────
-#> ℹ Data updated: 2026-12-25 11:52:28 UTC
+#> ℹ Data updated: 2026-12-26 09:51:06 UTC
 #> # A tibble: 1 × 3
 #>   outlook                                             headline published
 #>   <chr>                                               <chr>    <chr>    

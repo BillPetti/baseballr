@@ -64,8 +64,8 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_ncaa_baseball_games(2020))
 #> ── NCAA baseball games from the SportsDataverse data repo ──────────────
-#> ℹ Data updated: 2026-12-25 11:53:35 UTC
-#> # A tibble: 6,603 × 10
+#> ℹ Data updated: 2026-12-26 09:52:44 UTC
+#> # A tibble: 6,582 × 10
 #>    game_key contest_id game_pbp_id season source  espn_game_id away_team
 #>    <chr>    <chr>            <int>  <int> <chr>   <chr>        <chr>    
 #>  1 1829869  1829869             NA   2020 capture NA           Hawaii H…
@@ -78,7 +78,7 @@ A `baseballr_data` tibble:
 #>  8 1830141  1830141             NA   2020 capture NA           Missouri…
 #>  9 1830142  1830142             NA   2020 capture NA           Southern…
 #> 10 1830145  1830145             NA   2020 capture NA           Southern…
-#> # ℹ 6,593 more rows
+#> # ℹ 6,572 more rows
 #> # ℹ 3 more variables: away_final <int>, home_team <chr>,
 #> #   home_final <int>
 # }

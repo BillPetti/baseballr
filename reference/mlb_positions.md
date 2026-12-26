@@ -33,7 +33,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_positions())
 #> ── MLB Positions data from MLB.com ────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 11:54:35 UTC
+#> ℹ Data updated: 2026-12-26 09:53:36 UTC
 #> # A tibble: 37 × 11
 #>    position_short_name position_full_name position_abbreviation
 #>    <chr>               <chr>              <chr>                

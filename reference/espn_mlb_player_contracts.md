@@ -159,7 +159,7 @@ Saiem Gilani
   # Aaron Judge -- athlete id 33192
   espn_mlb_player_contracts(athlete_id = 33192)
 #> ── ESPN MLB Athlete Contracts Index ───────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 11:52:26 UTC
+#> ℹ Data updated: 2026-12-26 09:51:02 UTC
 #> # A tibble: 1 × 4
 #>   athlete_id season ref                                           league
 #>   <chr>       <int> <chr>                                         <chr> 

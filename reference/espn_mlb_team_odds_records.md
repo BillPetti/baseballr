@@ -182,7 +182,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_team_odds_records(team_id = 13, season = 2026)
 #> ── ESPN MLB Team Odds-Records ─────────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 11:52:45 UTC
+#> ℹ Data updated: 2026-12-26 09:51:32 UTC
 #> # A tibble: 60 × 13
 #>    league team_id season season_type category_type    category_abbrev
 #>    <chr>  <chr>    <int>       <int> <chr>            <chr>          

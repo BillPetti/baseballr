@@ -164,7 +164,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_player_splits(athlete_id = "33192", season = 2024)
 #> ── ESPN MLB Athlete Splits from ESPN.com ──────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 11:52:29 UTC
+#> ℹ Data updated: 2026-12-26 09:51:06 UTC
 #> # A tibble: 91 × 19
 #>    category    split_name split_abbreviation at_bats  runs  hits doubles
 #>    <chr>       <chr>      <chr>                <dbl> <dbl> <dbl>   <dbl>

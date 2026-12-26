@@ -67,7 +67,7 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_ncaa_baseball_linescore(2020))
 #> ── NCAA baseball line scores from the SportsDataverse data repo ────────
-#> ℹ Data updated: 2026-12-25 11:53:38 UTC
+#> ℹ Data updated: 2026-12-26 09:52:47 UTC
 #> # A tibble: 42,372 × 16
 #>    contest_id team        home_away inning  runs runs_total  hits errors
 #>    <chr>      <chr>       <chr>     <chr>  <int>      <int> <int>  <int>

@@ -50,7 +50,7 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_mlb_group_seasons())
 #> ── MLB group seasons from the SportsDataverse data repo ────────────────
-#> ℹ Data updated: 2026-12-25 11:53:20 UTC
+#> ℹ Data updated: 2026-12-26 09:52:28 UTC
 #> # A tibble: 727 × 9
 #>    league group_id season level      name        short_name abbreviation
 #>    <chr>  <chr>     <int> <chr>      <chr>       <chr>      <chr>       

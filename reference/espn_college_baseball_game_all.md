@@ -116,7 +116,7 @@ Saiem Gilani
 try(espn_college_baseball_game_all(game_id = "401778093"))
 #> $Plays
 #> ── ESPN MLB Play-by-Play Information from ESPN.com ── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 11:51:33 UTC
+#> ℹ Data updated: 2026-12-26 09:50:01 UTC
 #> # A tibble: 581 × 74
 #>    id           sequence_number text  away_score home_score scoring_play
 #>    <chr>        <chr>           <chr>      <int>      <int> <lgl>       
@@ -140,7 +140,7 @@ try(espn_college_baseball_game_all(game_id = "401778093"))
 #> 
 #> $Team
 #> ── ESPN MLB Team Box Information from ESPN.com ────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 11:51:33 UTC
+#> ℹ Data updated: 2026-12-26 09:50:01 UTC
 #> # A tibble: 2 × 96
 #>     game_id season season_type game_date  game_date_time      team_id
 #>       <int>  <int>       <int> <date>     <dttm>                <int>
@@ -156,7 +156,7 @@ try(espn_college_baseball_game_all(game_id = "401778093"))
 #> 
 #> $Player
 #> ── ESPN MLB Player Box Information from ESPN.com ──── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 11:51:33 UTC
+#> ℹ Data updated: 2026-12-26 09:50:01 UTC
 #> # A tibble: 25 × 35
 #>     game_id season season_type game_date  game_date_time      stat_group
 #>       <int>  <int>       <int> <date>     <dttm>              <chr>     

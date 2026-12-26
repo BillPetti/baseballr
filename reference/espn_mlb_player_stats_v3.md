@@ -170,7 +170,7 @@ Saiem Gilani
   espn_mlb_player_stats_v3(athlete_id = "33192", season = 2024)
 #> $`Career Batting`
 #> ── ESPN MLB Athlete Stats from ESPN.com ───────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 11:52:30 UTC
+#> ℹ Data updated: 2026-12-26 09:51:08 UTC
 #> # A tibble: 11 × 22
 #>    season team_id team_slug    position games_played at_bats  runs  hits
 #>     <int> <chr>   <chr>        <chr>           <dbl>   <dbl> <dbl> <dbl>
@@ -192,7 +192,7 @@ Saiem Gilani
 #> 
 #> $`Postseason Batting`
 #> ── ESPN MLB Athlete Stats from ESPN.com ───────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 11:52:30 UTC
+#> ℹ Data updated: 2026-12-26 09:51:08 UTC
 #> # A tibble: 8 × 21
 #>   season team_id team_slug     position games_played at_bats  runs  hits
 #>    <int> <chr>   <chr>         <chr>           <dbl>   <dbl> <dbl> <dbl>
@@ -211,7 +211,7 @@ Saiem Gilani
 #> 
 #> $`Expanded Batting`
 #> ── ESPN MLB Athlete Stats from ESPN.com ───────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 11:52:30 UTC
+#> ℹ Data updated: 2026-12-26 09:51:08 UTC
 #> # A tibble: 11 × 17
 #>    season team_id team_slug        position plate_appearances pitches
 #>     <int> <chr>   <chr>            <chr>                <dbl>   <dbl>
@@ -233,7 +233,7 @@ Saiem Gilani
 #> 
 #> $`Advanced Batting`
 #> ── ESPN MLB Athlete Stats from ESPN.com ───────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 11:52:30 UTC
+#> ℹ Data updated: 2026-12-26 09:51:08 UTC
 #> # A tibble: 11 × 16
 #>    season team_id team_slug        position warbr off_warbr runs_created
 #>     <int> <chr>   <chr>            <chr>    <dbl>     <dbl>        <dbl>
@@ -256,32 +256,32 @@ Saiem Gilani
 #> 
 #> $General
 #> ── ESPN MLB Athlete Stats from ESPN.com ───────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 11:52:30 UTC
+#> ℹ Data updated: 2026-12-26 09:51:08 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Offensive
 #> ── ESPN MLB Athlete Stats from ESPN.com ───────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 11:52:30 UTC
+#> ℹ Data updated: 2026-12-26 09:51:08 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Defensive
 #> ── ESPN MLB Athlete Stats from ESPN.com ───────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 11:52:30 UTC
+#> ℹ Data updated: 2026-12-26 09:51:08 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Rebounding
 #> ── ESPN MLB Athlete Stats from ESPN.com ───────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 11:52:30 UTC
+#> ℹ Data updated: 2026-12-26 09:51:08 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Shooting
 #> ── ESPN MLB Athlete Stats from ESPN.com ───────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 11:52:30 UTC
+#> ℹ Data updated: 2026-12-26 09:51:08 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Misc
 #> ── ESPN MLB Athlete Stats from ESPN.com ───────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 11:52:30 UTC
+#> ℹ Data updated: 2026-12-26 09:51:08 UTC
 #> # A tibble: 0 × 0
 #> 
 # }

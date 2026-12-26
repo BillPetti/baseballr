@@ -73,7 +73,7 @@ with the following columns:
 ``` r
 # \donttest{
   try(fg_milb_batter_game_logs(playerid = "sa3019999", year=2023))
-#> ✖ 2026-12-25 11:52:57.251735: Invalid arguments or no MiLB batter game logs data available!
+#> ✖ 2026-12-26 09:51:42.735208: Invalid arguments or no MiLB batter game logs data available!
 #> ✖ Error: second argument must be a list
 #>          Date Team Level  Opp BatOrder   Pos G AB PA H 1B 2B 3B HR R
 #> 2  2023-09-17  COL  (AA) @BOS        0    LF 1  2  2 1  0  0  0  1 1

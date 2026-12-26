@@ -77,7 +77,7 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_mlb_pbp(2020))
 #> ── MLB play-by-play from the SportsDataverse data repo ─────────────────
-#> ℹ Data updated: 2026-12-25 11:53:24 UTC
+#> ℹ Data updated: 2026-12-26 09:52:31 UTC
 #> # A tibble: 70,667 × 20
 #>    game_pk at_bat_index inning half_inning batter_id pitcher_id
 #>      <int>        <int>  <int> <chr>           <int>      <int>

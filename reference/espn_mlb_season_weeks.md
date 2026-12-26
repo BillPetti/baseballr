@@ -165,7 +165,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_season_weeks(season = 2025)
 #> ── ESPN MLB Season Weeks Index ────────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 11:52:39 UTC
+#> ℹ Data updated: 2026-12-26 09:51:16 UTC
 #> # A tibble: 27 × 5
 #>    league season season_type  week ref                                  
 #>    <chr>   <int>       <int> <int> <chr>                                

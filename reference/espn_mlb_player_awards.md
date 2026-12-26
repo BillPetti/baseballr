@@ -160,7 +160,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_player_awards(athlete_id = "33192")
 #> ── ESPN MLB Athlete Awards from ESPN.com ──────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-25 11:52:24 UTC
+#> ℹ Data updated: 2026-12-26 09:51:01 UTC
 #> # A tibble: 18 × 7
 #>    season award_id name                  description date  type  ref_url
 #>    <chr>  <chr>    <chr>                 <chr>       <chr> <chr> <chr>  
