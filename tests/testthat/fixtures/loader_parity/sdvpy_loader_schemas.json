@@ -1,6 +1,6 @@
 {
- "sdvpy_commit": "e07f39e69c7",
- "recorded_at": "2026-12-24",
+ "sdvpy_commit": "0b7fdb11f28",
+ "recorded_at": "2026-12-25",
  "loaders": [
   {
    "r": "load_mlb_expected_stats",
@@ -360,7 +360,7 @@
     },
     "oaa": {
      "nulls": 0,
-     "sum": -0.03154617407813021
+     "sum": -0.06998229205947837
     },
     "season": {
      "nulls": 0,
@@ -414,11 +414,11 @@
     },
     "framing_runs": {
      "nulls": 0,
-     "sum": -132.46991883284701
+     "sum": 3.304023721284466e-13
     },
     "strikes_gained": {
      "nulls": 0,
-     "sum": -371.07241521231396
+     "sum": -4.1104897263721796e-12
     },
     "season": {
      "nulls": 0,
@@ -476,7 +476,7 @@
     },
     "oaa": {
      "nulls": 0,
-     "sum": -0.031546174078243894
+     "sum": -0.06998229205930784
     },
     "season": {
      "nulls": 0,
