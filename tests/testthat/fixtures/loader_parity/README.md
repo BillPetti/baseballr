@@ -19,14 +19,18 @@ export SDV_PY_ROOT=<sportsdataverse-py checkout>
 uv run --project "$SDV_PY_ROOT" python data-raw/parity_loader_schemas.py
 ```
 
-Captured 2026-12-24 from sportsdataverse-py `e07f39e69c7` (origin/main; the commit and date are in the file).
+Captured 2026-12-25 from sportsdataverse-py `0b7fdb11f28` (origin/main; the commit and date are in the file).
 Pinned seasons: 2020 for the per-season MLB tables (the short season, so the smallest files) and 2024 for the NCAA
-tables and the team-group tables. The one entry whose values changed since the capture of 2026-12-22 is
+tables and the team-group tables. Since the capture of 2026-12-22, the first entry to change was
 `load_ncaa_baseball_pbp`: its release was rebuilt on 2026-12-23 (US Eastern) with a corrected reading of the play
 text, so batter names, fielders, outs and the columns built from them moved; same rows and columns.
 
 Two more entries gained a last column on 2026-12-24, when those releases were rebuilt: `game_type` in `load_mlb_pbp` and
 `is_placeholder` in `load_mlb_pitches`. Their rows and other columns are the same.
+
+The `mlb_fielding_models` files of 2015 to 2026 were rebuilt on 2026-12-25 with catcher framing centered on the
+league. The rebuild moved the 2020 `oaa` of `load_mlb_oaa` and `load_mlb_oaa_direction`, and the `framing_runs` and
+`strikes_gained` of `load_mlb_catcher_framing`; same rows and columns.
 
 | Loaders | Release tags | What baseballr reads |
 |---|---|---|
