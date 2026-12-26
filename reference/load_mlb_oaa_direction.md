@@ -73,7 +73,7 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_mlb_oaa_direction(2026))
 #> ── MLB outs above average by direction from the SportsDataverse data rep
-#> ℹ Data updated: 2026-12-26 09:52:30 UTC
+#> ℹ Data updated: 2026-12-26 23:12:35 UTC
 #> # A tibble: 3,510 × 6
 #>    fielder_id position direction opportunities   oaa season
 #>    <chr>         <int> <chr>             <int> <dbl>  <int>

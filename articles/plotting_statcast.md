@@ -11,6 +11,7 @@ batted ball speed have changed from year to year
 library(baseballr)
 library(dplyr)
 library(ggplot2)
+library(sdvplotR) # team colors: install.packages("sdvplotR")
 library(reshape2)
 library(zoo)
 ```
@@ -63,6 +64,10 @@ betts_avg_speed_yr <- betts %>%
 
 ### plot the data
 
+The two seasons are drawn in the Red Sox’s own colors, from
+[`sdv_team_colors()`](https://sdvplotR.sportsdataverse.org/reference/sdv_team_colors.html)
+in the [`sdvplotR`](https://sdvplotR.sportsdataverse.org/) package:
+
 ``` r
 
 betts_grpd %>%
@@ -77,7 +82,7 @@ betts_grpd %>%
   xlab("\nDate") +
   #theme_bp_grey() + 
   theme(legend.position = "bottom", strip.text.x = element_text(face = "bold", size = 14), plot.subtitle = element_text(hjust=-.12)) +
-  scale_color_manual(values = c("#5F9ED1", "#FF800E"))
+  scale_color_manual(values = unname(c(sdv_team_colors("mlb", "BOS"), sdv_team_colors("mlb", "BOS", "secondary"))))
 ```
 
 ### Uncomment and run to export plot to your working directory

@@ -21,6 +21,8 @@ library(dplyr)
 #> 
 #>     intersect, setdiff, setequal, union
 library(ggplot2)
+# team logos and colors: install.packages("sdvplotR")
+library(sdvplotR)
 ```
 
 ## Find Corbin Burnes’ MLBAM ID
@@ -92,6 +94,8 @@ burnes_cleaned_data <- burnes_data %>%
 
 Now that we’ve created our new columns, let’s use them to plot how
 Corbin Burnes’ pitches move.
+[`sdvplotR::geom_sdv_logos()`](https://sdvplotR.sportsdataverse.org/reference/geom_sdv_logos.html)
+puts the logo of his 2021 team, the Brewers, in the corner of the chart.
 
 ``` r
 
@@ -117,6 +121,10 @@ burnes_cleaned_data %>%
   ggplot2::geom_hline(yintercept = 0) +
   # Make the points slightly transparent
   ggplot2::geom_point(size = 1.5, alpha = 0.25) +
+  # inherit.aes = FALSE: an image that inherits `color` is painted over with it
+  sdvplotR::geom_sdv_logos(ggplot2::aes(x = x, y = y, team = team),
+                           data = data.frame(x = -20.5, y = 21.5, team = "MIL"),
+                           league = "mlb", height = 0.15, inherit.aes = FALSE) +
   # Scale the pitch colors to match what we defined above
   # and limit it to only the pitches Burnes throws
   ggplot2::scale_color_manual(values = pitch_colors,
@@ -164,10 +172,10 @@ burnes_velo_by_inning <- burnes_cleaned_data %>%
 #>   grouping (`?dplyr::dplyr_by`) instead.
 
 burnes_velo_by_inning %>% 
-  ggplot2::ggplot(ggplot2::aes(x = inning, y = average_velo, color = pitch_name)) +
-  ggplot2::geom_line(size = 1.5, alpha = 0.5, show.legend = FALSE) +
-  ggplot2::geom_point(size = 3, show.legend = FALSE) +
-  ggplot2::scale_color_manual(values = pitch_colors) +
+  ggplot2::ggplot(ggplot2::aes(x = inning, y = average_velo)) +
+  # drawn in the colors of his 2021 team, the Brewers
+  ggplot2::geom_line(linewidth = 1.5, color = sdvplotR::sdv_team_colors("mlb", "MIL", "secondary")) +
+  ggplot2::geom_point(size = 3, color = sdvplotR::sdv_team_colors("mlb", "MIL")) +
   ggplot2::scale_x_continuous(breaks = 1:9) +
   ggplot2::scale_y_continuous(limits = c(90, 100)) +
   ggplot2::labs(title = "Corbin Burnes Cutter Velo By Inning",
@@ -175,11 +183,6 @@ burnes_velo_by_inning %>%
                 caption = "Data: Baseball Savant via baseballr",
                 x = "Inning",
                 y = "Average Velo")
-#> Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
-#> ℹ Please use `linewidth` instead.
-#> This warning is displayed once per session.
-#> Call `lifecycle::last_lifecycle_warnings()` to see where this warning
-#> was generated.
 ```
 
 ![](using_statcast_pitch_data_files/figure-html/velo-by-inning-1.png)

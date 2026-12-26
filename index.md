@@ -331,7 +331,7 @@ These packages work directly on `baseballr` data:
 
 - [**`sdvplotR`**](https://sdvplotR.sportsdataverse.org/) — team logos,
   colors, headshots and `gt` tables for every SportsDataverse league,
-  `league = "mlb"` included. r-universe only.
+  `league = "mlb"` included (`install.packages("sdvplotR")`).
 - [**`sportyR`**](https://sportyR.sportsdataverse.org/) — regulation
   playing surfaces for `ggplot2`, including the baseball field
   (`geom_baseball("mlb")`). CRAN: `install.packages("sportyR")`.
