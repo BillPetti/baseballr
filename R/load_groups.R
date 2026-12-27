@@ -69,7 +69,9 @@
   )
 
   read_one <- function(url) {
-    out <- data.table::as.data.table(lapply(cols, vector, length = 0))
+    out <- data.table::as.data.table(lapply(cols, function(cls) {
+      if (cls == "Date") as.Date(character()) else vector(cls, length = 0)
+    }))
     res <- .read_release_asset(url, function(u) {
       csv_from_url(u, colClasses = cols, na.strings = "",
                    encoding = "UTF-8", showProgress = FALSE)
@@ -82,6 +84,10 @@
   if (is_installed("progressr")) p <- progressr::progressor(along = urls)
   out <- lapply(urls, progressively(read_one, p))
   out <- data.table::rbindlist(out, use.names = TRUE, fill = TRUE)
+  # fread() returns data.table's IDate for an ISO date column
+  for (col in names(cols)[cols == "Date"]) {
+    data.table::set(out, j = col, value = as.Date(out[[col]]))
+  }
   if (in_db) {
     DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     return(invisible(NULL))
