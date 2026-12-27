@@ -15,20 +15,20 @@ forward compatibility. Proxy configuration should use
 A single \code{baseballr_data} tibble with one row per venue.\tabular{lll}{
    col_name \tab types \tab description \cr
    venue_id \tab character \tab Unique venue identifier. \cr
-   name \tab character \tab Display name. \cr
+   name \tab character \tab Short name where ESPN has one, else the full name. \cr
    full_name \tab character \tab Full venue name. \cr
-   address_city \tab character \tab City of the venue; empty when ESPN sends the venue as a link only. \cr
-   address_state \tab character \tab State of the venue; empty when ESPN sends the venue as a link only. \cr
-   capacity \tab integer \tab Seats in the venue; empty when ESPN sends the venue as a link only. \cr
-   indoor \tab logical \tab Whether the venue is indoors; empty when ESPN sends the venue as a link only. \cr
-   grass \tab logical \tab Whether the playing surface is grass; empty when ESPN sends the venue as a link only. \cr
-   images_url \tab character \tab Address of the first image of the venue; empty when ESPN sends the venue as a link only. \cr
+   address_city \tab character \tab City of the venue. \cr
+   address_state \tab character \tab State of the venue. \cr
+   capacity \tab integer \tab Seats in the venue; \code{NA}, because ESPN does not send it. \cr
+   indoor \tab logical \tab Whether the venue is indoors. \cr
+   grass \tab logical \tab Whether the playing surface is grass. \cr
+   images_url \tab character \tab Address of the first image of the venue. \cr
    ref_url \tab character \tab ESPN link to the venue. \cr
 }
 
 
-ESPN lists venues as links only, so \code{venue_id} and \code{ref_url} are filled
-and the other columns are \code{NA}; the record at \code{ref_url} has the details.
+ESPN lists venues as links only, so this makes one request per venue, ten
+at a time (174 for MLB, 965 for college baseball: about 2 and 7 seconds).
 }
 \description{
 \strong{Get ESPN MLB Venues}

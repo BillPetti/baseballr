@@ -31,9 +31,9 @@ NULL
 #'    |category      |character |Category label.                                                                    |
 #'    |abbreviation  |character |Short abbreviation.                                                                |
 #'    |athlete_id    |character |Unique athlete identifier (ESPN).                                                  |
-#'    |athlete_name  |character |Name of the player; empty when ESPN sends the player as a link only.               |
+#'    |athlete_name  |character |Name of the player.                                                                |
 #'    |team_id       |character |Unique team identifier.                                                            |
-#'    |team_abbrev   |character |Abbreviation of the team; empty when ESPN sends the team as a link only.           |
+#'    |team_abbrev   |character |Abbreviation of the team.                                                          |
 #'    |value         |numeric   |Value of the statistic.                                                            |
 #'    |rank          |integer   |Player's place in the category.                                                    |
 #'    |display_value |character |Human-readable display value.                                                      |
@@ -77,18 +77,18 @@ NULL
 #'    |col_name      |types     |description                                                                              |
 #'    |:-------------|:---------|:----------------------------------------------------------------------------------------|
 #'    |venue_id      |character |Unique venue identifier.                                                                 |
-#'    |name          |character |Display name.                                                                            |
+#'    |name          |character |Short name where ESPN has one, else the full name.                                       |
 #'    |full_name     |character |Full venue name.                                                                         |
-#'    |address_city  |character |City of the venue; empty when ESPN sends the venue as a link only.                       |
-#'    |address_state |character |State of the venue; empty when ESPN sends the venue as a link only.                      |
-#'    |capacity      |integer   |Seats in the venue; empty when ESPN sends the venue as a link only.                      |
-#'    |indoor        |logical   |Whether the venue is indoors; empty when ESPN sends the venue as a link only.            |
-#'    |grass         |logical   |Whether the playing surface is grass; empty when ESPN sends the venue as a link only.    |
-#'    |images_url    |character |Address of the first image of the venue; empty when ESPN sends the venue as a link only. |
+#'    |address_city  |character |City of the venue.                                                                       |
+#'    |address_state |character |State of the venue.                                                                      |
+#'    |capacity      |integer   |Seats in the venue; `NA`, because ESPN does not send it.                                  |
+#'    |indoor        |logical   |Whether the venue is indoors.                                                            |
+#'    |grass         |logical   |Whether the playing surface is grass.                                                    |
+#'    |images_url    |character |Address of the first image of the venue.                                                 |
 #'    |ref_url       |character |ESPN link to the venue.                                                                  |
 #'
-#'    ESPN lists venues as links only, so `venue_id` and `ref_url` are filled
-#'    and the other columns are `NA`; the record at `ref_url` has the details.
+#'    ESPN lists venues as links only, so this makes one request per venue, ten
+#'    at a time (174 for MLB, 965 for college baseball: about 2 and 7 seconds).
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble bind_rows any_of
@@ -167,10 +167,11 @@ NULL
 #' @author Saiem Gilani
 #' @param season Season year (numeric, e.g. 2025). Defaults to the most
 #'   recent MLB season.
-#' @param active logical. When `TRUE` (default) only active athletes are
-#'   returned. Set to `FALSE` for the full historical roster.
-#' @param limit integer. Maximum number of rows to return. Default 5000.
-#'   Pass a small value (e.g. `limit = 50`) in tests to keep execution fast.
+#' @param active logical. Not used: ESPN's baseball list has no such filter and
+#'   holds every player it knows, retired ones included. Filter on `status`.
+#' @param limit integer. Maximum number of rows to return, in ESPN's order.
+#'   Default 5000, which takes about half a minute; ESPN lists some 37,700
+#'   MLB players.
 #' @param ... Additional arguments; currently unused but retained for
 #'   forward compatibility. Proxy configuration should use
 #'   `options(baseballr.proxy = ...)` -- see `?baseballr` for details.
@@ -184,8 +185,13 @@ NULL
 #'    |position   |character |Player's position.                            |
 #'    |team_id    |character |Unique team identifier.                       |
 #'    |headshot   |character |Headshot image URL.                           |
-#'    |status     |character |Status label.                                 |
+#'    |status     |character |Status: active, inactive, retired, free-agent. |
 #'    |link       |character |Address of the player's record in ESPN's API. |
+#'    |ref_url    |character |The same address.                             |
+#'
+#'    ESPN lists players as links only, so this makes one request per player,
+#'    ten at a time. The team is the player's last one in `season`; the jersey
+#'    number and the status are ESPN's latest.
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble bind_rows any_of
@@ -228,14 +234,14 @@ NULL
 #'    |col_name          |types     |description                                                                                                            |
 #'    |:-----------------|:---------|:----------------------------------------------------------------------------------------------------------------------|
 #'    |season            |integer   |Season identifier (4-digit year or 'YYYY-YY' string).                                                                  |
-#'    |start_date        |character |Start date (YYYY-MM-DD).                                                                                               |
-#'    |end_date          |character |End date (YYYY-MM-DD).                                                                                                 |
+#'    |start_date        |character |First day (ISO 8601, UTC).                                                                                                     |
+#'    |end_date          |character |Last day (ISO 8601, UTC).                                                                                                      |
 #'    |display_name      |character |Display name.                                                                                                          |
-#'    |season_type_count |integer   |Number of parts the season has, such as preseason and regular season; empty when ESPN sends the season as a link only. |
+#'    |season_type_count |integer   |Number of parts the season has, such as preseason and regular season.                                                  |
 #'    |ref_url           |character |ESPN link to the season.                                                                                               |
 #'
-#'    ESPN lists seasons as links only, so `season` and `ref_url` are filled and
-#'    the other columns are `NA`; `espn_mlb_season_info()` has a season's dates.
+#'    ESPN lists seasons as links only, so this makes one request per season, ten
+#'    at a time (152 for MLB: about a second).
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble any_of

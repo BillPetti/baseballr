@@ -126,9 +126,17 @@
   reached the postseason; the others returned the regular season.
 - `espn_mlb_coaches()`, `espn_mlb_venues()` and `espn_mlb_seasons()`, with their
   college twins, no longer return only `NA`. ESPN now lists these as links.
-  Coaches are read one by one (about 30 requests). Venues and seasons carry
-  the id or year and a new `ref_url`, their other columns stay `NA`, and
-  seasons have a row each instead of one row in all.
+  Coaches are read one by one (about 30 requests). Venues and seasons have a
+  new `ref_url`, and seasons have a row each instead of one row in all.
+- `espn_mlb_venues()`, `espn_mlb_seasons()`, `espn_mlb_athletes_index()` and
+  `espn_mlb_leaders()`, with their college twins, fill the names and details
+  that were `NA`: venue names and addresses, season dates, player names,
+  positions and teams, and each leader's name and team. ESPN sends links
+  there, so these functions read the record behind each link, ten at a time.
+  A link that fails is tried three times, then its details stay `NA` and one
+  message counts the failures and says why. The players index takes about half
+  a minute at its default limit of 5,000; `limit` reads fewer. ESPN does not
+  send a venue's `capacity`.
 - `fg_batter_leaders()`, `fg_fielder_leaders()`, `fg_team_batter()`,
   `fg_team_pitcher()` and `fg_team_fielder()` send a range of seasons to
   FanGraphs the right way round: `startseason` and `endseason` were swapped in
@@ -399,6 +407,7 @@
 
 ## Dependencies
 
+- `httr2 (>= 1.2.0)`, for parallel requests to ESPN.
 - `Rcpp` and `RcppParallel` are no longer imported. baseballr has no compiled
   code and used neither; `RcppParallel` pulled in TBB on source installs.
 - `furrr`, `ggrepel`, `RSQLite`, `stringi` and `usethis` leave `Suggests`:

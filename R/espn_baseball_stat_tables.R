@@ -67,18 +67,72 @@
   dplyr::distinct(rows, .data$event_id, .keep_all = TRUE)
 }
 
-# ESPN's core API lists many things only as `$ref` links. Fetch each distinct
-# link once and return the parsed answers, named by link. A link that fails is
-# NULL, and the failures are reported once, with their causes.
+# ESPN's core API lists many things only as `$ref` links. The links of a list,
+# each once, from every page of it; names and other details are in the record
+# behind each link, for .espn_fetch_refs().
+.espn_core_links <- function(url, limit = Inf) {
+  links <- character(0)
+  page <- 1L
+  pages <- 1L
+  while (page <= pages && length(links) < limit) {
+    res <- .retry_request(paste0(url, "?limit=1000&page=", page))
+    check_status(res)
+    raw <- jsonlite::fromJSON(.resp_text(res), simplifyVector = FALSE)
+    pages <- as.integer(raw[["pageCount"]] %||% 1L)
+    links <- c(links, vapply(raw[["items"]], function(item) {
+      as.character(item[["$ref"]] %||% NA_character_)
+    }, character(1)))
+    links <- unique(links[!is.na(links)])
+    page <- page + 1L
+  }
+  links[seq_len(min(length(links), limit))]
+}
+
+# Perform requests ten at a time and return the responses in order. A request
+# that gets no answer comes back as its error. One that fails in passing (no
+# connection, 429 or a 5xx) is tried again, three times in all: httr2's parallel
+# requests do not follow req_retry(max_tries = ).
+.espn_perform_parallel <- function(reqs, max_tries = 3L) {
+  answers <- vector("list", length(reqs))
+  todo <- seq_along(reqs)
+  for (try in seq_len(max_tries)) {
+    answers[todo] <- httr2::req_perform_parallel(
+      reqs[todo], on_error = "continue", max_active = 10, progress = FALSE
+    )
+    passing <- vapply(answers[todo], function(answer) {
+      inherits(answer, "error") || httr2::resp_status(answer) == 429L ||
+        httr2::resp_status(answer) >= 500L
+    }, logical(1))
+    todo <- todo[passing]
+    if (length(todo) == 0L || try == max_tries) break
+    .espn_wait(try, answers[todo])
+  }
+  answers
+}
+
+# Wait before another try: about 2, then 4 seconds, or as long as ESPN asks (a
+# minute at most).
+.espn_wait <- function(try, answers) {
+  asked <- vapply(answers, function(answer) {
+    if (inherits(answer, "error")) NA_real_ else as.numeric(httr2::resp_retry_after(answer))
+  }, numeric(1))
+  Sys.sleep(min(60, max(stats::runif(1, 0.5, 1.5) * 2^try, asked, na.rm = TRUE)))
+}
+
+# Fetch each distinct link once, ten at a time, and return the parsed answers,
+# named by link. A link that fails is NULL, and the failures are reported once,
+# with their causes.
 .espn_fetch_refs <- function(refs, what) {
   refs <- unique(refs[!is.na(refs)])
+  if (length(refs) == 0L) return(list())
+  answers <- .espn_perform_parallel(lapply(sub("^http://", "https://", refs), .build_request))
   causes <- character(0)
-  found <- lapply(refs, function(ref) {
+  found <- lapply(answers, function(answer) {
     tryCatch(
       {
-        res <- .retry_request(sub("^http://", "https://", ref))
-        check_status(res)
-        jsonlite::fromJSON(.resp_text(res), simplifyVector = FALSE)
+        if (inherits(answer, "error")) stop(answer)
+        check_status(answer)
+        jsonlite::fromJSON(.resp_text(answer), simplifyVector = FALSE)
       },
       error = function(e) {
         causes <<- c(causes, conditionMessage(e))
@@ -94,9 +148,10 @@
 }
 
 # One text field from the answers of .espn_fetch_refs(), in the order of `refs`.
-.espn_ref_field <- function(found, refs, field) {
-  vapply(refs, function(ref) {
-    as.character((if (is.na(ref)) NULL else found[[ref]][[field]]) %||% NA_character_)
+# `...` is a purrr::pluck() path: a name, or several names and positions.
+.espn_ref_field <- function(found, refs, ...) {
+  vapply(found[match(refs, names(found))], function(answer) {
+    as.character(purrr::pluck(answer, ..., .default = NA))
   }, character(1), USE.NAMES = FALSE)
 }
 
