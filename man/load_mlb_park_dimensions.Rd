@@ -48,9 +48,11 @@ season-less file to the \code{mlb_parks} release tag on the
 \href{https://github.com/sportsdataverse/sportsdataverse-data/releases}{sportsdataverse-data releases}
 by \href{https://github.com/sportsdataverse/sdv-reference-data}{sdv-reference-data}.
 
-The API lags or misses some fence moves; cited corrections (Camden Yards,
-Petco Park, T-Mobile Park, Comerica Park, and 2022 at Rate Field and
-Progressive Field) are applied and described in \code{notes}.
+The API lags or misses some fence moves; cited corrections (such as Camden
+Yards, Kauffman Stadium, Petco Park, T-Mobile Park, Comerica Park and
+Citizens Bank Park) are applied and described in \code{notes}. So are lidar
+readings of which way Target Field and Truist Park face and of where Sutter
+Health Park is.
 }
 \examples{
 \donttest{

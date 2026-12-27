@@ -7,13 +7,13 @@ renamed.
   Suggests/Enhances imported in NAMESPACE: 'stats'": `stats` moves from
   `Suggests` to `Imports`.
 
-* **New loaders (27).** All read public GitHub release assets.
+* **New loaders (28).** All read public GitHub release assets.
   - League, division and conference memberships by season:
     `load_mlb_groups()`, `load_mlb_group_seasons()`,
     `load_mlb_group_aliases()`, `load_mlb_team_group_seasons()` and their
     four `load_ncaa_baseball_*()` twins.
-  - MLB: `load_mlb_park_dimensions()`, `load_mlb_team_aliases()`,
-    `load_mlb_pbp()`, `load_mlb_pitches()`, `load_mlb_runners()`,
+  - MLB: `load_mlb_park_dimensions()`, `load_mlb_park_outlines()`,
+    `load_mlb_team_aliases()`, `load_mlb_pbp()`, `load_mlb_pitches()`, `load_mlb_runners()`,
     `load_mlb_schedule()`, `load_mlb_statcast()`,
     `load_mlb_leverage_index()` and `load_mlb_oaa_direction()`.
   - NCAA baseball box scores, line scores and rosters:

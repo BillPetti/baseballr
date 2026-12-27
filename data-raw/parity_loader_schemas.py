@@ -93,6 +93,7 @@ LOADERS = [
         NCAA_SEASON,
     ),
     ("load_mlb_park_dimensions", "load_mlb_park_dimensions", None),
+    ("load_mlb_park_outlines", "load_mlb_park_outlines", None),
 ]
 
 

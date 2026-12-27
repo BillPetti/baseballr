@@ -114,13 +114,14 @@ season-by-season league, division and conference memberships
 (`load_mlb_groups()`, `load_mlb_group_seasons()`,
 `load_mlb_group_aliases()`, `load_mlb_team_group_seasons()` and their
 `load_ncaa_baseball_*()` twins), MLB park dimensions by season
-(`load_mlb_park_dimensions()`), any table of the Lahman Baseball
-Database, 1871 to 2025 (`load_lahman()`; data copyright SABR, CC BY-SA
-3.0), 36 Baseball Savant leaderboards (`load_mlb_savant_leaderboard()`),
-team ids by season since 1871 (`load_mlb_team_ids()`), and Retrosheet’s
-games, box scores and play-by-play (`load_mlb_retrosheet()`). The
-Retrosheet information was obtained free of charge from and is
-copyrighted by Retrosheet. Interested parties may contact Retrosheet at
+(`load_mlb_park_dimensions()`), the outfield wall outlines of 21 parks
+(`load_mlb_park_outlines()`), any table of the Lahman Baseball Database,
+1871 to 2025 (`load_lahman()`; data copyright SABR, CC BY-SA 3.0), 36
+Baseball Savant leaderboards (`load_mlb_savant_leaderboard()`), team ids
+by season since 1871 (`load_mlb_team_ids()`), and Retrosheet’s games,
+box scores and play-by-play (`load_mlb_retrosheet()`). The Retrosheet
+information was obtained free of charge from and is copyrighted by
+Retrosheet. Interested parties may contact Retrosheet at
 “www.retrosheet.org”.
 
 For example, if you want to see the standings for a specific MLB

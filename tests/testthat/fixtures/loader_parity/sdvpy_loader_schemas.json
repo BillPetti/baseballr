@@ -1,6 +1,6 @@
 {
- "sdvpy_commit": "0b7fdb11f28",
- "recorded_at": "2026-12-25",
+ "sdvpy_commit": "09164be7387",
+ "recorded_at": "2026-12-27",
  "loaders": [
   {
    "r": "load_mlb_expected_stats",
@@ -4954,19 +4954,19 @@
     },
     "left_ft": {
      "nulls": 973,
-     "sum": 199496.0
+     "sum": 199601.0
     },
     "left_center_ft": {
      "nulls": 605,
-     "sum": 346312.0
+     "sum": 346332.0
     },
     "center_ft": {
      "nulls": 11,
-     "sum": 605740.0
+     "sum": 605710.0
     },
     "right_center_ft": {
      "nulls": 605,
-     "sum": 343913.0
+     "sum": 343883.0
     },
     "right_ft": {
      "nulls": 1080,
@@ -4990,7 +4990,7 @@
     },
     "azimuth_deg": {
      "nulls": 712,
-     "sum": 72440.86
+     "sum": 71912.26
     },
     "elevation_ft": {
      "nulls": 712,
@@ -4998,15 +4998,152 @@
     },
     "latitude": {
      "nulls": 196,
-     "sum": 46046.47118776
+     "sum": 46046.47578775999
     },
     "longitude": {
      "nulls": 196,
-     "sum": -120630.19041997
+     "sum": -120630.20381997
     },
     "notes": {
-     "nulls": 1485,
-     "n_unique": 7
+     "nulls": 1422,
+     "n_unique": 13
+    }
+   }
+  },
+  {
+   "r": "load_mlb_park_outlines",
+   "py": "load_mlb_park_outlines",
+   "season": null,
+   "n_rows": 4163,
+   "columns": [
+    [
+     "league",
+     "String"
+    ],
+    [
+     "venue_id",
+     "Int64"
+    ],
+    [
+     "valid_from",
+     "Int32"
+    ],
+    [
+     "valid_to",
+     "Int32"
+    ],
+    [
+     "bearing_deg",
+     "Float64"
+    ],
+    [
+     "distance_ft",
+     "Float64"
+    ],
+    [
+     "x_ft",
+     "Float64"
+    ],
+    [
+     "y_ft",
+     "Float64"
+    ],
+    [
+     "returns",
+     "Int32"
+    ],
+    [
+     "survey",
+     "String"
+    ],
+    [
+     "surveyed_on",
+     "Date"
+    ],
+    [
+     "left_pole_ft",
+     "Float64"
+    ],
+    [
+     "right_pole_ft",
+     "Float64"
+    ],
+    [
+     "home_latitude",
+     "Float64"
+    ],
+    [
+     "home_longitude",
+     "Float64"
+    ],
+    [
+     "azimuth_deg",
+     "Float64"
+    ]
+   ],
+   "values": {
+    "league": {
+     "nulls": 0,
+     "n_unique": 1
+    },
+    "venue_id": {
+     "nulls": 0,
+     "sum": 5940420.0
+    },
+    "valid_from": {
+     "nulls": 0,
+     "sum": 8359666.0
+    },
+    "valid_to": {
+     "nulls": 0,
+     "sum": 8430799.0
+    },
+    "bearing_deg": {
+     "nulls": 0,
+     "sum": 0.0
+    },
+    "distance_ft": {
+     "nulls": 0,
+     "sum": 1541851.8
+    },
+    "x_ft": {
+     "nulls": 0,
+     "sum": -2976.700000000006
+    },
+    "y_ft": {
+     "nulls": 0,
+     "sum": 1394730.5
+    },
+    "returns": {
+     "nulls": 0,
+     "sum": 29367.0
+    },
+    "survey": {
+     "nulls": 0,
+     "n_unique": 22
+    },
+    "surveyed_on": {
+     "nulls": 0
+    },
+    "left_pole_ft": {
+     "nulls": 905,
+     "sum": 1085438.9000000001
+    },
+    "right_pole_ft": {
+     "nulls": 1086,
+     "sum": 1008712.9999999999
+    },
+    "home_latitude": {
+     "nulls": 0,
+     "sum": 163753.6460284
+    },
+    "home_longitude": {
+     "nulls": 0,
+     "sum": -389567.5635791
+    },
+    "azimuth_deg": {
+     "nulls": 0,
+     "sum": 383099.17
     }
    }
   }
