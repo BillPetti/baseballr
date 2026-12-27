@@ -131,7 +131,7 @@ requested:
 # \donttest{
   try(mlb_draft_prospects(year = 2020))
 #> ── MLB Draft Prospects data from MLB.com ──────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-27 02:59:49 UTC
+#> ℹ Data updated: 2026-12-27 07:09:06 UTC
 #> # A tibble: 2,500 × 103
 #>    bis_player_id pick_round pick_number  rank scouting_report      blurb
 #>            <int> <chr>            <int> <int> <chr>                <chr>

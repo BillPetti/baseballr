@@ -242,8 +242,11 @@ Name/Type</li>
 <li>
 <code>spin_axis</code> : Spin Axis</li>
 <li>
-<code>release_pos_z</code>/<code>release_pos_z</code>/<code>extension</code>
-: Release Point</li>
+<code>release_pos_x</code>/<code>release_pos_y</code>/<code>release_pos_z</code>
+: Release position</li>
+<li>
+<code>release_extension</code> : Distance toward home plate at
+release (feet)</li>
 <li>
 <code>plate_z</code>/<code>plate_x</code> : Pitch Location</li>
 </ul>
@@ -331,11 +334,27 @@ Fastball = FF). If you were to use <code>pitch_type</code> instead, be
 sure to make a new vector for the colors.</p>
 </div>
 <div class="section level2">
+<h2 id="count-tracked-pitches-per-game">Count Tracked Pitches Per Game<a class="anchor" aria-label="anchor" href="#count-tracked-pitches-per-game"></a>
+</h2>
+<p>For a workload summary, count pitches from the original query result
+before filtering out missing movement measurements. A pitch can be
+present in the export even when its movement measurements are missing.
+Use <code>game_pk</code> to keep the games of a doubleheader
+separate.</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">burnes_pitch_counts</span> <span class="op">&lt;-</span> <span class="va">burnes_data</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">game_type</span> <span class="op">==</span> <span class="st">"R"</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">game_pk</span><span class="op">)</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">pitch_type</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html" class="external-link">distinct</a></span><span class="op">(</span><span class="va">game_pk</span>, <span class="va">at_bat_number</span>, <span class="va">pitch_number</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">game_pk</span>, name <span class="op">=</span> <span class="st">"tracked_pitches"</span><span class="op">)</span></span></code></pre></div>
+<p>This counts classified pitch records in the Statcast export. If you
+need an official pitch count, compare it with the game box score.</p>
+</div>
+<div class="section level2">
 <h2 id="velo-by-inning">Velo By Inning<a class="anchor" aria-label="anchor" href="#velo-by-inning"></a>
 </h2>
 <p>Now let’s take a look at Corbin Burnes’ pitch velo by inning for his
 trademark cutter.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="va">burnes_velo_by_inning</span> <span class="op">&lt;-</span> <span class="va">burnes_cleaned_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">pitch_name</span> <span class="op">==</span> <span class="st">"Cutter"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
@@ -377,7 +396,7 @@ endless things to go research!</p>
 Statcast data from separate search routes, so those games never appear
 in <code><a href="../reference/statcast_search.html">statcast_search()</a></code> results. The package wraps them with
 the same interface and columns:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Triple-A pitch data (Statcast tracking in MiLB parks began 2023)</span></span>
 <span><span class="va">milb</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/statcast_search.html">statcast_search_minors</a></span><span class="op">(</span>start_date <span class="op">=</span> <span class="st">"2024-06-01"</span>, end_date <span class="op">=</span> <span class="st">"2024-06-01"</span><span class="op">)</span></span>
 <span></span>
@@ -434,12 +453,12 @@ the same interface and columns:</p>
 <p>To cite the <a href="https://baseballr.sportsdataverse.org/" class="external-link"><strong><code>baseballr</code></strong></a>
 R package in publications, use:</p>
 <p>BibTeX Citation</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">baseballr</span>,</span>
-<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>  <span class="dt">author</span> = {Bill Petti and Saiem Gilani},</span>
-<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>  <span class="dt">title</span> = {baseballr: An R Package for Baseball Data Acquisition and Analysis},</span>
-<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>  <span class="dt">url</span> = {https://baseballr.sportsdataverse.org/},</span>
-<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>  <span class="dt">year</span> = {2026}</span>
-<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">baseballr</span>,</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>  <span class="dt">author</span> = {Bill Petti and Saiem Gilani},</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>  <span class="dt">title</span> = {baseballr: An R Package for Baseball Data Acquisition and Analysis},</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>  <span class="dt">url</span> = {https://baseballr.sportsdataverse.org/},</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>  <span class="dt">year</span> = {2026}</span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>}</span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="related-sportsdataverse-packages">

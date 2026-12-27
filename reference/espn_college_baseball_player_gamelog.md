@@ -161,11 +161,11 @@ Saiem Gilani
 ``` r
 # \donttest{
   try(espn_college_baseball_player_gamelog(athlete_id = "83667", season = 2025))
-#> ✖ 2026-12-27 02:57:29.823754: espn_college_baseball_player_gamelog(): Failed to retrieve ESPN college-baseball athlete gamelog for athlete_id=83667, season=2025
+#> ✖ 2026-12-27 07:06:39.239584: espn_college_baseball_player_gamelog(): Failed to retrieve ESPN college-baseball athlete gamelog for athlete_id=83667, season=2025
 #> ✖ Args: league = "college-baseball", athlete_id = "83667", season = 2025
 #> ✖ Error: HTTP 500 Internal Server Error from https://site.web.api.espn.com/apis/common/v3/sports/baseball/college-baseball/athletes/83667/gamelog
 #> ── ESPN COLLEGE-BASEBALL Athlete Gamelog from ESPN.com ─────────────────
-#> ℹ Data updated: 2026-12-27 02:57:29 UTC
+#> ℹ Data updated: 2026-12-27 07:06:38 UTC
 #> # A tibble: 0 × 0
 # }
 ```

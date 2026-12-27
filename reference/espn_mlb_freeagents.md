@@ -181,7 +181,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_freeagents(season = 2025)
 #> ── ESPN MLB Free Agents from ESPN.com ─────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-27 02:57:58 UTC
+#> ℹ Data updated: 2026-12-27 07:07:07 UTC
 #> # A tibble: 0 × 0
 # }
 ```

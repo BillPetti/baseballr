@@ -133,11 +133,11 @@ Saiem Gilani
 ``` r
 # \donttest{
   try(espn_college_baseball_player_statisticslog(athlete_id = "83667", season = 2025))
-#> ✖ 2026-12-27 02:57:31.432876: espn_college_baseball_player_statisticslog(): Failed to retrieve ESPN college-baseball athlete statisticslog for athlete_id=83667, season=2025
+#> ✖ 2026-12-27 07:06:41.166796: espn_college_baseball_player_statisticslog(): Failed to retrieve ESPN college-baseball athlete statisticslog for athlete_id=83667, season=2025
 #> ✖ Args: league = "college-baseball", athlete_id = "83667", season = 2025
 #> ✖ Error: HTTP 404 Not Found from https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/athletes/83667/statisticslog
 #> ── ESPN COLLEGE-BASEBALL Athlete Statisticslog from ESPN.com ───────────
-#> ℹ Data updated: 2026-12-27 02:57:31 UTC
+#> ℹ Data updated: 2026-12-27 07:06:41 UTC
 #> # A tibble: 0 × 0
 # }
 ```

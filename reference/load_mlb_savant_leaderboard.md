@@ -133,7 +133,7 @@ which is built from the `spin_direction` board.
 # \donttest{
   try(load_mlb_savant_leaderboard("expected_stats", seasons = 2025))
 #> ── MLB Baseball Savant expected_stats leaderboard from sportsdataverse d
-#> ℹ Data updated: 2026-12-27 02:59:14 UTC
+#> ℹ Data updated: 2026-12-27 07:08:28 UTC
 #> # A tibble: 600 × 19
 #>    season variant `last_name, first_name` player_id  year    pa   bip
 #>     <int> <chr>   <chr>                       <int> <int> <int> <int>

@@ -68,20 +68,20 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_mlb_leverage_index(2024))
 #> ── MLB leverage index table from the SportsDataverse data repo ─────────
-#> ℹ Data updated: 2026-12-27 02:59:07 UTC
+#> ℹ Data updated: 2026-12-27 07:08:22 UTC
 #> # A tibble: 4,945 × 9
 #>    inning_capped half   base_state outs_start score_diff_bucket
 #>            <int> <chr>  <chr>           <int>             <int>
-#>  1             4 bottom __3                 2                -5
-#>  2             5 top    ___                 2                 0
-#>  3             3 top    12_                 1                 6
-#>  4             6 top    123                 0                -6
-#>  5             2 top    1__                 2                -3
-#>  6             3 bottom __3                 2                -6
-#>  7             6 bottom 1__                 1                -1
-#>  8             7 top    123                 2                -4
-#>  9             3 top    1__                 2                -5
-#> 10             2 top    1_3                 1                -5
+#>  1             5 top    1__                 1                 4
+#>  2             5 top    _2_                 0                 3
+#>  3             6 top    12_                 2                 3
+#>  4             3 bottom 12_                 1                 3
+#>  5             5 top    ___                 2                 0
+#>  6             7 bottom ___                 0                 1
+#>  7             9 top    123                 0                -6
+#>  8             8 top    ___                 2                 4
+#>  9             3 bottom 1__                 0                -2
+#> 10             8 top    ___                 0                 1
 #> # ℹ 4,935 more rows
 #> # ℹ 4 more variables: leverage_index <dbl>, n <int>, thin <lgl>,
 #> #   season <int>

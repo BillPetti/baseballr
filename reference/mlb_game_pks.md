@@ -102,7 +102,7 @@ League
 # \donttest{
   try(mlb_game_pks("2019-04-29"))
 #> ── MLB Game Pks data from MLB.com ─────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-27 02:59:56 UTC
+#> ℹ Data updated: 2026-12-27 07:09:13 UTC
 #> # A tibble: 9 × 57
 #>   game_pk gameGuid     link  gameType season gameDate officialDate isTie
 #>     <int> <chr>        <chr> <chr>    <chr>  <chr>    <chr>        <lgl>
