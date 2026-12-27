@@ -152,7 +152,7 @@ Saiem Gilani
   try(espn_college_baseball_athletes_index(season = 2025, limit = 50))
 #> Fetching 0 athletes for college-baseball (season=2025)...
 #> ── ESPN COLLEGE-BASEBALL Athletes Index from ESPN.com ──────────────────
-#> ℹ Data updated: 2026-12-27 07:06:24 UTC
+#> ℹ Data updated: 2026-12-27 08:41:31 UTC
 #> # A tibble: 0 × 9
 #> # ℹ 9 variables: athlete_id <chr>, full_name <chr>, jersey <chr>,
 #> #   position <chr>, team_id <chr>, headshot <chr>, status <chr>,

@@ -62,7 +62,8 @@ Some of the more common data points used for pitching analysis:
 - `release_spin_rate` : Spin Rate
 - `spin_axis` : Spin Axis
 - `release_pos_x`/`release_pos_y`/`release_pos_z` : Release position
-- `release_extension` : Distance toward home plate at release (feet)
+- `release_extension` : Extension, how far in front of the pitching
+  rubber the ball is released (feet)
 - `plate_z`/`plate_x` : Pitch Location
 
 Since we’re going to be making a scatterplot of Corbin Burnes’ pitch
@@ -166,6 +167,19 @@ burnes_pitch_counts <- burnes_data |>
   dplyr::filter(game_type == "R", !is.na(game_pk), !is.na(pitch_type)) |>
   dplyr::distinct(game_pk, at_bat_number, pitch_number) |>
   dplyr::count(game_pk, name = "tracked_pitches")
+
+head(burnes_pitch_counts)
+#> ── MLB Baseball Savant Statcast Search data from baseballsavant.mlb.com
+#> ℹ Data updated: 2026-12-27 08:45:22 UTC
+#> # A tibble: 6 × 2
+#>   game_pk tracked_pitches
+#>     <dbl>           <int>
+#> 1  632260              42
+#> 2  632346             104
+#> 3  632425             101
+#> 4  632533             115
+#> 5  632610              86
+#> 6  632687              93
 ```
 
 This counts classified pitch records in the Statcast export. If you need

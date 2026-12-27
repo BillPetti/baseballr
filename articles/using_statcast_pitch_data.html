@@ -245,8 +245,8 @@ Name/Type</li>
 <code>release_pos_x</code>/<code>release_pos_y</code>/<code>release_pos_z</code>
 : Release position</li>
 <li>
-<code>release_extension</code> : Distance toward home plate at
-release (feet)</li>
+<code>release_extension</code> : Extension, how far in front of the
+pitching rubber the ball is released (feet)</li>
 <li>
 <code>plate_z</code>/<code>plate_x</code> : Pitch Location</li>
 </ul>
@@ -345,7 +345,20 @@ separate.</p>
 <code class="sourceCode R"><span><span class="va">burnes_pitch_counts</span> <span class="op">&lt;-</span> <span class="va">burnes_data</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">game_type</span> <span class="op">==</span> <span class="st">"R"</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">game_pk</span><span class="op">)</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">pitch_type</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html" class="external-link">distinct</a></span><span class="op">(</span><span class="va">game_pk</span>, <span class="va">at_bat_number</span>, <span class="va">pitch_number</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">game_pk</span>, name <span class="op">=</span> <span class="st">"tracked_pitches"</span><span class="op">)</span></span></code></pre></div>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">game_pk</span>, name <span class="op">=</span> <span class="st">"tracked_pitches"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">burnes_pitch_counts</span><span class="op">)</span></span>
+<span><span class="co">#&gt; ── MLB Baseball Savant Statcast Search data from baseballsavant.mlb.com</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-27 08:45:22 UTC</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 2</span></span></span>
+<span><span class="co">#&gt;   game_pk tracked_pitches</span></span>
+<span><span class="co">#&gt;     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>  <span style="text-decoration: underline;">632</span>260              42</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>  <span style="text-decoration: underline;">632</span>346             104</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>  <span style="text-decoration: underline;">632</span>425             101</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>  <span style="text-decoration: underline;">632</span>533             115</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span>  <span style="text-decoration: underline;">632</span>610              86</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span>  <span style="text-decoration: underline;">632</span>687              93</span></span></code></pre></div>
 <p>This counts classified pitch records in the Statcast export. If you
 need an official pitch count, compare it with the game box score.</p>
 </div>

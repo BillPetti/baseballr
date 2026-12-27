@@ -667,7 +667,7 @@ A data frame of pitcher data.
 # \donttest{
   try(fg_pitcher_leaders(startseason = 2023, endseason = 2023))
 #> ── MLB Player Pitching Leaders data from FanGraphs.com ─────────────────
-#> ℹ Data updated: 2026-12-27 07:08:00 UTC
+#> ℹ Data updated: 2026-12-27 08:42:58 UTC
 #> # A tibble: 200 × 542
 #>    Season team_name Throws xMLBAMID PlayerNameRoute PlayerName  playerid
 #>     <int> <chr>     <chr>     <int> <chr>           <chr>          <int>

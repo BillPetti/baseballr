@@ -112,11 +112,17 @@
     every CBS, Fox, MLB and Yahoo id and name for each MLB team, keyed
     on the ESPN team id (`team_id` stays character).
   - [`load_mlb_leverage_index()`](https://billpetti.github.io/baseballr/reference/load_mlb_leverage_index.md)
-    (2020+) and
+    and
     [`load_mlb_oaa_direction()`](https://billpetti.github.io/baseballr/reference/load_mlb_oaa_direction.md)
-    (2015+, like the other fielding tables): the leverage index by
-    win-expectancy state bucket, and outs above average split into `in`
-    / `back` / `lateral`.
+    (both 2015+): the leverage index by win-expectancy state bucket, and
+    outs above average split into `in` / `back` / `lateral`.
+  - [`load_mlb_we_table()`](https://billpetti.github.io/baseballr/reference/mlb_model_loaders.md)
+    and
+    [`load_mlb_leverage_index()`](https://billpetti.github.io/baseballr/reference/load_mlb_leverage_index.md):
+    the release files were rebuilt in December 2026 with extra innings
+    apart from the 9th (`inning_capped` 10) and a `scheduled_innings`
+    column, 7 for most doubleheader games of 2020 and 2021. Join on it
+    too.
   - [`load_ncaa_baseball_games()`](https://billpetti.github.io/baseballr/reference/load_ncaa_baseball_games.md),
     [`load_ncaa_baseball_linescore()`](https://billpetti.github.io/baseballr/reference/load_ncaa_baseball_linescore.md),
     [`load_ncaa_baseball_player_stats()`](https://billpetti.github.io/baseballr/reference/load_ncaa_baseball_player_stats.md),

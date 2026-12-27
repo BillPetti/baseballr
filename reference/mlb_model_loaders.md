@@ -170,8 +170,14 @@ A `baseballr_data` tibble. The row grain depends on the dataset:
   began.
 
 - `load_mlb_re24_matrix()`: one row per base-out state.
-  `load_mlb_we_table()`: one row per game-state bucket.
-  `load_mlb_wpa()`: one row per plate appearance.
+  `load_mlb_we_table()`: one row per game-state bucket, keyed by
+  `inning_capped`, `half`, `base_state`, `outs_start`,
+  `score_diff_bucket` and `scheduled_innings`; `inning_capped` 10 is
+  every inning past the scheduled ones, and `scheduled_innings` is 7 for
+  most doubleheader games of 2020 and 2021 and 9 otherwise. Files
+  downloaded before the December 2026 rebuild mix extra innings with the
+  9th and have no `scheduled_innings`. `load_mlb_wpa()`: one row per
+  plate appearance.
 
 ## Examples
 
@@ -179,7 +185,7 @@ A `baseballr_data` tibble. The row grain depends on the dataset:
 # \donttest{
   try(load_mlb_expected_stats(2024))
 #> ── MLB expected stats data from the SportsDataverse data repo ──────────
-#> ℹ Data updated: 2026-12-27 07:09:24 UTC
+#> ℹ Data updated: 2026-12-27 08:44:19 UTC
 #> # A tibble: 651 × 9
 #>    batter season    pa    ab xwoba   xba  xslg  woba     ba
 #>     <int>  <int> <int> <int> <dbl> <dbl> <dbl> <dbl>  <dbl>
@@ -196,7 +202,7 @@ A `baseballr_data` tibble. The row grain depends on the dataset:
 #> # ℹ 641 more rows
   try(load_mlb_expected_stats(2024, season_type = "postseason"))
 #> ── MLB postseason expected stats data from the SportsDataverse data repo
-#> ℹ Data updated: 2026-12-27 07:09:25 UTC
+#> ℹ Data updated: 2026-12-27 08:44:19 UTC
 #> # A tibble: 148 × 9
 #>    batter season    pa    ab  xwoba    xba   xslg  woba    ba
 #>     <int>  <int> <int> <int>  <dbl>  <dbl>  <dbl> <dbl> <dbl>

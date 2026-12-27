@@ -229,7 +229,7 @@ Saiem Gilani
 # \donttest{
 try(espn_mlb_pbp(game_id = 401569780))
 #> ── ESPN MLB Play-by-Play Information from ESPN.com ── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-27 07:07:22 UTC
+#> ℹ Data updated: 2026-12-27 08:42:22 UTC
 #> # A tibble: 442 × 82
 #>    id           sequence_number text  away_score home_score scoring_play
 #>    <chr>        <chr>           <chr>      <int>      <int> <lgl>       

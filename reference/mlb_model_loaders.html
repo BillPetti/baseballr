@@ -312,7 +312,13 @@ target season.</p></li>
 <code>load_mlb_catcher_framing()</code>: one row per catcher-season, with <code>abs_era</code>
 (logical) <code>TRUE</code> from 2026, when ball-strike challenges began.</p></li>
 <li><p><code>load_mlb_re24_matrix()</code>: one row per base-out state.
-<code>load_mlb_we_table()</code>: one row per game-state bucket.
+<code>load_mlb_we_table()</code>: one row per game-state bucket, keyed by
+<code>inning_capped</code>, <code>half</code>, <code>base_state</code>, <code>outs_start</code>, <code>score_diff_bucket</code>
+and <code>scheduled_innings</code>; <code>inning_capped</code> 10 is every inning past the
+scheduled ones, and <code>scheduled_innings</code> is 7 for most doubleheader games
+of 2020 and 2021 and 9 otherwise. Files downloaded before the December
+2026 rebuild mix extra innings with the 9th and have no
+<code>scheduled_innings</code>.
 <code>load_mlb_wpa()</code>: one row per plate appearance.</p></li>
 </ul></div>
 
@@ -321,7 +327,7 @@ target season.</p></li>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">load_mlb_expected_stats</span><span class="op">(</span><span class="fl">2024</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── MLB expected stats data from the SportsDataverse data repo ──────────</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-27 07:09:24 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-27 08:44:19 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 651 × 9</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    batter season    pa    ab xwoba   xba  xslg  woba     ba</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
@@ -338,7 +344,7 @@ target season.</p></li>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 641 more rows</span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">load_mlb_expected_stats</span><span class="op">(</span><span class="fl">2024</span>, season_type <span class="op">=</span> <span class="st">"postseason"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── MLB postseason expected stats data from the SportsDataverse data repo</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-27 07:09:25 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-27 08:44:19 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 148 × 9</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    batter season    pa    ab  xwoba    xba   xslg  woba    ba</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
