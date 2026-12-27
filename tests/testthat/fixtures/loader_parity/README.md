@@ -43,6 +43,10 @@ Citizens Bank Park, directions for Target Field and Truist Park, and the locatio
 `load_mlb_wpa` was recorded again later on 2026-12-27, from sportsdataverse-py `2649d93fbb8`: baseballr-data #52 added
 the postseason to `mlb_wpa`, so the 2020 file went from 66,647 rows and 898 games to 70,667 rows and 951 games; same columns.
 
+`load_mlb_we_table` and `load_mlb_leverage_index` were recorded again the same day, from sportsdataverse-py `613899da`:
+baseballr-data #53 rebuilt both tables with `scheduled_innings` and with extra innings kept apart from the 9th, so each
+2020 file went from 4,403 rows to 6,397.
+
 | Loaders | Release tags | What baseballr reads |
 |---|---|---|
 | `load_mlb_{expected_stats,expected_hr,batter_projection,stuff_plus,command_plus,xera,oaa,oaa_direction,catcher_framing,re24_matrix,we_table,wpa,leverage_index}` | `mlb_{hitting,pitching,fielding}_models`, `mlb_game_state` | `.rds` |

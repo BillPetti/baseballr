@@ -538,7 +538,7 @@
    "r": "load_mlb_we_table",
    "py": "load_mlb_we_table",
    "season": 2020,
-   "n_rows": 4403,
+   "n_rows": 6397,
    "columns": [
     [
      "inning_capped",
@@ -561,6 +561,10 @@
      "Int64"
     ],
     [
+     "scheduled_innings",
+     "Int64"
+    ],
+    [
      "home_win_exp",
      "Float64"
     ],
@@ -580,7 +584,7 @@
    "values": {
     "inning_capped": {
      "nulls": 0,
-     "sum": 22982.0
+     "sum": 32662.0
     },
     "half": {
      "nulls": 0,
@@ -592,15 +596,19 @@
     },
     "outs_start": {
      "nulls": 0,
-     "sum": 4750.0
+     "sum": 7006.0
     },
     "score_diff_bucket": {
      "nulls": 0,
-     "sum": -853.0
+     "sum": -1581.0
+    },
+    "scheduled_innings": {
+     "nulls": 0,
+     "sum": 53675.0
     },
     "home_win_exp": {
      "nulls": 0,
-     "sum": 2243.2314764458843
+     "sum": 3206.2759904890636
     },
     "n": {
      "nulls": 0,
@@ -608,11 +616,11 @@
     },
     "thin": {
      "nulls": 0,
-     "sum": 4099
+     "sum": 6125
     },
     "season": {
      "nulls": 0,
-     "sum": 8894060.0
+     "sum": 12921940.0
     }
    }
   },
@@ -662,7 +670,7 @@
    "r": "load_mlb_leverage_index",
    "py": "load_mlb_leverage_index",
    "season": 2020,
-   "n_rows": 4403,
+   "n_rows": 6397,
    "columns": [
     [
      "inning_capped",
@@ -685,6 +693,10 @@
      "Int64"
     ],
     [
+     "scheduled_innings",
+     "Int64"
+    ],
+    [
      "leverage_index",
      "Float64"
     ],
@@ -704,7 +716,7 @@
    "values": {
     "inning_capped": {
      "nulls": 0,
-     "sum": 22982.0
+     "sum": 32662.0
     },
     "half": {
      "nulls": 0,
@@ -716,15 +728,19 @@
     },
     "outs_start": {
      "nulls": 0,
-     "sum": 4750.0
+     "sum": 7006.0
     },
     "score_diff_bucket": {
      "nulls": 0,
-     "sum": -853.0
+     "sum": -1581.0
+    },
+    "scheduled_innings": {
+     "nulls": 0,
+     "sum": 53675.0
     },
     "leverage_index": {
      "nulls": 0,
-     "sum": 6059.862874788296
+     "sum": 8906.330787258208
     },
     "n": {
      "nulls": 0,
@@ -732,11 +748,11 @@
     },
     "thin": {
      "nulls": 0,
-     "sum": 4099
+     "sum": 6125
     },
     "season": {
      "nulls": 0,
-     "sum": 8894060.0
+     "sum": 12921940.0
     }
    }
   },
