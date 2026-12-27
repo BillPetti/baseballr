@@ -15,12 +15,12 @@ Returns a tibble of calendar entries.\tabular{lll}{
    col_name \tab types \tab description \cr
    season \tab character \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
    season_type \tab character \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN). \cr
-   season_type_label \tab character \tab  \cr
+   season_type_label \tab character \tab Name of the part of the season, such as 'Regular Season'; empty when ESPN sends the calendar as plain dates. \cr
    season_start_date \tab character \tab Date in YYYY-MM-DD format. \cr
    season_end_date \tab character \tab Date in YYYY-MM-DD format. \cr
-   label \tab character \tab  \cr
-   alternate_label \tab character \tab  \cr
-   detail \tab character \tab  \cr
+   label \tab character \tab Name of the calendar entry, such as a week; empty when ESPN sends the calendar as plain dates. \cr
+   alternate_label \tab character \tab Second name of the calendar entry; empty when ESPN sends the calendar as plain dates. \cr
+   detail \tab character \tab Dates the calendar entry covers, as text; empty when ESPN sends the calendar as plain dates. \cr
    value \tab character \tab Numeric or string value field. \cr
    start_date \tab character \tab Start date (YYYY-MM-DD). \cr
    end_date \tab character \tab End date (YYYY-MM-DD). \cr

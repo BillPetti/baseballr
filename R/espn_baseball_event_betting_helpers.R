@@ -81,31 +81,22 @@
       details         <- as.character(items[["details"]] %||% NA_character_)
       over_under      <- suppressWarnings(as.numeric(items[["overUnder"]] %||% NA_real_))
       spread          <- suppressWarnings(as.numeric(items[["spread"]] %||% NA_real_))
-      home_money_line <- suppressWarnings(as.integer(items[["homeTeamOdds.moneyLine"]] %||%
-                           items[["homeMoneyLine"]] %||% NA_integer_))
-      away_money_line <- suppressWarnings(as.integer(items[["awayTeamOdds.moneyLine"]] %||%
-                           items[["awayMoneyLine"]] %||% NA_integer_))
 
-      # Team-odds open/close -- nested under homeTeamOdds / awayTeamOdds
-      home_open  <- rep(NA_real_, n)
-      home_close <- rep(NA_real_, n)
-      away_open  <- rep(NA_real_, n)
-      away_close <- rep(NA_real_, n)
-
-      if (!is.null(items[["homeTeamOdds"]]) && is.data.frame(items[["homeTeamOdds"]])) {
-        hto <- items[["homeTeamOdds"]]
-        home_open  <- suppressWarnings(as.numeric(hto[["open.value"]] %||%
-                        hto[["openLine"]] %||% NA_real_))
-        home_close <- suppressWarnings(as.numeric(hto[["close.value"]] %||%
-                        hto[["closeLine"]] %||% NA_real_))
+      # each side's money lines sit under homeTeamOdds / awayTeamOdds
+      side_odds <- function(side, ...) {
+        value <- items[[side]]
+        for (key in c(...)) value <- if (is.data.frame(value)) value[[key]]
+        value <- value %||% rep(NA_character_, n)
+        # an even money line is printed as a word
+        value[value %in% "EVEN"] <- "100"
+        suppressWarnings(as.numeric(value))
       }
-      if (!is.null(items[["awayTeamOdds"]]) && is.data.frame(items[["awayTeamOdds"]])) {
-        ato <- items[["awayTeamOdds"]]
-        away_open  <- suppressWarnings(as.numeric(ato[["open.value"]] %||%
-                        ato[["openLine"]] %||% NA_real_))
-        away_close <- suppressWarnings(as.numeric(ato[["close.value"]] %||%
-                        ato[["closeLine"]] %||% NA_real_))
-      }
+      home_money_line <- as.integer(side_odds("homeTeamOdds", "moneyLine"))
+      away_money_line <- as.integer(side_odds("awayTeamOdds", "moneyLine"))
+      home_open  <- side_odds("homeTeamOdds", "open", "moneyLine", "american")
+      home_close <- side_odds("homeTeamOdds", "close", "moneyLine", "american")
+      away_open  <- side_odds("awayTeamOdds", "open", "moneyLine", "american")
+      away_close <- side_odds("awayTeamOdds", "close", "moneyLine", "american")
 
       odds_df <- data.frame(
         event_id             = as.character(event_id),

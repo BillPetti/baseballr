@@ -22,10 +22,20 @@ test_that("every exported load_*() and chadwick_player_lu() result supports head
     if (grepl("/mlb_officials/", url)) data.table::as.data.table(officials) else fake()
   }
   local_mocked_bindings(rds_from_url = fake_rds, csv_from_url = fake)
-  # load_lahman() has no default table, and reads parquet instead of .rds
-  local_mocked_bindings(.read_parquet_url = fake)
+  # load_lahman() and load_mlb_retrosheet() have no default table, and read
+  # parquet instead of .rds. load_mlb_team_ids() picks columns of Lahman's teams.
+  local_mocked_bindings(.read_parquet_url = function(url) {
+    if (!grepl("/mlb_lahman/teams[.]parquet$", url)) return(fake())
+    data.frame(
+      year_id = 2016:2025, lg_id = "NL", team_id = "LAN", franch_id = "LAD",
+      name = "Los Angeles Dodgers", team_id_br = "LAD", team_id_retro = "LAN"
+    )
+  })
   local_mocked_bindings(check_installed = function(...) invisible(NULL), .package = "rlang")
-  args <- list(load_lahman = list("batting"))
+  args <- list(
+    load_lahman = list("batting"), load_mlb_retrosheet = list("game_logs"),
+    load_mlb_savant_leaderboard = list("expected_stats")
+  )
 
   fns <- c(grep("^load_", getNamespaceExports("baseballr"), value = TRUE),
            "chadwick_player_lu")

@@ -17,13 +17,17 @@ forward compatibility. Proxy configuration should use
 \value{
 A single \code{baseballr_data} tibble with one row per coach.\tabular{lll}{
    col_name \tab types \tab description \cr
-   coach_id \tab character \tab  \cr
-   first_name \tab character \tab Player's first name. \cr
-   last_name \tab character \tab Player's last name. \cr
-   full_name \tab character \tab Player's full name. \cr
-   experience \tab integer \tab Years of professional experience. \cr
-   team_id \tab character \tab Unique team identifier. \cr
+   coach_id \tab character \tab Unique coach identifier (ESPN). \cr
+   first_name \tab character \tab Coach's first name. \cr
+   last_name \tab character \tab Coach's last name. \cr
+   full_name \tab character \tab Coach's full name. \cr
+   experience \tab integer \tab Years of experience. \cr
+   team_id \tab character \tab ESPN team id (NA if ESPN gives the coach no team). \cr
 }
+
+
+ESPN lists coaches as links only, so this makes one request per coach
+(about 30).
 }
 \description{
 \strong{Get ESPN MLB Coaches}

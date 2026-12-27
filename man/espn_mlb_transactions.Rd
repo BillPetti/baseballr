@@ -20,15 +20,15 @@ forward compatibility. Proxy configuration should use
 \value{
 A \code{baseballr_data} tibble with one row per transaction:\tabular{lll}{
    col_name \tab types \tab description \cr
-   transaction_id \tab character \tab  \cr
-   date \tab character \tab Date in YYYY-MM-DD format. \cr
-   type \tab character \tab Record type / category. \cr
-   description \tab character \tab Long-form description text. \cr
+   transaction_id \tab character \tab ESPN identifier of the transaction; empty when ESPN does not send it. \cr
+   date \tab character \tab Date of the transaction (ISO 8601). \cr
+   type \tab character \tab Kind of transaction; empty when ESPN does not send it. \cr
+   description \tab character \tab The transaction as text, such as 'Agreed to terms with RHP Trevor Williams on a two-year contract.' \cr
    team_id \tab character \tab Unique team identifier. \cr
-   athlete_id \tab character \tab Unique athlete identifier (ESPN). \cr
-   athlete_name \tab character \tab Athlete display name (ESPN). \cr
-   from_team_id \tab character \tab  \cr
-   to_team_id \tab character \tab  \cr
+   athlete_id \tab character \tab ESPN identifier of the player; empty when ESPN does not send it. \cr
+   athlete_name \tab character \tab Name of the player; empty when ESPN does not send it. \cr
+   from_team_id \tab character \tab ESPN identifier of the team the player leaves; empty when ESPN does not send it. \cr
+   to_team_id \tab character \tab ESPN identifier of the team the player joins; empty when ESPN does not send it. \cr
 }
 }
 \description{

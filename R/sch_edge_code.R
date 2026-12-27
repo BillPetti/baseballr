@@ -2,7 +2,7 @@
 #'
 #' @description This function allows you to classify individual pitches based on the various categories from the Edge% metric. The dataframe passed to the function must include the batter's handedness, the px and pz coordinates from the PITCHf/x system (or Statcast's plate_x and plate_z, which are used when px / pz are absent), and the batter's height.
 #' @param df A dataframe that, at a minimum, includes the following columns: batter height (b_height), the batter's handedness (stand), vertical location of the pitch (pz), and then horizontal location of the pitch (pz)
-#' @param height_var_name The name of the variable in the data set that includes the batter's height. Defaults to b_height which assumes an height + inch format. If the variable name is "Height" it assumes the variable is already converted to inches (as is the case in some databases)
+#' @param height_var_name The name of the variable in the data set that includes the batter's height. Defaults to b_height, which holds feet and inches as text: `"6-2"`, or `"6' 2\""` as [mlb_people()] returns it. If the variable name is "Height" it assumes the variable is already converted to inches (as is the case in some databases)
 #' @return Returns a tibble with the additional edge columns necessary for calculations. 
 #' @importFrom dplyr filter bind_rows
 #' @export
@@ -20,10 +20,7 @@ edge_code <- function(df, height_var_name = "b_height") {
   if (height_var_name == "b_height") {
     if (is.factor(df$px)) {df$px <- as.numeric(levels(df$px))[df$px]}
     if (is.factor(df$pz)) {df$pz <- as.numeric(levels(df$pz))[df$pz]}
-    if (is.factor(df$b_height)) {df$b_height <- as.numeric(levels(df$b_height))[df$b_height]}
-    f <- as.numeric(lapply(strsplit(df$b_height, "-"), function(x) x[1])) * 12
-    i <- as.numeric(lapply(strsplit(df$b_height, "-"), function(x) x[2]))
-    df$b_height_inch <- f+i
+    df$b_height_inch <- .height_to_inches(df$b_height)
     df$called_pitch <- ifelse(grepl("Called|Ball", df$des2, ignore.case = TRUE), 1, 0)
     df$called_strike <- ifelse(grepl("Called", df$des2, ignore.case = TRUE), 1, 0)
     df$swing <- ifelse(grepl("Swinging|Foul|In play", df$des2, ignore.case = TRUE), 1, 0)
@@ -78,4 +75,22 @@ edge_code <- function(df, height_var_name = "b_height") {
     df_combined$OutOfZone <- with(df_combined, ifelse(location == "Out of Zone", 1, 0))
     return(df_combined)
   }
+}
+
+# Feet and inches as text ("6-2", "6' 2\"") to inches. A height that is not in
+# either form is NA, with a warning: every edge depends on the height.
+#' @keywords internal
+#' @noRd
+.height_to_inches <- function(height) {
+  height <- as.character(height)
+  pattern <- "^\\s*([0-9]+)\\s*[-']\\s*([0-9]+(\\.[0-9]+)?)\\s*\"?\\s*$"
+  ok <- grepl(pattern, height)
+  bad <- unique(height[!ok & !is.na(height)])
+  if (length(bad) > 0L) {
+    cli::cli_warn("{.arg b_height} must be feet and inches, such as {.val 6-2}: can't read {.val {bad}}.")
+  }
+  inches <- rep(NA_real_, length(height))
+  inches[ok] <- as.numeric(sub(pattern, "\\1", height[ok])) * 12 +
+    as.numeric(sub(pattern, "\\2", height[ok]))
+  inches
 }

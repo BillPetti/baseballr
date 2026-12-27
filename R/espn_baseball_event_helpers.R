@@ -74,7 +74,8 @@
         n <- nrow(items)
 
         sequence_number <- as.character(items[["sequenceNumber"]] %||% NA_character_)
-        play_id         <- as.character(items[["playId"]] %||% NA_character_)
+        # ESPN names the play by its link
+        play_id         <- .espn_ref_id(items[["play"]][["$ref"]] %||% rep(NA_character_, n), "plays")
 
         # period -- nested under period.number or period block
         period <- rep(NA_integer_, n)
@@ -257,6 +258,10 @@
         full_name    <- as.character(items[["fullName"]] %||% NA_character_)
         display_name <- as.character(items[["displayName"]] %||% NA_character_)
       }
+      # the officials feed sends the first and last names, not the full one
+      if (all(is.na(full_name))) {
+        full_name <- .espn_full_name(items[["firstName"]], items[["lastName"]])
+      }
 
       # Position -- may be nested under "position" sub-object
       position_id   <- rep(NA_character_, n)
@@ -381,6 +386,8 @@
         } else {
           names_col <- as.character(names_raw)
         }
+      } else if (is.data.frame(items[["media"]])) {
+        names_col <- as.character(items[["media"]][["name"]] %||% NA_character_)
       }
 
       # type -- nested under "type" sub-object
@@ -662,7 +669,8 @@
         official_id   = as.character(raw[["id"]] %||% NA_character_),
         first_name    = as.character(raw[["firstName"]] %||% NA_character_),
         last_name     = as.character(raw[["lastName"]] %||% NA_character_),
-        full_name     = as.character(raw[["fullName"]] %||% NA_character_),
+        full_name     = as.character(raw[["fullName"]] %||%
+                                       .espn_full_name(raw[["firstName"]], raw[["lastName"]])),
         display_name  = as.character(raw[["displayName"]] %||% NA_character_),
         position_id   = pos_id,
         position_name = pos_name,

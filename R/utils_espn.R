@@ -56,6 +56,12 @@ NULL
 #' @return An [httr2::response] object.
 .retry_request <- function(url, params = list(), headers = NULL, timeout = 60,
                            proxy = NULL) {
+  httr2::req_perform(.build_request(url, params, headers, timeout, proxy))
+}
+
+# The request .retry_request() performs, for .espn_perform_parallel().
+.build_request <- function(url, params = list(), headers = NULL, timeout = 60,
+                           proxy = NULL) {
   req <- httr2::request(url)
   if (length(params) > 0) {
     req <- req |> httr2::req_url_query(!!!params)
@@ -76,8 +82,7 @@ NULL
   req |>
     httr2::req_timeout(timeout) |>
     httr2::req_retry(max_tries = 3) |>
-    httr2::req_error(is_error = function(resp) FALSE) |>
-    httr2::req_perform()
+    httr2::req_error(is_error = function(resp) FALSE)
 }
 
 #' Extract an httr2 response body as UTF-8 text

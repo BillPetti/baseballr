@@ -244,6 +244,31 @@
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
+  "http://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/coaches/192?lang=en&region=us": {
+    "file": "0200.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "http://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/coaches/257?lang=en&region=us": {
+    "file": "0199.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "http://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/coaches/290?lang=en&region=us": {
+    "file": "0196.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "http://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/coaches/346?lang=en&region=us": {
+    "file": "0198.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "http://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/coaches/413?lang=en&region=us": {
+    "file": "0197.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
   "http://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/teams/20?lang=en&region=us": {
     "file": "0087.gz",
     "status": 200,
@@ -269,6 +294,11 @@
     "status": 200,
     "type": "application/json;charset=UTF-8"
   },
+  "http://statsapi.mlb.com/api/v1/people/605151/stats/game/531368": {
+    "file": "0155.gz",
+    "status": 200,
+    "type": "application/json;charset=UTF-8"
+  },
   "http://statsapi.mlb.com/api/v1/people/?personIds=502671": {
     "file": "0152.gz",
     "status": 200,
@@ -276,11 +306,6 @@
   },
   "http://statsapi.mlb.com/api/v1/people/?personIds=502671%2C605151": {
     "file": "0153.gz",
-    "status": 200,
-    "type": "application/json;charset=UTF-8"
-  },
-  "http://statsapi.mlb.com/api/v1/people/605151/stats/game/531368": {
-    "file": "0155.gz",
     "status": 200,
     "type": "application/json;charset=UTF-8"
   },
@@ -539,6 +564,16 @@
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons/2023?lang=en&region=us": {
+    "file": "0213.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons/2024?lang=en&region=us": {
+    "file": "0212.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
   "https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons/2025": {
     "file": "0030.gz",
     "status": 200,
@@ -604,58 +639,53 @@
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
-  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons?limit=200": {
-    "file": "0034.gz",
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons/2025?lang=en&region=us": {
+    "file": "0211.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
-  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/venues?limit=100&page=1": {
-    "file": "0041.gz",
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons/2026?lang=en&region=us": {
+    "file": "0210.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
-  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/venues?limit=100&page=10": {
-    "file": "0050.gz",
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons/2027?lang=en&region=us": {
+    "file": "0209.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
-  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/venues?limit=100&page=2": {
-    "file": "0042.gz",
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons?limit=1000&page=1": {
+    "file": "0208.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
-  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/venues?limit=100&page=3": {
-    "file": "0043.gz",
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/venues/247?lang=en&region=us": {
+    "file": "0215.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
-  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/venues?limit=100&page=4": {
-    "file": "0044.gz",
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/venues/477?lang=en&region=us": {
+    "file": "0216.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
-  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/venues?limit=100&page=5": {
-    "file": "0045.gz",
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/venues/496?lang=en&region=us": {
+    "file": "0217.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
-  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/venues?limit=100&page=6": {
-    "file": "0046.gz",
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/venues/540?lang=en&region=us": {
+    "file": "0218.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
-  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/venues?limit=100&page=7": {
-    "file": "0047.gz",
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/venues/557?lang=en&region=us": {
+    "file": "0219.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
-  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/venues?limit=100&page=8": {
-    "file": "0048.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8"
-  },
-  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/venues?limit=100&page=9": {
-    "file": "0049.gz",
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/venues?limit=1000&page=1": {
+    "file": "0214.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
@@ -664,8 +694,8 @@
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
-  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/athletes/33192/awards": {
-    "file": "0105.gz",
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/athletes/33192/awards?limit=1000": {
+    "file": "0201.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
@@ -809,43 +839,118 @@
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2023?lang=en&region=us": {
+    "file": "0255.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
   "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024": {
     "file": "0123.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
-  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes/33192/eventlog": {
-    "file": "0108.gz",
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes/1?lang=en&region=us": {
+    "file": "0221.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
-  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes/33192/eventlog?lang=en&region=us": {
-    "file": "0109.gz",
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes/2?lang=en&region=us": {
+    "file": "0222.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
-  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes?limit=100&page=1": {
-    "file": "0061.gz",
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes/31668?lang=en&region=us": {
+    "file": "0233.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
-  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes?limit=100&page=2": {
-    "file": "0062.gz",
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes/32801?lang=en&region=us": {
+    "file": "0234.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
-  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes?limit=100&page=3": {
-    "file": "0063.gz",
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes/33192/eventlog?lang=en&region=us&limit=1000": {
+    "file": "0207.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
-  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes?limit=100&page=4": {
-    "file": "0064.gz",
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes/33192/eventlog?limit=1000": {
+    "file": "0206.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
-  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes?limit=100&page=5": {
-    "file": "0065.gz",
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes/33192?lang=en&region=us": {
+    "file": "0228.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes/33675?lang=en&region=us": {
+    "file": "0235.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes/35002?lang=en&region=us": {
+    "file": "0227.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes/36018?lang=en&region=us": {
+    "file": "0238.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes/36084?lang=en&region=us": {
+    "file": "0231.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes/36969?lang=en&region=us": {
+    "file": "0232.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes/39572?lang=en&region=us": {
+    "file": "0229.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes/39832?lang=en&region=us": {
+    "file": "0230.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes/3?lang=en&region=us": {
+    "file": "0223.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes/40926?lang=en&region=us": {
+    "file": "0236.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes/42403?lang=en&region=us": {
+    "file": "0226.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes/42404?lang=en&region=us": {
+    "file": "0237.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes/4?lang=en&region=us": {
+    "file": "0224.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes/5?lang=en&region=us": {
+    "file": "0225.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/athletes?limit=1000&page=1": {
+    "file": "0220.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
@@ -881,6 +986,61 @@
   },
   "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/teams/10?lang=en&region=us": {
     "file": "0137.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/teams/11?lang=en&region=us": {
+    "file": "0247.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/teams/14?lang=en&region=us": {
+    "file": "0240.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/teams/15?lang=en&region=us": {
+    "file": "0244.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/teams/18?lang=en&region=us": {
+    "file": "0249.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/teams/19?lang=en&region=us": {
+    "file": "0242.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/teams/1?lang=en&region=us": {
+    "file": "0243.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/teams/28?lang=en&region=us": {
+    "file": "0241.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/teams/29?lang=en&region=us": {
+    "file": "0248.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/teams/5?lang=en&region=us": {
+    "file": "0245.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/teams/7?lang=en&region=us": {
+    "file": "0239.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024/teams/8?lang=en&region=us": {
+    "file": "0246.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
@@ -954,18 +1114,78 @@
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
-  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons?limit=200": {
-    "file": "0129.gz",
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2024?lang=en&region=us": {
+    "file": "0254.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
-  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/venues?limit=100&page=1": {
-    "file": "0141.gz",
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2025/awards/397?lang=en&region=us": {
+    "file": "0205.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },
-  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/venues?limit=100&page=2": {
-    "file": "0142.gz",
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2025/awards/61?lang=en&region=us": {
+    "file": "0202.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2025/awards/63?lang=en&region=us": {
+    "file": "0203.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2025/awards/70?lang=en&region=us": {
+    "file": "0204.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2025?lang=en&region=us": {
+    "file": "0253.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2026?lang=en&region=us": {
+    "file": "0252.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2027?lang=en&region=us": {
+    "file": "0251.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons?limit=1000&page=1": {
+    "file": "0250.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/venues/1?lang=en&region=us": {
+    "file": "0257.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/venues/2?lang=en&region=us": {
+    "file": "0258.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/venues/3?lang=en&region=us": {
+    "file": "0259.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/venues/4?lang=en&region=us": {
+    "file": "0260.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/venues/5?lang=en&region=us": {
+    "file": "0261.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8"
+  },
+  "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/venues?limit=1000&page=1": {
+    "file": "0256.gz",
     "status": 200,
     "type": "application/json;charset=utf-8"
   },

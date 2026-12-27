@@ -1,7 +1,7 @@
 # Loader for the Lahman Baseball Database, published as one parquet file per
 # table to the sportsdataverse-data release tag mlb_lahman. sportsdataverse-py's
 # load_mlb_lahman_*() functions read the same files. The release has no .rds or
-# .csv, so this is the one loader that needs the arrow package (in Suggests).
+# .csv, so this loader needs the arrow package (in Suggests).
 
 .lahman_tables <- c(
   "people", "teams", "teams_franchises", "teams_half", "parks", "home_games",

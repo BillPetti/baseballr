@@ -15,11 +15,16 @@ forward compatibility. Proxy configuration should use
 A single \code{baseballr_data} tibble with one row per season.\tabular{lll}{
    col_name \tab types \tab description \cr
    season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-   start_date \tab character \tab Start date (YYYY-MM-DD). \cr
-   end_date \tab character \tab End date (YYYY-MM-DD). \cr
+   start_date \tab character \tab First day (ISO 8601, UTC). \cr
+   end_date \tab character \tab Last day (ISO 8601, UTC). \cr
    display_name \tab character \tab Display name. \cr
-   season_type_count \tab integer \tab  \cr
+   season_type_count \tab integer \tab Number of parts the season has, such as preseason and regular season. \cr
+   ref_url \tab character \tab ESPN link to the season. \cr
 }
+
+
+ESPN lists seasons as links only, so this makes one request per season, ten
+at a time (152 for MLB: about a second).
 }
 \description{
 \strong{Get ESPN College Baseball Seasons}

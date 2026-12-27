@@ -19,35 +19,46 @@ baseball season.}
 \item{...}{Additional arguments; currently unused.}
 }
 \value{
-A single tibble with one row per game. Column names reflect the
-stat labels returned by ESPN and will vary by season and player.\tabular{lll}{
+A single tibble with one row per game, newest first.\tabular{lll}{
    col_name \tab types \tab description \cr
-   id \tab character \tab Identifier. \cr
-   at_vs \tab character \tab At vs. \cr
-   game_date \tab character \tab Game date (YYYY-MM-DD). \cr
-   score \tab character \tab Score. \cr
-   home_team_id \tab character \tab Unique ESPN team identifier. \cr
-   away_team_id \tab character \tab Unique ESPN team identifier. \cr
-   home_team_score \tab character \tab Home team score. \cr
-   away_team_score \tab character \tab Away team score. \cr
-   game_result \tab character \tab Game result (W/L). \cr
-   league_name \tab character \tab League name. \cr
-   league_abbreviation \tab character \tab League abbreviation. \cr
-   league_short_name \tab character \tab League short name. \cr
-   event_note \tab character \tab Event note. \cr
-   team_id \tab character \tab Unique ESPN team identifier. \cr
-   team_uid \tab character \tab ESPN universal team identifier (UID). \cr
-   team_abbreviation \tab character \tab Short team abbreviation (e.g. 'NYY'). \cr
-   team_logo \tab character \tab Team logo. \cr
-   team_is_all_star \tab character \tab Team is all star. \cr
-   opponent_id \tab character \tab Opponent team identifier. \cr
-   opponent_uid \tab character \tab ESPN UID. \cr
-   opponent_display_name \tab character \tab Display name. \cr
-   opponent_abbreviation \tab character \tab Opponent abbreviation. \cr
-   opponent_logo \tab character \tab Opponent logo. \cr
-   event_id \tab character \tab Unique ESPN event/game identifier. \cr
-   week \tab character \tab Week. \cr
+   id \tab character \tab ESPN event identifier of the game. \cr
+   at_vs \tab character \tab 'vs' for a home game, '@' for a road game. \cr
+   game_date \tab character \tab Start of the game (ISO 8601, UTC). \cr
+   score \tab character \tab Final score, the winner's runs first. \cr
+   home_team_id \tab character \tab ESPN identifier of the home team. \cr
+   away_team_id \tab character \tab ESPN identifier of the away team. \cr
+   home_team_score \tab character \tab Runs scored by the home team. \cr
+   away_team_score \tab character \tab Runs scored by the away team. \cr
+   game_result \tab character \tab Result for the player's team ('W' or 'L'). \cr
+   league_name \tab character \tab Name of the league. \cr
+   league_abbreviation \tab character \tab Abbreviation of the league. \cr
+   league_short_name \tab character \tab Short name of the league. \cr
+   event_note \tab character \tab Note on the game, such as 'World Series - Game 5'. \cr
+   team_id \tab character \tab ESPN identifier of the player's team. \cr
+   team_uid \tab character \tab ESPN universal identifier (UID) of the player's team. \cr
+   team_abbreviation \tab character \tab Abbreviation of the player's team (e.g. 'NYY'). \cr
+   team_logo \tab character \tab Logo URL of the player's team. \cr
+   team_is_all_star \tab character \tab Whether the player's team is an All-Star team. \cr
+   opponent_id \tab character \tab ESPN identifier of the opponent. \cr
+   opponent_uid \tab character \tab ESPN universal identifier (UID) of the opponent. \cr
+   opponent_display_name \tab character \tab Name of the opponent. \cr
+   opponent_abbreviation \tab character \tab Abbreviation of the opponent. \cr
+   opponent_logo \tab character \tab Logo URL of the opponent. \cr
+   opponent_logo_dark \tab character \tab Logo URL of the opponent, for dark backgrounds. \cr
+   event_id \tab character \tab ESPN event identifier of the game, the same as \code{id}. \cr
+   week \tab character \tab Week of the season; empty for baseball. \cr
+   season_type_name \tab character \tab Part of the season, such as '2024 Regular Season'. \cr
 }
+
+
+plus one numeric column per statistic ESPN lists for the player, such as
+\code{at_bats}, \code{hits}, \code{home_runs}, \code{rbi} and \code{ops} for a hitter, or \code{innings},
+\code{strikeouts} and \code{era} for a pitcher. \code{innings} keeps baseball's notation:
+\code{6.2} is six innings and two outs.
+A pitcher's decisions are text: \code{wins_losses} ('W(1-0)') and
+\code{saves_blown_saves_holds} ('HLD(2)').
+Rates such as \code{avg} and \code{ops} are the player's season to date, not the
+game's.
 }
 \description{
 \strong{Get ESPN College Baseball Athlete Gamelog}

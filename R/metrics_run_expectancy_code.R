@@ -68,7 +68,7 @@ run_expectancy_code <- function(df, level = "plate appearance"){
     dplyr::arrange(.data$game_pk, .data$at_bat_number, .data$pitch_number) |>
     dplyr::group_by(.data$game_pk) |>
     dplyr::mutate(
-      final_pitch_game = ifelse(.data$pitch_number == max(.data$pitch_number), 1, 0)) |>
+      final_pitch_game = ifelse(dplyr::row_number() == dplyr::n(), 1, 0)) |>
     dplyr::ungroup() |>
     dplyr::group_by(.data$game_pk, .data$at_bat_number, .data$inning_topbot) |>
     dplyr::mutate(
@@ -82,17 +82,24 @@ run_expectancy_code <- function(df, level = "plate appearance"){
       runs_scored_on_pitch = ifelse(.data$events == "home_run", .data$runs_scored_on_pitch + 1, .data$runs_scored_on_pitch), 
       bat_score_after = .data$bat_score + .data$runs_scored_on_pitch) |>
     dplyr::arrange(.data$game_pk, .data$at_bat_number, .data$pitch_number) |>
+    dplyr::group_by(.data$game_pk, .data$inning, .data$inning_topbot) |>
     dplyr::mutate(
-      final_pitch_inning = ifelse(.data$final_pitch_at_bat == 1 & .data$inning_topbot != lead(.data$inning_topbot), 1, 0), 
-      final_pitch_inning = ifelse(is.na(.data$final_pitch_inning), 1, .data$final_pitch_inning))
-  
+      final_pitch_inning = ifelse(dplyr::row_number() == dplyr::n(), 1, 0)) |>
+    dplyr::ungroup()
+
+  # `bat_score` is the score before a pitch, so the runs of a half-inning's
+  # last play are only in the score after it. Statcast gives that score; without
+  # the column it is `bat_score_after`, which is NA for a pitch with no event.
+  score_after <- if ("post_bat_score" %in% names(df)) "post_bat_score" else "bat_score_after"
+
   if (level == "plate appearance") {
     
     df <- df |>
       dplyr::group_by(.data$game_pk, .data$inning, .data$inning_topbot) |>
       dplyr::mutate(
         bat_score_start_inning = min(.data$bat_score),
-        bat_score_end_inning = max(.data$bat_score), 
+        bat_score_end_inning = max(
+          .data$bat_score, dplyr::coalesce(.data[[score_after]], .data$bat_score)),
         cum_runs_in_inning = cumsum(.data$runs_scored_on_pitch), 
         runs_to_end_inning = .data$bat_score_end_inning - .data$bat_score) |>
       dplyr::ungroup() |>
@@ -128,7 +135,8 @@ run_expectancy_code <- function(df, level = "plate appearance"){
       dplyr::group_by(.data$game_pk, .data$inning, .data$inning_topbot) |>
       dplyr::mutate(
         bat_score_start_inning = min(.data$bat_score),
-        bat_score_end_inning = max(.data$bat_score),
+        bat_score_end_inning = max(
+          .data$bat_score, dplyr::coalesce(.data[[score_after]], .data$bat_score)),
         cum_runs_in_inning = cumsum(.data$runs_scored_on_pitch),
         runs_to_end_inning = .data$bat_score_end_inning - .data$bat_score) |>
       dplyr::ungroup() |>

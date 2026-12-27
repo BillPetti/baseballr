@@ -54,6 +54,48 @@ test_that("run_expectancy_code() scores an unseen next state NA, not 0", {
   expect_false(anyNA(lw$linear_weights_above_average))
 })
 
+test_that("run_expectancy_code() marks the last pitch of each game and half-inning", {
+  skip_on_cran()
+  # Built by data-raw/statcast_final_pitches_fixture.R from the published pitches.
+  df <- readRDS(test_path("fixtures", "statcast_final_pitches.rds"))
+  o <- df[order(df$game_pk, df$at_bat_number, df$pitch_number), ]
+  half <- paste(o$game_pk, o$inning, o$inning_topbot)
+  # the cases that went wrong: games that end in the top of the 9th, each
+  # followed by the top of another game's 1st, and none on its longest at-bat
+  last <- o[!duplicated(o$game_pk, fromLast = TRUE), ]
+  expect_identical(last$inning_topbot, c("Top", "Top", "Bot"))
+  expect_true(all(last$pitch_number < tapply(o$pitch_number, o$game_pk, max)))
+
+  pitch <- run_expectancy_code(df, level = "pitch")
+  pitch <- pitch[order(pitch$game_pk, pitch$at_bat_number, pitch$pitch_number), ]
+  expect_identical(pitch$final_pitch_game, as.numeric(!duplicated(o$game_pk, fromLast = TRUE)))
+  expect_identical(pitch$final_pitch_inning, as.numeric(!duplicated(half, fromLast = TRUE)))
+
+  pa <- run_expectancy_code(df, level = "plate appearance")
+  expect_equal(sum(pa$final_pitch_game), 3)
+  expect_equal(sum(pa$final_pitch_inning), length(unique(half)))
+})
+
+test_that("run_expectancy_code() counts runs that score on a half-inning's last play", {
+  skip_on_cran()
+  # Built by data-raw/statcast_last_play_runs_fixture.R from the published pitches.
+  df <- readRDS(test_path("fixtures", "statcast_last_play_runs.rds"))
+  key <- function(d) paste(d$inning, d$inning_topbot)
+  scored <- tapply(df$post_bat_score, key(df), max) - tapply(df$bat_score, key(df), min)
+  before_last <- tapply(df$bat_score, key(df), max) - tapply(df$bat_score, key(df), min)
+  expect_setequal(names(which(scored > before_last)), c("6 Top", "6 Bot", "10 Bot"))
+
+  # without post_bat_score, the play descriptions give the same runs
+  for (input in list(df, df[setdiff(names(df), "post_bat_score")])) {
+    for (level in c("pitch", "plate appearance")) {
+      out <- run_expectancy_code(input, level = level)
+      runs <- tapply(out$bat_score_end_inning - out$bat_score_start_inning, key(out), max)
+      expect_equal(runs[names(scored)], scored)
+      expect_equal(out$runs_to_end_inning, out$bat_score_end_inning - out$bat_score)
+    }
+  }
+})
+
 test_that("run_expectancy_table() returns a base-out state table", {
   skip_on_cran()
   df <- run_expectancy_code(statcast_game(), level = "plate appearance")
@@ -91,6 +133,39 @@ test_that("edge_code() labels pitch locations", {
   expect_equal(sum(ec$swing > 0), sum(df$description %in% c(
     "swinging_strike", "swinging_strike_blocked", "foul", "foul_tip", "foul_bunt", "hit_into_play"
   )))
+})
+
+test_that("edge_code() reads the heights mlb_people() returns", {
+  skip_on_cran()
+  df <- statcast_game()
+  # each batter's height as MLB's feed for this game (744875) gives it
+  heights <- c(
+    `457705` = "5' 10\"", `545121` = "5' 11\"", `572191` = "6' 4\"",
+    `592696` = "6' 0\"", `608841` = "6' 4\"", `642133` = "6' 3\"", `645302` = "6' 0\"",
+    `656180` = "6' 4\"", `656582` = "5' 11\"", `657041` = "5' 11\"",
+    `658668` = "6' 1\"", `660688` = "5' 11\"", `663647` = "5' 11\"",
+    `665833` = "6' 7\"", `668804` = "6' 2\"", `669261` = "6' 1\"", `675961` = "6' 1\"",
+    `680779` = "5' 11\"", `682928` = "6' 0\"", `702358` = "6' 2\""
+  )
+  df$b_height <- unname(heights[as.character(df$batter)])
+  dashed <- df
+  dashed$b_height <- sub("' ", "-", sub('"', "", df$b_height, fixed = TRUE), fixed = TRUE)
+  ec <- expect_no_warning(edge_code(df))
+  expect_false(anyNA(ec$b_height_inch))
+  expect_identical(range(ec$b_height_inch), c(70, 79))
+  expect_false(anyNA(ec$location[!is.na(ec$px) & !is.na(ec$pz)]))
+  same <- setdiff(colnames(ec), "b_height")
+  expect_identical(ec[same], edge_code(dashed)[same])
+  df$b_height <- factor(df$b_height)
+  expect_identical(edge_code(df)[same], ec[same])
+})
+
+test_that("edge_code() warns about a height it can't read", {
+  skip_on_cran()
+  df <- statcast_game()
+  df$b_height <- "74"
+  expect_warning(ec <- edge_code(df), "74")
+  expect_true(all(is.na(ec$b_height_inch)))
 })
 
 test_that("ggspraychart() builds a ggplot from batted balls", {

@@ -15,12 +15,12 @@ espn_mlb_game_officials(event_id, ...)
 A tibble with one row per official assigned to the game.\tabular{lll}{
    col_name \tab types \tab description \cr
    event_id \tab character \tab Unique event / game identifier (ESPN). \cr
-   official_id \tab character \tab Unique official / referee identifier. \cr
-   full_name \tab character \tab Player's full name. \cr
+   official_id \tab character \tab ESPN identifier of the official; empty when ESPN does not send it. \cr
+   full_name \tab character \tab Official's full name. \cr
    display_name \tab character \tab Display name. \cr
    position_id \tab character \tab Unique position identifier. \cr
-   position_name \tab character \tab Listed roster position (e.g. 'Pitcher', 'Shortstop', 'Catcher'). \cr
-   position_type \tab character \tab  \cr
+   position_name \tab character \tab Official's position, such as 'Home Plate Umpire'. \cr
+   position_type \tab character \tab Type of the official's position; empty when ESPN does not send it. \cr
    order \tab integer \tab Display order within the result set. \cr
 }
 }

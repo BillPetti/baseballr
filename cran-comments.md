@@ -7,13 +7,13 @@ renamed.
   Suggests/Enhances imported in NAMESPACE: 'stats'": `stats` moves from
   `Suggests` to `Imports`.
 
-* **New loaders (24).** All read public GitHub release assets.
+* **New loaders (28).** All read public GitHub release assets.
   - League, division and conference memberships by season:
     `load_mlb_groups()`, `load_mlb_group_seasons()`,
     `load_mlb_group_aliases()`, `load_mlb_team_group_seasons()` and their
     four `load_ncaa_baseball_*()` twins.
-  - MLB: `load_mlb_park_dimensions()`, `load_mlb_team_aliases()`,
-    `load_mlb_pbp()`, `load_mlb_pitches()`, `load_mlb_runners()`,
+  - MLB: `load_mlb_park_dimensions()`, `load_mlb_park_outlines()`,
+    `load_mlb_team_aliases()`, `load_mlb_pbp()`, `load_mlb_pitches()`, `load_mlb_runners()`,
     `load_mlb_schedule()`, `load_mlb_statcast()`,
     `load_mlb_leverage_index()` and `load_mlb_oaa_direction()`.
   - NCAA baseball box scores, line scores and rosters:
@@ -23,6 +23,11 @@ renamed.
     `load_ncaa_baseball_team_stats()` and `load_ncaa_baseball_rosters()`.
   - `load_lahman()`: the tables of the Lahman Baseball Database. The data is
     downloaded, not bundled; its own license (CC BY-SA 3.0) is in the help page.
+  - `load_mlb_team_ids()`: team ids by season, adapted from the Lahman teams
+    table when it is called, under the same license.
+  - `load_mlb_retrosheet()`: Retrosheet tables, downloaded, not bundled.
+    Retrosheet's required notice is in the help page.
+  - `load_mlb_savant_leaderboard()`: Baseball Savant leaderboards by season.
   - `load_ncaa_baseball_teams()` gains a `seasons` argument; its default
     (`seasons = NULL`) returns the same all-years lookup as before.
 
@@ -30,6 +35,9 @@ renamed.
   `season_type = "regular"` (default) or `"postseason"`; the MLB model-table
   and release loaders now error on unused `...` arguments instead of
   ignoring them.
+
+* **New function.** `statcast_spin_direction_comparison()`: the spin directions
+  of two pitches compared for each pitcher, from a public release asset.
 
 * **New function.** `mlb_game_story()`: how the winner won an MLB game, in
   runs (starters' and bullpens' runs saved, the decisive plate appearance,
@@ -41,7 +49,8 @@ renamed.
     `re24`) `NA` when the next base-out state has no row in the
     run-expectancy table; it scored that state 0. An event with no next state
     in its half-inning still scores 0, and `linear_weights_savant()` leaves
-    the `NA` events out of its means.
+    the `NA` events out of its means. It also counts the runs that score on a
+    half-inning's last play, which raises run expectancies by about 0.01.
   - `mlb_pbp()` and `mlb_pbp_diff()` fill `last.pitch.of.ab` for every at-bat
     that has a pitch; about one at-bat in five was `NA`. `mlb_pbp_diff()` keeps
     each event and base runner in its own at-bat, in order, and returns the
@@ -113,8 +122,20 @@ renamed.
     back shorter than its rows (one holding arrow vectors, read without the
     arrow package) is left out with one warning naming the file, instead of
     being returned as an empty frame.
+  - Five FanGraphs leaderboard functions send a range of seasons in the right
+    order, `run_expectancy_code()` marks the last pitch of each game and
+    half-inning correctly, and `edge_code()` reads heights such as `6' 2"`.
   - `tail()` works on returned tibbles: their class vector no longer lists
     `data.table`.
+  - ESPN play-by-play gives the away team its own record and keeps all five
+    listed athletes; `espn_mlb_wp()` returns an empty data frame instead of a
+    raw list when a game has no win probability; `season_type` is matched in
+    any case; the coach, venue and season catalogs return ids again.
+  - The ESPN player game log, splits, overview, season statistics, statistics
+    log and award functions, the team roster and schedule, and the game odds,
+    officials and broadcasts return values where they returned blank columns.
+    Splits, season statistics and the statistics log have new column names,
+    listed in `NEWS.md`; the event logs return the whole season.
 
 * **Documentation.** Examples on 45 ESPN help pages use ids ESPN still
   serves. 47 ESPN help pages and `mlb_player_game_stats_current()` gain an

@@ -174,10 +174,13 @@ espn_mlb_game_all <- function(game_id) {
 #'    |alternative_type_type |character |Alternative type type. |
 #'    |on_first_athlete_id |character |Athlete id of the runner on first base. |
 #'    |on_second_athlete_id |character |Athlete id of the runner on second base. |
+#'    |on_third_athlete_id |character |Athlete id of the runner on third base (column absent when no play had one). |
 #'    |play_id |character |Play id. |
-#'    |athlete_id_1 |integer |Primary participating athlete id (batter). |
-#'    |athlete_id_2 |integer |Second participating athlete id (pitcher). |
-#'    |athlete_id_3 |integer |Third participating athlete id (fielder). |
+#'    |athlete_id_1 |integer |First athlete ESPN lists on the play: the pitcher. |
+#'    |athlete_id_2 |integer |Second athlete listed: the batter, or a runner when the play has no batter. |
+#'    |athlete_id_3 |integer |Third athlete listed: a runner on base (NA if none). |
+#'    |athlete_id_4 |integer |Fourth athlete listed: a runner on base (NA if none). |
+#'    |athlete_id_5 |integer |Fifth athlete listed: a runner on base (NA if none). |
 #'    |home_team_id |integer |Home team id. |
 #'    |home_team_mascot |character |Home team mascot. |
 #'    |home_team_name |character |Home team name. |
@@ -2295,7 +2298,7 @@ espn_mlb_team_stats <- function(
     # Check if season_type is appropriate, if not regular
     cli::cli_abort("Enter valid season_type: regular or postseason")
   }
-  s_type <- ifelse(season_type == "postseason", 3, 2)
+  s_type <- ifelse(tolower(season_type) == "postseason", 3, 2)
 
   base_url <- "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/"
 
@@ -2549,7 +2552,7 @@ espn_mlb_player_stats <- function(
     # Check if season_type is appropriate, if not regular
     cli::cli_abort("Enter valid season_type: regular or postseason")
   }
-  s_type <- ifelse(season_type == "postseason", 3, 2)
+  s_type <- ifelse(tolower(season_type) == "postseason", 3, 2)
 
   base_url <- "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/"
 
@@ -2761,6 +2764,34 @@ espn_mlb_player_stats <- function(
   return(df)
 }
 
+# One side of an ESPN game header's competitors, as the pbp's home/away columns.
+# `homeAway` picks the row, because ESPN does not promise which side comes first.
+.espn_mlb_pbp_side <- function(competitors, side) {
+  i <- match(side, competitors[["homeAway"]])
+  value <- function(x) purrr::pluck(x, i, .default = NA_character_)
+  team <- competitors[["team"]]
+  logos <- purrr::pluck(team, "logos", i, "href")
+  out <- data.frame(
+    TeamId = as.integer(value(team[["id"]])),
+    TeamMascot = value(team[["name"]]),
+    TeamName = value(team[["location"]]),
+    TeamAbbrev = value(team[["abbreviation"]]),
+    TeamLogo = purrr::pluck(logos, 1, .default = NA_character_),
+    TeamLogoDark = purrr::pluck(logos, 2, .default = NA_character_),
+    TeamFullName = value(team[["displayName"]]),
+    TeamColor = value(team[["color"]]),
+    TeamAlternateColor = value(team[["alternateColor"]]),
+    TeamScore = as.integer(value(competitors[["score"]])),
+    TeamWinner = value(competitors[["winner"]]),
+    # record[[i]] lists the side's total first, then its home or road record
+    TeamRecord = purrr::pluck(
+      competitors, "record", i, "summary", 1, .default = NA_character_
+    )
+  )
+  names(out) <- paste0(side, names(out))
+  out
+}
+
 #'  **Parse ESPN MLB PBP, helper function**
 #' @param resp Response object from the ESPN MLB game summary endpoint
 #' @return Returns a tibble
@@ -2778,10 +2809,6 @@ helper_espn_mlb_pbp <- function(resp) {
     dplyr::as_tibble()
 
   if (pbp_source != "none" && nrow(plays) > 10) {
-    homeAway1 <- jsonlite::fromJSON(resp)[["header"]][["competitions"]][[
-      "competitors"
-    ]][[1]][["homeAway"]][1]
-
     gameId <- as.integer(game_json[["header"]][["id"]])
     season <- game_json[["header"]][["season"]][["year"]]
     season_type <- game_json[["header"]][["season"]][["type"]]
@@ -2795,270 +2822,11 @@ helper_espn_mlb_pbp <- function(resp) {
 
     game_date <- as.Date(substr(game_date_time, 0, 10))
 
-    id_vars <- data.frame()
-    if (homeAway1 == "home") {
-      homeTeamId <- as.integer(
-        game_json[["header"]][["competitions"]][["competitors"]][[1]][[
-          "team"
-        ]][["id"]] %>%
-          purrr::pluck(1, .default = NA_integer_)
-      )
-      homeTeamMascot <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["team"]][["name"]] %>%
-        purrr::pluck(1, .default = NA_character_)
-      homeTeamName <- game_json[["header"]][["competitions"]][["competitors"]][[
-        1
-      ]][["team"]][["location"]] %>%
-        purrr::pluck(1, .default = NA_character_)
-      homeTeamAbbrev <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["team"]][["abbreviation"]] %>%
-        purrr::pluck(1, .default = NA_character_)
-      homeTeamLogo <- game_json[["header"]][["competitions"]][["competitors"]][[
-        1
-      ]][["team"]][["logos"]][[1]][["href"]] %>%
-        purrr::pluck(1, .default = NA_character_)
-      homeTeamLogoDark <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["team"]][["logos"]][[1]][["href"]] %>%
-        purrr::pluck(2, .default = NA_character_)
-      homeTeamFullName <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["team"]][["displayName"]] %>%
-        purrr::pluck(1, .default = NA_character_)
-      homeTeamColor <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["team"]][["color"]] %>%
-        purrr::pluck(1, .default = NA_character_)
-      homeTeamAlternateColor <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["team"]][["alternateColor"]] %>%
-        purrr::pluck(1, .default = NA_character_)
-      homeTeamScore <- as.integer(
-        game_json[["header"]][["competitions"]][["competitors"]][[1]][[
-          "score"
-        ]] %>%
-          purrr::pluck(1, .default = NA_character_)
-      )
-      homeTeamWinner <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["winner"]] %>%
-        purrr::pluck(1, .default = NA_character_)
-      homeTeamRecord <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["record"]][[1]][["summary"]] %>%
-        purrr::pluck(1, .default = NA_character_)
-      awayTeamId <- as.integer(
-        game_json[["header"]][["competitions"]][["competitors"]][[1]][[
-          "team"
-        ]][["id"]] %>%
-          purrr::pluck(2, .default = NA_integer_)
-      )
-      awayTeamMascot <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["team"]][["name"]] %>%
-        purrr::pluck(2, .default = NA_character_)
-      awayTeamName <- game_json[["header"]][["competitions"]][["competitors"]][[
-        1
-      ]][["team"]][["location"]] %>%
-        purrr::pluck(2, .default = NA_character_)
-      awayTeamAbbrev <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["team"]][["abbreviation"]] %>%
-        purrr::pluck(2, .default = NA_character_)
-      awayTeamLogo <- game_json[["header"]][["competitions"]][["competitors"]][[
-        1
-      ]][["team"]][["logos"]][[2]][["href"]] %>%
-        purrr::pluck(1, .default = NA_character_)
-      awayTeamLogoDark <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["team"]][["logos"]][[2]][["href"]] %>%
-        purrr::pluck(2, .default = NA_character_)
-      awayTeamFullName <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["team"]][["displayName"]] %>%
-        purrr::pluck(2, .default = NA_character_)
-      awayTeamColor <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["team"]][["color"]] %>%
-        purrr::pluck(2, .default = NA_character_)
-      awayTeamAlternateColor <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["team"]][["alternateColor"]] %>%
-        purrr::pluck(2, .default = NA_character_)
-      awayTeamScore <- as.integer(
-        game_json[["header"]][["competitions"]][["competitors"]][[1]][[
-          "score"
-        ]] %>%
-          purrr::pluck(2, .default = NA_integer_)
-      )
-      awayTeamWinner <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["winner"]] %>%
-        purrr::pluck(2, .default = NA_character_)
-      awayTeamRecord <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["record"]][[1]][["summary"]] %>%
-        purrr::pluck(2, .default = NA_character_)
-      id_vars <- data.frame(
-        homeTeamId,
-        homeTeamMascot,
-        homeTeamName,
-        homeTeamAbbrev,
-        homeTeamLogo,
-        homeTeamLogoDark,
-        homeTeamFullName,
-        homeTeamColor,
-        homeTeamAlternateColor,
-        homeTeamScore,
-        homeTeamWinner,
-        homeTeamRecord,
-        awayTeamId,
-        awayTeamMascot,
-        awayTeamName,
-        awayTeamAbbrev,
-        awayTeamLogo,
-        awayTeamLogoDark,
-        awayTeamFullName,
-        awayTeamColor,
-        awayTeamAlternateColor,
-        awayTeamScore,
-        awayTeamWinner,
-        awayTeamRecord
-      )
-    } else {
-      awayTeamId <- as.integer(
-        game_json[["header"]][["competitions"]][["competitors"]][[1]][[
-          "team"
-        ]][["id"]] %>%
-          purrr::pluck(1, .default = NA_integer_)
-      )
-      awayTeamMascot <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["team"]][["name"]] %>%
-        purrr::pluck(1, .default = NA_character_)
-      awayTeamName <- game_json[["header"]][["competitions"]][["competitors"]][[
-        1
-      ]][["team"]][["location"]] %>%
-        purrr::pluck(1, .default = NA_character_)
-      awayTeamAbbrev <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["team"]][["abbreviation"]] %>%
-        purrr::pluck(1, .default = NA_character_)
-      awayTeamLogo <- game_json[["header"]][["competitions"]][["competitors"]][[
-        1
-      ]][["team"]][["logos"]][[1]][["href"]] %>%
-        purrr::pluck(1, .default = NA_character_)
-      awayTeamLogoDark <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["team"]][["logos"]][[1]][["href"]] %>%
-        purrr::pluck(2, .default = NA_character_)
-      awayTeamFullName <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["team"]][["displayName"]] %>%
-        purrr::pluck(1, .default = NA_character_)
-      awayTeamColor <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["team"]][["color"]] %>%
-        purrr::pluck(1, .default = NA_character_)
-      awayTeamAlternateColor <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["team"]][["alternateColor"]] %>%
-        purrr::pluck(1, .default = NA_character_)
-      awayTeamScore <- as.integer(
-        game_json[["header"]][["competitions"]][["competitors"]][[1]][[
-          "score"
-        ]] %>%
-          purrr::pluck(1, .default = NA_integer_)
-      )
-      awayTeamWinner <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["winner"]] %>%
-        purrr::pluck(1, .default = NA_character_)
-      awayTeamRecord <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["record"]][[1]][["summary"]] %>%
-        purrr::pluck(1, .default = NA_character_)
-      homeTeamId <- as.integer(
-        game_json[["header"]][["competitions"]][["competitors"]][[1]][[
-          "team"
-        ]][["id"]] %>%
-          purrr::pluck(2, .default = NA_integer_)
-      )
-      homeTeamMascot <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["team"]][["name"]] %>%
-        purrr::pluck(2, .default = NA_character_)
-      homeTeamName <- game_json[["header"]][["competitions"]][["competitors"]][[
-        1
-      ]][["team"]][["location"]] %>%
-        purrr::pluck(2, .default = NA_character_)
-      homeTeamAbbrev <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["team"]][["abbreviation"]] %>%
-        purrr::pluck(2, .default = NA_character_)
-      homeTeamLogo <- game_json[["header"]][["competitions"]][["competitors"]][[
-        1
-      ]][["team"]][["logos"]][[2]][["href"]] %>%
-        purrr::pluck(2, .default = NA_character_)
-      homeTeamLogoDark <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["team"]][["logos"]][[2]][["href"]] %>%
-        purrr::pluck(2, .default = NA_character_)
-      homeTeamFullName <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["team"]][["displayName"]] %>%
-        purrr::pluck(2, .default = NA_character_)
-      homeTeamColor <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["team"]][["color"]] %>%
-        purrr::pluck(2, .default = NA_character_)
-      homeTeamAlternateColor <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["team"]][["alternateColor"]] %>%
-        purrr::pluck(2, .default = NA_character_)
-      homeTeamScore <- as.integer(
-        game_json[["header"]][["competitions"]][["competitors"]][[1]][[
-          "score"
-        ]] %>%
-          purrr::pluck(2, .default = NA_integer_)
-      )
-      homeTeamWinner <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["winner"]] %>%
-        purrr::pluck(2, .default = NA_character_)
-      homeTeamRecord <- game_json[["header"]][["competitions"]][[
-        "competitors"
-      ]][[1]][["record"]][[1]][["summary"]] %>%
-        purrr::pluck(2, .default = NA_character_)
-      id_vars <- data.frame(
-        homeTeamId,
-        homeTeamMascot,
-        homeTeamName,
-        homeTeamAbbrev,
-        homeTeamLogo,
-        homeTeamLogoDark,
-        homeTeamFullName,
-        homeTeamColor,
-        homeTeamAlternateColor,
-        homeTeamScore,
-        homeTeamWinner,
-        homeTeamRecord,
-        awayTeamId,
-        awayTeamMascot,
-        awayTeamName,
-        awayTeamAbbrev,
-        awayTeamLogo,
-        awayTeamLogoDark,
-        awayTeamFullName,
-        awayTeamColor,
-        awayTeamAlternateColor,
-        awayTeamScore,
-        awayTeamWinner,
-        awayTeamRecord
-      )
-    }
+    competitors <- game_json[["header"]][["competitions"]][["competitors"]][[1]]
+    id_vars <- dplyr::bind_cols(
+      .espn_mlb_pbp_side(competitors, "home"),
+      .espn_mlb_pbp_side(competitors, "away")
+    )
 
     game_json <- game_json %>%
       jsonlite::toJSON() %>%
@@ -3085,21 +2853,17 @@ helper_espn_mlb_pbp <- function(resp) {
           ) %>%
           tidyr::unnest_wider("athlete.id", names_sep = "_")
       )
-      names(aths) <- c(
-        "play.id",
-        "athlete.id.1",
-        "athlete.id.2",
-        "athlete.id.3"
-      )
+      # The pitcher, the batter and up to three runners: ESPN lists as many as
+      # the play had, so pad to five to keep the columns the same in every game
+      names(aths) <- c("play.id", paste0("athlete.id.", seq_len(ncol(aths) - 1)))
+      for (col in setdiff(paste0("athlete.id.", 1:5), names(aths))) {
+        aths[[col]] <- NA_integer_
+      }
       plays <- plays %>%
         dplyr::bind_cols(aths) %>%
         janitor::clean_names() %>%
         dplyr::mutate(dplyr::across(
-          dplyr::any_of(c(
-            "athlete_id_1",
-            "athlete_id_2",
-            "athlete_id_3"
-          )),
+          dplyr::matches("^athlete_id_[0-9]+$"),
           ~ as.integer(.x)
         ))
     }
@@ -3125,7 +2889,9 @@ helper_espn_mlb_pbp <- function(resp) {
       dplyr::rename(dplyr::any_of(c(
         "athlete_id_1" = "participants_0_athlete_id",
         "athlete_id_2" = "participants_1_athlete_id",
-        "athlete_id_3" = "participants_2_athlete_id"
+        "athlete_id_3" = "participants_2_athlete_id",
+        "athlete_id_4" = "participants_3_athlete_id",
+        "athlete_id_5" = "participants_4_athlete_id"
       )))
 
     plays <- plays %>%
@@ -3134,6 +2900,8 @@ helper_espn_mlb_pbp <- function(resp) {
           "athlete_id_1",
           "athlete_id_2",
           "athlete_id_3",
+          "athlete_id_4",
+          "athlete_id_5",
           "type_id",
           "team_id"
         )),

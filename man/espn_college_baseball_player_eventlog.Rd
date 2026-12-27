@@ -19,15 +19,15 @@ baseball season.}
 \item{...}{Additional arguments; currently unused.}
 }
 \value{
-A single tibble. Per-event \code{statistics.$ref} URLs from the ESPN
-core-v2 API are returned as the character column \code{statistics_ref} and
-are NOT resolved. Similarly, \code{event_ref}, \code{competition_ref}, and
-\code{team_ref} are returned as character columns.\tabular{lll}{
+A single tibble with one row per game of the player's team. The
+links lead to ESPN's core-v2 API and are NOT followed.\tabular{lll}{
    col_name \tab types \tab description \cr
-   event_ref \tab character \tab Reference link to the originating event. \cr
-   competition_ref \tab character \tab  \cr
-   team_ref \tab character \tab  \cr
-   statistics_ref \tab character \tab  \cr
+   event_ref \tab character \tab Link to the game. \cr
+   competition_ref \tab character \tab Link to the competition. \cr
+   team_ref \tab character \tab Link to the team the player played for. \cr
+   statistics_ref \tab character \tab Link to the player's statistics in the game. \cr
+   team_id \tab character \tab ESPN identifier of the team. \cr
+   played \tab logical \tab Whether the player played in the game. \cr
 }
 }
 \description{

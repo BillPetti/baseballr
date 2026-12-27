@@ -21,7 +21,8 @@
   fg_projections = list(type = "steamer"),
   bref_standings_on_date = list(division = "AL East"),
   standings_on_date_bref = list(division = "AL East"),
-  mlb_high_low_stats = list(org_type = "Team")
+  mlb_high_low_stats = list(org_type = "Team"),
+  .espn_fetch_refs = list(refs = "https://example.com/awards/61", what = "award")
 )
 
 .handler_cause_args <- list(
@@ -70,6 +71,7 @@ test_that("error handlers report the cause of a failed request", {
 
   local_mocked_bindings(
     req_perform = function(...) stop("mock outage"),
+    req_perform_parallel = function(reqs, ...) lapply(reqs, function(req) simpleError("mock outage")),
     .package = "httr2"
   )
   local_mocked_bindings(fromJSON = .fail_urls(jsonlite::fromJSON), .package = "jsonlite")
@@ -77,6 +79,7 @@ test_that("error handlers report the cause of a failed request", {
   skip_if_not(exists("path_to_connection", envir = asNamespace("xml2"), inherits = FALSE))
   local_mocked_bindings(path_to_connection = .fail_urls(xml2:::path_to_connection), .package = "xml2")
   local_mocked_bindings(
+    .espn_wait = function(...) NULL,
     csv_from_url = function(...) stop("mock outage"),
     rds_from_url = function(...) stop("mock outage"),
     # The NCAA scrapers look these up before their tryCatch(); answer offline so

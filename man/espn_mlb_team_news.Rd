@@ -20,7 +20,7 @@ Returns a tibble of team news articles.\tabular{lll}{
    headline \tab character \tab News headline. \cr
    description \tab character \tab Long-form description text. \cr
    published \tab character \tab Publication timestamp (ISO 8601). \cr
-   premium \tab logical \tab  \cr
+   premium \tab logical \tab Whether the article is for ESPN+ subscribers. \cr
    byline \tab character \tab News article byline / author. \cr
    link_web \tab character \tab Web link / URL. \cr
    league_id \tab character \tab ESPN league identifier. \cr

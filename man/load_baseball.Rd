@@ -24,6 +24,11 @@ by season.
 \item \code{load_mlb_team_aliases()}: every other source's ids and names for each
 MLB team, keyed on the ESPN team id.
 \item \code{load_lahman()}: any table of the Lahman Baseball Database, 1871 to 2025.
+\item \code{load_mlb_retrosheet()}: Retrosheet's games, box scores and play-by-play.
+\item \code{load_mlb_savant_leaderboard()}: any of 36 Baseball Savant leaderboards by
+season.
+\item \code{load_mlb_team_ids()}: the ids each data source uses for a team, by season
+since 1871.
 \item \code{load_mlb_leverage_index()}, \code{load_mlb_oaa_direction()} and the other
 pre-computed model tables in \link{mlb_model_loaders}.
 }

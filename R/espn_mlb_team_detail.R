@@ -41,11 +41,11 @@ NULL
 #'
 #'    **Record**
 #'
-#'    |col_name |types     |description             |
-#'    |:--------|:---------|:-----------------------|
-#'    |type     |character |Record type / category. |
-#'    |summary  |character |                        |
-#'    |stats    |list      |                        |
+#'    |col_name |types     |description                                                             |
+#'    |:--------|:---------|:-----------------------------------------------------------------------|
+#'    |type     |character |Kind of record ('total', 'home' or 'road').                             |
+#'    |summary  |character |Win-loss record as text, such as '94-68'.                               |
+#'    |stats    |list      |List of the statistics behind the record, each with a name and a value. |
 #'
 #'    **NextEvent**
 #'
@@ -58,9 +58,9 @@ NULL
 #'
 #'    **StandingSummary**
 #'
-#'    |col_name         |types     |description |
-#'    |:----------------|:---------|:-----------|
-#'    |standing_summary |character |            |
+#'    |col_name         |types     |description                                 |
+#'    |:----------------|:---------|:-------------------------------------------|
+#'    |standing_summary |character |Standing as text, such as '1st in AL East'. |
 #'
 #'    **Coaches**
 #'
@@ -103,27 +103,29 @@ NULL
 #' @rdname espn_mlb_team_roster
 #' @author Saiem Gilani
 #' @param team_id ESPN team identifier (character or numeric).
-#' @param season Season year (numeric). Defaults to the most recent MLB season.
+#' @param season Season year (numeric) written to the `season` column. ESPN
+#'   sends the current roster only, so it does not select a past one. Defaults
+#'   to the most recent MLB season.
 #' @param ... Additional arguments; currently unused.
 #' @return A single tibble with one row per athlete.
 #'
-#'    |col_name        |types     |description                                            |
-#'    |:---------------|:---------|:------------------------------------------------------|
-#'    |athlete_id      |character |Unique athlete identifier (ESPN).                      |
-#'    |full_name       |character |Player's full name.                                    |
-#'    |jersey          |character |Jersey number worn by the player.                      |
-#'    |position_abbrev |character |                                                       |
-#'    |position_name   |character |Listed roster position (e.g. 'Pitcher', 'Shortstop', 'Catcher'). |
-#'    |height          |character |Player height (string e.g. '6-2' or inches).           |
-#'    |weight          |character |Player weight in pounds.                               |
-#'    |age             |character |Player age (in years).                                 |
-#'    |birth_date      |character |Date of birth (YYYY-MM-DD).                            |
-#'    |birth_place     |character |Place of birth.                                        |
-#'    |headshot        |character |Headshot image URL.                                    |
-#'    |link_web        |character |Web link / URL.                                        |
-#'    |status          |character |Status label.                                          |
-#'    |team_id         |character |Unique team identifier.                                |
-#'    |season          |integer   |Season identifier (4-digit year or 'YYYY-YY' string).  |
+#'    |col_name        |types     |description                                                          |
+#'    |:---------------|:---------|:--------------------------------------------------------------------|
+#'    |athlete_id      |character |Unique athlete identifier (ESPN).                                    |
+#'    |full_name       |character |Player's full name.                                                  |
+#'    |jersey          |character |Jersey number worn by the player.                                    |
+#'    |position_abbrev |character |Abbreviation of the position, such as 'RP'.                          |
+#'    |position_name   |character |Listed roster position (e.g. 'Pitcher', 'Shortstop', 'Catcher').     |
+#'    |height          |character |Player's height, such as 6' 2".                                      |
+#'    |weight          |character |Player's weight, such as '218 lbs'.                                  |
+#'    |age             |character |Player age (in years).                                               |
+#'    |birth_date      |character |Date of birth (ISO 8601).                                            |
+#'    |birth_place     |character |City of birth, with the state when ESPN sends one.                     |
+#'    |headshot        |character |Headshot image URL; empty when ESPN has none.                        |
+#'    |link_web        |character |Address of the player's page on ESPN.com.                            |
+#'    |status          |character |Roster status, such as 'active'.                                     |
+#'    |team_id         |character |Unique team identifier.                                              |
+#'    |season          |integer   |Season identifier (4-digit year or 'YYYY-YY' string).                |
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble bind_rows any_of

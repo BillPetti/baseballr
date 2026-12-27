@@ -10,6 +10,24 @@
   `load_mlb_lahman_*()` functions read, and needs the arrow package. The data
   is copyright SABR and licensed CC BY-SA 3.0, separately from the package:
   credit SABR and share adaptations under the same license.
+- `load_mlb_retrosheet()`: 21 Retrosheet tables, e.g.
+  `load_mlb_retrosheet("batting", seasons = 2024)`. Player and team game lines
+  and parsed play-by-play come one file per season; game logs, games, rosters,
+  schedules, parks, umpires, transactions and the rest are one file each. It
+  reads the `mlb_retrosheet` sportsdataverse-data release and needs the arrow
+  package. The information was obtained free of charge from and is copyrighted
+  by Retrosheet. Interested parties may contact Retrosheet at
+  "www.retrosheet.org".
+- `load_mlb_savant_leaderboard()`: 36 Baseball Savant leaderboards by season,
+  from the `mlb_savant_*` sportsdataverse-data releases, e.g.
+  `load_mlb_savant_leaderboard("bat_tracking", seasons = 2025)`.
+- `load_mlb_team_ids()`: the Lahman, Baseball Reference and Retrosheet ids of
+  every team since 1871, with the MLB and ESPN ids of today's 30 franchises. It
+  is adapted from the Lahman Baseball Database (copyright SABR, CC BY-SA 3.0)
+  and needs the arrow package.
+- `statcast_spin_direction_comparison()`: how far apart the spin directions of
+  two of a pitcher's pitches are, measured and inferred from movement, for each
+  pitcher of a season (2020+).
 - The MLB model-table loaders take `season_type = "regular"` (default) or
   `"postseason"`: `load_mlb_expected_stats()`, `load_mlb_expected_hr()`,
   `load_mlb_stuff_plus()`, `load_mlb_command_plus()`, `load_mlb_xera()`,
@@ -37,6 +55,12 @@
   by season, 2001+, from the `mlb_parks` sportsdataverse-data release. Built
   from the MLB Stats API with cited corrections for fence moves the API lags
   or misses. `venue_id` is an integer, as in `load_mlb_schedule()`.
+- `load_mlb_park_outlines()` — the shape of the outfield wall at 21 MLB parks,
+  one point every half degree from foul line to foul line, in feet from home
+  plate, with the seasons each outline holds for. From the `mlb_parks`
+  sportsdataverse-data release, measured in USGS airborne lidar and good to
+  about 3 feet. `x_ft` and `y_ft` are ready to draw with
+  `ggplot2::geom_path()`.
 - Release loaders, all but `load_mlb_oaa_direction()` already in sportsdataverse-py,
   reading the `.rds` of the same sportsdataverse-data releases it reads as `.parquet`:
   - `load_mlb_pbp()`, `load_mlb_pitches()`, `load_mlb_runners()`,
@@ -90,6 +114,53 @@
 
 ## Bug fixes
 
+- `espn_mlb_pbp()`, `espn_mlb_game_all()` and their college baseball twins:
+  - `away_team_record` is the away team's overall record. It held the home
+    team's home record.
+  - Each side's columns follow ESPN's home and away labels, so the light and
+    dark logos stay right if ESPN lists the away team first.
+  - `athlete_id_4` and `athlete_id_5` are new. ESPN lists the pitcher, the
+    batter and up to three runners, and the runners past the first were lost.
+    The help page called the pitcher the batter and is corrected.
+- `espn_mlb_wp()` returns an empty data frame for a game without win
+  probability. It returned ESPN's whole response as a list.
+- `espn_mlb_team_stats()` and `espn_mlb_player_stats()` accept
+  `season_type = "Postseason"` in any case. Only the lower-case spelling
+  reached the postseason; the others returned the regular season.
+- `espn_mlb_coaches()`, `espn_mlb_venues()` and `espn_mlb_seasons()`, with their
+  college twins, no longer return only `NA`. ESPN now lists these as links.
+  Coaches are read one by one (about 30 requests). Venues and seasons have a
+  new `ref_url`, and seasons have a row each instead of one row in all.
+- `espn_mlb_venues()`, `espn_mlb_seasons()`, `espn_mlb_athletes_index()` and
+  `espn_mlb_leaders()`, with their college twins, fill the names and details
+  that were `NA`: venue names and addresses, season dates, player names,
+  positions and teams, and each leader's name and team. ESPN sends links
+  there, so these functions read the record behind each link, ten at a time.
+  A link that fails is tried three times, then its details stay `NA` and one
+  message counts the failures and says why. The players index takes about half
+  a minute at its default limit of 5,000; `limit` reads fewer. ESPN does not
+  send a venue's `capacity`.
+- `fg_batter_leaders()`, `fg_fielder_leaders()`, `fg_team_batter()`,
+  `fg_team_pitcher()` and `fg_team_fielder()` send a range of seasons to
+  FanGraphs the right way round: `startseason` and `endseason` were swapped in
+  the request. `fg_pitcher_leaders()` already had this fix, and a single season
+  was never affected.
+- `run_expectancy_code()` marks the right pitches in `final_pitch_game` and
+  `final_pitch_inning`. The first flagged the last pitch of a game's longest
+  at-bat (every one of them, when several tied) instead of the last pitch of
+  the game. The second missed the end of a game that finished in the top of an
+  inning when another game followed it in the data. The run expectancy columns
+  do not use either flag and are unchanged.
+- **Behavior change:** `run_expectancy_code()` counts the runs that score on the
+  last play of a half-inning. It took a half-inning's runs from the score
+  before each pitch, so `bat_score_end_inning` and `runs_to_end_inning` missed
+  them, and run expectancies were slightly low: by 0.007 to 0.011 runs on
+  average over the 24 base-out states in 2024, 2025 and 2026, and by 0.027 at
+  most. `avg_re`, `next_avg_re`, `change_re`, `re24` and
+  `linear_weights_savant()` move with it.
+- `edge_code()` reads heights written as `6' 2"`, the form `mlb_people()`
+  returns, as well as `6-2`. It used to make them `NA`, and with them the
+  location of most pitches. It now warns about a height it can't read.
 - `mlb_pbp()` and `mlb_pbp_diff()` mark the last pitch of every at-bat in
   `last.pitch.of.ab`. The column was `NA` for a whole at-bat when a
   substitution, pickoff or other event without a pitch number came up in it,
@@ -221,6 +292,32 @@
 - `espn_mlb_betting()` keeps the against-the-spread table for a completed
   game. ESPN sends an empty `pickcenter` once a game is over, and parsing it
   raised an error that emptied all three tables.
+- ESPN player functions, with their college baseball twins, return values where
+  they returned blank columns. ESPN nests these responses, and the parsers read
+  only their outer level:
+  - `espn_mlb_player_gamelog()` adds each game's `season_type_name` and one
+    column per statistic.
+  - `espn_mlb_player_splits()` returns one row per split with its statistics
+    as columns (`category`, `split_name`, `split_abbreviation`, ...). They
+    replace `name`, `display_name` and `splits`, one row per split category.
+  - `espn_mlb_player_overview()` fills `Statistics`, `Last5Games` and
+    `FantasyOutlook`, which were always empty.
+  - `espn_mlb_player_stats_v3()` names every statistic and returns it as a
+    number. The columns replace `stats`, an unnamed list.
+  - `espn_mlb_player_statisticslog()` returns one row per season, season type
+    and total or team, with a link to the statistics (`statistics_ref`).
+    `statistics`, which held no values, is gone.
+  - `espn_mlb_player_eventlog()` and `espn_mlb_player_eventlog_v2()` return the
+    whole season. They stopped at ESPN's first page of 25 games.
+  - `espn_mlb_player_awards()` names each award and lists all of them, not the
+    first 25. ESPN sends links only, so it makes one more request for each
+    different award.
+- `espn_mlb_team_roster()` returns every player of the team's current roster. It
+  returned a blank row instead.
+- `espn_mlb_team_schedule()` fills the opponent, scores, result, broadcast and
+  season type, `espn_mlb_game_odds()` the opening and closing money lines,
+  `espn_mlb_game_probabilities()` `play_id`, `espn_mlb_game_officials()`
+  `full_name` and `espn_mlb_game_broadcasts()` `names`.
 - `edge_code()` accepts Statcast data: `plate_x` / `plate_z` / `description`
   are used when the PITCHf/x `px` / `pz` / `des2` columns are absent, and pitch
   descriptions are matched case-insensitively.
@@ -313,6 +410,7 @@
 
 ## Dependencies
 
+- `httr2 (>= 1.2.0)`, for parallel requests to ESPN.
 - `Rcpp` and `RcppParallel` are no longer imported. baseballr has no compiled
   code and used neither; `RcppParallel` pulled in TBB on source installs.
 - `furrr`, `ggrepel`, `RSQLite`, `stringi` and `usethis` leave `Suggests`:
@@ -340,6 +438,9 @@
   rankings, and the college coach, player statistics and game officials
   routes). They still return the documented empty frame;
   `mlb_player_game_stats_current()` returns `NULL`.
+- 103 blank column descriptions on the ESPN help pages are filled in, and the
+  player pages say what does not follow `season`: a roster is always the current
+  one, and the player overview is as of today.
 - The `load_mlb_*()` model loaders' return value now gives each dataset's row
   grain (for example `load_mlb_wpa()` is one row per plate appearance and
   `load_mlb_oaa()` one row per fielder, position and season); it had said

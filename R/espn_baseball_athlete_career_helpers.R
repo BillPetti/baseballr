@@ -193,7 +193,7 @@
   url <- paste0(
     "https://sports.core.api.espn.com/v2/sports/baseball/leagues/",
     league, "/seasons/", season, "/athletes/", athlete_id,
-    "/eventlog?lang=en&region=us"
+    "/eventlog?lang=en&region=us&limit=1000"
   )
   tryCatch(
     expr = .baseballr_with_warnings(".espn_baseball_athlete_eventlog_v2", {

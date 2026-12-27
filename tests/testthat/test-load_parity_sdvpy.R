@@ -18,10 +18,10 @@ py_to_r_type <- function(dtype) {
   if (grepl("^U?Int[0-9]+$", dtype)) return("integer")
   if (grepl("^Float[0-9]+$", dtype)) return("double")
   if (grepl("^List", dtype)) return("list")
-  switch(dtype, String = "character", Boolean = "logical", NA_character_)
+  switch(dtype, String = "character", Boolean = "logical", Date = "Date", NA_character_)
 }
 
-r_type <- function(x) if (is.list(x)) "list" else typeof(x)
+r_type <- function(x) if (is.list(x)) "list" else if (inherits(x, "Date")) "Date" else typeof(x)
 
 test_that("the parity fixture covers the shared loaders with a type map for every dtype", {
   skip_on_cran()
@@ -38,7 +38,8 @@ test_that("the parity fixture covers the shared loaders with a type map for ever
               "load_ncaa_baseball_games", "load_ncaa_baseball_linescore",
               "load_ncaa_baseball_player_stats", "load_ncaa_baseball_rosters",
               "load_ncaa_baseball_situational_stats", "load_ncaa_baseball_team_stats",
-              "load_mlb_park_dimensions", "load_mlb_groups", "load_ncaa_baseball_groups"),
+              "load_mlb_park_dimensions", "load_mlb_park_outlines",
+              "load_mlb_groups", "load_ncaa_baseball_groups"),
             loaders)
   dtypes <- unlist(lapply(fx$loaders, function(e) vapply(e$columns, `[[`, "", 2)))
   expect_false(anyNA(vapply(unique(dtypes), py_to_r_type, "")))
@@ -59,9 +60,11 @@ test_that("the csv contracts baseballr reads with match sportsdataverse-py's col
     load_ncaa_baseball_group_seasons = .groups_col_classes$group_seasons,
     load_ncaa_baseball_group_aliases = .groups_col_classes$group_aliases,
     load_ncaa_baseball_team_group_seasons = .groups_col_classes$team_group_seasons,
-    load_mlb_park_dimensions = .park_dimensions_col_classes
+    load_mlb_park_dimensions = .park_dimensions_col_classes,
+    load_mlb_park_outlines = .park_outlines_col_classes
   )
-  r_class_type <- c(character = "character", integer = "integer", numeric = "double", logical = "logical")
+  r_class_type <- c(character = "character", integer = "integer", numeric = "double", logical = "logical",
+                    Date = "Date")
   fx <- parity_fixture()
   for (e in fx$loaders) {
     cols <- contracts[[e$r]]
@@ -81,7 +84,7 @@ reference_tables <- c(
   "load_mlb_team_group_seasons", "load_mlb_team_aliases",
   "load_ncaa_baseball_groups", "load_ncaa_baseball_group_seasons",
   "load_ncaa_baseball_group_aliases", "load_ncaa_baseball_team_group_seasons",
-  "load_mlb_park_dimensions"
+  "load_mlb_park_dimensions", "load_mlb_park_outlines"
 )
 
 # The same fingerprint data-raw/parity_loader_schemas.py records from sportsdataverse-py.

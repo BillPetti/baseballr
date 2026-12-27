@@ -27,14 +27,14 @@ auto-resolved -- use targeted endpoint functions for details.
    end_date \tab character \tab End date (YYYY-MM-DD). \cr
    display_name \tab character \tab Display name. \cr
    type_id \tab character \tab Type identifier (numeric). \cr
-   type_name \tab character \tab  \cr
+   type_name \tab character \tab Name of the part of the season, such as 'Regular Season'. \cr
 }
 
 
 \strong{Types / Athletes / Coaches / Teams / Awards}\tabular{lll}{
    col_name \tab types \tab description \cr
-   count \tab integer \tab Count of count. \cr
-   ref \tab character \tab  \cr
+   count \tab integer \tab Number of entries in the list; empty when ESPN does not send it. \cr
+   ref \tab character \tab Address of the list in ESPN's API. \cr
 }
 }
 \description{

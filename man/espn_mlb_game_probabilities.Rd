@@ -20,13 +20,13 @@ A tibble with one row per play-level win-probability entry.\tabular{lll}{
    event_id \tab character \tab Unique event / game identifier (ESPN). \cr
    sequence_number \tab character \tab Sequence number of the play within the game. \cr
    play_id \tab character \tab Unique play identifier within a game. \cr
-   period \tab integer \tab Inning number. \cr
+   period \tab integer \tab Inning number; empty when ESPN does not send it. \cr
    clock \tab character \tab Game clock value (typically empty for baseball). \cr
    home_win_percentage \tab numeric \tab Home win percentage (0-1 decimal). \cr
    away_win_percentage \tab numeric \tab Away win percentage (0-1 decimal). \cr
    tie_percentage \tab numeric \tab Tie percentage (0-1 decimal). \cr
-   secs_to_end_of_period \tab numeric \tab  \cr
-   secs_to_end_of_game \tab numeric \tab  \cr
+   secs_to_end_of_period \tab numeric \tab Seconds left in the period; empty for baseball. \cr
+   secs_to_end_of_game \tab numeric \tab Seconds left in the game; empty for baseball. \cr
 }
 }
 \description{
