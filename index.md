@@ -115,6 +115,8 @@ season-by-season league, division and conference memberships
 [`load_mlb_team_group_seasons()`](https://billpetti.github.io/baseballr/reference/load_mlb_team_group_seasons.md)
 and their `load_ncaa_baseball_*()` twins), MLB park dimensions by season
 ([`load_mlb_park_dimensions()`](https://billpetti.github.io/baseballr/reference/load_mlb_park_dimensions.md)),
+the outfield wall outlines of 21 parks
+([`load_mlb_park_outlines()`](https://billpetti.github.io/baseballr/reference/load_mlb_park_outlines.md)),
 any table of the Lahman Baseball Database, 1871 to 2025
 ([`load_lahman()`](https://billpetti.github.io/baseballr/reference/load_lahman.md);
 data copyright SABR, CC BY-SA 3.0), 36 Baseball Savant leaderboards

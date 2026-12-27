@@ -78,6 +78,13 @@
   the MLB Stats API with cited corrections for fence moves the API lags
   or misses. `venue_id` is an integer, as in
   [`load_mlb_schedule()`](https://billpetti.github.io/baseballr/reference/load_mlb_schedule.md).
+- [`load_mlb_park_outlines()`](https://billpetti.github.io/baseballr/reference/load_mlb_park_outlines.md)
+  — the shape of the outfield wall at 21 MLB parks, one point every half
+  degree from foul line to foul line, in feet from home plate, with the
+  seasons each outline holds for. From the `mlb_parks`
+  sportsdataverse-data release, measured in USGS airborne lidar and good
+  to about 3 feet. `x_ft` and `y_ft` are ready to draw with
+  [`ggplot2::geom_path()`](https://ggplot2.tidyverse.org/reference/geom_path.html).
 - Release loaders, all but
   [`load_mlb_oaa_direction()`](https://billpetti.github.io/baseballr/reference/load_mlb_oaa_direction.md)
   already in sportsdataverse-py, reading the `.rds` of the same

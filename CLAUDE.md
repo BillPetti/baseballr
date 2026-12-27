@@ -53,7 +53,7 @@ use separate Savant routes via
 
 ## Release-dataset loaders
 
-There are 27 `load_mlb_*` loaders, mirroring sportsdataverse-py’s
+There are 28 `load_mlb_*` loaders, mirroring sportsdataverse-py’s
 `load_mlb_*` surface. Families with rules of their own:
 
 - 11 model-output loaders (`R/mlb_model_loaders.R`) share
@@ -71,8 +71,11 @@ There are 27 `load_mlb_*` loaders, mirroring sportsdataverse-py’s
   [`mlb_teams()`](https://billpetti.github.io/baseballr/reference/mlb_teams.md)
   and the Stats API.
 - [`load_mlb_park_dimensions()`](https://billpetti.github.io/baseballr/reference/load_mlb_park_dimensions.md)
-  (`R/load_parks.R`) reads the `mlb_parks` release; `venue_id` is
-  integer.
+  and
+  [`load_mlb_park_outlines()`](https://billpetti.github.io/baseballr/reference/load_mlb_park_outlines.md)
+  (`R/load_parks.R`) read the `mlb_parks` release; `venue_id` is
+  integer. An outline has a season window (`valid_from` to `valid_to`),
+  not a row per season.
 
 `load_lahman(table)` (`R/load_lahman.R`) reads one of the 27 Lahman
 Baseball Database tables from the `mlb_lahman` release. That release has

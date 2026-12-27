@@ -192,6 +192,12 @@ data repository
   **Load MLB park dimensions by season from the SportsDataverse data
   repo**
 
+- [`load_mlb_park_outlines()`](https://billpetti.github.io/baseballr/reference/load_mlb_park_outlines.md)
+  :
+
+  **Load the outfield wall outlines of MLB parks from the
+  SportsDataverse data repo**
+
 - [`load_mlb_pbp()`](https://billpetti.github.io/baseballr/reference/load_mlb_pbp.md)
   :
 

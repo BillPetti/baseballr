@@ -133,7 +133,7 @@ Saiem Gilani
 # \donttest{
   try(espn_college_baseball_season_weeks(season = 2025))
 #> ── ESPN COLLEGE-BASEBALL Season Weeks Index ───────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-27 02:10:48 UTC
+#> ℹ Data updated: 2026-12-27 02:24:00 UTC
 #> # A tibble: 0 × 5
 #> # ℹ 5 variables: league <chr>, season <int>, season_type <int>,
 #> #   week <int>, ref <chr>

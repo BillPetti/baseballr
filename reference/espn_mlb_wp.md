@@ -195,7 +195,7 @@ Other ESPN MLB Functions:
 # \donttest{
 espn_mlb_wp(game_id = 401701044)
 #> ── ESPN MLB Win Probability Information from ESPN.com ──────────────────
-#> ℹ Data updated: 2026-12-27 02:11:51 UTC
+#> ℹ Data updated: 2026-12-27 02:24:57 UTC
 #> # A tibble: 89 × 52
 #>      game_id play_id             home_win_percentage away_win_percentage
 #>        <dbl> <chr>                             <dbl>               <dbl>

@@ -10,9 +10,11 @@ releases](https://github.com/sportsdataverse/sportsdataverse-data/releases)
 by
 [sdv-reference-data](https://github.com/sportsdataverse/sdv-reference-data).
 
-The API lags or misses some fence moves; cited corrections (Camden
-Yards, Petco Park, T-Mobile Park, Comerica Park, and 2022 at Rate Field
-and Progressive Field) are applied and described in `notes`.
+The API lags or misses some fence moves; cited corrections (such as
+Camden Yards, Kauffman Stadium, Petco Park, T-Mobile Park, Comerica Park
+and Citizens Bank Park) are applied and described in `notes`. So are
+lidar readings of which way Target Field and Truist Park face and of
+where Sutter Health Park is.
 
 ## Usage
 
@@ -70,7 +72,7 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_mlb_park_dimensions())
 #> ── MLB park dimensions from the SportsDataverse data repo ──────────────
-#> ℹ Data updated: 2026-12-27 02:12:22 UTC
+#> ℹ Data updated: 2026-12-27 02:25:27 UTC
 #> # A tibble: 1,503 × 20
 #>    league season venue_id venue_name  retro_park_id left_line_ft left_ft
 #>    <chr>   <int>    <int> <chr>       <chr>                <int>   <int>

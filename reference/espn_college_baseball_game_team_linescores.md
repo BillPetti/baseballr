@@ -122,7 +122,7 @@ Saiem Gilani
 # \donttest{
   try(espn_college_baseball_game_team_linescores(event_id = "401778093", team_id = "113"))
 #> ── ESPN COLLEGE-BASEBALL Competitor Linescores ────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-27 02:10:34 UTC
+#> ℹ Data updated: 2026-12-27 02:23:47 UTC
 #> # A tibble: 27 × 7
 #>    league           event_id  team_id period value display_value source 
 #>    <chr>            <chr>     <chr>    <int> <dbl> <chr>         <chr>  
