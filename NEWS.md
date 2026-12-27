@@ -76,10 +76,13 @@
     the call changed (`abs_challenge_overturned`).
   - `load_mlb_team_aliases()`: every CBS, Fox, MLB and Yahoo id and name for
     each MLB team, keyed on the ESPN team id (`team_id` stays character).
-  - `load_mlb_leverage_index()` (2020+) and `load_mlb_oaa_direction()` (2015+,
-    like the other fielding tables): the leverage index by
-    win-expectancy state bucket, and outs above average split into `in` /
-    `back` / `lateral`.
+  - `load_mlb_leverage_index()` and `load_mlb_oaa_direction()` (both 2015+):
+    the leverage index by win-expectancy state bucket, and outs above average
+    split into `in` / `back` / `lateral`.
+  - `load_mlb_we_table()` and `load_mlb_leverage_index()`: the release files
+    were rebuilt in December 2026 with extra innings apart from the 9th
+    (`inning_capped` 10) and a `scheduled_innings` column, 7 for most
+    doubleheader games of 2020 and 2021. Join on it too.
   - `load_ncaa_baseball_games()`, `load_ncaa_baseball_linescore()`,
     `load_ncaa_baseball_player_stats()`, `load_ncaa_baseball_situational_stats()`,
     `load_ncaa_baseball_team_stats()` (2012+) and `load_ncaa_baseball_rosters()`

@@ -13,7 +13,7 @@ load_mlb_leverage_index(
 }
 \arguments{
 \item{seasons}{A vector of 4-digit seasons, or \code{TRUE} for every published
-season. (Min: 2020)}
+season. (Min: 2015)}
 
 \item{...}{Must be empty: a misspelled or positional argument is an error
 rather than silently ignored.}
@@ -25,11 +25,12 @@ rather than silently ignored.}
 \value{
 A \code{baseballr_data} tibble:\tabular{lll}{
    col_name \tab types \tab description \cr
-   inning_capped \tab integer \tab Inning number with the ninth and every extra inning collapsed into 9, the same buckets as load_mlb_we_table. \cr
+   inning_capped \tab integer \tab Inning number, with 10 for every inning past the scheduled ones, the same buckets as load_mlb_we_table. \cr
    half \tab character \tab Half-inning, top (away team batting) or bottom (home team batting). \cr
    base_state \tab character \tab Three-character pre-play base occupancy where each slot carries its base number when occupied and an underscore when empty, so ___ is bases empty and \emph{2} is a runner on second only. \cr
    outs_start \tab integer \tab Outs already recorded when the plate appearance began (0-2). \cr
    score_diff_bucket \tab integer \tab Home score minus away score before the play, clipped to the range -6 through +6. \cr
+   scheduled_innings \tab integer \tab Innings the game was scheduled for: 7 for most doubleheader games of 2020 and 2021, otherwise 9. \cr
    leverage_index \tab numeric \tab Expected absolute change in home win expectancy that a plate appearance starting in this state causes (WE read from one table pooled over the 2015-2026 regular seasons; the game's result after its last PA), divided by the season's plate-appearance-weighted average of that quantity, so 1.0 is an average situation and 2.0 twice as pivotal. \cr
    n \tab integer \tab Plate appearances in the season that started in this state bucket. \cr
    thin \tab logical \tab True when n is below 50, a small-sample flag; larger buckets also vary noticeably from one season to the next. \cr
@@ -38,15 +39,17 @@ A \code{baseballr_data} tibble:\tabular{lll}{
 }
 \description{
 Leverage index by game state: one row per
-\code{\link[=load_mlb_we_table]{load_mlb_we_table()}} state bucket (inning, half, base state, outs and
-score difference), published per season from 2020 to the \code{mlb_game_state}
+\code{\link[=load_mlb_we_table]{load_mlb_we_table()}} state bucket (inning, half, base state, outs, score
+difference and scheduled innings), published per season from 2015 to the \code{mlb_game_state}
 release tag on the
 \href{https://github.com/sportsdataverse/sportsdataverse-data/releases}{sportsdataverse-data releases}.
 Each plate appearance's swing is the win-expectancy change it causes, with
 win expectancy read from one table pooled over every regular season since 2015
+(extra innings over the seasons with the same rule for them)
 and averaged over the season's own plate appearances; a state's leverage
-index is its mean swing over the season's mean swing. Extra half-innings
-open with the automatic runner on 2nd. Regular season only.
+index is its mean swing over the season's mean swing. From 2020 on extra
+half-innings open with the automatic runner on 2nd. A seven-inning game is
+read as the nine-inning one with as many innings left. Regular season only.
 }
 \examples{
 \donttest{
