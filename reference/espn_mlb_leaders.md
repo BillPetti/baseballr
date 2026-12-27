@@ -42,9 +42,9 @@ A single `baseballr_data` tibble with one row per category-athlete pair.
 | category | character | Category label. |
 | abbreviation | character | Short abbreviation. |
 | athlete_id | character | Unique athlete identifier (ESPN). |
-| athlete_name | character | Name of the player; empty when ESPN sends the player as a link only. |
+| athlete_name | character | Name of the player. |
 | team_id | character | Unique team identifier. |
-| team_abbrev | character | Abbreviation of the team; empty when ESPN sends the team as a link only. |
+| team_abbrev | character | Abbreviation of the team. |
 | value | numeric | Value of the statistic. |
 | rank | integer | Player's place in the category. |
 | display_value | character | Human-readable display value. |
@@ -173,20 +173,20 @@ Saiem Gilani
 # \donttest{
   espn_mlb_leaders(season = 2024, season_type = 2)
 #> ── ESPN MLB Leaders from ESPN.com ─────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-27 02:24:28 UTC
+#> ℹ Data updated: 2026-12-27 02:58:12 UTC
 #> # A tibble: 500 × 11
-#>    season season_type category abbreviation athlete_id athlete_name
-#>     <int>       <int> <chr>    <chr>        <chr>      <chr>       
-#>  1   2024           2 avg      AVG          42403      NA          
-#>  2   2024           2 avg      AVG          35002      NA          
-#>  3   2024           2 avg      AVG          33192      NA          
-#>  4   2024           2 avg      AVG          39572      NA          
-#>  5   2024           2 avg      AVG          39832      NA          
-#>  6   2024           2 avg      AVG          36018      NA          
-#>  7   2024           2 avg      AVG          31668      NA          
-#>  8   2024           2 avg      AVG          4781491    NA          
-#>  9   2024           2 avg      AVG          33710      NA          
-#> 10   2024           2 avg      AVG          31662      NA          
+#>    season season_type category abbreviation athlete_id athlete_name     
+#>     <int>       <int> <chr>    <chr>        <chr>      <chr>            
+#>  1   2024           2 avg      AVG          42403      Bobby Witt Jr.   
+#>  2   2024           2 avg      AVG          35002      Vladimir Guerrer…
+#>  3   2024           2 avg      AVG          33192      Aaron Judge      
+#>  4   2024           2 avg      AVG          39572      Luis Arraez      
+#>  5   2024           2 avg      AVG          39832      Shohei Ohtani    
+#>  6   2024           2 avg      AVG          36018      Yordan Alvarez   
+#>  7   2024           2 avg      AVG          31668      Marcell Ozuna    
+#>  8   2024           2 avg      AVG          4781491    Yainer Diaz      
+#>  9   2024           2 avg      AVG          33710      Trea Turner      
+#> 10   2024           2 avg      AVG          31662      Jose Altuve      
 #> # ℹ 490 more rows
 #> # ℹ 5 more variables: team_id <chr>, team_abbrev <chr>, value <dbl>,
 #> #   rank <int>, display_value <chr>

@@ -24,7 +24,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_schedule_event_types())
 #> ── MLB Schedule Event Types data from MLB.com ─────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-27 02:26:42 UTC
+#> ℹ Data updated: 2026-12-27 03:00:16 UTC
 #> # A tibble: 19 × 2
 #>    schedule_event_type_code schedule_event_type_name          
 #>    <chr>                    <chr>                             

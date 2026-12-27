@@ -28,18 +28,19 @@ A single `baseballr_data` tibble with one row per venue.
 |----|----|----|
 | col_name | types | description |
 | venue_id | character | Unique venue identifier. |
-| name | character | Display name. |
+| name | character | Short name where ESPN has one, else the full name. |
 | full_name | character | Full venue name. |
-| address_city | character | City of the venue; empty when ESPN sends the venue as a link only. |
-| address_state | character | State of the venue; empty when ESPN sends the venue as a link only. |
-| capacity | integer | Seats in the venue; empty when ESPN sends the venue as a link only. |
-| indoor | logical | Whether the venue is indoors; empty when ESPN sends the venue as a link only. |
-| grass | logical | Whether the playing surface is grass; empty when ESPN sends the venue as a link only. |
-| images_url | character | Address of the first image of the venue; empty when ESPN sends the venue as a link only. |
+| address_city | character | City of the venue. |
+| address_state | character | State of the venue. |
+| capacity | integer | Seats in the venue; `NA`, because ESPN does not send it. |
+| indoor | logical | Whether the venue is indoors. |
+| grass | logical | Whether the playing surface is grass. |
+| images_url | character | Address of the first image of the venue. |
 | ref_url | character | ESPN link to the venue. |
 
-ESPN lists venues as links only, so `venue_id` and `ref_url` are filled
-and the other columns are `NA`; the record at `ref_url` has the details.
+ESPN lists venues as links only, so this makes one request per venue,
+ten at a time (174 for MLB, 965 for college baseball: about 2 and 7
+seconds).
 
 ## See also
 
@@ -124,20 +125,20 @@ Saiem Gilani
 # \donttest{
   try(espn_college_baseball_venues())
 #> ── ESPN COLLEGE-BASEBALL Venues from ESPN.com ─────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-27 02:24:08 UTC
+#> ℹ Data updated: 2026-12-27 02:57:50 UTC
 #> # A tibble: 965 × 10
-#>    venue_id name  full_name address_city address_state capacity indoor
-#>    <chr>    <chr> <chr>     <chr>        <chr>            <int> <lgl> 
-#>  1 247      NA    NA        NA           NA                  NA NA    
-#>  2 477      NA    NA        NA           NA                  NA NA    
-#>  3 496      NA    NA        NA           NA                  NA NA    
-#>  4 540      NA    NA        NA           NA                  NA NA    
-#>  5 557      NA    NA        NA           NA                  NA NA    
-#>  6 832      NA    NA        NA           NA                  NA NA    
-#>  7 1124     NA    NA        NA           NA                  NA NA    
-#>  8 1144     NA    NA        NA           NA                  NA NA    
-#>  9 1172     NA    NA        NA           NA                  NA NA    
-#> 10 1307     NA    NA        NA           NA                  NA NA    
+#>    venue_id name    full_name address_city address_state capacity indoor
+#>    <chr>    <chr>   <chr>     <chr>        <chr>            <int> <lgl> 
+#>  1 247      Champi… Champion… Kissimmee    "Florida"           NA FALSE 
+#>  2 477      Los An… Los Ange… Los Angeles  "California"        NA FALSE 
+#>  3 496      Haas P… Haas Pav… Berkeley     "California"        NA FALSE 
+#>  4 540      Stan S… Stan She… Honolulu     "Hawaii"            NA FALSE 
+#>  5 557      Pete M… Pete Mar… Baton Rouge  "Louisiana"         NA TRUE  
+#>  6 832      Maveri… Maverik … West Valley… "Utah"              NA FALSE 
+#>  7 1124     Parson… Parsons … Brookline    "Massachuset…       NA FALSE 
+#>  8 1144     Alumni… Alumni F… Ann Arbor    "Michigan"          NA FALSE 
+#>  9 1172     Flames… Flames F… Chicago      "Illinois"          NA FALSE 
+#> 10 1307     STADIO… STADIO O… Roma         ""                  NA FALSE 
 #> # ℹ 955 more rows
 #> # ℹ 3 more variables: grass <lgl>, images_url <chr>, ref_url <chr>
 # }

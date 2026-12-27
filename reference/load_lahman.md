@@ -110,7 +110,7 @@ package's own license does not cover this data.
 # \donttest{
   try(load_lahman("batting"))
 #> ── Lahman Baseball Database (SABR, CC BY-SA 3.0) from the SportsDatavers
-#> ℹ Data updated: 2026-12-27 02:25:24 UTC
+#> ℹ Data updated: 2026-12-27 02:59:05 UTC
 #> # A tibble: 128,598 × 22
 #>    player_id year_id stint team_id lg_id     g    ab     r     h doubles
 #>    <chr>       <int> <int> <chr>   <chr> <int> <int> <int> <int>   <int>

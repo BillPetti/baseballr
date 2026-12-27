@@ -189,9 +189,22 @@
   [`espn_mlb_seasons()`](https://billpetti.github.io/baseballr/reference/espn_mlb_seasons.md),
   with their college twins, no longer return only `NA`. ESPN now lists
   these as links. Coaches are read one by one (about 30 requests).
-  Venues and seasons carry the id or year and a new `ref_url`, their
-  other columns stay `NA`, and seasons have a row each instead of one
-  row in all.
+  Venues and seasons have a new `ref_url`, and seasons have a row each
+  instead of one row in all.
+
+- [`espn_mlb_venues()`](https://billpetti.github.io/baseballr/reference/espn_mlb_venues.md),
+  [`espn_mlb_seasons()`](https://billpetti.github.io/baseballr/reference/espn_mlb_seasons.md),
+  [`espn_mlb_athletes_index()`](https://billpetti.github.io/baseballr/reference/espn_mlb_athletes_index.md)
+  and
+  [`espn_mlb_leaders()`](https://billpetti.github.io/baseballr/reference/espn_mlb_leaders.md),
+  with their college twins, fill the names and details that were `NA`:
+  venue names and addresses, season dates, player names, positions and
+  teams, and each leader’s name and team. ESPN sends links there, so
+  these functions read the record behind each link, ten at a time. A
+  link that fails is tried three times, then its details stay `NA` and
+  one message counts the failures and says why. The players index takes
+  about half a minute at its default limit of 5,000; `limit` reads
+  fewer. ESPN does not send a venue’s `capacity`.
 
 - [`fg_batter_leaders()`](https://billpetti.github.io/baseballr/reference/fg_batter_leaders.md),
   [`fg_fielder_leaders()`](https://billpetti.github.io/baseballr/reference/fg_fielder_leaders.md),
@@ -642,6 +655,7 @@
 
 ### Dependencies
 
+- `httr2 (>= 1.2.0)`, for parallel requests to ESPN.
 - `Rcpp` and `RcppParallel` are no longer imported. baseballr has no
   compiled code and used neither; `RcppParallel` pulled in TBB on source
   installs.

@@ -24,13 +24,14 @@ espn_mlb_athletes_index(
 
 - active:
 
-  logical. When `TRUE` (default) only active athletes are returned. Set
-  to `FALSE` for the full historical roster.
+  logical. Not used: ESPN's baseball list has no such filter and holds
+  every player it knows, retired ones included. Filter on `status`.
 
 - limit:
 
-  integer. Maximum number of rows to return. Default 5000. Pass a small
-  value (e.g. `limit = 50`) in tests to keep execution fast.
+  integer. Maximum number of rows to return, in ESPN's order. Default
+  5000, which takes about half a minute; ESPN lists some 37,700 MLB
+  players.
 
 - ...:
 
@@ -44,17 +45,22 @@ espn_mlb_athletes_index(
 
 A single `baseballr_data` tibble with one row per athlete.
 
-|            |           |                                               |
-|------------|-----------|-----------------------------------------------|
-| col_name   | types     | description                                   |
-| athlete_id | character | Unique athlete identifier (ESPN).             |
-| full_name  | character | Player's full name.                           |
-| jersey     | character | Jersey number worn by the player.             |
-| position   | character | Player's position.                            |
-| team_id    | character | Unique team identifier.                       |
-| headshot   | character | Headshot image URL.                           |
-| status     | character | Status label.                                 |
-| link       | character | Address of the player's record in ESPN's API. |
+|            |           |                                                |
+|------------|-----------|------------------------------------------------|
+| col_name   | types     | description                                    |
+| athlete_id | character | Unique athlete identifier (ESPN).              |
+| full_name  | character | Player's full name.                            |
+| jersey     | character | Jersey number worn by the player.              |
+| position   | character | Player's position.                             |
+| team_id    | character | Unique team identifier.                        |
+| headshot   | character | Headshot image URL.                            |
+| status     | character | Status: active, inactive, retired, free-agent. |
+| link       | character | Address of the player's record in ESPN's API.  |
+| ref_url    | character | The same address.                              |
+
+ESPN lists players as links only, so this makes one request per player,
+ten at a time. The team is the player's last one in `season`; the jersey
+number and the status are ESPN's latest.
 
 ## See also
 
@@ -179,22 +185,22 @@ Saiem Gilani
 ``` r
 # \donttest{
   espn_mlb_athletes_index(season = 2025, limit = 50)
-#> Fetching page 1 of 1 for mlb athletes (season=2025)...
+#> Fetching 50 athletes for mlb (season=2025)...
 #> ── ESPN MLB Athletes Index from ESPN.com ──────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-27 02:24:09 UTC
+#> ℹ Data updated: 2026-12-27 02:57:52 UTC
 #> # A tibble: 50 × 9
-#>    athlete_id full_name jersey position team_id headshot status link    
-#>    <chr>      <chr>     <chr>  <chr>    <chr>   <chr>    <chr>  <chr>   
-#>  1 1          NA        NA     NA       NA      NA       NA     http://…
-#>  2 2          NA        NA     NA       NA      NA       NA     http://…
-#>  3 3          NA        NA     NA       NA      NA       NA     http://…
-#>  4 4          NA        NA     NA       NA      NA       NA     http://…
-#>  5 5          NA        NA     NA       NA      NA       NA     http://…
-#>  6 6          NA        NA     NA       NA      NA       NA     http://…
-#>  7 7          NA        NA     NA       NA      NA       NA     http://…
-#>  8 8          NA        NA     NA       NA      NA       NA     http://…
-#>  9 9          NA        NA     NA       NA      NA       NA     http://…
-#> 10 10         NA        NA     NA       NA      NA       NA     http://…
+#>    athlete_id full_name    jersey position team_id headshot status link 
+#>    <chr>      <chr>        <chr>  <chr>    <chr>   <chr>    <chr>  <chr>
+#>  1 1          Gary Alexan… NA     1B       23      NA       retir… http…
+#>  2 2          Bill Almon   NA     3B       22      NA       retir… http…
+#>  3 3          Wendell Als… NA     DH       5       NA       retir… http…
+#>  4 4          Tony Armas   NA     RF       3       NA       retir… http…
+#>  5 5          Alan Ashby   NA     C        18      NA       retir… http…
+#>  6 6          Tucker Ashf… NA     3B       7       NA       retir… http…
+#>  7 7          Brian Assel… NA     CF       15      NA       retir… http…
+#>  8 8          Rick Auerba… NA     SS       12      NA       retir… http…
+#>  9 9          Doug Ault    NA     1B       14      NA       retir… http…
+#> 10 10         Ramon Aviles NA     2B       22      NA       retir… http…
 #> # ℹ 40 more rows
 #> # ℹ 1 more variable: ref_url <chr>
 # }

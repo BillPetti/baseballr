@@ -24,13 +24,14 @@ espn_college_baseball_athletes_index(
 
 - active:
 
-  logical. When `TRUE` (default) only active athletes are returned. Set
-  to `FALSE` for the full historical roster.
+  logical. Not used: ESPN's baseball list has no such filter and holds
+  every player it knows, retired ones included. Filter on `status`.
 
 - limit:
 
-  integer. Maximum number of rows to return. Default 5000. Pass a small
-  value (e.g. `limit = 50`) in tests to keep execution fast.
+  integer. Maximum number of rows to return, in ESPN's order. Default
+  5000, which takes about half a minute; ESPN lists some 37,700 MLB
+  players.
 
 - ...:
 
@@ -44,17 +45,22 @@ espn_college_baseball_athletes_index(
 
 A single `baseballr_data` tibble with one row per athlete.
 
-|            |           |                                               |
-|------------|-----------|-----------------------------------------------|
-| col_name   | types     | description                                   |
-| athlete_id | character | Unique athlete identifier (ESPN).             |
-| full_name  | character | Player's full name.                           |
-| jersey     | character | Jersey number worn by the player.             |
-| position   | character | Player's position.                            |
-| team_id    | character | Unique team identifier.                       |
-| headshot   | character | Headshot image URL.                           |
-| status     | character | Status label.                                 |
-| link       | character | Address of the player's record in ESPN's API. |
+|            |           |                                                |
+|------------|-----------|------------------------------------------------|
+| col_name   | types     | description                                    |
+| athlete_id | character | Unique athlete identifier (ESPN).              |
+| full_name  | character | Player's full name.                            |
+| jersey     | character | Jersey number worn by the player.              |
+| position   | character | Player's position.                             |
+| team_id    | character | Unique team identifier.                        |
+| headshot   | character | Headshot image URL.                            |
+| status     | character | Status: active, inactive, retired, free-agent. |
+| link       | character | Address of the player's record in ESPN's API.  |
+| ref_url    | character | The same address.                              |
+
+ESPN lists players as links only, so this makes one request per player,
+ten at a time. The team is the player's last one in `season`; the jersey
+number and the status are ESPN's latest.
 
 ## Endpoint status
 
@@ -144,9 +150,12 @@ Saiem Gilani
 ``` r
 # \donttest{
   try(espn_college_baseball_athletes_index(season = 2025, limit = 50))
-#> Fetching page 1 of 1 for college-baseball athletes (season=2025)...
+#> Fetching 0 athletes for college-baseball (season=2025)...
 #> ── ESPN COLLEGE-BASEBALL Athletes Index from ESPN.com ──────────────────
-#> ℹ Data updated: 2026-12-27 02:23:38 UTC
-#> # A tibble: 0 × 0
+#> ℹ Data updated: 2026-12-27 02:57:17 UTC
+#> # A tibble: 0 × 9
+#> # ℹ 9 variables: athlete_id <chr>, full_name <chr>, jersey <chr>,
+#> #   position <chr>, team_id <chr>, headshot <chr>, status <chr>,
+#> #   link <chr>, ref_url <chr>
 # }
 ```
