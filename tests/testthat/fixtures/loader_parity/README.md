@@ -28,6 +28,10 @@ text, so batter names, fielders, outs and the columns built from them moved; sam
 Two more entries gained a last column on 2026-12-24, when those releases were rebuilt: `game_type` in `load_mlb_pbp` and
 `is_placeholder` in `load_mlb_pitches`. Their rows and other columns are the same.
 
+`load_mlb_pitches` then gained the three `abs_challenge_*` columns, before `is_placeholder`. That entry was recorded from
+the rebuilt 2020 parquet file of baseballr-data #43, before its upload, with `_fingerprint()` from the script below. The
+three columns are all missing in 2020: challenges start in 2026.
+
 The `mlb_fielding_models` files of 2015 to 2026 were rebuilt on 2026-12-25 with catcher framing centered on the
 league. The rebuild moved the 2020 `oaa` of `load_mlb_oaa` and `load_mlb_oaa_direction`, and the `framing_runs` and
 `strikes_gained` of `load_mlb_catcher_framing`; same rows and columns.
@@ -35,6 +39,9 @@ league. The rebuild moved the 2020 `oaa` of `load_mlb_oaa` and `load_mlb_oaa_dir
 The capture of 2026-12-27 added `load_mlb_park_outlines` and changed one other entry: `load_mlb_park_dimensions`, whose
 table was republished on 2026-12-26 (US Eastern) with corrected distances for Kauffman Stadium, Comerica Park and
 Citizens Bank Park, directions for Target Field and Truist Park, and the location of Sutter Health Park.
+
+`load_mlb_wpa` was recorded again later on 2026-12-27, from sportsdataverse-py `2649d93fbb8`: baseballr-data #52 added
+the postseason to `mlb_wpa`, so the 2020 file went from 66,647 rows and 898 games to 70,667 rows and 951 games; same columns.
 
 | Loaders | Release tags | What baseballr reads |
 |---|---|---|

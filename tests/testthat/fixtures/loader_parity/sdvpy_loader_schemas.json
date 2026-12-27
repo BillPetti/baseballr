@@ -620,7 +620,7 @@
    "r": "load_mlb_wpa",
    "py": "load_mlb_wpa",
    "season": 2020,
-   "n_rows": 66647,
+   "n_rows": 70667,
    "columns": [
     [
      "game_id",
@@ -642,19 +642,19 @@
    "values": {
     "game_id": {
      "nulls": 0,
-     "n_unique": 898
+     "n_unique": 951
     },
     "at_bat_index": {
      "nulls": 0,
-     "sum": 2477227.0
+     "sum": 2629411.0
     },
     "wpa": {
      "nulls": 0,
-     "sum": 44.9999999999994
+     "sum": 47.49999999999945
     },
     "season": {
      "nulls": 0,
-     "sum": 134626940.0
+     "sum": 142747340.0
     }
    }
   },
@@ -1017,6 +1017,18 @@
      "String"
     ],
     [
+     "abs_challenge_team_id",
+     "Int64"
+    ],
+    [
+     "abs_challenge_player_id",
+     "Int64"
+    ],
+    [
+     "abs_challenge_overturned",
+     "Boolean"
+    ],
+    [
      "is_placeholder",
      "Boolean"
     ]
@@ -1121,6 +1133,18 @@
     "hardness": {
      "nulls": 233137,
      "n_unique": 3
+    },
+    "abs_challenge_team_id": {
+     "nulls": 279660,
+     "sum": 0.0
+    },
+    "abs_challenge_player_id": {
+     "nulls": 279660,
+     "sum": 0.0
+    },
+    "abs_challenge_overturned": {
+     "nulls": 279660,
+     "sum": 0
     },
     "is_placeholder": {
      "nulls": 0,
