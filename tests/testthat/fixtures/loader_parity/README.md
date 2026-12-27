@@ -40,6 +40,9 @@ The capture of 2026-12-27 added `load_mlb_park_outlines` and changed one other e
 table was republished on 2026-12-26 (US Eastern) with corrected distances for Kauffman Stadium, Comerica Park and
 Citizens Bank Park, directions for Target Field and Truist Park, and the location of Sutter Health Park.
 
+`load_mlb_wpa` was recorded again later on 2026-12-27, from sportsdataverse-py `2649d93fbb8`: baseballr-data #52 added
+the postseason to `mlb_wpa`, so the 2020 file went from 66,647 rows and 898 games to 70,667 rows and 951 games; same columns.
+
 | Loaders | Release tags | What baseballr reads |
 |---|---|---|
 | `load_mlb_{expected_stats,expected_hr,batter_projection,stuff_plus,command_plus,xera,oaa,oaa_direction,catcher_framing,re24_matrix,we_table,wpa,leverage_index}` | `mlb_{hitting,pitching,fielding}_models`, `mlb_game_state` | `.rds` |
