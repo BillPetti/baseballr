@@ -134,7 +134,13 @@ target season.
 \code{load_mlb_catcher_framing()}: one row per catcher-season, with \code{abs_era}
 (logical) \code{TRUE} from 2026, when ball-strike challenges began.
 \item \code{load_mlb_re24_matrix()}: one row per base-out state.
-\code{load_mlb_we_table()}: one row per game-state bucket.
+\code{load_mlb_we_table()}: one row per game-state bucket, keyed by
+\code{inning_capped}, \code{half}, \code{base_state}, \code{outs_start}, \code{score_diff_bucket}
+and \code{scheduled_innings}; \code{inning_capped} 10 is every inning past the
+scheduled ones, and \code{scheduled_innings} is 7 for most doubleheader games
+of 2020 and 2021 and 9 otherwise. Files downloaded before the December
+2026 rebuild mix extra innings with the 9th and have no
+\code{scheduled_innings}.
 \code{load_mlb_wpa()}: one row per plate appearance.
 }
 }

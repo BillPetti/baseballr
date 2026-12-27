@@ -134,7 +134,13 @@
 #'   `load_mlb_catcher_framing()`: one row per catcher-season, with `abs_era`
 #'   (logical) `TRUE` from 2026, when ball-strike challenges began.
 #' * `load_mlb_re24_matrix()`: one row per base-out state.
-#'   `load_mlb_we_table()`: one row per game-state bucket.
+#'   `load_mlb_we_table()`: one row per game-state bucket, keyed by
+#'   `inning_capped`, `half`, `base_state`, `outs_start`, `score_diff_bucket`
+#'   and `scheduled_innings`; `inning_capped` 10 is every inning past the
+#'   scheduled ones, and `scheduled_innings` is 7 for most doubleheader games
+#'   of 2020 and 2021 and 9 otherwise. Files downloaded before the December
+#'   2026 rebuild mix extra innings with the 9th and have no
+#'   `scheduled_innings`.
 #'   `load_mlb_wpa()`: one row per plate appearance.
 #' @examples
 #' \donttest{
@@ -271,27 +277,30 @@ load_mlb_wpa <- function(seasons = most_recent_mlb_season(), ...,
 #' **Load the MLB leverage index table from the SportsDataverse data repo**
 #' @rdname load_mlb_leverage_index
 #' @description Leverage index by game state: one row per
-#'   [load_mlb_we_table()] state bucket (inning, half, base state, outs and
-#'   score difference), published per season from 2020 to the `mlb_game_state`
+#'   [load_mlb_we_table()] state bucket (inning, half, base state, outs, score
+#'   difference and scheduled innings), published per season from 2015 to the `mlb_game_state`
 #'   release tag on the
 #'   [sportsdataverse-data releases](https://github.com/sportsdataverse/sportsdataverse-data/releases).
 #'   Each plate appearance's swing is the win-expectancy change it causes, with
 #'   win expectancy read from one table pooled over every regular season since 2015
+#'   (extra innings over the seasons with the same rule for them)
 #'   and averaged over the season's own plate appearances; a state's leverage
-#'   index is its mean swing over the season's mean swing. Extra half-innings
-#'   open with the automatic runner on 2nd. Regular season only.
+#'   index is its mean swing over the season's mean swing. From 2020 on extra
+#'   half-innings open with the automatic runner on 2nd. A seven-inning game is
+#'   read as the nine-inning one with as many innings left. Regular season only.
 #' @inheritParams mlb_model_loaders
 #' @param seasons A vector of 4-digit seasons, or `TRUE` for every published
-#'   season. (Min: 2020)
+#'   season. (Min: 2015)
 #' @return A `baseballr_data` tibble:
 #'
 #'    |col_name          |types     |description |
 #'    |:-----------------|:---------|:-----------|
-#'    |inning_capped     |integer   |Inning number with the ninth and every extra inning collapsed into 9, the same buckets as load_mlb_we_table. |
+#'    |inning_capped     |integer   |Inning number, with 10 for every inning past the scheduled ones, the same buckets as load_mlb_we_table. |
 #'    |half              |character |Half-inning, top (away team batting) or bottom (home team batting). |
 #'    |base_state        |character |Three-character pre-play base occupancy where each slot carries its base number when occupied and an underscore when empty, so ___ is bases empty and _2_ is a runner on second only. |
 #'    |outs_start        |integer   |Outs already recorded when the plate appearance began (0-2). |
 #'    |score_diff_bucket |integer   |Home score minus away score before the play, clipped to the range -6 through +6. |
+#'    |scheduled_innings |integer   |Innings the game was scheduled for: 7 for most doubleheader games of 2020 and 2021, otherwise 9. |
 #'    |leverage_index    |numeric   |Expected absolute change in home win expectancy that a plate appearance starting in this state causes (WE read from one table pooled over the 2015-2026 regular seasons; the game's result after its last PA), divided by the season's plate-appearance-weighted average of that quantity, so 1.0 is an average situation and 2.0 twice as pivotal. |
 #'    |n                 |integer   |Plate appearances in the season that started in this state bucket. |
 #'    |thin              |logical   |True when n is below 50, a small-sample flag; larger buckets also vary noticeably from one season to the next. |
@@ -305,7 +314,7 @@ load_mlb_wpa <- function(seasons = most_recent_mlb_season(), ...,
 load_mlb_leverage_index <- function(seasons = most_recent_mlb_season(), ...,
                                     dbConnection = NULL, tablename = NULL) {
   rlang::check_dots_empty()
-  .mlb_model_release_loader(seasons, "mlb_game_state", "mlb_leverage_index", 2020,
+  .mlb_model_release_loader(seasons, "mlb_game_state", "mlb_leverage_index", 2015,
     "MLB leverage index table from the SportsDataverse data repo",
     dbConnection = dbConnection, tablename = tablename)
 }
