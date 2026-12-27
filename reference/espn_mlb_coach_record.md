@@ -172,7 +172,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_coach_record(coach_id = 154, record_type = 2)
 #> ── ESPN MLB Coach Record ──────────────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-26 23:11:15 UTC
+#> ℹ Data updated: 2026-12-27 02:11:02 UTC
 #> # A tibble: 3 × 12
 #>   league coach_id record_type_id record_name  record_type record_summary
 #>   <chr>  <chr>             <int> <chr>        <chr>       <chr>         

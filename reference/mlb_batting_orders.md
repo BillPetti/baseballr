@@ -42,7 +42,7 @@ plate umpire for the `game_pk` requested
 # \donttest{
   try(mlb_batting_orders(game_pk=566001))
 #> ── MLB Game Starting Batting Order data from MLB.com ───────────────────
-#> ℹ Data updated: 2026-12-26 23:13:16 UTC
+#> ℹ Data updated: 2026-12-27 02:13:02 UTC
 #> # A tibble: 18 × 9
 #>        id fullName         nameSlug           abbreviation batting_order
 #>     <int> <chr>            <chr>              <chr>        <chr>        

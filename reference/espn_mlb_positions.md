@@ -152,7 +152,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_positions()
 #> ── ESPN MLB Positions Index ───────────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-26 23:11:41 UTC
+#> ℹ Data updated: 2026-12-27 02:11:29 UTC
 #> # A tibble: 23 × 3
 #>    position_id ref                                                league
 #>    <chr>       <chr>                                              <chr> 

@@ -173,7 +173,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_coach_season(coach_id = 154, season = 2025)
 #> ── ESPN MLB Coach-in-Season Detail ────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-26 23:11:15 UTC
+#> ℹ Data updated: 2026-12-27 02:11:03 UTC
 #> # A tibble: 1 × 13
 #>   league season coach_id uid          first_name last_name date_of_birth
 #>   <chr>   <int> <chr>    <chr>        <chr>      <chr>     <chr>        

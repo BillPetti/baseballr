@@ -27,7 +27,7 @@ Returns a tibble with the following columns:
 # \donttest{
   try(mlb_baseball_stats())
 #> ── MLB Baseball Stats data from MLB.com ───────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-26 23:13:14 UTC
+#> ℹ Data updated: 2026-12-27 02:13:00 UTC
 #> # A tibble: 330 × 5
 #>    stat_name        stat_lookup_param is_counting stat_label stat_group
 #>    <chr>            <chr>             <lgl>       <chr>      <chr>     

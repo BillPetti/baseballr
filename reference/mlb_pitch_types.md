@@ -24,7 +24,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_pitch_types())
 #> ── MLB Pitch Types data from MLB.com ──────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-26 23:13:45 UTC
+#> ℹ Data updated: 2026-12-27 02:13:27 UTC
 #> # A tibble: 24 × 2
 #>    pitch_type_code pitch_type_description
 #>    <chr>           <chr>                 

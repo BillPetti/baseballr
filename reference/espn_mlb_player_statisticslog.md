@@ -167,7 +167,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_player_statisticslog(athlete_id = "33192", season = 2024)
 #> ── ESPN MLB Athlete Statisticslog from ESPN.com ───── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-26 23:11:39 UTC
+#> ℹ Data updated: 2026-12-27 02:11:27 UTC
 #> # A tibble: 58 × 5
 #>    season season_type type  team_id statistics_ref                      
 #>     <int>       <int> <chr> <chr>   <chr>                               

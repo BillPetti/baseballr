@@ -121,11 +121,11 @@ Saiem Gilani
 ``` r
 # \donttest{
   try(espn_college_baseball_tournament(tournament_id = 1))
-#> ✖ 2026-12-26 23:11:08.866672: espn_college_baseball_tournament(): Failed to retrieve ESPN college-baseball tournament 1
+#> ✖ 2026-12-27 02:10:55.983018: espn_college_baseball_tournament(): Failed to retrieve ESPN college-baseball tournament 1
 #> ✖ Args: league = "college-baseball", tournament_id = 1
 #> ✖ Error: HTTP 400 Bad Request from https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/tournaments/1
 #> ── ESPN COLLEGE-BASEBALL Tournament Detail ────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-26 23:11:08 UTC
+#> ℹ Data updated: 2026-12-27 02:10:55 UTC
 #> # A tibble: 0 × 0
 # }
 ```

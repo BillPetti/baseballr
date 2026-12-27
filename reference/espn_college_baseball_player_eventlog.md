@@ -134,7 +134,7 @@ Saiem Gilani
 # \donttest{
   try(espn_college_baseball_player_eventlog(athlete_id = "83667", season = 2025))
 #> ── ESPN COLLEGE-BASEBALL Athlete Eventlog from ESPN.com ────────────────
-#> ℹ Data updated: 2026-12-26 23:10:51 UTC
+#> ℹ Data updated: 2026-12-27 02:10:39 UTC
 #> # A tibble: 0 × 0
 # }
 ```
