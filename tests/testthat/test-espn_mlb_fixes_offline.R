@@ -118,6 +118,9 @@ test_that("catalogs ESPN serves as links carry their ids", {
   )) {
     expect_false(anyNA(venues$venue_id))
     expect_true(all(mapply(grepl, paste0("/venues/", venues$venue_id), venues$ref_url)))
+    expect_false(anyNA(venues$name))
+    expect_false(anyNA(venues$full_name))
+    expect_false(anyNA(venues$indoor))
   }
   for (seasons in list(
     suppressMessages(espn_mlb_seasons()),
@@ -127,6 +130,10 @@ test_that("catalogs ESPN serves as links carry their ids", {
     expect_type(seasons$season, "integer")
     expect_false(anyNA(seasons$season))
     expect_true(all(mapply(grepl, paste0("/seasons/", seasons$season), seasons$ref_url)))
+    expect_match(seasons$start_date, "^[0-9]{4}-[0-9]{2}-[0-9]{2}T")
+    expect_false(anyNA(seasons$display_name))
+    expect_type(seasons$season_type_count, "integer")
+    expect_false(anyNA(seasons$season_type_count))
   }
 })
 

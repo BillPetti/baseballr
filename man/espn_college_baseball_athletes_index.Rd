@@ -14,11 +14,12 @@ espn_college_baseball_athletes_index(
 \arguments{
 \item{season}{Season year (numeric). Defaults to the most recent college baseball season.}
 
-\item{active}{logical. When \code{TRUE} (default) only active athletes are
-returned. Set to \code{FALSE} for the full historical roster.}
+\item{active}{logical. Not used: ESPN's baseball list has no such filter and
+holds every player it knows, retired ones included. Filter on \code{status}.}
 
-\item{limit}{integer. Maximum number of rows to return. Default 5000.
-Pass a small value (e.g. \code{limit = 50}) in tests to keep execution fast.}
+\item{limit}{integer. Maximum number of rows to return, in ESPN's order.
+Default 5000, which takes about half a minute; ESPN lists some 37,700
+MLB players.}
 
 \item{...}{Additional arguments; currently unused but retained for
 forward compatibility. Proxy configuration should use
@@ -33,9 +34,15 @@ A single \code{baseballr_data} tibble with one row per athlete.\tabular{lll}{
    position \tab character \tab Player's position. \cr
    team_id \tab character \tab Unique team identifier. \cr
    headshot \tab character \tab Headshot image URL. \cr
-   status \tab character \tab Status label. \cr
+   status \tab character \tab Status: active, inactive, retired, free-agent. \cr
    link \tab character \tab Address of the player's record in ESPN's API. \cr
+   ref_url \tab character \tab The same address. \cr
 }
+
+
+ESPN lists players as links only, so this makes one request per player,
+ten at a time. The team is the player's last one in \code{season}; the jersey
+number and the status are ESPN's latest.
 }
 \description{
 \strong{Get ESPN College Baseball Athletes Index}
