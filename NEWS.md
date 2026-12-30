@@ -234,6 +234,11 @@
   quoting R's own warnings and, when arrow is not installed, saying how to
   install it; before, the only explanation was R's "cannot unserialize
   ALTVEC" warning for each such column.
+- `load_ncaa_baseball_player_stats()` has each team's own `team_id`, the one
+  `load_ncaa_baseball_rosters()` uses, instead of an id that changed with every
+  game, and new `team` and `player_id` columns. An opponent outside the NCAA
+  has a name and no id. The files for 2012 to 2026 were republished on
+  2026-12-30 with every other column unchanged.
 - **Behavior change:** `run_expectancy_code()` now leaves `next_avg_re`
   missing (`NA`) when the next base-out (or count-base-out) state has no row
   in the run-expectancy table, instead of scoring it 0, so `change_re` and
