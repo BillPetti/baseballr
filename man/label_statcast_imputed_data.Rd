@@ -15,7 +15,7 @@ label_statcast_imputed_data(
 
 \item{impute_file}{A CSV file giving the launch angle, launch speed,
 \code{bb_type}, events fields to label
-as imputed. if NULL then it's read from the \code{extdata} folder of the package.}
+as imputed. If \code{NULL}, the package's own table is used (\link{statcast_impute}).}
 
 \item{inverse_precision}{inverse of how many digits to truncate the launch angle
 and speed to for comparison. Default is \code{10000}, i.e. keep 4 digits of precision.}
@@ -34,6 +34,16 @@ the full column-by-column reference), with three columns appended:\tabular{lll}{
 Based on a series of heuristics, this function attempts to
 label Statcast data for which the launch angle and speed
 have been imputed.
+}
+\details{
+From 2015 to 2019 Statcast gave a ball in play it did not track a
+default launch speed and angle for its type and result: 82.9 mph at -21
+degrees for a ground ball out, 80 mph at 69 degrees for a popup. The label is
+a match with one of those defaults, listed in \link{statcast_impute}, so a tracked
+ball that happens to have the same pair is labeled too. No pair repeats like
+that from 2020 on, when the tracking system changed, so balls in play of
+later games are never labeled. That needs the \code{game_date} column; without it
+every row is compared.
 }
 \examples{
 \donttest{
