@@ -357,6 +357,14 @@
   the only explanation was R’s “cannot unserialize ALTVEC” warning for
   each such column.
 
+- [`load_ncaa_baseball_player_stats()`](https://billpetti.github.io/baseballr/reference/load_ncaa_baseball_player_stats.md)
+  has each team’s own `team_id`, the one
+  [`load_ncaa_baseball_rosters()`](https://billpetti.github.io/baseballr/reference/load_ncaa_baseball_rosters.md)
+  uses, instead of an id that changed with every game, and new `team`
+  and `player_id` columns. An opponent outside the NCAA has a name and
+  no id. The files for 2012 to 2026 were republished on 2026-12-30 with
+  every other column unchanged.
+
 - **Behavior change:**
   [`run_expectancy_code()`](https://billpetti.github.io/baseballr/reference/run_expectancy_code.md)
   now leaves `next_avg_re` missing (`NA`) when the next base-out (or

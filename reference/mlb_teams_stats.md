@@ -116,7 +116,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_teams_stats(stat_type = 'season', stat_group = 'hitting', season = 2021))
 #> ── MLB Teams Stats data from MLB.com ──────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-30 06:58:59 UTC
+#> ℹ Data updated: 2026-12-30 18:17:28 UTC
 #> # A tibble: 50 × 43
 #>    total_splits season  rank games_played ground_outs air_outs  runs
 #>           <int> <chr>  <int>        <int>       <int>    <int> <int>

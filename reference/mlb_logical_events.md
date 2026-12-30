@@ -23,7 +23,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_logical_events())
 #> ── MLB Logical Events data from MLB.com ───────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-30 06:58:43 UTC
+#> ℹ Data updated: 2026-12-30 18:17:10 UTC
 #> # A tibble: 73 × 1
 #>    event_code                     
 #>    <chr>                          

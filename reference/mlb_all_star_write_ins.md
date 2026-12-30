@@ -77,7 +77,7 @@ Returns a tibble with the following columns:
 # \donttest{
  try(mlb_all_star_write_ins(league_id = 103, season = 2021))
 #> ── MLB All-Star Write-Ins data from MLB.com ───────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-30 06:58:26 UTC
+#> ℹ Data updated: 2026-12-30 18:16:51 UTC
 #> # A tibble: 490 × 45
 #>    player_id full_name      link     first_name last_name primary_number
 #>        <int> <chr>          <chr>    <chr>      <chr>     <chr>         

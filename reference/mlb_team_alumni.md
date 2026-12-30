@@ -85,7 +85,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_team_alumni(team_id = 137, stat_group = 'hitting', season = 2021))
 #> ── MLB Team Alumni data from MLB.com ──────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-30 06:58:57 UTC
+#> ℹ Data updated: 2026-12-30 18:17:26 UTC
 #> # A tibble: 43 × 46
 #>    player_id player_full_name  link  first_name last_name primary_number
 #>        <int> <chr>             <chr> <chr>      <chr>     <chr>         

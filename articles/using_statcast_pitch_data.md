@@ -170,7 +170,7 @@ burnes_pitch_counts <- burnes_data |>
 
 head(burnes_pitch_counts)
 #> ── MLB Baseball Savant Statcast Search data from baseballsavant.mlb.com
-#> ℹ Data updated: 2026-12-30 07:00:03 UTC
+#> ℹ Data updated: 2026-12-30 18:18:13 UTC
 #> # A tibble: 6 × 2
 #>   game_pk tracked_pitches
 #>     <dbl>           <int>

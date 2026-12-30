@@ -199,7 +199,7 @@ function.
 # \donttest{
   try(mlb_pbp(game_pk = 632970))
 #> ── MLB Play-by-Play data from MLB.com ─────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-30 06:58:46 UTC
+#> ℹ Data updated: 2026-12-30 18:17:14 UTC
 #> # A tibble: 336 × 156
 #>    game_pk game_date  index startTime       endTime isPitch type  playId
 #>      <dbl> <chr>      <int> <chr>           <chr>   <lgl>   <chr> <chr> 

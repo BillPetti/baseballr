@@ -45,7 +45,7 @@ Returns a tibble with the following columns:
 # \donttest{
   try(mlb_people_free_agents(season = 2018))
 #> ── MLB People - Free Agents data from MLB.com ─────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-30 06:58:48 UTC
+#> ℹ Data updated: 2026-12-30 18:17:15 UTC
 #> # A tibble: 515 × 18
 #>    notes date_signed date_declared sort_order player_id player_full_name
 #>    <chr> <chr>       <chr>              <int>     <int> <chr>           

@@ -24,7 +24,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_review_reasons())
 #> ── MLB Review Reasons data from MLB.com ───────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-30 06:58:50 UTC
+#> ℹ Data updated: 2026-12-30 18:17:17 UTC
 #> # A tibble: 27 × 2
 #>    review_reason_code review_reason_description
 #>    <chr>              <chr>                    

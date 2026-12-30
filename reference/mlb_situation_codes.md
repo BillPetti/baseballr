@@ -30,7 +30,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_situation_codes())
 #> ── MLB Situation Codes data from MLB.com ──────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-30 06:58:54 UTC
+#> ℹ Data updated: 2026-12-30 18:17:22 UTC
 #> # A tibble: 602 × 8
 #>    situation_code sort_order navigation_menu situation_code_description
 #>    <chr>               <int> <chr>           <chr>                     

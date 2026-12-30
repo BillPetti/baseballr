@@ -207,7 +207,7 @@ A data frame of fielder data.
 # \donttest{
   try(fg_team_fielder(startseason = 2023, endseason = 2023, qual = 150))
 #> ── MLB Team Fielding data from FanGraphs.com ──────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-30 06:57:20 UTC
+#> ℹ Data updated: 2026-12-30 18:15:53 UTC
 #> # A tibble: 30 × 78
 #>    Season team_name SeasonMin SeasonMax Pos   Position     G    GS   Inn
 #>     <int> <chr>         <int>     <int> <chr> <chr>    <int> <int> <int>

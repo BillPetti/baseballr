@@ -25,7 +25,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_job_types())
 #> ── MLB Job Types data from MLB.com ────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-30 06:58:41 UTC
+#> ℹ Data updated: 2026-12-30 18:17:08 UTC
 #> # A tibble: 393 × 3
 #>    job_code job                        sort_order
 #>    <chr>    <chr>                           <int>

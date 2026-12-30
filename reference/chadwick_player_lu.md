@@ -75,7 +75,7 @@ raises an error.
 # \donttest{
   try(chadwick_player_lu())
 #> ── Player Lookup from the Chadwick Bureau's public register of baseball 
-#> ℹ Data updated: 2026-12-30 06:55:50 UTC
+#> ℹ Data updated: 2026-12-30 18:14:18 UTC
 #> # A tibble: 528,405 × 40
 #>    key_person key_uuid    key_mlbam key_retro key_bbref key_bbref_minors
 #>    <chr>      <chr>           <int> <chr>     <chr>     <chr>           

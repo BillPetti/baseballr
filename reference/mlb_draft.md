@@ -106,7 +106,7 @@ for the year requested
 # \donttest{
   try(mlb_draft(year = 2020))
 #> ── MLB Draft data from MLB.com ────────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-30 06:58:29 UTC
+#> ℹ Data updated: 2026-12-30 18:16:54 UTC
 #> # A tibble: 160 × 77
 #>    bis_player_id pick_round pick_number display_pick_number
 #>            <int> <chr>            <int>               <int>

@@ -167,7 +167,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_player_eventlog_v2(athlete_id = 33192, season = 2025)
 #> ── ESPN MLB Athlete Event Log ─────────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-30 06:56:50 UTC
+#> ℹ Data updated: 2026-12-30 18:15:24 UTC
 #> # A tibble: 153 × 8
 #>    league athlete_id season event_id  team_id played event_ref          
 #>    <chr>  <chr>       <int> <chr>     <chr>   <lgl>  <chr>              
