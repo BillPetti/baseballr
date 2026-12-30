@@ -161,7 +161,7 @@ Saiem Gilani
 # \donttest{
   espn_mlb_seasons()
 #> ── ESPN MLB Seasons from ESPN.com ─────────────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-27 08:42:36 UTC
+#> ℹ Data updated: 2026-12-30 06:57:00 UTC
 #> # A tibble: 152 × 6
 #>    season start_date     end_date display_name season_type_count ref_url
 #>     <int> <chr>          <chr>    <chr>                    <int> <chr>  

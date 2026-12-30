@@ -187,7 +187,7 @@ Saiem Gilani
   espn_mlb_athletes_index(season = 2025, limit = 50)
 #> Fetching 50 athletes for mlb (season=2025)...
 #> ── ESPN MLB Athletes Index from ESPN.com ──────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-27 08:42:03 UTC
+#> ℹ Data updated: 2026-12-30 06:56:32 UTC
 #> # A tibble: 50 × 9
 #>    athlete_id full_name    jersey position team_id headshot status link 
 #>    <chr>      <chr>        <chr>  <chr>    <chr>   <chr>    <chr>  <chr>

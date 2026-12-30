@@ -128,7 +128,7 @@ Saiem Gilani
 # \donttest{
   espn_college_baseball_team_leaders(team_id = "59", season = 2025)
 #> ── ESPN COLLEGE-BASEBALL Team Leaders from ESPN.com ────────────────────
-#> ℹ Data updated: 2026-12-27 08:41:55 UTC
+#> ℹ Data updated: 2026-12-30 06:56:25 UTC
 #> # A tibble: 425 × 10
 #>    team_id season category        display_name  category_abbr athlete_id
 #>    <chr>    <int> <chr>           <chr>         <chr>         <chr>     

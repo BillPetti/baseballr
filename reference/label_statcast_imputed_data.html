@@ -153,7 +153,7 @@ have been imputed.</p>
 <dt id="arg-impute-file">impute_file<a class="anchor" aria-label="anchor" href="#arg-impute-file"></a></dt>
 <dd><p>A CSV file giving the launch angle, launch speed,
 <code>bb_type</code>, events fields to label
-as imputed. if NULL then it's read from the <code>extdata</code> folder of the package.</p></dd>
+as imputed. If <code>NULL</code>, the package's own table is used (<a href="statcast_impute.html">statcast_impute</a>).</p></dd>
 
 
 <dt id="arg-inverse-precision">inverse_precision<a class="anchor" aria-label="anchor" href="#arg-inverse-precision"></a></dt>
@@ -166,6 +166,17 @@ and speed to for comparison. Default is <code>10000</code>, i.e. keep 4 digits o
     <p>A copy of the input dataframe with the same Statcast pitch-level
 columns produced by <code><a href="statcast_search.html">statcast_search()</a></code> (see that function's return value for
 the full column-by-column reference), with three columns appended:</p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>ila</td><td>integer</td><td>Launch angle truncated to integer precision (<code>launch_angle * inverse_precision</code>), used as a join key against the impute table.</td></tr><tr><td>ils</td><td>integer</td><td>Launch speed truncated to integer precision (<code>launch_speed * inverse_precision</code>), used as a join key against the impute table.</td></tr><tr><td>imputed</td><td>numeric</td><td>1 if the launch angle and launch speed are likely imputed, 0 otherwise.</td></tr></table></div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>From 2015 to 2019 Statcast gave a ball in play it did not track a
+default launch speed and angle for its type and result: 82.9 mph at -21
+degrees for a ground ball out, 80 mph at 69 degrees for a popup. The label is
+a match with one of those defaults, listed in <a href="statcast_impute.html">statcast_impute</a>, so a tracked
+ball that happens to have the same pair is labeled too. No pair repeats like
+that from 2020 on, when the tracking system changed, so balls in play of
+later games are never labeled. That needs the <code>game_date</code> column; without it
+every row is compared.</p>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
@@ -175,7 +186,7 @@ the full column-by-column reference), with three columns appended:</p><table cla
 <span class="r-in"><span>    <span class="va">sc_df</span> <span class="op">&lt;-</span> <span class="fu">label_statcast_imputed_data</span><span class="op">(</span><span class="va">statcast_df</span><span class="op">)</span></span></span>
 <span class="r-in"><span>    <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">sc_df</span><span class="op">$</span><span class="va">imputed</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="op">}</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.003550596</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.02054273</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

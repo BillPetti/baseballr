@@ -125,8 +125,8 @@ Saiem Gilani
 # \donttest{
   try(espn_college_baseball_venues())
 #> ── ESPN COLLEGE-BASEBALL Venues from ESPN.com ─────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-27 08:42:01 UTC
-#> # A tibble: 965 × 10
+#> ℹ Data updated: 2026-12-30 06:56:31 UTC
+#> # A tibble: 966 × 10
 #>    venue_id name    full_name address_city address_state capacity indoor
 #>    <chr>    <chr>   <chr>     <chr>        <chr>            <int> <lgl> 
 #>  1 247      Champi… Champion… Kissimmee    "Florida"           NA FALSE 
@@ -139,7 +139,7 @@ Saiem Gilani
 #>  8 1144     Alumni… Alumni F… Ann Arbor    "Michigan"          NA FALSE 
 #>  9 1172     Flames… Flames F… Chicago      "Illinois"          NA FALSE 
 #> 10 1307     STADIO… STADIO O… Roma         ""                  NA FALSE 
-#> # ℹ 955 more rows
+#> # ℹ 956 more rows
 #> # ℹ 3 more variables: grass <lgl>, images_url <chr>, ref_url <chr>
 # }
 ```

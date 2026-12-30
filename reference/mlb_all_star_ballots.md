@@ -81,7 +81,7 @@ Returns a tibble with the following columns:
 # \donttest{
  try(mlb_all_star_ballots(league_id = 103, season = 2021))
 #> ── MLB All-Star Ballots data from MLB.com ─────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-27 08:43:55 UTC
+#> ℹ Data updated: 2026-12-30 06:58:26 UTC
 #> # A tibble: 136 × 49
 #>    player_id full_name         link  first_name last_name primary_number
 #>        <int> <chr>             <chr> <chr>      <chr>     <chr>         

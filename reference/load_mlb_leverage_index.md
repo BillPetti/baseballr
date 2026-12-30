@@ -71,7 +71,7 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_mlb_leverage_index(2024))
 #> ── MLB leverage index table from the SportsDataverse data repo ─────────
-#> ℹ Data updated: 2026-12-27 08:43:20 UTC
+#> ℹ Data updated: 2026-12-30 06:57:52 UTC
 #> # A tibble: 5,169 × 10
 #>    inning_capped half   base_state outs_start score_diff_bucket
 #>            <int> <chr>  <chr>           <int>             <int>

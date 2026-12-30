@@ -69,7 +69,7 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_mlb_runners(2020))
 #> ── MLB runner movements from the SportsDataverse data repo ─────────────
-#> ℹ Data updated: 2026-12-27 08:43:25 UTC
+#> ℹ Data updated: 2026-12-30 06:57:58 UTC
 #> # A tibble: 95,346 × 16
 #>    game_pk at_bat_index runner_id origin_base start_base end_base
 #>      <int>        <int>     <int> <chr>       <chr>      <chr>   

@@ -28,7 +28,7 @@ Returns a tibble with the following columns
 # \donttest{
   try(mlb_game_status_codes())
 #> ── MLB Game Status Codes data from MLB.com ────────── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-27 08:44:09 UTC
+#> ℹ Data updated: 2026-12-30 06:58:35 UTC
 #> # A tibble: 210 × 6
 #>    abstract_game_state coded_game_state detailed_state       status_code
 #>    <chr>               <chr>            <chr>                <chr>      

@@ -22,8 +22,8 @@ label_statcast_imputed_data(
 - impute_file:
 
   A CSV file giving the launch angle, launch speed, `bb_type`, events
-  fields to label as imputed. if NULL then it's read from the `extdata`
-  folder of the package.
+  fields to label as imputed. If `NULL`, the package's own table is used
+  ([statcast_impute](https://billpetti.github.io/baseballr/reference/statcast_impute.md)).
 
 - inverse_precision:
 
@@ -45,6 +45,18 @@ reference), with three columns appended:
 | ils | integer | Launch speed truncated to integer precision (`launch_speed * inverse_precision`), used as a join key against the impute table. |
 | imputed | numeric | 1 if the launch angle and launch speed are likely imputed, 0 otherwise. |
 
+## Details
+
+From 2015 to 2019 Statcast gave a ball in play it did not track a
+default launch speed and angle for its type and result: 82.9 mph at -21
+degrees for a ground ball out, 80 mph at 69 degrees for a popup. The
+label is a match with one of those defaults, listed in
+[statcast_impute](https://billpetti.github.io/baseballr/reference/statcast_impute.md),
+so a tracked ball that happens to have the same pair is labeled too. No
+pair repeats like that from 2020 on, when the tracking system changed,
+so balls in play of later games are never labeled. That needs the
+`game_date` column; without it every row is compared.
+
 ## Examples
 
 ``` r
@@ -54,6 +66,6 @@ reference), with three columns appended:
     sc_df <- label_statcast_imputed_data(statcast_df)
     mean(sc_df$imputed)
   })
-#> [1] 0.003550596
+#> [1] 0.02054273
 # }
 ```

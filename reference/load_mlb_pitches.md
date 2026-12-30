@@ -82,7 +82,7 @@ A `baseballr_data` tibble:
 # \donttest{
   try(load_mlb_pitches(2020))
 #> ── MLB pitches from the SportsDataverse data repo ─── baseballr 2.1.0 ──
-#> ℹ Data updated: 2026-12-27 08:43:24 UTC
+#> ℹ Data updated: 2026-12-30 06:57:57 UTC
 #> # A tibble: 279,660 × 29
 #>    game_pk at_bat_index pitch_number batter_id pitcher_id pitch_type
 #>      <int>        <int>        <int>     <int>      <int> <chr>     
