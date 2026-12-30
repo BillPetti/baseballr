@@ -3375,6 +3375,14 @@
     [
      "season",
      "Int64"
+    ],
+    [
+     "team",
+     "String"
+    ],
+    [
+     "player_id",
+     "String"
     ]
    ],
    "values": {
@@ -3383,8 +3391,8 @@
      "n_unique": 8472
     },
     "team_id": {
-     "nulls": 0,
-     "n_unique": 16944
+     "nulls": 1670,
+     "n_unique": 329
     },
     "number": {
      "nulls": 50836,
@@ -3613,6 +3621,14 @@
     "season": {
      "nulls": 0,
      "sum": 993571480.0
+    },
+    "team": {
+     "nulls": 0,
+     "n_unique": 359
+    },
+    "player_id": {
+     "nulls": 50832,
+     "n_unique": 11503
     }
    }
   },

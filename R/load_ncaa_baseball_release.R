@@ -110,7 +110,7 @@ load_ncaa_baseball_linescore <- function(seasons = most_recent_ncaa_baseball_sea
 #'    |col_name      |types     |description |
 #'    |:-------------|:---------|:-----------|
 #'    |contest_id    |character |stats.ncaa.org contest id of the game (the same value as `game_key`). |
-#'    |team_id       |character |stats.ncaa.org team id for this game's box score (per contest, not the season team id). |
+#'    |team_id       |character |stats.ncaa.org id of the team that season, as in [load_ncaa_baseball_rosters()] (which lacks some lower-division opponents). `NA` for an opponent outside the NCAA. |
 #'    |number        |character |Jersey number. |
 #'    |name          |character |Player name as the box score shows it. |
 #'    |position      |character |Position the NCAA baseball feed reports for the player. |
@@ -168,6 +168,8 @@ load_ncaa_baseball_linescore <- function(seasons = most_recent_ncaa_baseball_sea
 #'    |tp            |character |Triple plays the player took part in. |
 #'    |sbapct        |character |Stolen-base success rate allowed by the catcher, as a PROPORTION on 0-1 (e.g. 0.625), not a percentage. |
 #'    |season        |integer   |Season (calendar year). |
+#'    |team          |character |School name as the box page writes it. |
+#'    |player_id     |character |stats.ncaa.org id of the player that season, as in [load_ncaa_baseball_rosters()]. `NA` on a team's total row, where `name` is the school. |
 #'
 #' @export
 #' @examples

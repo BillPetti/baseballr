@@ -47,6 +47,10 @@ the postseason to `mlb_wpa`, so the 2020 file went from 66,647 rows and 898 game
 baseballr-data #53 rebuilt both tables with `scheduled_innings` and with extra innings kept apart from the 9th, so each
 2020 file went from 4,403 rows to 6,397.
 
+`load_ncaa_baseball_player_stats` was recorded again on 2026-12-30: the release was republished with the teams' own
+`team_id` and new `team` and `player_id` columns, so the 2024 file went from 59 columns to 61. The other 58 columns
+have the same null and distinct counts as before, and the same 490,895 rows.
+
 | Loaders | Release tags | What baseballr reads |
 |---|---|---|
 | `load_mlb_{expected_stats,expected_hr,batter_projection,stuff_plus,command_plus,xera,oaa,oaa_direction,catcher_framing,re24_matrix,we_table,wpa,leverage_index}` | `mlb_{hitting,pitching,fielding}_models`, `mlb_game_state` | `.rds` |

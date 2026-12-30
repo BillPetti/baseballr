@@ -26,7 +26,7 @@ rather than silently ignored.}
 A \code{baseballr_data} tibble:\tabular{lll}{
    col_name \tab types \tab description \cr
    contest_id \tab character \tab stats.ncaa.org contest id of the game (the same value as \code{game_key}). \cr
-   team_id \tab character \tab stats.ncaa.org team id for this game's box score (per contest, not the season team id). \cr
+   team_id \tab character \tab stats.ncaa.org id of the team that season, as in \code{\link[=load_ncaa_baseball_rosters]{load_ncaa_baseball_rosters()}} (which lacks some lower-division opponents). \code{NA} for an opponent outside the NCAA. \cr
    number \tab character \tab Jersey number. \cr
    name \tab character \tab Player name as the box score shows it. \cr
    position \tab character \tab Position the NCAA baseball feed reports for the player. \cr
@@ -84,6 +84,8 @@ A \code{baseballr_data} tibble:\tabular{lll}{
    tp \tab character \tab Triple plays the player took part in. \cr
    sbapct \tab character \tab Stolen-base success rate allowed by the catcher, as a PROPORTION on 0-1 (e.g. 0.625), not a percentage. \cr
    season \tab integer \tab Season (calendar year). \cr
+   team \tab character \tab School name as the box page writes it. \cr
+   player_id \tab character \tab stats.ncaa.org id of the player that season, as in \code{\link[=load_ncaa_baseball_rosters]{load_ncaa_baseball_rosters()}}. \code{NA} on a team's total row, where \code{name} is the school. \cr
 }
 }
 \description{
