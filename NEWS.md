@@ -161,6 +161,13 @@
   average over the 24 base-out states in 2024, 2025 and 2026, and by 0.027 at
   most. `avg_re`, `next_avg_re`, `change_re`, `re24` and
   `linear_weights_savant()` move with it.
+- `label_statcast_imputed_data()` finds the default launch values Baseball
+  Savant serves today. From 2015 to 2019 balls in play that were not tracked
+  have one of a few fixed speed and angle pairs, and Savant now gives them with
+  whole angles (82.9 mph at -21 degrees where `statcast_impute` had 83 and
+  -21). It labels 12,832 balls in play of 2015, up from 4,466, and 9,401 of
+  2019, up from 4,486. Balls in play from 2020 on, when no such pairs are left,
+  are never labeled.
 - `edge_code()` reads heights written as `6' 2"`, the form `mlb_people()`
   returns, as well as `6-2`. It used to make them `NA`, and with them the
   location of most pitches. It now warns about a height it can't read.
